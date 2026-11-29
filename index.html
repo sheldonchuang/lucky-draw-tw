@@ -80,6 +80,158 @@
       --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
     }
 
+    /* 🌙 深色模式 */
+    :root.dark {
+      --bg: #141716;
+      --surface: #1E2220;
+      --surface-subtle: #262A28;
+      --primary: #6AAF8D;
+      --primary-hover: #7DC4A0;
+      --primary-light: #1A2E24;
+      --accent: #D4A56B;
+      --accent-light: #2A2318;
+      --success: #5A9E76;
+      --danger: #CF6B65;
+      --text: #E4E1DB;
+      --text-muted: #9C978F;
+      --border: #3A3832;
+      --border-subtle: #2F2D28;
+      --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.1);
+      --card-hover-shadow: 0 10px 22px -2px rgba(0, 0, 0, 0.3), 0 4px 8px -2px rgba(0, 0, 0, 0.15);
+      color-scheme: dark;
+    }
+    :root.dark img { opacity: 0.92; }
+    :root.dark .top-sponsor-bar { background: #172220 !important; border-bottom-color: var(--border) !important; }
+    :root.dark footer { background: var(--surface) !important; }
+    :root.dark .modal-backdrop { background: rgba(0,0,0,0.7) !important; }
+    :root.dark .modal-card, :root.dark .modal-content-inner { background: var(--surface) !important; }
+    :root.dark input, :root.dark select, :root.dark textarea { background: var(--surface-subtle) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    :root.dark .chat-panel { background: var(--surface) !important; }
+    :root.dark .chat-msg.is-bot { background: var(--surface-subtle) !important; }
+    :root.dark .chat-event-card { background: var(--surface-subtle) !important; border-color: var(--border) !important; }
+    :root.dark .chat-chip { background: var(--surface) !important; border-color: var(--border) !important; color: var(--text) !important; }
+    :root.dark .chat-input-bar { background: var(--surface) !important; border-top-color: var(--border) !important; }
+    :root.dark .nl-form-box { background: var(--surface) !important; }
+    :root.dark .newsletter-card { background: linear-gradient(135deg, #1E2220 0%, #1A1D1B 100%) !important; border-color: var(--border) !important; }
+    :root.dark #shareCardModal .share-card-preview { background: var(--surface-subtle) !important; }
+    :root.dark header, :root.dark .hero, :root.dark .event-card, :root.dark .filter-tab, :root.dark .entry-chip, :root.dark .industry-chip { background: var(--surface) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    :root.dark .filter-tab.active, :root.dark .entry-chip.active, :root.dark .industry-chip.active { background: var(--primary) !important; color: #141716 !important; border-color: var(--primary) !important; }
+    :root.dark .event-title, :root.dark .hero h1, :root.dark .brand-text { color: var(--text) !important; }
+    :root.dark .prize-highlight, :root.dark .brand-badge { background: var(--primary-light) !important; border-color: #2B4739 !important; }
+    :root.dark .btn-detail, :root.dark .btn-joined { background: var(--surface-subtle) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    :root.dark #pwaInstallBar { background: var(--surface) !important; border-color: var(--border) !important; }
+
+    /* ✨ 個人化推薦專區 */
+    .rec-section {
+      background: linear-gradient(135deg, #FAF8F3 0%, #F1EFE8 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    :root.dark .rec-section {
+      background: linear-gradient(135deg, #1D2220 0%, #181C1A 100%);
+    }
+    .rec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .rec-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .rec-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: 0.35rem;
+      font-weight: 400;
+      font-family: var(--font-sans);
+    }
+    .rec-actions {
+      display: flex;
+      gap: 0.45rem;
+    }
+    .rec-mini-btn {
+      padding: 0.32rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .rec-mini-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+    }
+    @media (max-width: 960px) {
+      .rec-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .rec-grid { grid-template-columns: 1fr; }
+    }
+    .rec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+    .rec-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-hover-shadow);
+    }
+    .rec-reason-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+      align-self: flex-start;
+    }
+    .rec-card-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 0.35rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rec-card-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.45rem;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -1887,6 +2039,29 @@
       color: var(--primary);
       border-color: var(--primary);
     }
+
+    /* 🌙 深色模式切換按鈕 */
+    .btn-darkmode-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+    .btn-darkmode-toggle:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      transform: rotate(18deg);
+    }
+
     .auth-header-avatar {
       width: 24px;
       height: 24px;
@@ -3443,6 +3618,9 @@
           <i class="fa-brands fa-google"></i>
           <span>會員登入 / 註冊</span>
         </button>
+        <button type="button" class="btn-darkmode-toggle" id="darkModeToggleBtn" onclick="toggleDarkMode()" title="切換深色模式 / 淺色模式" aria-label="切換深色模式">
+          <i class="fa-solid fa-moon" id="darkModeIcon"></i>
+        </button>
         <a href="mailto:scottsherlockwholmes@gmail.com?subject=LuckyGo%20廣告贊助與合作洽詢" class="btn-sponsor">
           <i class="fa-solid fa-envelope"></i> 廣告贊助洽詢
         </a>
@@ -3857,6 +4035,22 @@
 
   <!-- 主內容列表 -->
   <main>
+    <!-- ✨ 個人化推薦演算法專區 -->
+    <section class="rec-section" id="recommendedSection" aria-label="個人化精選推薦">
+      <div class="rec-header">
+        <div class="rec-title">
+          <i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent);"></i>
+          <span>為您推薦・猜你喜歡</span>
+          <span class="rec-sub" id="recModeDesc">依熱門與即將截止智能排序</span>
+        </div>
+        <div class="rec-actions">
+          <button type="button" class="rec-mini-btn" onclick="refreshRecommendations()"><i class="fa-solid fa-shuffle"></i> 換一批</button>
+          <button type="button" class="rec-mini-btn" id="recCollapseBtn" onclick="toggleRecCollapse()">收合</button>
+        </div>
+      </div>
+      <div class="rec-grid" id="recGrid"></div>
+    </section>
+
     <div class="status-bar">
       <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
         <div>顯示中的活動：<strong id="currentCount" style="color: var(--primary);">0</strong> 個</div>
@@ -7444,6 +7638,186 @@
     }
 
     window.addEventListener('DOMContentLoaded', initChatAssistant);
+  </script>
+
+  <script>
+    // ===== 🌙 深色模式 (Dark Mode) =====
+    const DARK_MODE_KEY = 'luckygo_dark_mode_v1';
+
+    function applyDarkMode(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      const icon = document.getElementById('darkModeIcon');
+      if (icon) {
+        icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      }
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#141716' : '#2D4B3E');
+    }
+
+    function toggleDarkMode() {
+      const next = !document.documentElement.classList.contains('dark');
+      localStorage.setItem(DARK_MODE_KEY, next ? '1' : '0');
+      applyDarkMode(next);
+      if (window.gtag) gtag('event', 'toggle_dark_mode', { mode: next ? 'dark' : 'light' });
+    }
+
+    (function initDarkMode() {
+      const saved = localStorage.getItem(DARK_MODE_KEY);
+      if (saved === '1') {
+        applyDarkMode(true);
+      } else if (saved === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyDarkMode(true);
+      }
+    })();
+
+    // ===== ✨ 個人化推薦演算法 =====
+    let recBatchOffset = 0;
+
+    function getUserAffinityProfile() {
+      const brandScores = {};
+      const tagScores = {};
+      const eventsList = Array.isArray(allEvents) ? allEvents : (window.INITIAL_EVENTS || []);
+      const eventMap = new Map(eventsList.map(e => [e.id, e]));
+
+      // 1. 點擊紀錄權重 (+2)
+      try {
+        const clicks = JSON.parse(localStorage.getItem('luckygo_event_clicks_v1') || '{}');
+        Object.entries(clicks).forEach(([id, info]) => {
+          const w = Math.min(info.count || 1, 5) * 2;
+          if (info.brand) brandScores[info.brand] = (brandScores[info.brand] || 0) + w;
+          const ev = eventMap.get(id);
+          if (ev && Array.isArray(ev.tags)) {
+            ev.tags.forEach(t => { tagScores[t] = (tagScores[t] || 0) + w; });
+          }
+        });
+      } catch (_) {}
+
+      // 2. 收藏活動權重 (+4)
+      try {
+        const favs = JSON.parse(localStorage.getItem('luckygo_favorites_v1') || '[]');
+        favs.forEach(id => {
+          const ev = eventMap.get(id);
+          if (ev) {
+            if (ev.brand) brandScores[ev.brand] = (brandScores[ev.brand] || 0) + 4;
+            if (Array.isArray(ev.tags)) ev.tags.forEach(t => { tagScores[t] = (tagScores[t] || 0) + 4; });
+          }
+        });
+      } catch (_) {}
+
+      // 3. 追蹤品牌權重 (+6)
+      try {
+        const tracked = JSON.parse(localStorage.getItem('luckygo_tracked_brands_v1') || '[]');
+        tracked.forEach(b => {
+          brandScores[b] = (brandScores[b] || 0) + 6;
+        });
+      } catch (_) {}
+
+      return { brandScores, tagScores, hasHistory: Object.keys(brandScores).length > 0 || Object.keys(tagScores).length > 0 };
+    }
+
+    function computeRecommendations() {
+      const eventsList = (Array.isArray(allEvents) ? allEvents : (window.INITIAL_EVENTS || []))
+        .filter(ev => !ev.is_expired && !ev.isExpired && ev.title);
+      if (!eventsList.length) return { items: [], hasHistory: false };
+
+      let joinedSet = new Set();
+      try {
+        joinedSet = new Set(JSON.parse(localStorage.getItem('luckygo_joined_events_v1') || '[]'));
+      } catch (_) {}
+
+      const { brandScores, tagScores, hasHistory } = getUserAffinityProfile();
+      const now = Date.now();
+
+      const scored = eventsList.map(ev => {
+        let score = 0;
+        let reason = '🔥 編輯精選';
+
+        if (joinedSet.has(ev.id)) score -= 20;
+
+        // 個人品牌與標籤匹配
+        const bScore = brandScores[ev.brand] || 0;
+        let tScore = 0;
+        if (Array.isArray(ev.tags)) {
+          ev.tags.forEach(t => { tScore += (tagScores[t] || 0); });
+        }
+        if (bScore > 0) {
+          score += bScore * 2;
+          reason = `💖 您常關注「${ev.brand}」`;
+        } else if (tScore > 0) {
+          score += tScore;
+          reason = '✨ 符合您的興趣標籤';
+        }
+
+        // 免消費加分
+        if ((ev.entry_types || []).includes('免消費') || (ev.tags || []).includes('免消費即抽')) {
+          score += 3;
+          if (!bScore && !tScore) reason = '🆓 免消費輕鬆抽';
+        }
+
+        // 即將截止加分（7天內）
+        if (ev.deadline && /^\d{4}\/\d{2}\/\d{2}$/.test(ev.deadline)) {
+          const diffDays = Math.ceil((new Date(ev.deadline.replace(/\//g, '-')).getTime() - now) / 86400000);
+          if (diffDays >= 0 && diffDays <= 5) {
+            score += 4;
+            if (!bScore) reason = diffDays === 0 ? '⚡ 今日最後截止' : `⏰ 倒數 ${diffDays} 天`;
+          }
+        }
+
+        return { ev, score, reason };
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      const pool = scored.slice(0, 16);
+      const start = (recBatchOffset * 4) % Math.max(pool.length, 1);
+      const items = [];
+      for (let i = 0; i < Math.min(4, pool.length); i++) {
+        items.push(pool[(start + i) % pool.length]);
+      }
+      return { items, hasHistory };
+    }
+
+    function renderRecommendations() {
+      const grid = document.getElementById('recGrid');
+      const desc = document.getElementById('recModeDesc');
+      if (!grid) return;
+
+      const { items, hasHistory } = computeRecommendations();
+      if (desc) {
+        desc.textContent = hasHistory ? '已根據您的瀏覽、收藏與追蹤品牌智能排序' : '依免消費門檻與即將截止智能精選';
+      }
+
+      grid.innerHTML = items.map(({ ev, reason }) => {
+        const dl = ev.deadline ? `截止 ${escapeHtml(ev.deadline)}` : '長期／依公告';
+        return `
+          <div class="rec-card" onclick="openModal('${ev.id}')">
+            <div>
+              <span class="rec-reason-pill">${escapeHtml(reason)}</span>
+              <div class="rec-card-title">${escapeHtml(ev.title)}</div>
+            </div>
+            <div class="rec-card-meta">
+              <span>${escapeHtml(ev.brand || '官方活動')}</span>
+              <span>${dl}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function refreshRecommendations() {
+      recBatchOffset++;
+      renderRecommendations();
+    }
+
+    function toggleRecCollapse() {
+      const grid = document.getElementById('recGrid');
+      const btn = document.getElementById('recCollapseBtn');
+      if (!grid || !btn) return;
+      const collapsed = grid.style.display === 'none';
+      grid.style.display = collapsed ? 'grid' : 'none';
+      btn.textContent = collapsed ? '收合' : '展開';
+    }
+
+    window.addEventListener('DOMContentLoaded', renderRecommendations);
   </script>
 
   <!-- PWA 加入主畫面 / 離線支援提示條 -->
