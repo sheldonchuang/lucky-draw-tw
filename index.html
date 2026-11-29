@@ -5377,6 +5377,7 @@
       sbIndexClient.auth.onAuthStateChange((_event, session) => {
         currentIndexUser = session?.user || null;
         renderHeaderAuthBtn();
+        if (typeof syncDarkModeForUser === 'function') syncDarkModeForUser(currentIndexUser);
       });
     }
 
@@ -7647,8 +7648,8 @@
   </script>
 
   <script>
-    // ===== 🌙 深色模式 (Dark Mode) =====
-    const DARK_MODE_KEY = 'luckygo_dark_mode_v1';
+    // ===== 🌙 深色模式 (Dark Mode：進站預設淺色，僅已登入會員可切換並記憶) =====
+    const DARK_MODE_PREFIX = 'luckygo_dark_mode_uid_';
 
     function applyDarkMode(isDark) {
       document.documentElement.classList.toggle('dark', isDark);
@@ -7660,20 +7661,31 @@
       if (metaTheme) metaTheme.setAttribute('content', isDark ? '#141716' : '#2D4B3E');
     }
 
+    function syncDarkModeForUser(user) {
+      if (user && user.id) {
+        const saved = localStorage.getItem(DARK_MODE_PREFIX + user.id);
+        applyDarkMode(saved === '1');
+      } else {
+        applyDarkMode(false);
+      }
+    }
+
     function toggleDarkMode() {
+      const user = typeof currentIndexUser !== 'undefined' ? currentIndexUser : null;
+      if (!user || !user.id) {
+        alert('登入會員後即可切換並記憶您的深色模式偏好！（未登入預設為淺色模式）');
+        if (typeof openAuthModal === 'function') openAuthModal();
+        return;
+      }
       const next = !document.documentElement.classList.contains('dark');
-      localStorage.setItem(DARK_MODE_KEY, next ? '1' : '0');
+      localStorage.setItem(DARK_MODE_PREFIX + user.id, next ? '1' : '0');
       applyDarkMode(next);
       if (window.gtag) gtag('event', 'toggle_dark_mode', { mode: next ? 'dark' : 'light' });
     }
 
     (function initDarkMode() {
-      const saved = localStorage.getItem(DARK_MODE_KEY);
-      if (saved === '1') {
-        applyDarkMode(true);
-      } else if (saved === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        applyDarkMode(true);
-      }
+      // 進站預設一律使用淺色模式，待會員登入後再由 syncDarkModeForUser 套用個人設定
+      applyDarkMode(false);
     })();
 
     // ===== ✨ 個人化推薦演算法 =====
