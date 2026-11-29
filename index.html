@@ -3,7 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LuckyGo 台灣生活抽獎誌 | 官方真實抽獎・一鍵直達官方登錄</title>
+  <title>LuckyGo 台灣生活抽獎誌 | 官方真實抽獎・買一送一・折扣碼・壽星優惠總整理</title>
+  <meta name="description" content="每日自動更新台灣最新官方抽獎活動、買一送一、折扣碼、當月壽星優惠、行動支付回饋與免費贈品情報！不假造、直連官方登錄，輕鬆追蹤不漏獎。">
+  <meta name="keywords" content="台灣抽獎,抽獎活動,買一送一,優惠券,折扣碼,壽星優惠,行動支付回饋,免費抽獎,發票登錄抽獎,LuckyGo">
+  <link rel="canonical" href="https://luckygo-b74.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LuckyGo 台灣生活抽獎誌 | 官方真實抽獎・一鍵直達官方登錄">
+  <meta property="og:description" content="彙整全台品牌官方抽獎、買一送一、折扣碼、壽星好康與行動支付回饋，每日自動更新不漏接！">
+  <meta property="og:url" content="https://luckygo-b74.pages.dev/">
+  <meta property="og:site_name" content="LuckyGo 台灣生活抽獎誌">
+  <meta property="og:locale" content="zh_TW">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "LuckyGo 台灣生活抽獎誌",
+    "url": "https://luckygo-b74.pages.dev/",
+    "description": "台灣官方真實抽獎、買一送一、折扣碼、壽星優惠與行動支付回饋每日聚合平台。",
+    "inLanguage": "zh-TW",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://luckygo-b74.pages.dev/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#2D4B3E">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3957,6 +3981,18 @@
       currentPage = 1; // 搜尋時重置回第 1 頁
       renderEvents();
     });
+
+    // 支援 URL ?q= 關鍵字自動搜尋（配合 JSON-LD SearchAction）
+    try {
+      const urlQ = new URLSearchParams(window.location.search).get('q');
+      if (urlQ && urlQ.trim()) {
+        const searchEl = document.getElementById('searchInput');
+        searchEl.value = urlQ.trim();
+        searchQuery = urlQ.trim().toLowerCase();
+        currentPage = 1;
+        renderEvents();
+      }
+    } catch (e) {}
 
     // 頂部贊助商 3 秒自動平滑輪播機制
     let currentSponsorIndex = 0;

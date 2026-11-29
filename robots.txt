@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /share.html
+Disallow: /scripts/
+
+Sitemap: https://luckygo-b74.pages.dev/sitemap.xml

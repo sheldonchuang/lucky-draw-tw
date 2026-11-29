@@ -2445,4 +2445,17 @@ if __name__ == '__main__':
             except Exception as ex:
                 print(f"更新 {html_file} 快取標記失敗: {ex}")
 
+    # 9. 自動更新 sitemap.xml 的 lastmod 為今日日期
+    sitemap_path = os.path.join(repo_dir, 'sitemap.xml')
+    if os.path.exists(sitemap_path):
+        try:
+            today_iso = today.strftime('%Y-%m-%d')
+            with open(sitemap_path, 'r', encoding='utf-8') as f:
+                sm_content = f.read()
+            sm_new = re.sub(r'<lastmod>\d{4}-\d{2}-\d{2}</lastmod>', f'<lastmod>{today_iso}</lastmod>', sm_content)
+            with open(sitemap_path, 'w', encoding='utf-8') as f:
+                f.write(sm_new)
+        except Exception as ex:
+            print(f"更新 sitemap.xml lastmod 失敗: {ex}")
+
     print(f"=== 成功更新！共 {len(active_events)} 檔有效活動，已依截止日期由近至遠排序！===")
