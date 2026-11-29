@@ -1066,6 +1066,31 @@
           </div>
         </div>
       </div>
+
+      <!-- 訪客裝置與作業系統分佈 -->
+      <div class="hot-clicks-section" style="margin-top: 1.5rem;">
+        <div class="hot-panel-card">
+          <div class="hot-panel-header">
+            <div class="hot-panel-title"><i class="fa-solid fa-mobile-screen-button" style="color:var(--primary);"></i> 訪客使用裝置分佈</div>
+            <span id="deviceSyncStatus" style="font-size:0.72rem; color:var(--text-muted);">同步中...</span>
+          </div>
+          <div id="deviceChartContainer">
+            <div style="color:var(--text-muted); font-size:0.82rem; text-align:center; padding:1.5rem 0;">載入裝置統計中...</div>
+          </div>
+        </div>
+
+        <div class="hot-panel-card">
+          <div class="hot-panel-header">
+            <div class="hot-panel-title"><i class="fa-solid fa-laptop-code" style="color:#B8834F;"></i> 訪客作業系統分佈</div>
+            <button type="button" onclick="syncDeviceAnalytics()" style="padding:0.32rem 0.72rem; border-radius:8px; border:1px solid var(--border); background:#FAF8F5; color:var(--primary); font-size:0.75rem; font-weight:600; cursor:pointer;">
+              <i class="fa-solid fa-rotate"></i> 刷新裝置數據
+            </button>
+          </div>
+          <div id="osChartContainer">
+            <div style="color:var(--text-muted); font-size:0.82rem; text-align:center; padding:1.5rem 0;">載入系統統計中...</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ==================== 2. 會員資料與管理頁面 ==================== -->
@@ -2913,10 +2938,78 @@
       }
     }
 
+    async function syncDeviceAnalytics() {
+      const statusEl = document.getElementById('deviceSyncStatus');
+      const devContainer = document.getElementById('deviceChartContainer');
+      const osContainer = document.getElementById('osChartContainer');
+      if (!devContainer || !osContainer) return;
+      if (statusEl) statusEl.textContent = '同步雲端中...';
+
+      const devDefs = [
+        { key: 'mobile', label: '📱 手機 (Mobile)', color: '#2D4B3E' },
+        { key: 'desktop', label: '💻 桌機 / 筆電 (Desktop)', color: '#B8834F' },
+        { key: 'tablet', label: '📲 平板 (Tablet)', color: '#6E8B74' }
+      ];
+      const osDefs = [
+        { key: 'ios', label: '🍎 iOS (iPhone / iPad)', color: '#2D4B3E' },
+        { key: 'android', label: '🤖 Android', color: '#3F6E56' },
+        { key: 'windows', label: '🪟 Windows', color: '#4B6B8A' },
+        { key: 'macos', label: '🍏 macOS', color: '#B8834F' },
+        { key: 'other', label: '🌐 其他系統', color: '#8C8880' }
+      ];
+
+      let localStats = { devices: {}, os: {} };
+      try {
+        localStats = JSON.parse(localStorage.getItem('luckygo_device_stats') || '{"devices":{},"os":{}}');
+      } catch (_) {}
+
+      const devCounts = {};
+      const osCounts = {};
+
+      await Promise.all([
+        ...devDefs.map(async d => {
+          const val = await fetchCloudValue(`dev-${d.key}`, 0);
+          devCounts[d.key] = Math.max(val || 0, localStats.devices?.[d.key] || 0);
+        }),
+        ...osDefs.map(async o => {
+          const val = await fetchCloudValue(`os-${o.key}`, 0);
+          osCounts[o.key] = Math.max(val || 0, localStats.os?.[o.key] || 0);
+        })
+      ]);
+
+      const renderBars = (container, defs, countsMap) => {
+        const total = defs.reduce((sum, d) => sum + (countsMap[d.key] || 0), 0);
+        if (total === 0) {
+          container.innerHTML = '<div style="color:var(--text-muted); font-size:0.82rem; text-align:center; padding:1.5rem 0;">暫無裝置紀錄，待訪客進站後即會自動累計。</div>';
+          return;
+        }
+        container.innerHTML = defs.map(d => {
+          const cnt = countsMap[d.key] || 0;
+          const pct = Math.round((cnt / total) * 100);
+          return `
+            <div style="margin-bottom:0.75rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:0.25rem;">
+                <span style="font-weight:600; color:var(--text);">${d.label}</span>
+                <span style="color:var(--text-muted);"><strong>${cnt}</strong> 次 (${pct}%)</span>
+              </div>
+              <div style="height:9px; background:#EFECE6; border-radius:999px; overflow:hidden;">
+                <div style="height:100%; width:${pct}%; background:${d.color}; border-radius:999px; transition:width 0.4s ease;"></div>
+              </div>
+            </div>
+          `;
+        }).join('') + `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem; text-align:right;">累計樣本數：${total.toLocaleString()} 次進站</div>`;
+      };
+
+      renderBars(devContainer, devDefs, devCounts);
+      renderBars(osContainer, osDefs, osCounts);
+      if (statusEl) statusEl.textContent = '已同步雲端數據';
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       setLaunchRange();
       renderHotClicksFromData();
       syncCloudHotAnalytics();
+      syncDeviceAnalytics();
       regenerateDailyPosts();
       checkAdminSession().then(() => {
         loadLotteryReports();
