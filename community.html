@@ -249,6 +249,115 @@
       justify-content: space-between;
       gap: 0.5rem;
     }
+
+    /* ===== 票券錢包增強樣式 ===== */
+    .wallet-tab-badge {
+      background: #C0392B;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.08rem 0.45rem;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+    .wallet-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .wallet-kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .wallet-kpi-card.urgent {
+      background: #FFF6F4;
+      border-color: #EBC3BD;
+    }
+    .wallet-kpi-num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: var(--font-serif);
+    }
+    .wallet-kpi-card.urgent .wallet-kpi-num {
+      color: #B84239;
+    }
+    .wallet-kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .wallet-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .wallet-add-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 2px 10px rgba(45,40,30,0.05);
+    }
+    .wallet-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    @media (max-width: 640px) {
+      .wallet-kpi-grid { grid-template-columns: 1fr; }
+      .wallet-form-grid { grid-template-columns: 1fr; }
+    }
+    .expiry-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .expiry-urgent { background: #FDECEB; color: #B84239; border: 1px solid #F3C4BF; }
+    .expiry-ok { background: #EBF1ED; color: #2D4B3E; border: 1px solid #C8DDD0; }
+    .expiry-expired { background: #F1EFEA; color: #736F68; border: 1px solid #DED9CE; }
+    .wallet-card-used { opacity: 0.65; background: #FAF8F5; }
+    .wallet-card-used .card-title { text-decoration: line-through; color: var(--text-muted); }
+    .wallet-actions {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 0.35rem;
+    }
+    .btn-wallet-sm {
+      padding: 0.38rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FAF8F5;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .btn-wallet-sm:hover { border-color: var(--primary); color: var(--primary); background: #EBF1ED; }
+    .btn-wallet-sm.used-active { background: #2D4B3E; color: #fff; border-color: #2D4B3E; }
+    .btn-wallet-sm.danger:hover { border-color: #B84239; color: #B84239; background: #FDECEB; }
     .brand-tag {
       background: var(--primary-light);
       color: var(--primary);
@@ -410,6 +519,7 @@
       </button>
       <button type="button" class="nav-tab" onclick="switchTab('wallet', this)">
         <i class="fa-solid fa-wallet"></i> 我的票券錢包
+        <span id="walletUrgentBadge" class="wallet-tab-badge" style="display:none;">0</span>
       </button>
       <button type="button" class="nav-tab" onclick="switchTab('share', this)">
         <i class="fa-solid fa-plus"></i> 我要分享票券
@@ -571,8 +681,10 @@
       await handleSession(session);
       sb.auth.onAuthStateChange(async (_event, session) => {
         await handleSession(session);
+        updateWalletBadge();
       });
       await loadFeed();
+      updateWalletBadge();
     }
 
     async function handleSession(session) {
@@ -796,50 +908,342 @@
       }
     }
 
-    async function loadWallet() {
-      const box = document.getElementById('walletContent');
-      if (!isConfigured || !currentUser) {
-        box.innerHTML = `<div class="card" style="max-width:500px; text-align:center; padding:2rem;">
-          <p style="margin-bottom:1rem; color:var(--text-muted);">請先登入 Google 帳號，即可查看您領到的票券與管理分享申請。</p>
-          <button type="button" class="btn-primary" onclick="signInWithGoogle()">Google 一鍵登入</button>
-        </div>`;
-        return;
+    const WALLET_STORAGE_KEY = 'luckygo_personal_wallet_v1';
+    const WALLET_USED_KEY = 'luckygo_wallet_used_v1';
+    let currentWalletFilter = 'all';
+    let showWalletAddForm = false;
+    let cachedClaimedCoupons = [];
+
+    function escapeHtmlWallet(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function getPersonalWallet() {
+      try {
+        return JSON.parse(localStorage.getItem(WALLET_STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePersonalWallet(list) {
+      localStorage.setItem(WALLET_STORAGE_KEY, JSON.stringify(list));
+      updateWalletBadge();
+    }
+
+    function getUsedWalletMap() {
+      try {
+        return JSON.parse(localStorage.getItem(WALLET_USED_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function toggleWalletUsed(itemKey) {
+      const map = getUsedWalletMap();
+      if (map[itemKey]) delete map[itemKey];
+      else map[itemKey] = true;
+      localStorage.setItem(WALLET_USED_KEY, JSON.stringify(map));
+      renderWalletUI();
+    }
+
+    function getExpiryMeta(dateStr) {
+      if (!dateStr) return { days: 9999, label: '無期限', cls: 'expiry-ok', isUrgent: false, isExpired: false };
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + 'T00:00:00');
+      if (isNaN(target.getTime())) return { days: 9999, label: dateStr, cls: 'expiry-ok', isUrgent: false, isExpired: false };
+      const diffDays = Math.round((target.getTime() - today.getTime()) / 86400000);
+      if (diffDays < 0) return { days: diffDays, label: `已過期 ${Math.abs(diffDays)} 天`, cls: 'expiry-expired', isUrgent: false, isExpired: true };
+      if (diffDays === 0) return { days: 0, label: '今天到期！', cls: 'expiry-urgent', isUrgent: true, isExpired: false };
+      if (diffDays <= 3) return { days: diffDays, label: `剩 ${diffDays} 天到期`, cls: 'expiry-urgent', isUrgent: true, isExpired: false };
+      return { days: diffDays, label: `剩 ${diffDays} 天 (${dateStr})`, cls: 'expiry-ok', isUrgent: false, isExpired: false };
+    }
+
+    async function updateWalletBadge() {
+      const badge = document.getElementById('walletUrgentBadge');
+      if (!badge) return;
+      const usedMap = getUsedWalletMap();
+      let urgentCount = 0;
+
+      getPersonalWallet().forEach(p => {
+        if (usedMap['personal_' + p.id]) return;
+        if (getExpiryMeta(p.expiry_date).isUrgent) urgentCount++;
+      });
+
+      if (isConfigured && currentUser) {
+        try {
+          const { data } = await sb.from('coupons').select('id, expiry_date').eq('claimed_by', currentUser.id);
+          if (Array.isArray(data)) {
+            data.forEach(c => {
+              if (usedMap['claimed_' + c.id]) return;
+              if (getExpiryMeta(c.expiry_date).isUrgent) urgentCount++;
+            });
+          }
+        } catch (e) {}
       }
 
-      const [{ data: claimed }, { data: owned }] = await Promise.all([
-        sb.from('coupons').select('*, coupon_secrets(secret_code, image_path)').eq('claimed_by', currentUser.id).order('created_at', { ascending: false }),
-        sb.from('coupons').select('*, coupon_requests(id, message, status, profiles(display_name, contribution_score))').eq('owner_id', currentUser.id).order('created_at', { ascending: false })
-      ]);
-
-      let html = '<h3 style="font-family:var(--font-serif); margin-bottom:0.75rem;">🎁 我領到的票券</h3><div class="grid" style="margin-bottom:2rem;">';
-      if (!claimed || claimed.length === 0) {
-        html += '<div class="card" style="color:var(--text-muted);">尚未領到票券，快去贈券牆逛逛吧！</div>';
+      if (urgentCount > 0) {
+        badge.style.display = 'inline-block';
+        badge.textContent = urgentCount;
+        badge.title = `${urgentCount} 張票券將於 3 天內到期`;
       } else {
-        for (const c of claimed) {
-          const sec = c.coupon_secrets?.[0] || {};
-          let imgHtml = '';
-          if (sec.image_path) {
-            const { data: signed } = await sb.storage.from('coupon-barcodes').createSignedUrl(sec.image_path, 3600);
-            if (signed?.signedUrl) {
-              imgHtml = `<img src="${signed.signedUrl}" alt="條碼" style="width:100%; border-radius:8px; margin-top:0.5rem;">`;
+        badge.style.display = 'none';
+      }
+    }
+
+    function setWalletFilter(filterKey) {
+      currentWalletFilter = filterKey;
+      renderWalletUI();
+    }
+
+    function toggleWalletAddForm() {
+      showWalletAddForm = !showWalletAddForm;
+      renderWalletUI();
+    }
+
+    function submitPersonalCoupon(e) {
+      e.preventDefault();
+      const brand = document.getElementById('pwBrand').value.trim();
+      const title = document.getElementById('pwTitle').value.trim();
+      const code = document.getElementById('pwCode').value.trim();
+      const expiry = document.getElementById('pwExpiry').value;
+      const note = document.getElementById('pwNote').value.trim();
+      if (!brand || !title || !expiry) {
+        alert('請填寫品牌、票券名稱與到期日！');
+        return;
+      }
+      const list = getPersonalWallet();
+      list.unshift({
+        id: 'pw_' + Date.now(),
+        brand,
+        title,
+        secret_code: code,
+        expiry_date: expiry,
+        note,
+        created_at: new Date().toISOString()
+      });
+      savePersonalWallet(list);
+      showWalletAddForm = false;
+      renderWalletUI();
+    }
+
+    function deletePersonalCoupon(id) {
+      if (!confirm('確定要從票券錢包移除這張票券嗎？')) return;
+      const list = getPersonalWallet().filter(item => item.id !== id);
+      savePersonalWallet(list);
+      renderWalletUI();
+    }
+
+    function copyWalletSecret(text, btn) {
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> 已複製';
+        setTimeout(() => { btn.innerHTML = orig; }, 1600);
+      }).catch(() => {
+        alert('序號：' + text);
+      });
+    }
+
+    let cachedOwnedCoupons = [];
+
+    async function loadWallet() {
+      const box = document.getElementById('walletContent');
+      box.innerHTML = '<div class="card" style="text-align:center; padding:2rem; color:var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> 載入票券錢包中...</div>';
+
+      cachedClaimedCoupons = [];
+      cachedOwnedCoupons = [];
+
+      if (isConfigured && currentUser) {
+        const [{ data: claimed }, { data: owned }] = await Promise.all([
+          sb.from('coupons').select('*, coupon_secrets(secret_code, image_path)').eq('claimed_by', currentUser.id).order('created_at', { ascending: false }),
+          sb.from('coupons').select('*, coupon_requests(id, message, status, profiles(display_name, contribution_score))').eq('owner_id', currentUser.id).order('created_at', { ascending: false })
+        ]);
+        if (Array.isArray(claimed)) {
+          for (const c of claimed) {
+            const sec = c.coupon_secrets?.[0] || {};
+            let signedUrl = '';
+            if (sec.image_path) {
+              const { data: signed } = await sb.storage.from('coupon-barcodes').createSignedUrl(sec.image_path, 3600);
+              if (signed?.signedUrl) signedUrl = signed.signedUrl;
             }
+            cachedClaimedCoupons.push({ ...c, _secretCode: sec.secret_code || '', _signedUrl: signedUrl });
           }
-          html += `<div class="card">
-            <div class="card-top"><span class="brand-tag">${c.brand}</span><span style="font-size:0.75rem; color:var(--success);">✓ 已解鎖</span></div>
-            <div class="card-title">${c.title}</div>
-            <div class="secret-box">
-              <strong>兌換序號 / 連結：</strong><code>${sec.secret_code || '請見下方條碼圖'}</code>
-              ${imgHtml}
+        }
+        if (Array.isArray(owned)) cachedOwnedCoupons = owned;
+      }
+
+      renderWalletUI();
+      updateWalletBadge();
+    }
+
+    function renderWalletUI() {
+      const box = document.getElementById('walletContent');
+      if (!box) return;
+      const usedMap = getUsedWalletMap();
+      const personalList = getPersonalWallet();
+
+      // 合併社群領取券 + 個人私藏券
+      const unifiedTickets = [
+        ...cachedClaimedCoupons.map(c => ({
+          key: 'claimed_' + c.id,
+          source: 'community',
+          id: c.id,
+          brand: c.brand,
+          title: c.title,
+          secret_code: c._secretCode,
+          signedUrl: c._signedUrl,
+          expiry_date: c.expiry_date,
+          note: c.description || '',
+          used: !!usedMap['claimed_' + c.id]
+        })),
+        ...personalList.map(p => ({
+          key: 'personal_' + p.id,
+          source: 'personal',
+          id: p.id,
+          brand: p.brand,
+          title: p.title,
+          secret_code: p.secret_code,
+          signedUrl: '',
+          expiry_date: p.expiry_date,
+          note: p.note || '',
+          used: !!usedMap['personal_' + p.id]
+        }))
+      ].map(t => ({ ...t, exp: getExpiryMeta(t.expiry_date) }));
+
+      // 依到期日由近到遠排序（未使用在前，已使用/已過期在後）
+      unifiedTickets.sort((a, b) => {
+        if (a.used !== b.used) return a.used ? 1 : -1;
+        if (a.exp.isExpired !== b.exp.isExpired) return a.exp.isExpired ? 1 : -1;
+        return a.exp.days - b.exp.days;
+      });
+
+      const activeCount = unifiedTickets.filter(t => !t.used && !t.exp.isExpired).length;
+      const urgentCount = unifiedTickets.filter(t => !t.used && t.exp.isUrgent).length;
+      const usedOrExpCount = unifiedTickets.filter(t => t.used || t.exp.isExpired).length;
+
+      const filtered = unifiedTickets.filter(t => {
+        if (currentWalletFilter === 'active') return !t.used && !t.exp.isExpired;
+        if (currentWalletFilter === 'urgent') return !t.used && t.exp.isUrgent;
+        if (currentWalletFilter === 'used') return t.used || t.exp.isExpired;
+        return true;
+      });
+
+      const defaultExpiry = new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0];
+
+      let html = `
+        <div class="wallet-kpi-grid">
+          <div class="wallet-kpi-card">
+            <span class="wallet-kpi-num">${activeCount}</span>
+            <span class="wallet-kpi-label">🎟️ 可使用票券</span>
+          </div>
+          <div class="wallet-kpi-card ${urgentCount > 0 ? 'urgent' : ''}">
+            <span class="wallet-kpi-num">${urgentCount}</span>
+            <span class="wallet-kpi-label">⏰ 3天內即將到期提醒</span>
+          </div>
+          <div class="wallet-kpi-card">
+            <span class="wallet-kpi-num">${usedOrExpCount}</span>
+            <span class="wallet-kpi-label">✅ 已核銷 / 已過期</span>
+          </div>
+        </div>
+
+        <div class="wallet-toolbar">
+          <div class="filter-row" style="margin-bottom:0;">
+            <button type="button" class="filter-chip ${currentWalletFilter === 'all' ? 'active' : ''}" onclick="setWalletFilter('all')">全部 (${unifiedTickets.length})</button>
+            <button type="button" class="filter-chip ${currentWalletFilter === 'active' ? 'active' : ''}" onclick="setWalletFilter('active')">未使用 (${activeCount})</button>
+            <button type="button" class="filter-chip ${currentWalletFilter === 'urgent' ? 'active' : ''}" onclick="setWalletFilter('urgent')">即將到期 (${urgentCount})</button>
+            <button type="button" class="filter-chip ${currentWalletFilter === 'used' ? 'active' : ''}" onclick="setWalletFilter('used')">已核銷/過期 (${usedOrExpCount})</button>
+          </div>
+          <button type="button" class="btn-primary" onclick="toggleWalletAddForm()" style="padding:0.48rem 0.95rem; font-size:0.84rem;">
+            <i class="fa-solid ${showWalletAddForm ? 'fa-xmark' : 'fa-plus'}"></i> ${showWalletAddForm ? '收合表單' : '新增私藏票券'}
+          </button>
+        </div>
+      `;
+
+      if (showWalletAddForm) {
+        html += `
+          <form class="wallet-add-panel" onsubmit="submitPersonalCoupon(event)">
+            <div style="font-family:var(--font-serif); font-weight:700; margin-bottom:0.75rem; color:var(--primary);">
+              <i class="fa-solid fa-ticket"></i> 存入個人優惠券（自動開啟到期提醒）
+            </div>
+            <div class="wallet-form-grid">
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:0.25rem;">品牌名稱 *</label>
+                <input type="text" id="pwBrand" required placeholder="例：星巴克 / 7-11 / 麥當勞" style="width:100%; padding:0.5rem 0.7rem; border:1px solid var(--border); border-radius:8px; font-size:0.86rem;">
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:0.25rem;">票券名稱 *</label>
+                <input type="text" id="pwTitle" required placeholder="例：大杯拿鐵買一送一券" style="width:100%; padding:0.5rem 0.7rem; border:1px solid var(--border); border-radius:8px; font-size:0.86rem;">
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:0.25rem;">兌換序號 / 折扣碼</label>
+                <input type="text" id="pwCode" placeholder="例：KFC888 或貼上兌換連結" style="width:100%; padding:0.5rem 0.7rem; border:1px solid var(--border); border-radius:8px; font-size:0.86rem;">
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:0.25rem;">到期日期 *</label>
+                <input type="date" id="pwExpiry" required value="${defaultExpiry}" style="width:100%; padding:0.48rem 0.7rem; border:1px solid var(--border); border-radius:8px; font-size:0.86rem;">
+              </div>
+            </div>
+            <div style="margin-bottom:0.8rem;">
+              <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:0.25rem;">備註（選填）</label>
+              <input type="text" id="pwNote" placeholder="例：限平日使用／需出示 APP 條碼" style="width:100%; padding:0.5rem 0.7rem; border:1px solid var(--border); border-radius:8px; font-size:0.86rem;">
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; padding:0.62rem;">儲存到我的票券錢包</button>
+          </form>
+        `;
+      }
+
+      html += '<h3 style="font-family:var(--font-serif); margin-bottom:0.75rem;">💼 我的可用票券夾</h3><div class="grid" style="margin-bottom:2rem;">';
+      if (filtered.length === 0) {
+        html += `<div class="card" style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:1.75rem;">
+          ${unifiedTickets.length === 0 ? '錢包目前空空的！您可以點擊上方「新增私藏票券」自存折扣碼，或在贈券牆申請網友分享的票券。' : '此篩選分類目前沒有符合的票券。'}
+        </div>`;
+      } else {
+        for (const t of filtered) {
+          const sourceBadge = t.source === 'community'
+            ? '<span style="font-size:0.72rem; color:var(--success); font-weight:700;">🎁 社群領取</span>'
+            : '<span style="font-size:0.72rem; color:var(--accent); font-weight:700;">📌 個人自存</span>';
+          const imgHtml = t.signedUrl ? `<img src="${t.signedUrl}" alt="條碼" style="width:100%; border-radius:8px; margin-top:0.5rem;">` : '';
+          const safeCode = escapeHtmlWallet(t.secret_code);
+          const safeCodeAttr = (t.secret_code || '').replace(/'/g, "\\'");
+
+          html += `<div class="card ${t.used ? 'wallet-card-used' : ''}">
+            <div class="card-top">
+              <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                <span class="brand-tag">${escapeHtmlWallet(t.brand)}</span>
+                ${sourceBadge}
+              </div>
+              <span class="expiry-badge ${t.exp.cls}"><i class="fa-regular fa-clock"></i> ${t.exp.label}</span>
+            </div>
+            <div class="card-title">${escapeHtmlWallet(t.title)}</div>
+            ${t.note ? `<div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtmlWallet(t.note)}</div>` : ''}
+            ${(t.secret_code || t.signedUrl) ? `
+              <div class="secret-box">
+                <strong>序號 / 連結：</strong><code>${safeCode || '請見下方條碼圖'}</code>
+                ${imgHtml}
+              </div>` : ''}
+            <div class="wallet-actions">
+              ${t.secret_code ? `<button type="button" class="btn-wallet-sm" onclick="copyWalletSecret('${safeCodeAttr}', this)"><i class="fa-regular fa-copy"></i> 複製序號</button>` : ''}
+              <button type="button" class="btn-wallet-sm ${t.used ? 'used-active' : ''}" onclick="toggleWalletUsed('${t.key}')">
+                <i class="fa-solid ${t.used ? 'fa-rotate-left' : 'fa-check'}"></i> ${t.used ? '恢復未使用' : '標記已使用'}
+              </button>
+              ${t.source === 'personal' ? `<button type="button" class="btn-wallet-sm danger" onclick="deletePersonalCoupon('${t.id}')"><i class="fa-regular fa-trash-can"></i> 移除</button>` : ''}
             </div>
           </div>`;
         }
       }
-      html += '</div><h3 style="font-family:var(--font-serif); margin-bottom:0.75rem;">📤 我分享的票券與申請管理</h3><div class="grid">';
 
-      if (!owned || owned.length === 0) {
-        html += '<div class="card" style="color:var(--text-muted);">您尚未發布任何票券。</div>';
+      html += '</div><h3 style="font-family:var(--font-serif); margin-bottom:0.75rem;">📤 我分享的票券與申請管理</h3><div class="grid">';
+      if (!isConfigured || !currentUser) {
+        html += `<div class="card" style="grid-column:1/-1; text-align:center; padding:1.5rem;">
+          <p style="margin-bottom:0.85rem; color:var(--text-muted); font-size:0.86rem;">登入 Google 帳號即可管理您分享到贈券牆的票券與網友申請紀錄，並同步領取的社群票券。</p>
+          <button type="button" class="btn-primary" style="margin:0 auto;" onclick="signInWithGoogle()"><i class="fa-brands fa-google"></i> Google 一鍵登入</button>
+        </div>`;
+      } else if (cachedOwnedCoupons.length === 0) {
+        html += '<div class="card" style="color:var(--text-muted);">您尚未發布任何票券到贈券牆。</div>';
       } else {
-        for (const c of owned) {
+        for (const c of cachedOwnedCoupons) {
           const pending = (c.coupon_requests || []).filter(r => r.status === 'pending');
           const reqHtml = c.status === 'open'
             ? (pending.length === 0
@@ -847,16 +1251,16 @@
                 : pending.map(r => `
                     <div class="req-row">
                       <div>
-                        <strong>${r.profiles?.display_name || '網友'}</strong>（貢獻 ${r.profiles?.contribution_score || 0}）
-                        <div style="color:var(--text-muted);">${r.message}</div>
+                        <strong>${escapeHtmlWallet(r.profiles?.display_name || '網友')}</strong>（貢獻 ${r.profiles?.contribution_score || 0}）
+                        <div style="color:var(--text-muted);">${escapeHtmlWallet(r.message)}</div>
                       </div>
                       <button type="button" class="btn-accent" onclick="approveReq('${r.id}')">送給他</button>
                     </div>`).join(''))
             : `<div style="font-size:0.8rem; color:var(--success); font-weight:700;">✓ 狀態：${c.status === 'claimed' ? '已送出' : '已下架'}</div>`;
 
           html += `<div class="card">
-            <div class="card-top"><span class="brand-tag">${c.brand}</span><span style="font-size:0.74rem; color:var(--text-muted);">到期 ${c.expiry_date}</span></div>
-            <div class="card-title">${c.title}</div>
+            <div class="card-top"><span class="brand-tag">${escapeHtmlWallet(c.brand)}</span><span style="font-size:0.74rem; color:var(--text-muted);">到期 ${c.expiry_date}</span></div>
+            <div class="card-title">${escapeHtmlWallet(c.title)}</div>
             ${reqHtml}
           </div>`;
         }
