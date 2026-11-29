@@ -1655,6 +1655,148 @@ def get_dynamic_free_intelligence(today):
         }
     ]
 
+# === 行動支付回饋專區：常態性行動支付優惠 ===
+def get_mobile_payment_events():
+    today = datetime.now()
+    cur_month = today.month
+    cur_year = today.year
+    next_month_last = (today.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+    month_end_str = next_month_last.strftime("%Y/%m/%d")
+    return [
+        {
+            "id": "pay-linepay-001",
+            "title": f"LINE Pay {cur_month}月行動支付回饋・指定通路享 LINE POINTS 最高 12% 回饋",
+            "brand": "LINE Pay",
+            "tags": ["行動支付", "熱門好康"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}",
+            "deadline": month_end_str,
+            "qualification": "使用 LINE Pay 於指定合作通路付款（包含超商、超市、百貨、交通運輸等），綁定指定聯名卡可享最高 12% LINE POINTS 回饋。便利商店與量販店為每週六日特別加碼日，部分活動需預先登錄！",
+            "prizes": ["LINE POINTS 最高 12% 回饋", "指定通路滿額贈點", "新戶首刷禮 200 點"],
+            "activityUrl": "https://pay.line.me/tw/",
+            "officialUrl": "https://pay.line.me/tw/"
+        },
+        {
+            "id": "pay-allpay-001",
+            "title": f"全支付 {cur_month}月全聯/超商/量販回饋・消費最高享 10% 全支付點數回饋",
+            "brand": "全支付",
+            "tags": ["行動支付", "超商專區", "熱門好康"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}",
+            "deadline": month_end_str,
+            "qualification": "全支付 APP 綁定銀行帳戶或信用卡，於全聯福利中心、美聯社、小時達等通路消費，每筆回饋最高 10% 全支付點數（1 點折 1 元），每月額度依活動而定。首次綁卡消費再享新戶禮！",
+            "prizes": ["全支付點數最高 10% 回饋", "全聯專屬加碼點數", "新戶首筆滿額贈 50 點"],
+            "activityUrl": "https://www.allpay.tw/",
+            "officialUrl": "https://www.allpay.tw/"
+        },
+        {
+            "id": "pay-easycard-001",
+            "title": f"悠遊付 {cur_month}月生活繳費回饋・水電瓦斯/停車費/稅單繳費享回饋",
+            "brand": "悠遊付",
+            "tags": ["行動支付", "熱門好康"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}",
+            "deadline": month_end_str,
+            "qualification": "下載悠遊付 APP 連結悠遊卡或綁定銀行帳戶，繳納水電瓦斯、停車費、學雜費與各類稅單，消費享最高 5% 現金回饋。搭乘雙北捷運/公車以悠遊付感應扣款再享交通月票折扣！",
+            "prizes": ["生活繳費最高 5% 回饋", "交通月票加碼優惠", "新戶首筆回饋 30 元"],
+            "activityUrl": "https://easywallet.easycard.com.tw/",
+            "officialUrl": "https://easywallet.easycard.com.tw/"
+        },
+        {
+            "id": "pay-taiwanpay-001",
+            "title": f"台灣 Pay {cur_month}月全國繳費回饋・消費滿額抽獎＆轉帳免手續費",
+            "brand": "台灣 Pay",
+            "tags": ["行動支付", "熱門好康"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}",
+            "deadline": month_end_str,
+            "qualification": "使用台灣 Pay APP 綁定金融卡或帳戶，於合作通路（全台超商、夜市攤商、賣場、醫療院所等）掃碼付款或繳稅繳費，消費滿額即可參加月月抽 iPhone、家電等大獎，帳戶轉帳免手續費！",
+            "prizes": ["消費滿額抽 iPhone / iPad", "指定通路回饋金", "帳戶轉帳 0 手續費"],
+            "activityUrl": "https://www.taiwanpay.com.tw/",
+            "officialUrl": "https://www.taiwanpay.com.tw/"
+        },
+        {
+            "id": "pay-icash-001",
+            "title": f"icash Pay {cur_month}月統一超商/星巴克消費回饋・OPEN POINT 加碼贈點",
+            "brand": "icash Pay",
+            "tags": ["行動支付", "超商專區", "熱門好康"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}",
+            "deadline": month_end_str,
+            "qualification": "icash Pay 電子支付（統一集團）於 7-ELEVEN、星巴克、康是美、聖娜多堡、速邁樂加油站等統一集團通路消費，享 OPEN POINT 加碼回饋最高 5%，搭配 OPEN POINT 會員日再加碼！",
+            "prizes": ["OPEN POINT 最高 5% 加碼贈點", "星巴克滿額折價", "每月會員日雙倍點數"],
+            "activityUrl": "https://www.icashpay.com.tw/",
+            "officialUrl": "https://www.icashpay.com.tw/"
+        },
+        {
+            "id": "pay-pi-001",
+            "title": f"Pi 拍錢包 {cur_month}月全通路 P 幣回饋・綁定玉山信用卡最高 5.5%",
+            "brand": "Pi 拍錢包",
+            "tags": ["行動支付", "熱門好康"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}",
+            "deadline": month_end_str,
+            "qualification": "Pi 拍錢包綁定玉山 Pi 拍錢包信用卡消費，全通路享最高 5.5% P 幣回饋（1 P 幣 = 1 元新台幣），超商/百貨/網購/餐飲皆適用。P 幣可於 PChome 購物、全台超商等通路折抵消費！",
+            "prizes": ["全通路最高 5.5% P 幣", "PChome 購物 P 幣折抵", "新戶首刷禮 500 P 幣"],
+            "activityUrl": "https://www.piapp.com.tw/",
+            "officialUrl": "https://www.piapp.com.tw/"
+        },
+        {
+            "id": "pay-apple-001",
+            "title": f"Apple Pay {cur_month}月各銀行信用卡加碼回饋・綁定消費最高享額外 5%",
+            "brand": "Apple Pay",
+            "tags": ["行動支付", "熱門好康"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}",
+            "deadline": month_end_str,
+            "qualification": "各發卡銀行（國泰世華、中信、玉山、富邦、台新等）針對 Apple Pay 行動支付消費推出加碼回饋活動，綁定信用卡於實體門市或 App 內透過 Apple Pay 付款，可疊加銀行原有優惠！",
+            "prizes": ["綁定消費加碼最高 5%", "銀行指定通路回饋疊加", "Apple Store 首購折扣"],
+            "activityUrl": "https://www.apple.com/tw/apple-pay/",
+            "officialUrl": "https://www.apple.com/tw/apple-pay/"
+        },
+        {
+            "id": "pay-gpay-001",
+            "title": f"Google Pay / Google 錢包 {cur_month}月消費回饋・各銀行加碼與交通卡優惠",
+            "brand": "Google Pay",
+            "tags": ["行動支付", "熱門好康"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}",
+            "deadline": month_end_str,
+            "qualification": "Android 用戶透過 Google 錢包綁定信用卡/簽帳金融卡，於實體門市感應或線上結帳使用 Google Pay，可享各發卡銀行推出的專屬加碼回饋，部分銀行更支援悠遊卡/一卡通數位交通卡功能！",
+            "prizes": ["銀行指定通路加碼回饋", "交通卡自動加值優惠", "Google Play 購物金"],
+            "activityUrl": "https://pay.google.com/about/",
+            "officialUrl": "https://pay.google.com/about/"
+        },
+        {
+            "id": "pay-samsung-001",
+            "title": f"Samsung Pay 悠遊卡 {cur_month}月自動加值回饋・享通勤族交通費現折優惠",
+            "brand": "Samsung Pay",
+            "tags": ["行動支付"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}",
+            "deadline": month_end_str,
+            "qualification": "Samsung Galaxy 手機用戶透過 Samsung Pay 整合悠遊卡自動加值功能，搭乘公車捷運享自動扣款便利，搭配各銀行信用卡加碼回饋最高 3%，部分銀行另享通勤族自動加值回饋！",
+            "prizes": ["悠遊卡自動加值回饋", "通勤族交通費最高 3%", "Samsung 商城折價券"],
+            "activityUrl": "https://www.samsung.com/tw/samsung-pay/",
+            "officialUrl": "https://www.samsung.com/tw/samsung-pay/"
+        },
+        {
+            "id": "pay-opay-001",
+            "title": f"歐付寶 OPay {cur_month}月電子支付回饋・代繳信用卡費/學費免手續費",
+            "brand": "歐付寶 OPay",
+            "tags": ["行動支付"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}",
+            "deadline": month_end_str,
+            "qualification": "歐付寶 APP 支援代繳水電瓦斯、信用卡費、學雜費等帳單，部分項目免手續費。消費享歐付寶回饋金累積，搭配綠界科技電子發票自動對獎功能更方便！",
+            "prizes": ["帳單代繳免手續費", "消費回饋金累積", "電子發票自動對獎"],
+            "activityUrl": "https://www.opay.tw/",
+            "officialUrl": "https://www.opay.tw/"
+        },
+        {
+            "id": "pay-pluspay-001",
+            "title": f"全盈+PAY {cur_month}月全家便利商店消費最高 8% 回饋・綁卡加碼",
+            "brand": "全盈+PAY",
+            "tags": ["行動支付", "超商專區", "熱門好康"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}",
+            "deadline": month_end_str,
+            "qualification": "全盈+PAY 為全家便利商店旗下電子支付品牌，於全家門市消費使用全盈+PAY 付款可享最高 8% 點數回饋，搭配全家 APP 會員集點與咖啡寄杯優惠，回饋更加倍！",
+            "prizes": ["全家消費最高 8% 點數", "咖啡寄杯專屬折扣", "新戶首筆滿額贈 30 元"],
+            "activityUrl": "https://www.pluspay.com.tw/",
+            "officialUrl": "https://www.pluspay.com.tw/"
+        }
+    ]
+
 # 更多額外台灣官方抽獎好康活動
 def get_additional_verified_events():
     return [
@@ -2235,12 +2377,15 @@ if __name__ == '__main__':
     # 4. 取得長期驗證的官方精選大獎活動
     additional_events = get_additional_verified_events()
 
+    # 4.5 行動支付回饋專區
+    mobile_payment_events = get_mobile_payment_events()
+
     # 5. 合併所有活動並去重
     seen_ids = set()
     combined_events = []
     
     # 優先加入即時限免遊戲、品牌官網即時活動與動態情報
-    for e in live_epic_events + live_brand_events + dynamic_intelligence_events + additional_events:
+    for e in live_epic_events + live_brand_events + dynamic_intelligence_events + additional_events + mobile_payment_events:
         if e['id'] not in seen_ids:
             seen_ids.add(e['id'])
             combined_events.append(e)
@@ -2288,7 +2433,7 @@ if __name__ == '__main__':
 
     # 8. 自動更新 HTML 頁面的快取版本標記，保證訪客手機即時讀取最新資料
     v_str = today.strftime('%Y%m%d%H%M')
-    for html_file in ['index.html', 'share.html', 'bogo-monthly.html', 'birthday-monthly.html', 'coupons.html']:
+    for html_file in ['index.html', 'share.html', 'bogo-monthly.html', 'birthday-monthly.html', 'payment-deals.html', 'coupons.html']:
         h_path = os.path.join(repo_dir, html_file)
         if os.path.exists(h_path):
             try:
