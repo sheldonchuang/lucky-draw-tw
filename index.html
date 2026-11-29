@@ -3606,6 +3606,10 @@
           <span class="fav-label-text">我的收藏</span>
           <span class="fav-count-badge" id="favCountBadge">0</span>
         </button>
+        <button type="button" class="btn-track-header" onclick="openStatsModal()" title="查看個人抽獎戰績與省錢統計">
+          <i class="fa-solid fa-trophy" style="color:var(--accent);"></i>
+          <span class="track-label-text">我的戰績</span>
+        </button>
         <button type="button" class="btn-noti-header" onclick="openNotiModal()" title="開獎與截止提醒中心" aria-label="開獎通知中心">
           <i class="fa-solid fa-bell"></i>
           <span class="noti-dot-badge" id="notiCountBadge">0</span>
@@ -4510,6 +4514,8 @@
     </div>
     <div style="margin-bottom: 1rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
       <a href="calendar.html" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500;">📅 活動行事曆</a>
+      <span style="margin: 0 0.5rem; color: var(--border);">·</span>
+      <a href="invoice-deals.html" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500;">🧾 發票開獎＆登錄抽獎</a>
       <span style="margin: 0 0.5rem; color: var(--border);">·</span>
       <a href="bogo-monthly.html" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500;">🏷️ 當月買一送一總整理</a>
       <span style="margin: 0 0.5rem; color: var(--border);">·</span>
@@ -7818,6 +7824,221 @@
     }
 
     window.addEventListener('DOMContentLoaded', renderRecommendations);
+  </script>
+
+  <!-- 🏆 個人抽獎戰績與省錢統計 Modal -->
+  <div class="modal-backdrop" id="statsModal" onclick="if(event.target===this) closeStatsModal()">
+    <div class="modal-card" style="max-width:540px;">
+      <div class="modal-header">
+        <div style="font-size:0.96rem; font-weight:800; color:var(--primary);"><i class="fa-solid fa-trophy" style="color:var(--accent);margin-right:6px;"></i> 我的 LuckyGo 抽獎戰績與省錢統計</div>
+        <button type="button" class="modal-close-btn" onclick="closeStatsModal()" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-content-inner" style="max-height:78vh; overflow-y:auto;">
+        <div id="statsRankBanner" style="background:linear-gradient(135deg,#2D4B3E,#1F362C); color:#fff; border-radius:14px; padding:1.15rem 1.25rem; margin-bottom:1rem;"></div>
+        <div id="statsKpiGrid" style="display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem; margin-bottom:1rem;"></div>
+        <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:12px; padding:0.95rem 1rem; margin-bottom:1rem;">
+          <div style="font-size:0.84rem; font-weight:700; color:var(--text); margin-bottom:0.65rem;"><i class="fa-solid fa-chart-bar" style="color:var(--primary);"></i> 常參加好康類型分佈</div>
+          <div id="statsBreakdown"></div>
+        </div>
+        <canvas id="statsShareCanvas" width="1200" height="630" style="display:none;"></canvas>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button type="button" onclick="downloadStatsCard()" class="btn-direct" style="flex:1; min-width:170px; padding:0.72rem; border:none; border-radius:10px; cursor:pointer; font-size:0.86rem;">
+            <i class="fa-solid fa-download"></i> 下載戰績分享卡 (PNG)
+          </button>
+          <a href="invoice-deals.html" style="flex:1; min-width:150px; padding:0.72rem; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--primary); font-size:0.85rem; font-weight:700; text-decoration:none; text-align:center;">
+            🧾 前往發票專區衝戰績
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 🏆 個人抽獎戰績與省錢統計 =====
+    const STATS_TIERS = [
+      { min: 0, title: '🌱 抽獎新手', next: 3, desc: '剛踏入好康世界，先挑 3 檔免消費抽獎試試手氣！' },
+      { min: 3, title: '🍀 幸運見習生', next: 10, desc: '已經掌握抽獎節奏，持續累積中獎機率！' },
+      { min: 10, title: '🎯 抽獎達人', next: 25, desc: '精準鎖定品牌與買一送一，省錢又有機會抱大獎！' },
+      { min: 25, title: '👑 天選之人', next: null, desc: '站上巔峰的資深好康玩家，幸運女神就在你身邊！' }
+    ];
+
+    function getStatsTier(joinedCount) {
+      let tier = STATS_TIERS[0];
+      for (const t of STATS_TIERS) {
+        if (joinedCount >= t.min) tier = t;
+      }
+      return tier;
+    }
+
+    function computeUserStats() {
+      let joined = [], favs = [], tracked = [], personalWallet = [], clicks = {};
+      try { joined = JSON.parse(localStorage.getItem('luckygo_joined_events_v1') || '[]'); } catch (_) {}
+      try { favs = JSON.parse(localStorage.getItem('luckygo_favorites_v1') || '[]'); } catch (_) {}
+      try { tracked = JSON.parse(localStorage.getItem('luckygo_tracked_brands_v1') || '[]'); } catch (_) {}
+      try { personalWallet = JSON.parse(localStorage.getItem('luckygo_personal_wallet_v1') || '[]'); } catch (_) {}
+      try { clicks = JSON.parse(localStorage.getItem('luckygo_event_clicks_v1') || '{}'); } catch (_) {}
+
+      const pool = Array.isArray(allEvents) ? allEvents : (window.INITIAL_EVENTS || []);
+      const evMap = new Map(pool.map(e => [e.id, e]));
+
+      let freeCount = 0, bogoCount = 0, invCount = 0, payCount = 0;
+      joined.forEach(id => {
+        const ev = evMap.get(id);
+        if (!ev) return;
+        const txt = `${ev.title || ''} ${(ev.tags || []).join(' ')} ${(ev.entry_types || []).join(' ')}`;
+        if ((ev.entry_types || []).includes('免消費') || /免消費|免費/.test(txt)) freeCount++;
+        if (/買一送一|買1送1/.test(txt)) bogoCount++;
+        if (/發票|雲端|消費登錄/.test(txt)) invCount++;
+        if (/LINE Pay|全支付|悠遊付|台灣Pay|icash|Apple Pay|回饋/i.test(txt)) payCount++;
+      });
+
+      const clickTotal = Object.values(clicks).reduce((acc, c) => acc + (c?.count || 0), 0);
+      // 估算省錢＋抽獎潛在價值：買一送一平均省 $85、免消費/一般抽獎平均預期價值 $50、自存票券每張 $65
+      const estimatedValue = (bogoCount * 85) + (Math.max(joined.length - bogoCount, 0) * 50) + (personalWallet.length * 65);
+
+      return {
+        joinedCount: joined.length,
+        favCount: favs.length,
+        trackedCount: tracked.length,
+        walletCount: personalWallet.length,
+        clickTotal,
+        estimatedValue,
+        breakdown: [
+          { label: '🆓 免消費抽獎', count: freeCount, color: '#2D4B3E' },
+          { label: '☕ 買一送一優惠', count: bogoCount, color: '#B8834F' },
+          { label: '🧾 發票登錄抽獎', count: invCount, color: '#4A7C59' },
+          { label: '💳 行動支付回饋', count: payCount, color: '#6E7F91' }
+        ]
+      };
+    }
+
+    function openStatsModal() {
+      const modal = document.getElementById('statsModal');
+      if (!modal) return;
+      const stats = computeUserStats();
+      const tier = getStatsTier(stats.joinedCount);
+      const pct = tier.next ? Math.min(100, Math.round((stats.joinedCount / tier.next) * 100)) : 100;
+      const nextMsg = tier.next ? `再參加 ${tier.next - stats.joinedCount} 檔升級下一階` : '已達最高稱號！';
+
+      document.getElementById('statsRankBanner').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.74rem; opacity:0.85;">目前好康稱號</div>
+            <div style="font-family:var(--font-serif); font-size:1.35rem; font-weight:900; margin-top:0.1rem;">${tier.title}</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.16); padding:0.3rem 0.7rem; border-radius:999px; font-size:0.76rem; font-weight:700;">${nextMsg}</div>
+        </div>
+        <div style="font-size:0.8rem; opacity:0.9; margin:0.5rem 0 0.65rem;">${tier.desc}</div>
+        <div style="height:8px; background:rgba(255,255,255,0.2); border-radius:999px; overflow:hidden;">
+          <div style="height:100%; width:${pct}%; background:#F6D8AE; border-radius:999px; transition:width 0.3s;"></div>
+        </div>
+      `;
+
+      document.getElementById('statsKpiGrid').innerHTML = `
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.9rem;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">已參加活動</div>
+          <div style="font-family:var(--font-serif); font-size:1.4rem; font-weight:900; color:var(--primary);">${stats.joinedCount} <span style="font-size:0.8rem;">檔</span></div>
+        </div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.9rem;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">估計省錢＋抽獎價值</div>
+          <div style="font-family:var(--font-serif); font-size:1.4rem; font-weight:900; color:var(--accent);">NT$ ${stats.estimatedValue.toLocaleString()}</div>
+        </div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.9rem;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">收藏／追蹤品牌</div>
+          <div style="font-family:var(--font-serif); font-size:1.25rem; font-weight:800; color:var(--text);">${stats.favCount} 收藏 · ${stats.trackedCount} 品牌</div>
+        </div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.9rem;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">瀏覽探索／自存票券</div>
+          <div style="font-family:var(--font-serif); font-size:1.25rem; font-weight:800; color:var(--text);">${stats.clickTotal} 次 · ${stats.walletCount} 張</div>
+        </div>
+      `;
+
+      const maxCat = Math.max(1, ...stats.breakdown.map(b => b.count));
+      document.getElementById('statsBreakdown').innerHTML = stats.breakdown.map(b => {
+        const w = Math.round((b.count / maxCat) * 100);
+        return `
+          <div style="margin-bottom:0.5rem;">
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:0.2rem;">
+              <span>${b.label}</span>
+              <strong>${b.count} 檔</strong>
+            </div>
+            <div style="height:7px; background:var(--border-subtle); border-radius:999px; overflow:hidden;">
+              <div style="height:100%; width:${w}%; background:${b.color}; border-radius:999px;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      modal.classList.add('active');
+      if (window.gtag) gtag('event', 'open_stats_modal', { joined: stats.joinedCount });
+    }
+
+    function closeStatsModal() {
+      document.getElementById('statsModal')?.classList.remove('active');
+    }
+
+    function downloadStatsCard() {
+      const canvas = document.getElementById('statsShareCanvas');
+      if (!canvas) return;
+      const stats = computeUserStats();
+      const tier = getStatsTier(stats.joinedCount);
+      const ctx = canvas.getContext('2d');
+      const W = 1200, H = 630;
+
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#2D4B3E');
+      grad.addColorStop(1, '#1A2E25');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = '#FAF6EE';
+      drawRoundRect(ctx, 44, 44, W - 88, H - 88, 26);
+      ctx.fill();
+
+      ctx.fillStyle = '#2D4B3E';
+      ctx.font = 'bold 30px "Noto Sans TC", sans-serif';
+      ctx.fillText('🏆 LuckyGo 台灣生活抽獎誌｜個人好康戰績卡', 84, 114);
+
+      ctx.fillStyle = '#B8834F';
+      ctx.font = 'bold 52px "Noto Serif TC", "Noto Sans TC", serif';
+      ctx.fillText(tier.title, 84, 200);
+
+      ctx.fillStyle = '#736F68';
+      ctx.font = '500 24px "Noto Sans TC", sans-serif';
+      ctx.fillText(tier.desc, 84, 248);
+
+      const cards = [
+        { label: '累計參加活動', val: `${stats.joinedCount} 檔` },
+        { label: '估計省錢＋抽獎價值', val: `NT$ ${stats.estimatedValue.toLocaleString()}` },
+        { label: '收藏＆追蹤品牌', val: `${stats.favCount} / ${stats.trackedCount}` }
+      ];
+      cards.forEach((c, i) => {
+        const x = 84 + i * 352;
+        ctx.fillStyle = '#FFFFFF';
+        drawRoundRect(ctx, x, 300, 326, 170, 18);
+        ctx.fill();
+        ctx.strokeStyle = '#E5E0D8';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#736F68';
+        ctx.font = '600 22px "Noto Sans TC", sans-serif';
+        ctx.fillText(c.label, x + 28, 354);
+
+        ctx.fillStyle = i === 1 ? '#B8834F' : '#2D4B3E';
+        ctx.font = 'bold 42px "Noto Serif TC", "Noto Sans TC", serif';
+        ctx.fillText(c.val, x + 28, 422);
+      });
+
+      ctx.fillStyle = '#736F68';
+      ctx.font = '500 22px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+      ctx.fillText('https://luckygo-b74.pages.dev/ · 每天來抽免消費大獎與買一送一', 84, H - 78);
+
+      const link = document.createElement('a');
+      link.download = 'LuckyGo-我的抽獎戰績卡.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
   </script>
 
   <!-- PWA 加入主畫面 / 離線支援提示條 -->

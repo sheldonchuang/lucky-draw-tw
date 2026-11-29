@@ -33,7 +33,7 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add events.json data.js index.html share.html calendar.html bogo-monthly.html birthday-monthly.html payment-deals.html coupons.html sitemap.xml feed.xml
+          git add events.json data.js index.html share.html calendar.html invoice-deals.html bogo-monthly.html birthday-monthly.html payment-deals.html coupons.html sitemap.xml feed.xml
           if git diff --staged --quiet; then
             echo "今日資料無變更，略過提交。"
           else
