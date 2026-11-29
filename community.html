@@ -358,6 +358,96 @@
     .btn-wallet-sm:hover { border-color: var(--primary); color: var(--primary); background: #EBF1ED; }
     .btn-wallet-sm.used-active { background: #2D4B3E; color: #fff; border-color: #2D4B3E; }
     .btn-wallet-sm.danger:hover { border-color: #B84239; color: #B84239; background: #FDECEB; }
+
+    /* ===== 分享者積分／好人徽章系統 ===== */
+    .kindness-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .kb-seed { background: #F1EFEA; color: #6E6A63; border: 1px solid #DED9CE; }
+    .kb-share { background: #EBF1ED; color: #2D4B3E; border: 1px solid #C8DDD0; }
+    .kb-warm { background: #FDF4E7; color: #9C6324; border: 1px solid #EBD3B0; }
+    .kb-master { background: #FDF0ED; color: #A84A2A; border: 1px solid #EDC5B7; }
+    .kb-angel { background: linear-gradient(135deg, #FFF3D1, #F7E8FF); color: #6C3483; border: 1px solid #D7BDE2; }
+
+    .lb-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+    .lb-tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.8rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .lb-tier-card.current-tier {
+      border: 2px solid var(--primary);
+      background: #F4F9F6;
+    }
+    .lb-my-card {
+      background: linear-gradient(135deg, #FAF8F5 0%, #EBF1ED 100%);
+      border: 1px solid #C8DDD0;
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .lb-progress-track {
+      height: 8px;
+      background: #E2DDD4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+    .lb-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2D4B3E, #B8834F);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .lb-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .lb-row:last-child { border-bottom: none; }
+    .lb-row-left { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .lb-rank {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .lb-rank.top1 { background: #FFF0C2; color: #9A6B00; font-size: 1rem; }
+    .lb-rank.top2 { background: #EAECEF; color: #525B66; font-size: 1rem; }
+    .lb-rank.top3 { background: #FBE6D4; color: #9C4E1B; font-size: 1rem; }
+    .lb-score-val { font-weight: 800; color: var(--primary); font-size: 0.92rem; white-space: nowrap; }
     .brand-tag {
       background: var(--primary-light);
       color: var(--primary);
@@ -524,6 +614,9 @@
       <button type="button" class="nav-tab" onclick="switchTab('share', this)">
         <i class="fa-solid fa-plus"></i> 我要分享票券
       </button>
+      <button type="button" class="nav-tab" onclick="switchTab('leaderboard', this)">
+        <i class="fa-solid fa-award"></i> 好人排行榜
+      </button>
     </div>
 
     <!-- 1. 贈券牆 -->
@@ -600,6 +693,11 @@
           <button type="submit" class="btn-primary" id="submitCouponBtn">發布到社群贈券牆</button>
         </form>
       </div>
+    </section>
+
+    <!-- 4. 好人排行榜 -->
+    <section id="tab-leaderboard" style="display:none;">
+      <div id="leaderboardContent"></div>
     </section>
   </main>
 
@@ -700,10 +798,13 @@
       }
       const { data: prof } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
       currentProfile = prof || { display_name: currentUser.email, contribution_score: 0 };
+      const myScore = currentProfile.contribution_score || 0;
+      const myBadge = getKindnessBadge(myScore);
       authBar.innerHTML = `
         <span class="user-pill">
-          <i class="fa-regular fa-circle-user"></i> ${currentProfile.display_name}
-          <span class="score-chip" title="累積送券貢獻值">貢獻 ${currentProfile.contribution_score || 0}</span>
+          <i class="fa-regular fa-circle-user"></i> ${escapeHtmlWallet(currentProfile.display_name)}
+          <span class="kindness-badge ${myBadge.cls}">${myBadge.icon} ${myBadge.title}</span>
+          <span class="score-chip" title="累積送券貢獻值">貢獻 ${myScore}</span>
         </span>
         <button type="button" class="btn-logout" onclick="signOut()">登出</button>`;
     }
@@ -730,7 +831,9 @@
       document.getElementById('tab-feed').style.display = tab === 'feed' ? 'block' : 'none';
       document.getElementById('tab-wallet').style.display = tab === 'wallet' ? 'block' : 'none';
       document.getElementById('tab-share').style.display = tab === 'share' ? 'block' : 'none';
+      document.getElementById('tab-leaderboard').style.display = tab === 'leaderboard' ? 'block' : 'none';
       if (tab === 'wallet') loadWallet();
+      if (tab === 'leaderboard') loadLeaderboard();
     }
 
     function setBrandFilter(brand, btn) {
@@ -791,7 +894,7 @@
             <div class="card-desc">${c.description || ''}</div>
             ${c.wanted_note ? `<div style="font-size:0.78rem; color:#8A5A1B; background:#FDF4E7; padding:0.35rem 0.6rem; border-radius:6px;">${c.wanted_note}</div>` : ''}
             <div class="card-meta">
-              <span><i class="fa-regular fa-user"></i> ${c.owner?.display_name || '好心網友'}（貢獻 ${c.owner?.contribution_score || 0}）</span>
+              <span><i class="fa-regular fa-user"></i> ${escapeHtmlWallet(c.owner?.display_name || '好心網友')} ${renderKindnessPill(c.owner?.contribution_score || 0)}</span>
               <span>到期：${c.expiry_date}</span>
             </div>
             <button type="button" class="btn-primary" ${isOwn ? 'disabled' : ''} onclick="openRequestModal('${c.id}', '${String(c.title).replace(/'/g, "\\'")}')">
@@ -1251,7 +1354,7 @@
                 : pending.map(r => `
                     <div class="req-row">
                       <div>
-                        <strong>${escapeHtmlWallet(r.profiles?.display_name || '網友')}</strong>（貢獻 ${r.profiles?.contribution_score || 0}）
+                        <strong>${escapeHtmlWallet(r.profiles?.display_name || '網友')}</strong> ${renderKindnessPill(r.profiles?.contribution_score || 0)}
                         <div style="color:var(--text-muted);">${escapeHtmlWallet(r.message)}</div>
                       </div>
                       <button type="button" class="btn-accent" onclick="approveReq('${r.id}')">送給他</button>
@@ -1278,6 +1381,120 @@
       }
       alert('🎉 已送出！您的貢獻值 +1');
       await loadWallet();
+    }
+
+    const KINDNESS_TIERS = [
+      { min: 20, icon: '👑', title: '慈善大使', cls: 'kb-angel', desc: '送出 20+ 張票券' },
+      { min: 10, icon: '🏅', title: '贈券達人', cls: 'kb-master', desc: '送出 10~19 張票券' },
+      { min: 3,  icon: '🌟', title: '暖心好人', cls: 'kb-warm', desc: '送出 3~9 張票券' },
+      { min: 1,  icon: '🤝', title: '樂於分享', cls: 'kb-share', desc: '送出 1~2 張票券' },
+      { min: 0,  icon: '🌱', title: '初來乍到', cls: 'kb-seed', desc: '尚未送出票券' }
+    ];
+
+    function getKindnessBadge(score) {
+      const s = Number(score) || 0;
+      const idx = KINDNESS_TIERS.findIndex(t => s >= t.min);
+      const current = KINDNESS_TIERS[idx >= 0 ? idx : KINDNESS_TIERS.length - 1];
+      const next = idx > 0 ? KINDNESS_TIERS[idx - 1] : null;
+      return { ...current, score: s, nextAt: next ? next.min : null, nextTitle: next ? next.title : null };
+    }
+
+    function renderKindnessPill(score) {
+      const b = getKindnessBadge(score);
+      return `<span class="kindness-badge ${b.cls}" title="累積貢獻 ${b.score} 分">${b.icon} ${b.title} (${b.score})</span>`;
+    }
+
+    async function loadLeaderboard() {
+      const box = document.getElementById('leaderboardContent');
+      if (!box) return;
+      box.innerHTML = '<div class="card" style="text-align:center; padding:2rem; color:var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> 載入好人排行榜中...</div>';
+
+      let rows = [
+        { display_name: 'Kai', contribution_score: 23 },
+        { display_name: '阿明', contribution_score: 14 },
+        { display_name: '小萱', contribution_score: 8 }
+      ];
+
+      if (isConfigured) {
+        try {
+          const { data, error } = await sb
+            .from('profiles')
+            .select('id, display_name, contribution_score')
+            .order('contribution_score', { ascending: false })
+            .order('created_at', { ascending: true })
+            .limit(10);
+          if (!error && Array.isArray(data) && data.length > 0) {
+            rows = data;
+          }
+        } catch (e) {}
+      }
+
+      const myScore = currentProfile?.contribution_score || 0;
+      const myBadge = getKindnessBadge(myScore);
+
+      let html = '';
+
+      if (currentUser) {
+        const pct = myBadge.nextAt ? Math.min(100, Math.round((myScore / myBadge.nextAt) * 100)) : 100;
+        const remainText = myBadge.nextAt
+          ? `再送出 <strong>${myBadge.nextAt - myScore}</strong> 張票券即可升級為「${myBadge.nextTitle}」`
+          : '您已達成最高榮譽「慈善大使」！感謝您的無私分享 💖';
+        html += `
+          <div class="lb-my-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">我的好人成就</div>
+                <div style="font-size:1.1rem; font-weight:800; color:var(--text); margin-top:0.15rem;">
+                  ${escapeHtmlWallet(currentProfile?.display_name || '會員')}
+                  <span class="kindness-badge ${myBadge.cls}" style="margin-left:0.35rem;">${myBadge.icon} ${myBadge.title}</span>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <span style="font-size:1.45rem; font-weight:900; color:var(--primary); font-family:var(--font-serif);">${myScore}</span>
+                <span style="font-size:0.8rem; color:var(--text-muted);"> 貢獻分</span>
+              </div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--primary); margin-top:0.55rem;">${remainText}</div>
+            <div class="lb-progress-track"><div class="lb-progress-fill" style="width:${pct}%;"></div></div>
+          </div>
+        `;
+      }
+
+      html += `<h3 style="font-family:var(--font-serif); margin-bottom:0.65rem;">🏅 好人徽章等級圖鑑</h3><div class="lb-tiers-grid">`;
+      [...KINDNESS_TIERS].reverse().forEach(t => {
+        const isMine = currentUser && myBadge.title === t.title;
+        html += `
+          <div class="lb-tier-card ${isMine ? 'current-tier' : ''}">
+            <span class="kindness-badge ${t.cls}" style="width:fit-content;">${t.icon} ${t.title}</span>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">${t.desc}</div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+
+      html += `<h3 style="font-family:var(--font-serif); margin-bottom:0.65rem;">🏆 社群分享積分榜 TOP 10</h3><div class="lb-list">`;
+      rows.forEach((r, idx) => {
+        const rankNum = idx + 1;
+        const rankCls = rankNum === 1 ? 'top1' : rankNum === 2 ? 'top2' : rankNum === 3 ? 'top3' : '';
+        const rankTxt = rankNum === 1 ? '🥇' : rankNum === 2 ? '🥈' : rankNum === 3 ? '🥉' : rankNum;
+        const b = getKindnessBadge(r.contribution_score);
+        html += `
+          <div class="lb-row">
+            <div class="lb-row-left">
+              <div class="lb-rank ${rankCls}">${rankTxt}</div>
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:0.92rem; color:var(--text); display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                  <span>${escapeHtmlWallet(r.display_name || '好心網友')}</span>
+                  <span class="kindness-badge ${b.cls}">${b.icon} ${b.title}</span>
+                </div>
+              </div>
+            </div>
+            <div class="lb-score-val">${b.score} 分</div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      box.innerHTML = html;
     }
 
     init();
