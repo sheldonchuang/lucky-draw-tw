@@ -928,6 +928,9 @@
       <button class="nav-tab-btn" onclick="switchSection('threads')">
         <i class="fa-brands fa-threads"></i> Threads 一鍵發文推廣
       </button>
+      <button class="nav-tab-btn" onclick="switchSection('newsletter')">
+        <i class="fa-solid fa-envelope-open-text"></i> 週報訂閱＆發送 <span id="navNlBadge" style="background:rgba(45,75,62,0.14);color:inherit;padding:0.08rem 0.45rem;border-radius:999px;font-size:0.75rem;margin-left:0.25rem;">--</span>
+      </button>
     </div>
 
     <!-- ==================== 1. 每日進站人數統計看板 ==================== -->
@@ -1211,6 +1214,71 @@
             </tbody>
           </table>
         </div>
+      </div>
+    </div>
+
+    <!-- ==================== 2.5 週報訂閱與一鍵產生器 ==================== -->
+    <div id="newsletterAdminSection" class="dashboard-panel" style="display: none;">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title"><i class="fa-solid fa-envelope-open-text" style="color:var(--primary);"></i> Email / LINE 週報訂閱管理與一鍵產生器</h2>
+          <p class="panel-subtitle">檢視訂閱者名單，並一鍵產生本週精選 HTML 電子報或 LINE 純文字週報。</p>
+        </div>
+        <button class="admin-mini-btn" onclick="loadNewsletterSubscribers()">
+          <i class="fa-solid fa-rotate"></i> 重新整理名單
+        </button>
+      </div>
+
+      <div class="kpi-grid" style="margin-bottom: 1.5rem;">
+        <div class="kpi-card">
+          <div class="kpi-label">總訂閱人數</div>
+          <div class="kpi-value" id="nlTotalCount">--</div>
+          <div class="kpi-sub">含 Email 與 LINE 通知</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Email 訂閱</div>
+          <div class="kpi-value" id="nlEmailCount">--</div>
+          <div class="kpi-sub">週一自動／手動寄送</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">LINE Notify 綁定</div>
+          <div class="kpi-value" id="nlLineCount">--</div>
+          <div class="kpi-sub">推播權杖已登記</div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem; margin-bottom:1.5rem;">
+        <div style="background:#FAF8F5; border:1px solid var(--border); border-radius:12px; padding:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+            <strong style="font-size:0.9rem; color:var(--primary);"><i class="fa-brands fa-line" style="color:#06C755;"></i> 本週 LINE 週報純文字</strong>
+            <button class="admin-mini-btn" onclick="copyAdminDigest('line')"><i class="fa-regular fa-copy"></i> 複製文案</button>
+          </div>
+          <textarea id="adminLineDigestBox" rows="8" readonly style="width:100%; font-size:0.8rem; padding:0.65rem; border:1px solid var(--border); border-radius:8px; background:#fff; line-height:1.5; resize:vertical;"></textarea>
+        </div>
+        <div style="background:#FAF8F5; border:1px solid var(--border); border-radius:12px; padding:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+            <strong style="font-size:0.9rem; color:var(--primary);"><i class="fa-regular fa-envelope"></i> 本週 Email HTML 原始碼</strong>
+            <button class="admin-mini-btn" onclick="copyAdminDigest('html')"><i class="fa-regular fa-copy"></i> 複製 HTML</button>
+          </div>
+          <textarea id="adminHtmlDigestBox" rows="8" readonly style="width:100%; font-size:0.76rem; font-family:monospace; padding:0.65rem; border:1px solid var(--border); border-radius:8px; background:#fff; line-height:1.45; resize:vertical;"></textarea>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="traffic-table">
+          <thead>
+            <tr>
+              <th>訂閱信箱 / 管道</th>
+              <th>頻率</th>
+              <th>訂閱主題偏好</th>
+              <th>狀態</th>
+              <th>訂閱時間</th>
+            </tr>
+          </thead>
+          <tbody id="nlSubscribersBody">
+            <tr><td colspan="5" style="text-align:center; padding:1.5rem; color:var(--text-muted);">請先登入站長帳號後載入訂閱名單...</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -2002,32 +2070,47 @@
       }
     }
 
-    // 切換分頁看板 (數據統計 vs 會員管理 vs Threads 發文)
+    // 切換分頁看板 (數據統計 vs 會員管理 vs Threads 發文 vs 週報訂閱)
     function switchSection(type) {
       const tabs = document.querySelectorAll('.nav-tab-btn');
       tabs.forEach(t => t.classList.remove('active'));
       const analyticsEl = document.getElementById('analyticsSection');
       const membersEl = document.getElementById('membersSection');
       const threadsEl = document.getElementById('threadsSection');
+      const nlEl = document.getElementById('newsletterAdminSection');
 
       if (type === 'analytics') {
         tabs[0].classList.add('active');
         analyticsEl.style.display = 'block';
         membersEl.style.display = 'none';
         threadsEl.style.display = 'block';
+        if (nlEl) nlEl.style.display = 'none';
         analyticsEl.scrollIntoView({ behavior: 'smooth' });
       } else if (type === 'members') {
         tabs[1].classList.add('active');
         analyticsEl.style.display = 'none';
         membersEl.style.display = 'block';
         threadsEl.style.display = 'none';
+        if (nlEl) nlEl.style.display = 'none';
         membersEl.scrollIntoView({ behavior: 'smooth' });
         if (!membersLoadedOnce) loadMembersData();
+      } else if (type === 'newsletter') {
+        if (tabs[3]) tabs[3].classList.add('active');
+        analyticsEl.style.display = 'none';
+        membersEl.style.display = 'none';
+        threadsEl.style.display = 'none';
+        if (nlEl) {
+          nlEl.style.display = 'block';
+          nlEl.scrollIntoView({ behavior: 'smooth' });
+        }
+        generateAdminWeeklyDigests();
+        loadNewsletterSubscribers();
       } else {
         tabs[2].classList.add('active');
         analyticsEl.style.display = 'block';
         membersEl.style.display = 'none';
         threadsEl.style.display = 'block';
+        if (nlEl) nlEl.style.display = 'none';
         threadsEl.scrollIntoView({ behavior: 'smooth' });
       }
     }
@@ -2731,6 +2814,105 @@
       }
     }
 
+    function generateAdminWeeklyDigests() {
+      const events = (window.INITIAL_EVENTS || []).filter(e => !e.is_expired && !e.isExpired && e.title && (e.activityUrl || e.officialUrl || e.url));
+      const top = events.slice(0, 10);
+      const today = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+
+      const lineLines = [`🎁 LuckyGo 台灣生活抽獎誌｜本週好康週報 (${today})`, ''];
+      top.slice(0, 8).forEach((ev, idx) => {
+        const rawPrize = ev.prizes || ev.prize;
+        const prize = Array.isArray(rawPrize) ? rawPrize.join('、') : (rawPrize || '詳見官網');
+        const evUrl = ev.activityUrl || ev.officialUrl || ev.url;
+        lineLines.push(`${idx + 1}. 【${ev.brand || '精選'}】${ev.title}`);
+        lineLines.push(`   🎯 ${prize}｜⏰ ${ev.deadline ? '截止 ' + ev.deadline : '長期/依公告'}`);
+        lineLines.push(`   👉 ${evUrl}`);
+      });
+      lineLines.push('', '看完整 200+ 檔活動：https://luckygo-b74.pages.dev/');
+      const lineBox = document.getElementById('adminLineDigestBox');
+      if (lineBox) lineBox.value = lineLines.join('\n');
+
+      const itemsHtml = top.map((ev, idx) => {
+        const rawPrize = ev.prizes || ev.prize;
+        const prize = Array.isArray(rawPrize) ? rawPrize.join('、') : (rawPrize || '官方優惠');
+        const evUrl = ev.activityUrl || ev.officialUrl || ev.url;
+        return `
+        <tr>
+          <td style="padding:12px 14px; border-bottom:1px solid #EAE4D9;">
+            <div style="font-size:12px; color:#2D4B3E; font-weight:700;">#${idx + 1} ${escapeHtml(ev.brand || '精選品牌')} · ${escapeHtml(ev.deadline ? '截止 ' + ev.deadline : '依官網公告')}</div>
+            <div style="font-size:15px; font-weight:700; color:#2B2823; margin:4px 0;">${escapeHtml(ev.title)}</div>
+            <div style="font-size:13px; color:#6B655C; margin-bottom:6px;">🎯 ${escapeHtml(prize)}</div>
+            <a href="${escapeHtml(evUrl)}" style="font-size:13px; color:#B8834F; font-weight:700; text-decoration:none;">立即參加 / 查看詳情 →</a>
+          </td>
+        </tr>`;
+      }).join('');
+
+      const htmlStr = `<!DOCTYPE html>
+<html lang="zh-Hant"><body style="margin:0;padding:24px;background:#F6F3EC;font-family:'Noto Sans TC',sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#FFFFFF;border-radius:14px;overflow:hidden;border:1px solid #E5DEC9;">
+    <tr><td style="background:#2D4B3E;color:#FFFFFF;padding:22px 24px;">
+      <div style="font-size:12px;opacity:0.85;">LuckyGo 台灣生活抽獎誌・每週精選情報</div>
+      <h1 style="margin:6px 0 0;font-size:20px;">${today} 本週 TOP 10 抽獎與買一送一</h1>
+    </td></tr>
+    ${itemsHtml}
+    <tr><td style="padding:18px 24px;text-align:center;background:#FAF8F5;font-size:12px;color:#8C857B;">
+      前往 <a href="https://luckygo-b74.pages.dev/" style="color:#2D4B3E;font-weight:700;">LuckyGo 官網</a> 查看全部活動
+    </td></tr>
+  </table>
+</body></html>`;
+      const htmlBox = document.getElementById('adminHtmlDigestBox');
+      if (htmlBox) htmlBox.value = htmlStr;
+    }
+
+    async function copyAdminDigest(type) {
+      const box = document.getElementById(type === 'line' ? 'adminLineDigestBox' : 'adminHtmlDigestBox');
+      if (!box) return;
+      try {
+        await navigator.clipboard.writeText(box.value);
+        alert(type === 'line' ? '已複製本週 LINE 純文字週報！' : '已複製本週 Email HTML 原始碼！');
+      } catch (_) {
+        box.select();
+        document.execCommand('copy');
+        alert('已複製！');
+      }
+    }
+
+    async function loadNewsletterSubscribers() {
+      const tbody = document.getElementById('nlSubscribersBody');
+      if (!sbClient || !tbody) return;
+      try {
+        const { data, error } = await sbClient
+          .from('newsletter_subscribers')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (error) throw error;
+        const rows = data || [];
+        const emailCount = rows.filter(r => r.email).length;
+        const lineCount = rows.filter(r => r.line_token).length;
+        document.getElementById('nlTotalCount').textContent = rows.length;
+        document.getElementById('nlEmailCount').textContent = emailCount;
+        document.getElementById('nlLineCount').textContent = lineCount;
+        const badge = document.getElementById('navNlBadge');
+        if (badge) badge.textContent = rows.length;
+
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:1.5rem; color:var(--text-muted);">目前尚無訂閱者（或尚未有公開訪客訂閱）。</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${escapeHtml(r.email || '(僅 LINE Token 訂閱)')}</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(r.channel)}</span></td>
+            <td>${r.frequency === 'daily' ? '每日快報' : '每週一週報'}</td>
+            <td>${(r.preferences || []).map(p => `<span style="display:inline-block;background:#EBF1ED;color:#2D4B3E;font-size:0.72rem;padding:0.1rem 0.45rem;border-radius:999px;margin:0.1rem;">${escapeHtml(p)}</span>`).join('')}</td>
+            <td>${r.is_active ? '<span style="color:#2D5A3C;font-weight:700;">啟用中</span>' : '已停用'}</td>
+            <td style="font-size:0.8rem;color:var(--text-muted);">${new Date(r.created_at).toLocaleString('zh-TW')}</td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:1.5rem; color:var(--text-muted);">請先在 Supabase 執行 schema.sql 第 11 節並以站長帳號登入（${escapeHtml(err.message || err)}）</td></tr>`;
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       setLaunchRange();
       renderHotClicksFromData();
@@ -2739,6 +2921,7 @@
       checkAdminSession().then(() => {
         loadLotteryReports();
         loadUserSubmissions();
+        loadNewsletterSubscribers();
       });
       loadMembersData();
     });

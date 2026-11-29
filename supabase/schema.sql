@@ -365,3 +365,44 @@ grant insert, update on public.user_submissions to authenticated;
 
 grant execute on function public.approve_coupon_request(uuid) to authenticated;
 grant execute on function public.admin_update_member(uuid, integer, boolean) to authenticated;
+
+-- ============================================================================
+-- 11. 週報訂閱名單表（Email / LINE 通知週報訂閱）
+-- ============================================================================
+create table if not exists public.newsletter_subscribers (
+  id uuid primary key default gen_random_uuid(),
+  email text unique,
+  channel text not null default 'email' check (channel in ('email', 'line', 'both')),
+  line_token text default '',
+  preferences text[] not null default array['抽獎活動', '買一送一', '行動支付', '免費好康']::text[],
+  frequency text not null default 'weekly' check (frequency in ('weekly', 'daily')),
+  is_active boolean not null default true,
+  user_id uuid references public.profiles(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.newsletter_subscribers enable row level security;
+
+create policy "任何人皆可訂閱週報"
+  on public.newsletter_subscribers for insert
+  with check (true);
+
+create policy "站長與訂閱者本人可查詢訂閱紀錄"
+  on public.newsletter_subscribers for select
+  using (
+    auth.uid() = user_id
+    or lower(coalesce(auth.jwt()->>'email', '')) = 'sheldonchuang@gmail.com'
+  );
+
+create policy "站長與訂閱者本人可更新訂閱設定"
+  on public.newsletter_subscribers for update
+  using (
+    auth.uid() = user_id
+    or lower(coalesce(auth.jwt()->>'email', '')) = 'sheldonchuang@gmail.com'
+  )
+  with check (
+    auth.uid() = user_id
+    or lower(coalesce(auth.jwt()->>'email', '')) = 'sheldonchuang@gmail.com'
+  );
+
+grant select, insert, update on public.newsletter_subscribers to anon, authenticated;

@@ -2586,6 +2586,212 @@
         grid-template-columns: 1fr;
       }
     }
+    /* 📩 週報訂閱專區 */
+    .newsletter-section {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      padding: 0 1.25rem;
+    }
+    .newsletter-card {
+      background: linear-gradient(135deg, #FAF6EE 0%, #F4EFE6 100%);
+      border: 1px solid #E2D9C8;
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      box-shadow: 0 6px 24px rgba(61, 56, 48, 0.05);
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .newsletter-card {
+        grid-template-columns: 1fr;
+        padding: 1.35rem 1.15rem;
+        gap: 1.2rem;
+      }
+    }
+    .nl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #E6EFE9;
+      border: 1px solid #C6DACD;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+    .nl-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+    }
+    .nl-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+    }
+    .nl-preview-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #fff;
+      border: 1px solid #CBD8CF;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nl-preview-link:hover {
+      background: #EBF1ED;
+    }
+    .nl-form-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.2rem;
+    }
+    .nl-tabs {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+      background: #F4F1EA;
+      padding: 0.28rem;
+      border-radius: 9px;
+    }
+    .nl-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.48rem 0.6rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    .nl-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .nl-tab-btn.active[data-nl-tab="line"] {
+      color: #06C755;
+    }
+    .nl-prefs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.8rem;
+    }
+    .nl-pref-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FAF8F5;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nl-pref-chip.active {
+      background: #EBF1ED;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .nl-input-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    @media (max-width: 480px) {
+      .nl-input-row {
+        flex-direction: column;
+      }
+    }
+    .nl-input {
+      flex: 1;
+      padding: 0.58rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background: #FAF9F6;
+      color: var(--text);
+    }
+    .nl-select {
+      padding: 0.58rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+    .nl-submit-btn {
+      width: 100%;
+      padding: 0.68rem 1rem;
+      border: none;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+    .nl-submit-btn:hover { opacity: 0.92; }
+    .nl-line-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 0.66rem 1rem;
+      border: none;
+      border-radius: 9px;
+      background: #06C755;
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+    .nl-line-btn:hover { opacity: 0.92; }
+    .nl-status-msg {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .nl-status-msg.ok {
+      display: block;
+      background: #EBF1ED;
+      border: 1px solid #C6DACD;
+      color: #2B593F;
+    }
+    .nl-status-msg.err {
+      display: block;
+      background: #FDECEC;
+      border: 1px solid #F5C2C2;
+      color: #9A2E2E;
+    }
   </style>
 </head>
 <body>
@@ -2624,6 +2830,10 @@
         <button type="button" class="btn-noti-header" onclick="openNotiModal()" title="開獎與截止提醒中心" aria-label="開獎通知中心">
           <i class="fa-solid fa-bell"></i>
           <span class="noti-dot-badge" id="notiCountBadge">0</span>
+        </button>
+        <button type="button" class="btn-track-header" onclick="scrollToNewsletter()" title="Email / LINE 通知週報訂閱">
+          <i class="fa-regular fa-paper-plane"></i>
+          <span class="track-label-text">週報訂閱</span>
         </button>
         <button type="button" class="btn-auth-header" id="headerAuthBtn" onclick="openAuthModal()" title="會員登入／Google 一鍵登入">
           <i class="fa-brands fa-google"></i>
@@ -3391,6 +3601,96 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- 📩 Email / LINE 通知週報訂閱專區 -->
+  <section class="newsletter-section" id="newsletterSection" aria-label="每週好康週報訂閱">
+    <div class="newsletter-card">
+      <div>
+        <div class="nl-badge"><i class="fa-solid fa-envelope-open-text"></i> 免費每週精選情報</div>
+        <h2 class="nl-title">不錯過任何免費抽獎與買一送一</h2>
+        <p class="nl-desc">
+          每週一早上自動為您彙整「最新免消費抽獎 Top 5」、「即將截止倒數提醒」與「超商／手搖買一送一精選」。支援 Email 電子報與 LINE 推播雙管道，隨時可取消。
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button type="button" class="nl-preview-link" onclick="openDigestPreviewModal()">
+            <i class="fa-regular fa-eye"></i> 預覽本週好康週報
+          </button>
+          <a href="feed.xml" target="_blank" class="nl-preview-link" style="text-decoration:none; color:var(--accent); border-color:#DFD4C3;">
+            <i class="fa-solid fa-rss"></i> RSS 自動訂閱源
+          </a>
+        </div>
+      </div>
+
+      <div class="nl-form-box">
+        <div class="nl-tabs" role="tablist">
+          <button type="button" class="nl-tab-btn active" data-nl-tab="email" onclick="switchNewsletterTab('email')">
+            <i class="fa-regular fa-envelope"></i> Email 週報訂閱
+          </button>
+          <button type="button" class="nl-tab-btn" data-nl-tab="line" onclick="switchNewsletterTab('line')">
+            <i class="fa-brands fa-line"></i> LINE 通知／分享
+          </button>
+        </div>
+
+        <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:0.4rem; font-weight:600;">選擇想接收的情報主題：</div>
+        <div class="nl-prefs" id="nlPrefsGroup">
+          <button type="button" class="nl-pref-chip active" data-pref="抽獎活動" onclick="toggleNlPref(this)">🎁 抽獎活動</button>
+          <button type="button" class="nl-pref-chip active" data-pref="買一送一" onclick="toggleNlPref(this)">☕ 買一送一</button>
+          <button type="button" class="nl-pref-chip active" data-pref="行動支付" onclick="toggleNlPref(this)">💳 行動支付</button>
+          <button type="button" class="nl-pref-chip active" data-pref="免費好康" onclick="toggleNlPref(this)">🆓 免費好康</button>
+          <button type="button" class="nl-pref-chip" data-pref="壽星優惠" onclick="toggleNlPref(this)">🎂 壽星優惠</button>
+        </div>
+
+        <!-- Email 訂閱分頁 -->
+        <div id="nlEmailPanel">
+          <div class="nl-input-row">
+            <input type="email" id="nlEmailInput" class="nl-input" placeholder="輸入您的 Email（例：name@gmail.com）" autocomplete="email">
+            <select id="nlFrequencySelect" class="nl-select" aria-label="通知頻率">
+              <option value="weekly">每週一精選週報</option>
+              <option value="daily">每日即時快報</option>
+            </select>
+          </div>
+          <button type="button" id="nlEmailSubmitBtn" class="nl-submit-btn" onclick="submitNewsletterSubscription('email')">
+            <i class="fa-solid fa-paper-plane"></i> 免費訂閱 Email 週報
+          </button>
+        </div>
+
+        <!-- LINE 通知分頁 -->
+        <div id="nlLinePanel" style="display:none;">
+          <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.55; margin-bottom:0.6rem; background:#F4F9F5; border:1px solid #D3E8D8; padding:0.55rem 0.75rem; border-radius:8px;">
+            <strong style="color:#069641;"><i class="fa-brands fa-line"></i> 即時將本週精選傳到自己的 LINE：</strong><br>
+            點下方綠色按鈕即可把「本週 Top 5 好康清單」轉傳到自己的 LINE 記事本或好友群組；若您有 LINE Notify 權杖亦可下方綁定每週自動推播。
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.7rem;">
+            <button type="button" class="nl-line-btn" onclick="shareWeeklyTopToLine()">
+              <i class="fa-brands fa-line"></i> 傳送本週精選到 LINE
+            </button>
+            <button type="button" class="nl-preview-link" style="justify-content:center; width:100%;" onclick="copyWeeklyDigestText()">
+              <i class="fa-regular fa-copy"></i> 複製純文字週報
+            </button>
+          </div>
+          <div class="nl-input-row" style="margin-bottom:0.45rem;">
+            <input type="text" id="nlLineTokenInput" class="nl-input" placeholder="選填：輸入 LINE Notify Token 自動收週報">
+          </div>
+          <button type="button" id="nlLineSubmitBtn" class="nl-submit-btn" style="background:#2C6E49;" onclick="submitNewsletterSubscription('line')">
+            <i class="fa-solid fa-bell"></i> 綁定 LINE 週報通知
+          </button>
+        </div>
+
+        <div id="nlStatusMsg" class="nl-status-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 本週週報即時預覽 Modal -->
+  <div class="modal-backdrop" id="digestPreviewModal" onclick="if(event.target===this) closeDigestPreviewModal()">
+    <div class="modal-card" style="max-width:580px;">
+      <div class="modal-header">
+        <div style="font-size:0.95rem; font-weight:800; color:var(--primary);"><i class="fa-solid fa-newspaper"></i> 本週好康週報預覽</div>
+        <button class="modal-close-btn" onclick="closeDigestPreviewModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-content-inner" id="digestPreviewBody" style="max-height:74vh; overflow-y:auto;"></div>
     </div>
   </div>
 
@@ -5923,6 +6223,229 @@
     </div>
   </div>
   <div id="copyToast" class="copy-toast"></div>
+
+  <script>
+    // 📩 Email / LINE 通知週報訂閱邏輯
+    const NL_LOCAL_KEY = 'luckygo_newsletter_sub_v1';
+
+    function scrollToNewsletter() {
+      const el = document.getElementById('newsletterSection');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          const emailInput = document.getElementById('nlEmailInput');
+          if (emailInput && !emailInput.value && typeof currentIndexUser !== 'undefined' && currentIndexUser?.email) {
+            emailInput.value = currentIndexUser.email;
+          }
+        }, 350);
+      }
+    }
+
+    function switchNewsletterTab(tab) {
+      document.querySelectorAll('.nl-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nlTab === tab);
+      });
+      const emailPanel = document.getElementById('nlEmailPanel');
+      const linePanel = document.getElementById('nlLinePanel');
+      if (emailPanel) emailPanel.style.display = tab === 'email' ? 'block' : 'none';
+      if (linePanel) linePanel.style.display = tab === 'line' ? 'block' : 'none';
+      const msgEl = document.getElementById('nlStatusMsg');
+      if (msgEl) msgEl.className = 'nl-status-msg';
+    }
+
+    function toggleNlPref(btn) {
+      btn.classList.toggle('active');
+    }
+
+    function getSelectedNlPrefs() {
+      const prefs = Array.from(document.querySelectorAll('#nlPrefsGroup .nl-pref-chip.active')).map(b => b.dataset.pref);
+      return prefs.length > 0 ? prefs : ['抽獎活動', '買一送一'];
+    }
+
+    function showNlStatus(type, html) {
+      const el = document.getElementById('nlStatusMsg');
+      if (!el) return;
+      el.className = 'nl-status-msg ' + (type === 'ok' ? 'ok' : 'err');
+      el.innerHTML = html;
+    }
+
+    async function submitNewsletterSubscription(channel) {
+      const prefs = getSelectedNlPrefs();
+      const freq = document.getElementById('nlFrequencySelect')?.value || 'weekly';
+      const userId = (typeof currentIndexUser !== 'undefined' && currentIndexUser?.id) ? currentIndexUser.id : null;
+
+      let payload = {
+        channel,
+        preferences: prefs,
+        frequency: freq,
+        is_active: true,
+        user_id: userId
+      };
+
+      if (channel === 'email') {
+        const email = (document.getElementById('nlEmailInput')?.value || '').trim().toLowerCase();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showNlStatus('err', '<i class="fa-solid fa-circle-exclamation"></i> 請輸入有效的 Email 信箱。');
+          return;
+        }
+        payload.email = email;
+      } else {
+        const token = (document.getElementById('nlLineTokenInput')?.value || '').trim();
+        if (!token) {
+          showNlStatus('err', '<i class="fa-solid fa-circle-exclamation"></i> 請輸入您的 LINE Notify Token（或直接使用上方「傳送本週精選到 LINE」按鈕即時轉傳）。');
+          return;
+        }
+        payload.line_token = token;
+        if (typeof currentIndexUser !== 'undefined' && currentIndexUser?.email) {
+          payload.email = currentIndexUser.email.toLowerCase();
+          payload.channel = 'both';
+        }
+      }
+
+      const btn = document.getElementById(channel === 'email' ? 'nlEmailSubmitBtn' : 'nlLineSubmitBtn');
+      const origHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 訂閱處理中...';
+      }
+
+      try {
+        localStorage.setItem(NL_LOCAL_KEY, JSON.stringify({ ...payload, savedAt: new Date().toISOString() }));
+        if (typeof sbIndexClient !== 'undefined' && sbIndexClient) {
+          const { error } = await sbIndexClient.from('newsletter_subscribers').insert([payload]);
+          if (error) {
+            if (error.code === '23505') {
+              showNlStatus('ok', '<i class="fa-solid fa-circle-check"></i> 此信箱已訂閱 LuckyGo 好康週報！我們會在每週一準時送上精選情報。');
+              if (window.gtag) gtag('event', 'newsletter_subscribe', { channel, status: 'existing' });
+              return;
+            }
+            if (error.code === '42P01' || error.code === '42501') {
+              showNlStatus('ok', '<i class="fa-solid fa-circle-check"></i> 已在本機記錄您的週報偏好！站長同步資料表後即會自動發送（也可先點左側「預覽本週好康週報」）。');
+              return;
+            }
+            throw error;
+          }
+        }
+        const freqText = freq === 'daily' ? '每日早上' : '每週一早上';
+        showNlStatus('ok', `<i class="fa-solid fa-circle-check"></i> 訂閱成功！已為您登記 <b>${escapeHtml(prefs.join('、'))}</b> 主題，將於${freqText}為您送上精選情報。`);
+        if (window.gtag) gtag('event', 'newsletter_subscribe', { channel, frequency: freq });
+      } catch (err) {
+        showNlStatus('err', '<i class="fa-solid fa-triangle-exclamation"></i> 訂閱失敗：' + escapeHtml(err.message || String(err)));
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    }
+
+    function buildWeeklyDigestItems() {
+      const source = Array.isArray(allEvents) ? allEvents : [];
+      const active = source.filter(ev => !ev.is_expired && !ev.isExpired && ev.title && (ev.activityUrl || ev.officialUrl || ev.url));
+      const prefs = getSelectedNlPrefs();
+
+      const filtered = active.filter(ev => {
+        const text = `${ev.brand || ''} ${ev.title || ''} ${(ev.tags || []).join(' ')} ${ev.prizes || ev.prize || ''}`;
+        if (prefs.includes('買一送一') && /買一送一|買1送1|第2杯半價|優惠/.test(text)) return true;
+        if (prefs.includes('行動支付') && /LINE Pay|全支付|悠遊付|台灣Pay|icash|Apple Pay|回饋/i.test(text)) return true;
+        if (prefs.includes('壽星優惠') && /壽星|生日/.test(text)) return true;
+        if (prefs.includes('免費好康') && /免消費|免費/.test(text)) return true;
+        if (prefs.includes('抽獎活動')) return true;
+        return false;
+      });
+
+      const list = (filtered.length >= 5 ? filtered : active).slice(0, 8);
+      return list;
+    }
+
+    function buildWeeklyDigestPlainText() {
+      const items = buildWeeklyDigestItems().slice(0, 5);
+      const today = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+      const lines = [
+        `🎁 LuckyGo 台灣生活抽獎誌｜本週精選好康週報 (${today})`,
+        ''
+      ];
+      items.forEach((ev, idx) => {
+        const dl = ev.deadline ? `截止：${ev.deadline}` : '長期／依官方公告';
+        const rawPrize = ev.prizes || ev.prize;
+        const prize = Array.isArray(rawPrize) ? rawPrize.join('、') : (rawPrize || '詳見官網');
+        const evUrl = ev.activityUrl || ev.officialUrl || ev.url;
+        lines.push(`${idx + 1}. 【${ev.brand || '精選活動'}】${ev.title}`);
+        lines.push(`   🎯 獎品/優惠：${prize}｜⏰ ${dl}`);
+        lines.push(`   👉 ${evUrl}`);
+      });
+      lines.push('');
+      lines.push('更多最新免消費抽獎與買一送一：https://luckygo-b74.pages.dev/');
+      return lines.join('\n');
+    }
+
+    function shareWeeklyTopToLine() {
+      const text = buildWeeklyDigestPlainText();
+      const lineUrl = 'https://line.me/R/msg/text/?' + encodeURIComponent(text);
+      window.open(lineUrl, '_blank', 'noopener,noreferrer');
+      if (window.gtag) gtag('event', 'newsletter_line_share');
+    }
+
+    async function copyWeeklyDigestText() {
+      const text = buildWeeklyDigestPlainText();
+      try {
+        await navigator.clipboard.writeText(text);
+        showNlStatus('ok', '<i class="fa-solid fa-check"></i> 已複製本週 TOP 5 好康純文字週報！可直接貼上 LINE 或記事本。');
+      } catch (_) {
+        showNlStatus('err', '瀏覽器不支援自動複製，請點擊「預覽本週好康週報」查看完整內容。');
+      }
+    }
+
+    function openDigestPreviewModal() {
+      const modal = document.getElementById('digestPreviewModal');
+      const body = document.getElementById('digestPreviewBody');
+      if (!modal || !body) return;
+      const items = buildWeeklyDigestItems();
+      const today = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
+      const cardsHtml = items.map((ev, idx) => `
+        <div style="padding:0.75rem 0.9rem; border:1px solid var(--border); border-radius:10px; background:#FAF8F5; margin-bottom:0.6rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
+            <span style="font-size:0.74rem; font-weight:700; color:var(--primary); background:#EBF1ED; padding:0.15rem 0.5rem; border-radius:999px;">#${idx + 1} ${escapeHtml(ev.brand || '精選')}</span>
+            <span style="font-size:0.74rem; color:var(--text-muted);">${ev.deadline ? '截止 ' + escapeHtml(ev.deadline) : '依官方公告'}</span>
+          </div>
+          <div style="font-weight:700; font-size:0.88rem; color:var(--text); margin-bottom:0.2rem;">${escapeHtml(ev.title)}</div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.4rem;">🎯 ${escapeHtml(Array.isArray(ev.prizes) ? ev.prizes.join('、') : (ev.prizes || ev.prize || '官方好康優惠'))}</div>
+          <a href="${escapeHtml(ev.activityUrl || ev.officialUrl || ev.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; font-weight:700; color:var(--accent); text-decoration:none;">前往官方活動頁 →</a>
+        </div>
+      `).join('');
+
+      body.innerHTML = `
+        <div style="background:#2D4B3E; color:#fff; padding:1rem 1.15rem; border-radius:12px; margin-bottom:0.9rem;">
+          <div style="font-size:0.75rem; opacity:0.85;">LuckyGo 台灣生活抽獎誌・週報預覽</div>
+          <div style="font-family:var(--font-serif); font-size:1.1rem; font-weight:700; margin-top:0.2rem;">${today} 本週精選 ${items.length} 檔好康</div>
+        </div>
+        ${cardsHtml || '<p style="color:var(--text-muted); font-size:0.85rem;">目前載入活動中...</p>'}
+        <div style="display:flex; gap:0.5rem; margin-top:0.75rem;">
+          <button type="button" class="nl-line-btn" onclick="shareWeeklyTopToLine()" style="flex:1;">
+            <i class="fa-brands fa-line"></i> 轉傳到 LINE
+          </button>
+          <button type="button" class="nl-preview-link" onclick="copyWeeklyDigestText()" style="flex:1; justify-content:center;">
+            <i class="fa-regular fa-copy"></i> 複製週報文字
+          </button>
+        </div>
+      `;
+      modal.classList.add('active');
+    }
+
+    function closeDigestPreviewModal() {
+      const modal = document.getElementById('digestPreviewModal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    // 若已登入或曾填過訂閱資料，預先帶入 Email
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(NL_LOCAL_KEY) || 'null');
+        const emailEl = document.getElementById('nlEmailInput');
+        if (emailEl && saved?.email) emailEl.value = saved.email;
+      } catch (_) {}
+    });
+  </script>
 
   <!-- PWA 加入主畫面 / 離線支援提示條 -->
   <div id="pwaInstallBar" style="display:none;position:fixed;bottom:16px;right:16px;z-index:9990;background:#FFFEFB;border:1px solid #DED6C9;border-left:4px solid #2D4B3E;border-radius:12px;padding:0.85rem 1rem;box-shadow:0 8px 24px rgba(45,40,30,0.12);max-width:330px;gap:0.75rem;align-items:center;">
