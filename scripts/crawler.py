@@ -2458,4 +2458,43 @@ if __name__ == '__main__':
         except Exception as ex:
             print(f"更新 sitemap.xml lastmod 失敗: {ex}")
 
+    # 10. 自動生成 RSS 2.0 訂閱源 (feed.xml)，供 RSS / 週報工具訂閱最新 30 筆好康
+    try:
+        from xml.sax.saxutils import escape as xml_escape
+        feed_path = os.path.join(repo_dir, 'feed.xml')
+        rfc_date = today.strftime('%a, %d %b %Y %H:%M:%S +0800')
+        items_xml = []
+        for ev in active_events[:30]:
+            ev_title = xml_escape(ev.get('title', ''))
+            ev_link = xml_escape(ev.get('activityUrl') or ev.get('officialUrl') or 'https://luckygo-b74.pages.dev/')
+            ev_desc = xml_escape(f"[{ev.get('brand', '官方')}] {ev.get('qualification', '')} | 截止：{ev.get('deadline') or '請見官網'}")
+            ev_guid = xml_escape(f"https://luckygo-b74.pages.dev/#{ev.get('id', '')}")
+            items_xml.append(
+                f"    <item>\n"
+                f"      <title>{ev_title}</title>\n"
+                f"      <link>{ev_link}</link>\n"
+                f"      <guid isPermaLink=\"false\">{ev_guid}</guid>\n"
+                f"      <pubDate>{rfc_date}</pubDate>\n"
+                f"      <description>{ev_desc}</description>\n"
+                f"    </item>"
+            )
+        rss_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+            '  <channel>\n'
+            '    <title>LuckyGo 台灣生活抽獎誌｜每日精選好康</title>\n'
+            '    <link>https://luckygo-b74.pages.dev/</link>\n'
+            '    <description>每日自動更新台灣官方抽獎、買一送一、折扣碼、壽星優惠與行動支付回饋。</description>\n'
+            '    <language>zh-tw</language>\n'
+            f'    <lastBuildDate>{rfc_date}</lastBuildDate>\n'
+            '    <atom:link href="https://luckygo-b74.pages.dev/feed.xml" rel="self" type="application/rss+xml" />\n'
+            + '\n'.join(items_xml) + '\n'
+            '  </channel>\n'
+            '</rss>\n'
+        )
+        with open(feed_path, 'w', encoding='utf-8') as f:
+            f.write(rss_xml)
+    except Exception as ex:
+        print(f"生成 feed.xml 失敗: {ex}")
+
     print(f"=== 成功更新！共 {len(active_events)} 檔有效活動，已依截止日期由近至遠排序！===")
