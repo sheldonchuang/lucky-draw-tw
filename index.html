@@ -5384,6 +5384,8 @@
 
         hitCloud(`dev-${deviceType}`);
         hitCloud(`os-${osType}`);
+        hitCloud(`dev-${deviceType}-${todayKey}`);
+        hitCloud(`os-${osType}-${todayKey}`);
 
         const devRaw = localStorage.getItem('luckygo_device_stats');
         const devStats = devRaw ? JSON.parse(devRaw) : { devices: {}, os: {} };

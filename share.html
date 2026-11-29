@@ -1019,6 +1019,7 @@
               <th>進站人次 (PV)</th>
               <th>獨立訪客 (UV)</th>
               <th>主要來源通道</th>
+              <th>訪客裝置 / 系統</th>
               <th>狀態標記</th>
             </tr>
           </thead>
@@ -1067,12 +1068,12 @@
         </div>
       </div>
 
-      <!-- 訪客裝置與作業系統分佈 -->
+      <!-- 訪客裝置與作業系統分佈（自動隨上方日期區間與每日表格同步） -->
       <div class="hot-clicks-section" style="margin-top: 1.5rem;">
         <div class="hot-panel-card">
           <div class="hot-panel-header">
             <div class="hot-panel-title"><i class="fa-solid fa-mobile-screen-button" style="color:var(--primary);"></i> 訪客使用裝置分佈</div>
-            <span id="deviceSyncStatus" style="font-size:0.72rem; color:var(--text-muted);">同步中...</span>
+            <span style="font-size:0.72rem; color:var(--text-muted);">隨日期區間自動統計</span>
           </div>
           <div id="deviceChartContainer">
             <div style="color:var(--text-muted); font-size:0.82rem; text-align:center; padding:1.5rem 0;">載入裝置統計中...</div>
@@ -1082,9 +1083,7 @@
         <div class="hot-panel-card">
           <div class="hot-panel-header">
             <div class="hot-panel-title"><i class="fa-solid fa-laptop-code" style="color:#B8834F;"></i> 訪客作業系統分佈</div>
-            <button type="button" onclick="syncDeviceAnalytics()" style="padding:0.32rem 0.72rem; border-radius:8px; border:1px solid var(--border); background:#FAF8F5; color:var(--primary); font-size:0.75rem; font-weight:600; cursor:pointer;">
-              <i class="fa-solid fa-rotate"></i> 刷新裝置數據
-            </button>
+            <span style="font-size:0.72rem; color:var(--text-muted);">隨日期區間自動統計</span>
           </div>
           <div id="osChartContainer">
             <div style="color:var(--text-muted); font-size:0.82rem; text-align:center; padding:1.5rem 0;">載入系統統計中...</div>
@@ -1547,12 +1546,16 @@
         let pv = 0;
         let uv = 0;
         let threads = 0;
+        let devices = { mobile: 0, desktop: 0, tablet: 0 };
+        let os = { ios: 0, android: 0, windows: 0, macos: 0, other: 0 };
 
         if (key >= SITE_LAUNCH_DATE) {
           if (snapshot[key]) {
             pv = snapshot[key].pv || 0;
             uv = snapshot[key].uv || 0;
             threads = snapshot[key].threads || 0;
+            if (snapshot[key].devices) devices = { ...devices, ...snapshot[key].devices };
+            if (snapshot[key].os) os = { ...os, ...snapshot[key].os };
           } else if (stored[key]) {
             pv = stored[key].pv || 0;
             uv = stored[key].uv || (pv > 0 ? 1 : 0);
@@ -1567,6 +1570,8 @@
           pv: pv,
           uv: uv,
           threads: threads,
+          devices: devices,
+          os: os,
           direct: Math.max(0, pv - threads),
           isBeforeLaunch: key < SITE_LAUNCH_DATE
         };
@@ -1613,29 +1618,53 @@
         const batch = needFetchItems.slice(i, i + BATCH_DAYS);
         await Promise.all(batch.map(async (item) => {
           const k = item.date;
-          const [cPv, cUv, cThreads] = await Promise.all([
+          const [cPv, cUv, cThreads, dMob, dDesk, dTab, oIos, oAnd, oWin, oMac, oOth] = await Promise.all([
             fetchCloudValue(`pv-${k}`),
             fetchCloudValue(`uv-${k}`),
-            fetchCloudValue(`threads-${k}`)
+            fetchCloudValue(`threads-${k}`),
+            fetchCloudValue(`dev-mobile-${k}`, 0),
+            fetchCloudValue(`dev-desktop-${k}`, 0),
+            fetchCloudValue(`dev-tablet-${k}`, 0),
+            fetchCloudValue(`os-ios-${k}`, 0),
+            fetchCloudValue(`os-android-${k}`, 0),
+            fetchCloudValue(`os-windows-${k}`, 0),
+            fetchCloudValue(`os-macos-${k}`, 0),
+            fetchCloudValue(`os-other-${k}`, 0)
           ]);
 
-          const prev = snapshot[k] || { pv: 0, uv: 0, threads: 0 };
+          const prev = snapshot[k] || { pv: 0, uv: 0, threads: 0, devices: {}, os: {} };
           if (cPv !== null || cUv !== null || cThreads !== null) {
             anySuccess = true;
             // 單調遞增保護：數字只增不減，不會因單次請求失敗而突然變少
             const nextPv = cPv !== null ? Math.max(prev.pv || 0, cPv) : (prev.pv || item.pv);
             const nextUv = cUv !== null ? Math.max(prev.uv || 0, cUv) : (prev.uv || item.uv);
             const nextThreads = cThreads !== null ? Math.max(prev.threads || 0, cThreads) : (prev.threads || item.threads);
+            const nextDevices = {
+              mobile: Math.max(prev.devices?.mobile || 0, dMob || 0),
+              desktop: Math.max(prev.devices?.desktop || 0, dDesk || 0),
+              tablet: Math.max(prev.devices?.tablet || 0, dTab || 0)
+            };
+            const nextOs = {
+              ios: Math.max(prev.os?.ios || 0, oIos || 0),
+              android: Math.max(prev.os?.android || 0, oAnd || 0),
+              windows: Math.max(prev.os?.windows || 0, oWin || 0),
+              macos: Math.max(prev.os?.macos || 0, oMac || 0),
+              other: Math.max(prev.os?.other || 0, oOth || 0)
+            };
 
             item.pv = nextPv;
             item.uv = nextUv;
             item.threads = nextThreads;
+            item.devices = nextDevices;
+            item.os = nextOs;
             item.direct = Math.max(0, nextPv - nextThreads);
 
             snapshot[k] = {
               pv: nextPv,
               uv: nextUv,
               threads: nextThreads,
+              devices: nextDevices,
+              os: nextOs,
               fetchedOn: todayKey
             };
           }
@@ -1710,16 +1739,97 @@
           statusBadge = '<span style="color:var(--success);">正常</span>';
         }
 
+        const dev = item.devices || { mobile: 0, desktop: 0, tablet: 0 };
+        const devSum = (dev.mobile || 0) + (dev.desktop || 0) + (dev.tablet || 0);
+        let devCellHtml = '<span style="color:var(--text-muted); font-size:0.75rem;">-</span>';
+        if (devSum > 0) {
+          const mPct = Math.round(((dev.mobile || 0) / devSum) * 100);
+          const dPct = Math.round(((dev.desktop || 0) / devSum) * 100);
+          const tPct = Math.max(0, 100 - mPct - dPct);
+          const parts = [];
+          if (dev.mobile > 0) parts.push(`📱 ${mPct}%`);
+          if (dev.desktop > 0) parts.push(`💻 ${dPct}%`);
+          if (dev.tablet > 0) parts.push(`📲 ${tPct}%`);
+          devCellHtml = `<span style="font-size:0.78rem; color:var(--text); font-weight:600;">${parts.join(' · ')}</span>`;
+        }
+
         tr.innerHTML = `
           <td style="font-weight: 600;">${item.date}</td>
           <td style="color: var(--text-muted);">${item.dayOfWeek}</td>
           <td><strong style="color: ${item.pv > 0 ? 'var(--primary)' : 'var(--text-muted)'};">${item.pv.toLocaleString()}</strong> 人次</td>
           <td>${item.uv.toLocaleString()} 人</td>
           <td>${item.pv > 0 ? `<span class="traffic-badge"><i class="fa-brands fa-threads"></i> Threads ${threadsPercent}%</span>` : '<span style="color:var(--text-muted); font-size:0.75rem;">-</span>'}</td>
+          <td>${devCellHtml}</td>
           <td>${statusBadge}</td>
         `;
         tbody.appendChild(tr);
       });
+
+      // 4. 隨日期區間自動匯總裝置與作業系統分佈
+      renderDeviceAndOsSummary(data);
+    }
+
+    function renderDeviceAndOsSummary(data) {
+      const devContainer = document.getElementById('deviceChartContainer');
+      const osContainer = document.getElementById('osChartContainer');
+      if (!devContainer || !osContainer) return;
+
+      const devTotals = { mobile: 0, desktop: 0, tablet: 0 };
+      const osTotals = { ios: 0, android: 0, windows: 0, macos: 0, other: 0 };
+
+      (data || []).forEach(item => {
+        if (item.devices) {
+          devTotals.mobile += item.devices.mobile || 0;
+          devTotals.desktop += item.devices.desktop || 0;
+          devTotals.tablet += item.devices.tablet || 0;
+        }
+        if (item.os) {
+          osTotals.ios += item.os.ios || 0;
+          osTotals.android += item.os.android || 0;
+          osTotals.windows += item.os.windows || 0;
+          osTotals.macos += item.os.macos || 0;
+          osTotals.other += item.os.other || 0;
+        }
+      });
+
+      const devDefs = [
+        { key: 'mobile', label: '📱 手機 (Mobile)', color: '#2D4B3E' },
+        { key: 'desktop', label: '💻 桌機 / 筆電 (Desktop)', color: '#B8834F' },
+        { key: 'tablet', label: '📲 平板 (Tablet)', color: '#6E8B74' }
+      ];
+      const osDefs = [
+        { key: 'ios', label: '🍎 iOS (iPhone / iPad)', color: '#2D4B3E' },
+        { key: 'android', label: '🤖 Android', color: '#3F6E56' },
+        { key: 'windows', label: '🪟 Windows', color: '#4B6B8A' },
+        { key: 'macos', label: '🍏 macOS', color: '#B8834F' },
+        { key: 'other', label: '🌐 其他系統', color: '#8C8880' }
+      ];
+
+      const renderBars = (container, defs, countsMap) => {
+        const total = defs.reduce((sum, d) => sum + (countsMap[d.key] || 0), 0);
+        if (total === 0) {
+          container.innerHTML = '<div style="color:var(--text-muted); font-size:0.82rem; text-align:center; padding:1.5rem 0;">此區間暫無裝置明細，自今日起將隨每日進站流量自動累計。</div>';
+          return;
+        }
+        container.innerHTML = defs.map(d => {
+          const cnt = countsMap[d.key] || 0;
+          const pct = Math.round((cnt / total) * 100);
+          return `
+            <div style="margin-bottom:0.75rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:0.25rem;">
+                <span style="font-weight:600; color:var(--text);">${d.label}</span>
+                <span style="color:var(--text-muted);"><strong>${cnt}</strong> 次 (${pct}%)</span>
+              </div>
+              <div style="height:9px; background:#EFECE6; border-radius:999px; overflow:hidden;">
+                <div style="height:100%; width:${pct}%; background:${d.color}; border-radius:999px; transition:width 0.4s ease;"></div>
+              </div>
+            </div>
+          `;
+        }).join('') + `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem; text-align:right;">區間累計樣本數：${total.toLocaleString()} 次</div>`;
+      };
+
+      renderBars(devContainer, devDefs, devTotals);
+      renderBars(osContainer, osDefs, osTotals);
     }
 
     function renderTrafficComboChart(data) {
@@ -2938,78 +3048,10 @@
       }
     }
 
-    async function syncDeviceAnalytics() {
-      const statusEl = document.getElementById('deviceSyncStatus');
-      const devContainer = document.getElementById('deviceChartContainer');
-      const osContainer = document.getElementById('osChartContainer');
-      if (!devContainer || !osContainer) return;
-      if (statusEl) statusEl.textContent = '同步雲端中...';
-
-      const devDefs = [
-        { key: 'mobile', label: '📱 手機 (Mobile)', color: '#2D4B3E' },
-        { key: 'desktop', label: '💻 桌機 / 筆電 (Desktop)', color: '#B8834F' },
-        { key: 'tablet', label: '📲 平板 (Tablet)', color: '#6E8B74' }
-      ];
-      const osDefs = [
-        { key: 'ios', label: '🍎 iOS (iPhone / iPad)', color: '#2D4B3E' },
-        { key: 'android', label: '🤖 Android', color: '#3F6E56' },
-        { key: 'windows', label: '🪟 Windows', color: '#4B6B8A' },
-        { key: 'macos', label: '🍏 macOS', color: '#B8834F' },
-        { key: 'other', label: '🌐 其他系統', color: '#8C8880' }
-      ];
-
-      let localStats = { devices: {}, os: {} };
-      try {
-        localStats = JSON.parse(localStorage.getItem('luckygo_device_stats') || '{"devices":{},"os":{}}');
-      } catch (_) {}
-
-      const devCounts = {};
-      const osCounts = {};
-
-      await Promise.all([
-        ...devDefs.map(async d => {
-          const val = await fetchCloudValue(`dev-${d.key}`, 0);
-          devCounts[d.key] = Math.max(val || 0, localStats.devices?.[d.key] || 0);
-        }),
-        ...osDefs.map(async o => {
-          const val = await fetchCloudValue(`os-${o.key}`, 0);
-          osCounts[o.key] = Math.max(val || 0, localStats.os?.[o.key] || 0);
-        })
-      ]);
-
-      const renderBars = (container, defs, countsMap) => {
-        const total = defs.reduce((sum, d) => sum + (countsMap[d.key] || 0), 0);
-        if (total === 0) {
-          container.innerHTML = '<div style="color:var(--text-muted); font-size:0.82rem; text-align:center; padding:1.5rem 0;">暫無裝置紀錄，待訪客進站後即會自動累計。</div>';
-          return;
-        }
-        container.innerHTML = defs.map(d => {
-          const cnt = countsMap[d.key] || 0;
-          const pct = Math.round((cnt / total) * 100);
-          return `
-            <div style="margin-bottom:0.75rem;">
-              <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:0.25rem;">
-                <span style="font-weight:600; color:var(--text);">${d.label}</span>
-                <span style="color:var(--text-muted);"><strong>${cnt}</strong> 次 (${pct}%)</span>
-              </div>
-              <div style="height:9px; background:#EFECE6; border-radius:999px; overflow:hidden;">
-                <div style="height:100%; width:${pct}%; background:${d.color}; border-radius:999px; transition:width 0.4s ease;"></div>
-              </div>
-            </div>
-          `;
-        }).join('') + `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem; text-align:right;">累計樣本數：${total.toLocaleString()} 次進站</div>`;
-      };
-
-      renderBars(devContainer, devDefs, devCounts);
-      renderBars(osContainer, osDefs, osCounts);
-      if (statusEl) statusEl.textContent = '已同步雲端數據';
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
       setLaunchRange();
       renderHotClicksFromData();
       syncCloudHotAnalytics();
-      syncDeviceAnalytics();
       regenerateDailyPosts();
       checkAdminSession().then(() => {
         loadLotteryReports();
