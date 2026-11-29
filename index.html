@@ -2792,6 +2792,609 @@
       border: 1px solid #F5C2C2;
       color: #9A2E2E;
     }
+
+/* ===== Share Card Modal ===== */
+
+.modal-backdrop#shareCardModal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-backdrop#shareCardModal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+#shareCardModal .modal-card {
+  position: relative;
+  width: 92vw;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface, #FFFFFF);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  transform: translateY(24px) scale(0.96);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#shareCardModal.active .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+#shareCardModal .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border, #E5E0D8);
+}
+
+#shareCardModal .modal-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text, #272B28);
+}
+
+#shareCardModal .modal-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted, #736F68);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#shareCardModal .modal-close-btn:hover {
+  background: var(--primary-light, #EBF1ED);
+  color: var(--text, #272B28);
+}
+
+/* Canvas Preview */
+#shareCardModal .share-card-preview {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  background: var(--primary-light, #EBF1ED);
+}
+
+#shareCardModal .share-card-preview canvas {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(45, 75, 62, 0.15);
+}
+
+/* Action Buttons */
+#shareCardModal .share-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 16px 20px 20px;
+}
+
+#shareCardModal .share-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 14px;
+  border: 1px solid var(--border, #E5E0D8);
+  border-radius: 10px;
+  background: var(--surface, #FFFFFF);
+  color: var(--text, #272B28);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#shareCardModal .share-card-btn:hover {
+  background: var(--primary-light, #EBF1ED);
+  border-color: var(--primary, #2D4B3E);
+}
+
+#shareCardModal .share-card-btn:active {
+  transform: scale(0.97);
+}
+
+#shareCardModal .share-card-btn.btn-primary {
+  background: var(--primary, #2D4B3E);
+  border-color: var(--primary, #2D4B3E);
+  color: #FFFFFF;
+}
+
+#shareCardModal .share-card-btn.btn-primary:hover {
+  background: #1e3529;
+  border-color: #1e3529;
+}
+
+#shareCardModal .share-card-btn .btn-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* LINE green */
+#shareCardModal .share-card-btn.btn-line {
+  background: #06C755;
+  border-color: #06C755;
+  color: #FFFFFF;
+}
+
+#shareCardModal .share-card-btn.btn-line:hover {
+  background: #05b34c;
+  border-color: #05b34c;
+}
+
+/* Facebook blue */
+#shareCardModal .share-card-btn.btn-facebook {
+  background: #1877F2;
+  border-color: #1877F2;
+  color: #FFFFFF;
+}
+
+#shareCardModal .share-card-btn.btn-facebook:hover {
+  background: #1466d4;
+  border-color: #1466d4;
+}
+
+/* Copy success state */
+#shareCardModal .share-card-btn.copied {
+  background: var(--primary, #2D4B3E);
+  border-color: var(--primary, #2D4B3E);
+  color: #FFFFFF;
+}
+
+/* Toast Notification */
+#shareCardModal .share-toast {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: var(--primary, #2D4B3E);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+#shareCardModal .share-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  #shareCardModal .modal-card {
+    width: 96vw;
+    border-radius: 14px;
+  }
+
+  #shareCardModal .share-card-actions {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px 16px 16px;
+  }
+
+  #shareCardModal .share-card-preview {
+    padding: 14px;
+  }
+
+  #shareCardModal .modal-header {
+    padding: 14px 16px;
+  }
+}
+
+
+/* ============================================
+   LuckyGo Chat Assistant — CSS
+   Design tokens: --primary:#2D4B3E --accent:#B8834F
+   --text:#272B28 --text-muted:#736F68 --border:#E5E0D8
+   --surface:#FFFFFF --primary-light:#EBF1ED
+   ============================================ */
+
+/* ---------- Floating Bubble ---------- */
+.chat-bubble-btn {
+  position: fixed;
+  bottom: 85px;
+  right: 20px;
+  z-index: 9998;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #2D4B3E;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 14px rgba(45,75,62,.35);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.chat-bubble-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(45,75,62,.45);
+}
+.chat-bubble-btn:active {
+  transform: scale(.95);
+}
+
+/* Pulse ring on first visit */
+.chat-bubble-btn.is-first-visit::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2.5px solid #2D4B3E;
+  animation: chatPulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes chatPulse {
+  0%   { transform: scale(1);   opacity: .7; }
+  50%  { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1);   opacity: 0; }
+}
+
+/* "試試看" badge */
+.chat-bubble-badge {
+  position: absolute;
+  top: -6px;
+  left: -10px;
+  background: #B8834F;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 8px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(184,131,79,.4);
+  pointer-events: none;
+}
+.chat-bubble-badge.is-hidden {
+  display: none;
+}
+
+/* ---------- Chat Panel (shared) ---------- */
+.chat-panel {
+  position: fixed;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .3s ease, visibility 0s .3s;
+}
+.chat-panel.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity .25s ease, transform .3s ease, visibility 0s 0s;
+}
+
+/* Desktop (>=480px) */
+@media (min-width: 480px) {
+  .chat-panel {
+    bottom: 150px;
+    right: 20px;
+    width: 360px;
+    max-height: 500px;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.18);
+    transform: translateY(12px) scale(.96);
+  }
+  .chat-panel.is-open {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile (<480px) — bottom sheet */
+@media (max-width: 479px) {
+  .chat-panel {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 85vh;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -6px 30px rgba(0,0,0,.2);
+    transform: translateY(100%);
+  }
+  .chat-panel.is-open {
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Header ---------- */
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #2D4B3E;
+  color: #fff;
+  flex-shrink: 0;
+}
+.chat-header-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+.chat-header-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.8);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  transition: color .15s;
+}
+.chat-header-close:hover {
+  color: #fff;
+}
+
+/* ---------- Messages Area ---------- */
+.chat-messages {
+  flex: 1 1 0;
+  overflow-y: auto;
+  padding: 14px 14px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+
+/* Scrollbar */
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-thumb { background: #E5E0D8; border-radius: 4px; }
+
+/* ---------- Message Bubbles ---------- */
+.chat-msg {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #272B28;
+  word-break: break-word;
+  animation: chatMsgIn .25s ease both;
+}
+@keyframes chatMsgIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.chat-msg.is-bot {
+  align-self: flex-start;
+  background: #EBF1ED;
+  border-bottom-left-radius: 4px;
+}
+.chat-msg.is-user {
+  align-self: flex-end;
+  background: #B8834F;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+/* ---------- Quick Chips ---------- */
+.chat-chips {
+  display: flex;
+  gap: 8px;
+  padding: 8px 14px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.chat-chips::-webkit-scrollbar { display: none; }
+
+.chat-chip {
+  flex-shrink: 0;
+  padding: 6px 13px;
+  border-radius: 20px;
+  border: 1px solid #E5E0D8;
+  background: #fff;
+  font-size: 13px;
+  color: #2D4B3E;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.chat-chip:hover {
+  background: #EBF1ED;
+  border-color: #2D4B3E;
+}
+.chat-chip:active {
+  background: #2D4B3E;
+  color: #fff;
+}
+
+/* ---------- Input Bar ---------- */
+.chat-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid #E5E0D8;
+  flex-shrink: 0;
+  background: #FFFFFF;
+}
+.chat-input {
+  flex: 1;
+  border: 1px solid #E5E0D8;
+  border-radius: 22px;
+  padding: 9px 16px;
+  font-size: 14px;
+  outline: none;
+  color: #272B28;
+  background: #fff;
+  transition: border-color .15s;
+}
+.chat-input::placeholder { color: #736F68; }
+.chat-input:focus { border-color: #2D4B3E; }
+
+.chat-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: #2D4B3E;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background .15s, transform .1s;
+}
+.chat-send-btn:hover { background: #3a6050; }
+.chat-send-btn:active { transform: scale(.92); }
+.chat-send-btn:disabled {
+  background: #E5E0D8;
+  cursor: default;
+}
+
+/* ---------- Mini Event Card ---------- */
+.chat-event-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E0D8;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 6px;
+  transition: box-shadow .15s;
+}
+.chat-event-card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.chat-event-card + .chat-event-card {
+  margin-top: 8px;
+}
+
+.chat-event-brand {
+  display: inline-block;
+  background: #EBF1ED;
+  color: #2D4B3E;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 4px;
+}
+.chat-event-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #272B28;
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+.chat-event-prize {
+  font-size: 12.5px;
+  color: #736F68;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+.chat-event-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.chat-event-deadline {
+  font-size: 11.5px;
+  color: #736F68;
+}
+.chat-event-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: #B8834F;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.chat-event-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Typing Indicator ---------- */
+.chat-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 10px 16px;
+  align-self: flex-start;
+  background: #EBF1ED;
+  border-radius: 14px;
+  border-bottom-left-radius: 4px;
+}
+.chat-typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2D4B3E;
+  opacity: .35;
+  animation: typingBounce .9s ease-in-out infinite;
+}
+.chat-typing-dot:nth-child(2) { animation-delay: .15s; }
+.chat-typing-dot:nth-child(3) { animation-delay: .3s; }
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .35; }
+  30%           { transform: translateY(-4px); opacity: .9; }
+}
+
+/* ---------- No-match fallback ---------- */
+.chat-no-match {
+  text-align: center;
+  color: #736F68;
+  font-size: 13px;
+  padding: 8px 0 4px;
+}
+.chat-no-match i { margin-right: 4px; }
+
+/* ---------- Mobile safe area ---------- */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  @media (max-width: 479px) {
+    .chat-input-bar {
+      padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    }
+  }
+}
+
   </style>
 </head>
 <body>
@@ -3313,6 +3916,9 @@
           <button type="button" id="modalShareCopyBtn" onclick="copyEventShareText()" style="flex:1; min-width:140px; padding:0.65rem; border-radius:10px; border:1px solid #E8D5C4; background:var(--accent-light); color:#8A5A2B; font-size:0.84rem; font-weight:700; cursor:pointer;">
             <i class="fa-solid fa-share-nodes"></i> 複製分享文案
           </button>
+          <button type="button" id="modalShareCardBtn" onclick="if(currentDetailEvent) openShareCardModal(currentDetailEvent)" style="flex:1; min-width:140px; padding:0.65rem; border-radius:10px; border:1px solid #C8DDD0; background:#EBF1ED; color:var(--primary); font-size:0.84rem; font-weight:700; cursor:pointer;">
+            <i class="fa-solid fa-image"></i> 產生專屬分享圖
+          </button>
           <button type="button" id="modalReportBtn" onclick="openReportModalFromDetail()" style="flex:1; min-width:140px; padding:0.65rem; border-radius:10px; border:1px solid var(--border); background:#FAF8F5; color:var(--text-muted); font-size:0.84rem; font-weight:600; cursor:pointer;">
             <i class="fa-solid fa-bullhorn"></i> 回報中獎名單
           </button>
@@ -3708,6 +4314,8 @@
       </a>
     </div>
     <div style="margin-bottom: 1rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+      <a href="calendar.html" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500;">📅 活動行事曆</a>
+      <span style="margin: 0 0.5rem; color: var(--border);">·</span>
       <a href="bogo-monthly.html" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500;">🏷️ 當月買一送一總整理</a>
       <span style="margin: 0 0.5rem; color: var(--border);">·</span>
       <a href="birthday-monthly.html" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500;">🎂 當月壽星優惠懶人包</a>
@@ -4098,6 +4706,9 @@
               </button>
               <button class="btn-detail" onclick="openModal('${item.id}')">
                 <i class="fa-solid fa-circle-info"></i> 詳情
+              </button>
+              <button type="button" class="btn-detail" onclick="openShareCardById('${item.id}')" title="產生專屬分享圖卡" style="padding:0.55rem 0.65rem; flex:0 0 auto;">
+                <i class="fa-solid fa-image"></i>
               </button>
               <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="btn-direct" onclick="trackEventClick('${item.id}', 'card_direct')">
                 <i class="fa-solid ${directBtnIcon}"></i> ${directBtnText}
@@ -6445,6 +7056,393 @@
         if (emailEl && saved?.email) emailEl.value = saved.email;
       } catch (_) {}
     });
+  </script>
+
+  <!-- 🖼️ 動態 OG 分享卡片 Modal -->
+  <div class="modal-backdrop" id="shareCardModal" onclick="if(event.target===this) closeShareCardModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent);margin-right:6px;"></i> 產生專屬好康分享圖卡</h3>
+        <button type="button" class="modal-close-btn" onclick="closeShareCardModal()" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="share-card-preview">
+        <canvas id="shareCardCanvas" width="1200" height="630"></canvas>
+      </div>
+      <div class="share-card-actions">
+        <button type="button" class="share-card-btn btn-primary" onclick="downloadShareCard()">
+          <i class="fa-solid fa-download btn-icon"></i> 下載分享圖 (PNG)
+        </button>
+        <button type="button" class="share-card-btn" id="scCopyBtn" onclick="copyShareLink()">
+          <i class="fa-regular fa-copy btn-icon"></i> 複製活動連結
+        </button>
+        <button type="button" class="share-card-btn btn-line" onclick="shareToLine()">
+          <i class="fa-brands fa-line btn-icon"></i> 分享到 LINE
+        </button>
+        <button type="button" class="share-card-btn btn-facebook" onclick="shareToFacebook()">
+          <i class="fa-brands fa-facebook btn-icon"></i> 分享到 Facebook
+        </button>
+      </div>
+      <div class="share-toast" id="shareCardToast">已複製連結！</div>
+    </div>
+  </div>
+
+  <!-- 🤖 聊天式問答好康查詢小幫手 -->
+  <button type="button" class="chat-bubble-btn is-first-visit" id="chatBubbleBtn" onclick="toggleChatPanel()" aria-label="開啟 LuckyGo 好康小幫手">
+    <span class="chat-bubble-badge" id="chatBubbleBadge">試試看</span>
+    <i class="fa-solid fa-comments"></i>
+  </button>
+
+  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="LuckyGo 好康小幫手">
+    <div class="chat-header">
+      <div class="chat-header-title">🎁 LuckyGo 好康小幫手</div>
+      <button type="button" class="chat-header-close" onclick="toggleChatPanel()" aria-label="關閉聊天"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-chips">
+      <button type="button" class="chat-chip" onclick="handleQuickChip('免費咖啡')">☕ 免費咖啡</button>
+      <button type="button" class="chat-chip" onclick="handleQuickChip('買一送一')">🏷️ 買一送一</button>
+      <button type="button" class="chat-chip" onclick="handleQuickChip('即將截止')">⏰ 即將截止</button>
+      <button type="button" class="chat-chip" onclick="handleQuickChip('免消費抽獎')">🎁 免消費抽獎</button>
+      <button type="button" class="chat-chip" onclick="handleQuickChip('壽星優惠')">🎂 壽星優惠</button>
+      <button type="button" class="chat-chip" onclick="handleQuickChip('行動支付回饋')">💳 支付回饋</button>
+    </div>
+    <div class="chat-input-bar">
+      <input type="text" id="chatInput" class="chat-input" placeholder="問我：幫我找免費咖啡、星巴克..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+      <button type="button" class="chat-send-btn" onclick="sendChatMessage()" aria-label="送出"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <script>
+    // ===== 🖼️ 動態 OG 分享卡片邏輯 =====
+    let activeShareCardEvent = null;
+
+    function openShareCardById(id) {
+      const ev = (window.allEvents || window.INITIAL_EVENTS || []).find(e => e.id === id);
+      if (ev) openShareCardModal(ev);
+    }
+
+    function openShareCardModal(ev) {
+      activeShareCardEvent = ev;
+      const modal = document.getElementById('shareCardModal');
+      if (!modal) return;
+      modal.classList.add('active');
+      generateShareCardCanvas(ev);
+      if (window.gtag) gtag('event', 'open_share_card', { event_id: ev.id, brand: ev.brand });
+    }
+
+    function closeShareCardModal() {
+      const modal = document.getElementById('shareCardModal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      const chars = Array.from(String(text || ''));
+      let line = '';
+      let lineCount = 0;
+      for (let i = 0; i < chars.length; i++) {
+        const testLine = line + chars[i];
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          lineCount++;
+          if (maxLines && lineCount >= maxLines) {
+            ctx.fillText(line.slice(0, -1) + '…', x, y);
+            return y + lineHeight;
+          }
+          ctx.fillText(line, x, y);
+          line = chars[i];
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, y);
+        y += lineHeight;
+      }
+      return y;
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function generateShareCardCanvas(ev) {
+      const canvas = document.getElementById('shareCardCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 1200, H = 630;
+
+      // 暖色紙質背景漸層
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#FAF6EE');
+      grad.addColorStop(1, '#EFE7D6');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 裝飾圓角外框
+      ctx.strokeStyle = '#DDD2BF';
+      ctx.lineWidth = 4;
+      drawRoundRect(ctx, 28, 28, W - 56, H - 56, 24);
+      ctx.stroke();
+
+      // 頂部深松林綠品牌條
+      ctx.fillStyle = '#2D4B3E';
+      drawRoundRect(ctx, 28, 28, W - 56, 86, 24);
+      ctx.fill();
+      ctx.fillRect(28, 80, W - 56, 34);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 30px "Noto Sans TC", sans-serif';
+      ctx.fillText('🎁 LuckyGo 台灣生活抽獎誌', 68, 84);
+
+      ctx.fillStyle = '#E6EFE9';
+      ctx.font = '600 22px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('官方真實活動精選', W - 68, 82);
+      ctx.textAlign = 'left';
+
+      // 品牌膠囊標籤
+      const brand = String(ev.brand || '精選品牌');
+      ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+      const brandW = Math.min(ctx.measureText(brand).width + 48, 460);
+      ctx.fillStyle = '#EBF1ED';
+      drawRoundRect(ctx, 68, 148, brandW, 48, 24);
+      ctx.fill();
+      ctx.fillStyle = '#2D4B3E';
+      ctx.fillText(brand, 92, 181);
+
+      // 截止日徽章
+      const deadlineText = ev.deadline ? `⏰ 截止：${ev.deadline}` : '⏰ 長期／依官方公告';
+      ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+      const dlW = ctx.measureText(deadlineText).width + 44;
+      ctx.fillStyle = '#F9EFE4';
+      drawRoundRect(ctx, W - 68 - dlW, 148, dlW, 48, 24);
+      ctx.fill();
+      ctx.fillStyle = '#9E642F';
+      ctx.fillText(deadlineText, W - 68 - dlW + 22, 180);
+
+      // 活動標題
+      ctx.fillStyle = '#272B28';
+      ctx.font = 'bold 44px "Noto Serif TC", "Noto Sans TC", serif';
+      const nextY = wrapCanvasText(ctx, ev.title || '官方好康活動', 68, 260, W - 136, 58, 3);
+
+      // 獎品 / 優惠內容區塊
+      const rawPrize = ev.prizes || ev.prize;
+      const prizeStr = Array.isArray(rawPrize) ? rawPrize.join('、') : (rawPrize || '請前往官方活動頁查看完整優惠');
+      const boxY = Math.max(nextY + 18, 415);
+      ctx.fillStyle = '#FFFFFF';
+      drawRoundRect(ctx, 68, boxY, W - 136, 98, 16);
+      ctx.fill();
+      ctx.strokeStyle = '#E2D9C8';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#B8834F';
+      ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+      ctx.fillText('🎯 焦點獎品／優惠', 92, boxY + 38);
+      ctx.fillStyle = '#4A4741';
+      ctx.font = '600 24px "Noto Sans TC", sans-serif';
+      wrapCanvasText(ctx, prizeStr, 92, boxY + 76, W - 184, 32, 1);
+
+      // 底部浮水印
+      ctx.fillStyle = '#736F68';
+      ctx.font = '500 20px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+      ctx.fillText('https://luckygo-b74.pages.dev/', 68, H - 50);
+      ctx.textAlign = 'right';
+      ctx.fillText('掃描或點擊連結立即參加 →', W - 68, H - 50);
+      ctx.textAlign = 'left';
+    }
+
+    function showShareToast(msg) {
+      const toast = document.getElementById('shareCardToast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function downloadShareCard() {
+      const canvas = document.getElementById('shareCardCanvas');
+      if (!canvas) return;
+      const link = document.createElement('a');
+      const name = (activeShareCardEvent?.brand || 'luckygo').replace(/[^\w\u4e00-\u9fa5-]/g, '');
+      link.download = `LuckyGo-${name}-分享圖.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showShareToast('已下載分享圖卡！');
+    }
+
+    function getActiveShareUrl() {
+      return activeShareCardEvent?.activityUrl || activeShareCardEvent?.officialUrl || activeShareCardEvent?.url || 'https://luckygo-b74.pages.dev/';
+    }
+
+    async function copyShareLink() {
+      const url = getActiveShareUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        showShareToast('已複製活動連結！');
+      } catch (_) {
+        showShareToast('複製失敗，請手動複製');
+      }
+    }
+
+    function shareToLine() {
+      const url = getActiveShareUrl();
+      const title = activeShareCardEvent?.title || 'LuckyGo 好康活動';
+      window.open('https://line.me/R/msg/text/?' + encodeURIComponent(`🎁 ${title}\n👉 ${url}`), '_blank', 'noopener,noreferrer');
+    }
+
+    function shareToFacebook() {
+      const url = getActiveShareUrl();
+      window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener,noreferrer');
+    }
+
+    // ===== 🤖 聊天式問答好康查詢邏輯 =====
+    const CHAT_OPENED_KEY = 'luckygo_chat_opened_v1';
+    const CHAT_HISTORY_KEY = 'luckygo_chat_history_v1';
+    let chatInitialized = false;
+
+    function initChatAssistant() {
+      if (localStorage.getItem(CHAT_OPENED_KEY)) {
+        document.getElementById('chatBubbleBtn')?.classList.remove('is-first-visit');
+        document.getElementById('chatBubbleBadge')?.classList.add('is-hidden');
+      }
+      if (chatInitialized) return;
+      chatInitialized = true;
+      const msgsEl = document.getElementById('chatMessages');
+      if (!msgsEl) return;
+      try {
+        const saved = sessionStorage.getItem(CHAT_HISTORY_KEY);
+        if (saved) {
+          msgsEl.innerHTML = saved;
+          msgsEl.scrollTop = msgsEl.scrollHeight;
+          return;
+        }
+      } catch (_) {}
+      appendBotHtml('👋 嗨！我是 <b>LuckyGo 好康小幫手</b>。<br>告訴我你想找什麼好康，例如「免費咖啡」、「星巴克買一送一」、「即將截止」或「Apple 抽獎」，我立刻幫你篩選！');
+    }
+
+    function toggleChatPanel() {
+      initChatAssistant();
+      const panel = document.getElementById('chatPanel');
+      if (!panel) return;
+      const isOpen = panel.classList.toggle('is-open');
+      if (isOpen) {
+        localStorage.setItem(CHAT_OPENED_KEY, '1');
+        document.getElementById('chatBubbleBtn')?.classList.remove('is-first-visit');
+        document.getElementById('chatBubbleBadge')?.classList.add('is-hidden');
+        setTimeout(() => document.getElementById('chatInput')?.focus(), 220);
+      }
+    }
+
+    function saveChatHistory() {
+      try {
+        const msgsEl = document.getElementById('chatMessages');
+        if (msgsEl) sessionStorage.setItem(CHAT_HISTORY_KEY, msgsEl.innerHTML);
+      } catch (_) {}
+    }
+
+    function appendUserText(text) {
+      const msgsEl = document.getElementById('chatMessages');
+      if (!msgsEl) return;
+      const div = document.createElement('div');
+      div.className = 'chat-msg is-user';
+      div.textContent = text;
+      msgsEl.appendChild(div);
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+      saveChatHistory();
+    }
+
+    function appendBotHtml(htmlStr) {
+      const msgsEl = document.getElementById('chatMessages');
+      if (!msgsEl) return;
+      const div = document.createElement('div');
+      div.className = 'chat-msg is-bot';
+      div.innerHTML = htmlStr;
+      msgsEl.appendChild(div);
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+      saveChatHistory();
+    }
+
+    function searchChatEvents(query) {
+      const pool = (typeof allEvents !== 'undefined' && Array.isArray(allEvents) ? allEvents : (window.INITIAL_EVENTS || []))
+        .filter(ev => !ev.is_expired && !ev.isExpired && ev.title);
+      const q = query.trim().toLowerCase();
+
+      if (/即將截止|快到期|最後幾天|今天截止/.test(q)) {
+        return pool
+          .filter(ev => ev.deadline && /^\d{4}\/\d{2}\/\d{2}/.test(ev.deadline))
+          .sort((a, b) => a.deadline.localeCompare(b.deadline))
+          .slice(0, 5);
+      }
+
+      const wantsFree = /免費|免消費/.test(q);
+      const wantsBogo = /買一送一|買1送1|bogo/.test(q);
+      const wantsBirthday = /壽星|生日/.test(q);
+      const wantsPay = /支付|line pay|全支付|悠遊付|台灣pay|icash|apple pay/.test(q);
+      const tokens = q.replace(/幫我找|請問|有沒有|想找|的活動|好康/g, ' ').split(/\s+/).filter(Boolean);
+
+      const scored = pool.map(ev => {
+        const rawPrize = ev.prizes || ev.prize;
+        const prizeStr = Array.isArray(rawPrize) ? rawPrize.join(' ') : String(rawPrize || '');
+        const hay = `${ev.brand || ''} ${ev.title || ''} ${(ev.tags || []).join(' ')} ${(ev.entry_types || []).join(' ')} ${prizeStr} ${ev.qualification || ''}`.toLowerCase();
+        let score = 0;
+        if (wantsFree && ((ev.entry_types || []).includes('免消費') || (ev.tags || []).includes('免消費即抽') || /免費|免消費/.test(hay))) score += 5;
+        if (wantsBogo && ((ev.tags || []).includes('買一送一') || /買一送一|買1送1/.test(hay))) score += 5;
+        if (wantsBirthday && /壽星|生日/.test(hay)) score += 5;
+        if (wantsPay && /line pay|全支付|悠遊付|台灣pay|icash|apple pay|行動支付|回饋/.test(hay)) score += 5;
+        tokens.forEach(tk => {
+          if (hay.includes(tk)) score += 3;
+          if ((ev.brand || '').toLowerCase().includes(tk)) score += 4;
+        });
+        return { ev, score };
+      }).filter(x => x.score > 0);
+
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, 5).map(x => x.ev);
+    }
+
+    function handleQuickChip(text) {
+      sendChatMessage(text);
+    }
+
+    function sendChatMessage(preset) {
+      const input = document.getElementById('chatInput');
+      const query = (typeof preset === 'string' ? preset : (input?.value || '')).trim();
+      if (!query) return;
+      if (input && typeof preset !== 'string') input.value = '';
+
+      appendUserText(query);
+      const matches = searchChatEvents(query);
+      if (!matches.length) {
+        appendBotHtml(`<div class="chat-no-match"><i class="fa-regular fa-face-meh"></i> 目前沒有完全符合「<b>${escapeHtml(query)}</b>」的進行中活動，試試換個關鍵字（例如：咖啡、超商、iPhone、買一送一）！</div>`);
+        return;
+      }
+      const cardsHtml = matches.map(ev => {
+        const rawPrize = ev.prizes || ev.prize;
+        const prizeStr = Array.isArray(rawPrize) ? rawPrize.join('、') : (rawPrize || '詳見官方活動頁');
+        const evUrl = ev.activityUrl || ev.officialUrl || ev.url || '#';
+        return `
+          <div class="chat-event-card">
+            <span class="chat-event-brand">${escapeHtml(ev.brand || '精選品牌')}</span>
+            <div class="chat-event-title">${escapeHtml(ev.title)}</div>
+            <div class="chat-event-prize">🎯 ${escapeHtml(prizeStr.slice(0, 48))}${prizeStr.length > 48 ? '…' : ''}</div>
+            <div class="chat-event-meta">
+              <span class="chat-event-deadline">${ev.deadline ? '⏰ 截止 ' + escapeHtml(ev.deadline) : '依官方公告'}</span>
+              <a href="${escapeHtml(evUrl)}" target="_blank" rel="noopener noreferrer" class="chat-event-link">前往活動 →</a>
+            </div>
+          </div>`;
+      }).join('');
+      appendBotHtml(`為您找到 <b>${matches.length}</b> 檔相關好康：${cardsHtml}`);
+      if (window.gtag) gtag('event', 'chat_assistant_query', { query });
+    }
+
+    window.addEventListener('DOMContentLoaded', initChatAssistant);
   </script>
 
   <!-- PWA 加入主畫面 / 離線支援提示條 -->

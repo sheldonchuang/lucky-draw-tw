@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📅 活動行事曆 — LuckyGo 台灣生活抽獎誌</title>
+<meta name="description" content="LuckyGo 台灣生活抽獎誌活動行事曆，一覽本月所有抽獎、買一送一、壽星優惠截止日期，不再錯過任何好康！">
+<meta name="keywords" content="台灣抽獎,活動行事曆,買一送一,壽星優惠,折扣碼,行動支付回饋">
+<link rel="canonical" href="https://luckygo-b74.pages.dev/calendar.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="📅 活動行事曆 — LuckyGo 台灣生活抽獎誌">
+<meta property="og:description" content="互動式活動行事曆，一眼掌握每日截止活動，不再錯過任何好康！">
+<meta property="og:url" content="https://luckygo-b74.pages.dev/calendar.html">
+<meta property="og:site_name" content="LuckyGo 台灣生活抽獎誌">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="📅 活動行事曆 — LuckyGo 台灣生活抽獎誌">
+<meta name="twitter:description" content="互動式活動行事曆，一眼掌握每日截止活動。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --primary: #2D4B3E;
+  --accent: #B8834F;
+  --text: #272B28;
+  --text-muted: #736F68;
+  --border: #E5E0D8;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1EFEA;
+  --primary-light: #EBF1ED;
+  --accent-light: #F9F3EC;
+  --font-serif: 'Noto Serif TC', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+  --bg: #FAF6EE;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 2px 12px rgba(45,75,62,.07);
+  --shadow-lg: 0 6px 24px rgba(45,75,62,.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--accent); }
+
+/* Header */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.back-link {
+  font-size: 14px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color .2s;
+  white-space: nowrap;
+}
+.back-link:hover { color: var(--accent); }
+.page-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: .5px;
+}
+
+/* Main */
+.main-content {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  flex: 1;
+}
+
+/* Calendar Controls */
+.cal-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cal-nav-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all .2s;
+}
+.cal-nav-btn:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+.cal-month-label {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 150px;
+  text-align: center;
+}
+.btn-today {
+  padding: 7px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+.btn-today:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Stats Bar */
+.stats-bar {
+  background: var(--primary-light);
+  border: 1px solid #c8dece;
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stats-bar i { color: var(--accent); }
+.stats-bar strong { font-weight: 700; }
+
+/* Calendar Grid */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.cal-weekday {
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  padding: 10px 4px;
+  letter-spacing: 1px;
+}
+.cal-cell {
+  min-height: 72px;
+  border: .5px solid var(--border);
+  padding: 6px;
+  cursor: pointer;
+  transition: background .2s, box-shadow .15s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cal-cell:hover {
+  background: var(--surface-subtle);
+}
+.cal-cell.empty {
+  background: var(--surface-subtle);
+  cursor: default;
+  opacity: .4;
+}
+.cal-cell.today {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: var(--accent-light);
+}
+.cal-cell.selected {
+  background: var(--primary-light);
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.cal-date-num {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.cal-cell.empty .cal-date-num { color: var(--text-muted); }
+.cal-cell.today .cal-date-num { color: var(--accent); font-weight: 700; }
+
+.cal-dot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 2px 7px;
+  line-height: 1;
+  margin-top: auto;
+}
+.heat-0 { display: none; }
+.heat-1 { background: #d7eada; color: #2D4B3E; }
+.heat-2 { background: #a1d4a8; color: #1e3a2d; }
+.heat-3 { background: var(--accent); color: #fff; }
+
+/* Detail Panel */
+.detail-panel {
+  margin-top: 20px;
+  overflow: hidden;
+  transition: max-height .4s ease, opacity .3s ease;
+  max-height: 0;
+  opacity: 0;
+}
+.detail-panel.open {
+  max-height: 4000px;
+  opacity: 1;
+}
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.detail-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.detail-close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  transition: all .2s;
+}
+.detail-close:hover { background: var(--surface-subtle); color: var(--text); }
+
+.detail-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.event-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s;
+}
+.event-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.event-card .brand-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+.event-card .card-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.event-card .card-prizes {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.event-card .card-prizes i { color: var(--accent); margin-right: 4px; }
+.event-card .card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.event-card .card-meta i { width: 14px; text-align: center; }
+.event-card .card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.event-card .card-tags span {
+  font-size: 11px;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.event-card .card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: color .2s;
+}
+.event-card .card-link:hover { color: var(--primary); }
+
+.detail-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+.detail-empty i { font-size: 32px; display: block; margin-bottom: 10px; color: var(--border); }
+
+/* Footer */
+.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 20px 16px;
+  margin-top: auto;
+}
+.footer-nav {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+}
+.footer-nav a {
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: color .2s;
+  white-space: nowrap;
+}
+.footer-nav a:hover { color: var(--accent); }
+.footer-copy {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 12px;
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .page-title { font-size: 17px; }
+  .cal-month-label { font-size: 17px; min-width: 120px; }
+  .cal-cell { min-height: 54px; padding: 4px; }
+  .cal-date-num { font-size: 12px; }
+  .cal-dot-badge { font-size: 9px; padding: 1px 5px; }
+  .cal-weekday { font-size: 12px; padding: 8px 2px; }
+  .detail-cards { grid-template-columns: 1fr; }
+  .header-inner { gap: 10px; }
+  .stats-bar { font-size: 13px; padding: 8px 12px; }
+  .cal-controls { gap: 8px; }
+}
+@media (max-width: 380px) {
+  .cal-cell { min-height: 46px; padding: 3px; }
+  .cal-date-num { font-size: 11px; }
+  .cal-nav-btn { width: 32px; height: 32px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 返回首頁</a>
+    <h1 class="page-title">📅 活動行事曆</h1>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Controls -->
+  <div class="cal-controls">
+    <div class="cal-nav">
+      <button class="cal-nav-btn" id="btnPrev" aria-label="上個月"><i class="fa-solid fa-chevron-left"></i></button>
+      <span class="cal-month-label" id="monthLabel"></span>
+      <button class="cal-nav-btn" id="btnNext" aria-label="下個月"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <button class="btn-today" id="btnToday"><i class="fa-solid fa-crosshairs"></i> 今天</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar" id="statsBar">
+    <i class="fa-solid fa-chart-bar"></i>
+    <span>本月共 <strong id="statsCount">0</strong> 檔活動截止</span>
+  </div>
+
+  <!-- Calendar Grid -->
+  <div class="cal-grid" id="calGrid"></div>
+
+  <!-- Detail Panel -->
+  <div class="detail-panel" id="detailPanel">
+    <div class="detail-header">
+      <h2 class="detail-title" id="detailTitle"></h2>
+      <button class="detail-close" id="detailClose" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="detail-cards" id="detailCards"></div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <nav class="footer-nav">
+    <a href="index.html">🏠 首頁</a>
+    <a href="bogo.html">🏷️ 當月買一送一</a>
+    <a href="birthday.html">🎂 壽星優惠</a>
+    <a href="mobilepay.html">💳 行動支付</a>
+    <a href="promocode.html">🎟️ 折扣碼</a>
+    <a href="community.html">👥 社群</a>
+  </nav>
+  <p class="footer-copy">© 2024-2026 LuckyGo 台灣生活抽獎誌 — 資料僅供參考，以官方公告為準。</p>
+</footer>
+
+<script src="./data.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  // ── State ──
+  const events = Array.isArray(window.INITIAL_EVENTS) ? window.INITIAL_EVENTS : [];
+  const today = new Date();
+  let currentYear = today.getFullYear();
+  let currentMonth = today.getMonth(); // 0-indexed
+  let selectedDate = null; // "YYYY/MM/DD"
+
+  // ── DOM refs ──
+  const $grid = document.getElementById('calGrid');
+  const $monthLabel = document.getElementById('monthLabel');
+  const $statsCount = document.getElementById('statsCount');
+  const $detailPanel = document.getElementById('detailPanel');
+  const $detailTitle = document.getElementById('detailTitle');
+  const $detailCards = document.getElementById('detailCards');
+
+  // ── Helpers ──
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function dateKey(y, m, d) {
+    return y + '/' + pad(m + 1) + '/' + pad(d);
+  }
+
+  function parseDeadline(dl) {
+    if (!dl) return null;
+    const parts = dl.split('/');
+    if (parts.length !== 3) return null;
+    return { y: parseInt(parts[0], 10), m: parseInt(parts[1], 10) - 1, d: parseInt(parts[2], 10) };
+  }
+
+  function buildDeadlineMap() {
+    const map = {};
+    events.forEach(function(ev) {
+      const p = parseDeadline(ev.deadline);
+      if (!p) return;
+      const key = dateKey(p.y, p.m, p.d);
+      if (!map[key]) map[key] = [];
+      map[key].push(ev);
+    });
+    return map;
+  }
+
+  const deadlineMap = buildDeadlineMap();
+
+  function eventsForDate(key) {
+    return deadlineMap[key] || [];
+  }
+
+  function countMonth(y, m) {
+    let count = 0;
+    events.forEach(function(ev) {
+      const p = parseDeadline(ev.deadline);
+      if (p && p.y === y && p.m === m) count++;
+    });
+    return count;
+  }
+
+  function heatClass(n) {
+    if (n === 0) return 'heat-0';
+    if (n <= 2) return 'heat-1';
+    if (n <= 5) return 'heat-2';
+    return 'heat-3';
+  }
+
+  function formatPrizes(prizes) {
+    if (!prizes) return '';
+    if (Array.isArray(prizes)) return prizes.join('、');
+    return String(prizes);
+  }
+
+  function escapeHtml(s) {
+    if (!s) return '';
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ── Render Calendar ──
+  function render() {
+    // Month label
+    const zhMonths = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+    $monthLabel.textContent = currentYear + ' 年 ' + zhMonths[currentMonth];
+
+    // Stats
+    $statsCount.textContent = countMonth(currentYear, currentMonth);
+
+    // Grid
+    const weekdays = ['一','二','三','四','五','六','日'];
+    let html = '';
+    weekdays.forEach(function(w) {
+      html += '<div class="cal-weekday">' + w + '</div>';
+    });
+
+    const firstDay = new Date(currentYear, currentMonth, 1);
+    let startDow = firstDay.getDay(); // 0=Sun
+    // Convert to Mon=0 ... Sun=6
+    startDow = (startDow + 6) % 7;
+
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+    // Leading empty cells
+    for (let i = 0; i < startDow; i++) {
+      html += '<div class="cal-cell empty"></div>';
+    }
+
+    const todayKey = dateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = dateKey(currentYear, currentMonth, d);
+      const evs = eventsForDate(key);
+      const n = evs.length;
+      const isToday = key === todayKey;
+      const isSelected = key === selectedDate;
+
+      let cls = 'cal-cell';
+      if (isToday) cls += ' today';
+      if (isSelected) cls += ' selected';
+
+      html += '<div class="' + cls + '" data-date="' + key + '">';
+      html += '<span class="cal-date-num">' + d + '</span>';
+      if (n > 0) {
+        html += '<span class="cal-dot-badge ' + heatClass(n) + '"><i class="fa-solid fa-circle" style="font-size:5px"></i> ' + n + '</span>';
+      }
+      html += '</div>';
+    }
+
+    // Trailing empty cells
+    const totalCells = startDow + daysInMonth;
+    const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+    for (let i = 0; i < remaining; i++) {
+      html += '<div class="cal-cell empty"></div>';
+    }
+
+    $grid.innerHTML = html;
+
+    // Bind cell clicks
+    $grid.querySelectorAll('.cal-cell:not(.empty)').forEach(function(cell) {
+      cell.addEventListener('click', function() {
+        const date = this.getAttribute('data-date');
+        selectDate(date);
+      });
+    });
+
+    // Reopen detail if date is still selected
+    if (selectedDate) {
+      const p = parseDeadline(selectedDate);
+      if (p && p.y === currentYear && p.m === currentMonth) {
+        showDetail(selectedDate);
+      } else {
+        closeDetail();
+      }
+    }
+  }
+
+  function selectDate(key) {
+    if (selectedDate === key) {
+      closeDetail();
+      return;
+    }
+    selectedDate = key;
+
+    // Update selected class
+    $grid.querySelectorAll('.cal-cell').forEach(function(c) {
+      c.classList.remove('selected');
+    });
+    const target = $grid.querySelector('[data-date="' + key + '"]');
+    if (target) target.classList.add('selected');
+
+    showDetail(key);
+  }
+
+  function showDetail(key) {
+    const evs = eventsForDate(key);
+    const parts = key.split('/');
+    const label = parseInt(parts[1], 10) + '/' + parseInt(parts[2], 10);
+    $detailTitle.textContent = label + ' 截止活動（' + evs.length + ' 檔）';
+
+    if (evs.length === 0) {
+      $detailCards.innerHTML = '<div class="detail-empty"><i class="fa-regular fa-calendar-xmark"></i>這天沒有活動截止</div>';
+    } else {
+      let html = '';
+      evs.forEach(function(ev) {
+        const link = ev.activityUrl || ev.officialUrl || '#';
+        const prizesStr = formatPrizes(ev.prizes);
+        html += '<div class="event-card">';
+        if (ev.brand) html += '<span class="brand-badge">' + escapeHtml(ev.brand) + '</span>';
+        html += '<h3 class="card-title">' + escapeHtml(ev.title) + '</h3>';
+        if (prizesStr) {
+          html += '<div class="card-prizes"><i class="fa-solid fa-gift"></i>' + escapeHtml(prizesStr) + '</div>';
+        }
+        html += '<div class="card-meta"><i class="fa-regular fa-clock"></i>截止：' + escapeHtml(ev.deadline) + '</div>';
+        if (ev.tags && ev.tags.length) {
+          html += '<div class="card-tags">';
+          ev.tags.forEach(function(t) {
+            html += '<span>' + escapeHtml(t) + '</span>';
+          });
+          html += '</div>';
+        }
+        html += '<a class="card-link" href="' + escapeHtml(link) + '" target="_blank" rel="noopener noreferrer">前往活動 <i class="fa-solid fa-arrow-up-right-from-square"></i></a>';
+        html += '</div>';
+      });
+      $detailCards.innerHTML = html;
+    }
+
+    $detailPanel.classList.add('open');
+    // Scroll to panel
+    setTimeout(function() {
+      $detailPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+
+  function closeDetail() {
+    selectedDate = null;
+    $detailPanel.classList.remove('open');
+    $grid.querySelectorAll('.cal-cell').forEach(function(c) {
+      c.classList.remove('selected');
+    });
+  }
+
+  // ── Navigation ──
+  document.getElementById('btnPrev').addEventListener('click', function() {
+    currentMonth--;
+    if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+    selectedDate = null;
+    closeDetail();
+    render();
+  });
+
+  document.getElementById('btnNext').addEventListener('click', function() {
+    currentMonth++;
+    if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+    selectedDate = null;
+    closeDetail();
+    render();
+  });
+
+  document.getElementById('btnToday').addEventListener('click', function() {
+    currentYear = today.getFullYear();
+    currentMonth = today.getMonth();
+    selectedDate = null;
+    closeDetail();
+    render();
+  });
+
+  document.getElementById('detailClose').addEventListener('click', closeDetail);
+
+  // ── Init ──
+  render();
+
+})();
+</script>
+</body>
+</html>
