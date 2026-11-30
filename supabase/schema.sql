@@ -406,3 +406,97 @@ create policy "站長與訂閱者本人可更新訂閱設定"
   );
 
 grant select, insert, update on public.newsletter_subscribers to anon, authenticated;
+
+-- ============================================================================
+-- 12. 活動卡片網友即時回報／防雷標籤（Crowdsourced Status）
+-- ============================================================================
+create table if not exists public.event_feedback_votes (
+  id uuid primary key default gen_random_uuid(),
+  event_id text not null,
+  vote_type text not null check (vote_type in ('good', 'invalid', 'verified')),
+  voter_key text not null,
+  created_at timestamptz not null default now(),
+  unique(event_id, vote_type, voter_key)
+);
+
+create index if not exists idx_event_feedback_votes_event_id
+  on public.event_feedback_votes(event_id);
+
+alter table public.event_feedback_votes enable row level security;
+
+create or replace function public.get_event_feedback_counts()
+returns table (
+  event_id text,
+  good_count bigint,
+  invalid_count bigint,
+  verified_count bigint
+)
+language sql
+security definer
+set search_path = public
+as $$
+  select
+    v.event_id,
+    count(*) filter (where v.vote_type = 'good') as good_count,
+    count(*) filter (where v.vote_type = 'invalid') as invalid_count,
+    count(*) filter (where v.vote_type = 'verified') as verified_count
+  from public.event_feedback_votes v
+  group by v.event_id;
+$$;
+
+create or replace function public.toggle_event_feedback(
+  p_event_id text,
+  p_vote_type text,
+  p_voter_key text
+)
+returns table (
+  event_id text,
+  good_count bigint,
+  invalid_count bigint,
+  verified_count bigint,
+  active boolean
+)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_deleted integer := 0;
+  v_active boolean := false;
+begin
+  if p_vote_type not in ('good', 'invalid', 'verified') then
+    raise exception 'Invalid vote_type: %', p_vote_type;
+  end if;
+  if coalesce(trim(p_event_id), '') = '' or coalesce(trim(p_voter_key), '') = '' then
+    raise exception 'event_id and voter_key are required';
+  end if;
+
+  delete from public.event_feedback_votes
+  where event_feedback_votes.event_id = p_event_id
+    and event_feedback_votes.vote_type = p_vote_type
+    and event_feedback_votes.voter_key = p_voter_key;
+  get diagnostics v_deleted = row_count;
+
+  if v_deleted = 0 then
+    insert into public.event_feedback_votes (event_id, vote_type, voter_key)
+    values (p_event_id, p_vote_type, p_voter_key)
+    on conflict (event_id, vote_type, voter_key) do nothing;
+    v_active := true;
+  else
+    v_active := false;
+  end if;
+
+  return query
+  select
+    p_event_id as event_id,
+    coalesce(count(*) filter (where v.vote_type = 'good'), 0) as good_count,
+    coalesce(count(*) filter (where v.vote_type = 'invalid'), 0) as invalid_count,
+    coalesce(count(*) filter (where v.vote_type = 'verified'), 0) as verified_count,
+    v_active as active
+  from public.event_feedback_votes v
+  where v.event_id = p_event_id;
+end;
+$$;
+
+grant execute on function public.get_event_feedback_counts() to anon, authenticated;
+grant execute on function public.toggle_event_feedback(text, text, text) to anon, authenticated;

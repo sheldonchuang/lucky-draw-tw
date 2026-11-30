@@ -1815,6 +1815,93 @@
     }
 
     /* 底部操作按鈕 */
+    /* ===== 卡片內建：網友即時回報／防雷標籤 ===== */
+    .card-feedback-warning {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
+    }
+    .card-feedback-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .fb-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.24rem;
+      padding: 0.22rem 0.48rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FAF8F5;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+      line-height: 1.2;
+    }
+    .fb-pill-btn:hover {
+      border-color: #BFB4A2;
+      color: var(--text);
+      background: #F3EFE8;
+    }
+    .fb-pill-btn .fb-count {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .fb-pill-btn.is-voted.fb-good {
+      background: #EBF5F0;
+      border-color: #6EE7B7;
+      color: #166534;
+    }
+    .fb-pill-btn.is-voted.fb-invalid {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+      color: #B91C1C;
+    }
+    .fb-pill-btn.is-voted.fb-verified {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+      color: #C2410C;
+    }
+    :root.dark .card-feedback-warning {
+      background: rgba(185, 28, 28, 0.2) !important;
+      border-color: rgba(248, 113, 113, 0.4) !important;
+      color: #FCA5A5 !important;
+    }
+    :root.dark .fb-pill-btn {
+      background: var(--surface-subtle) !important;
+      border-color: var(--border) !important;
+      color: var(--text-muted) !important;
+    }
+    :root.dark .fb-pill-btn.is-voted.fb-good {
+      background: rgba(22, 101, 52, 0.28) !important;
+      border-color: #4ADE80 !important;
+      color: #86EFAC !important;
+    }
+    :root.dark .fb-pill-btn.is-voted.fb-invalid {
+      background: rgba(185, 28, 28, 0.28) !important;
+      border-color: #F87171 !important;
+      color: #FCA5A5 !important;
+    }
+    :root.dark .fb-pill-btn.is-voted.fb-verified {
+      background: rgba(194, 65, 12, 0.28) !important;
+      border-color: #FB923C !important;
+      color: #FDBA74 !important;
+    }
+
     .card-actions {
       display: flex;
       gap: 0.5rem;
@@ -5090,6 +5177,25 @@
           .slice(0, 3)
           .map(et => `<span class="entry-badge">${ENTRY_TYPE_ICONS[et] || et}</span>`)
           .join('');
+        const fbStats = eventFeedbackMap[item.id] || { good_count: 0, invalid_count: 0, verified_count: 0 };
+        const fbWarningHtml = fbStats.invalid_count >= 3
+          ? `<div class="card-feedback-warning"><i class="fa-solid fa-triangle-exclamation"></i> 已有 ${fbStats.invalid_count} 位網友回報可能額滿或無效</div>`
+          : '';
+        const myVotes = getMyFeedbackVotes();
+        const myEventVotes = myVotes[item.id] || {};
+        const fbRowHtml = `
+          <div class="card-feedback-row" data-fb-event="${item.id}">
+            <button type="button" class="fb-pill-btn fb-good ${myEventVotes.good ? 'is-voted' : ''}" onclick="toggleCardFeedback('${item.id}', 'good', event)" title="好抽／步驟簡單秒完成">
+              👍 好抽 <span class="fb-count">${fbStats.good_count || 0}</span>
+            </button>
+            <button type="button" class="fb-pill-btn fb-invalid ${myEventVotes.invalid ? 'is-voted' : ''}" onclick="toggleCardFeedback('${item.id}', 'invalid', event)" title="連結失效、已額滿或太雷（滿3人自動警示）">
+              ⚠️ 額滿/無效 <span class="fb-count">${fbStats.invalid_count || 0}</span>
+            </button>
+            <button type="button" class="fb-pill-btn fb-verified ${myEventVotes.verified ? 'is-voted' : ''}" onclick="toggleCardFeedback('${item.id}', 'verified', event)" title="剛測試過確實有效">
+              🔥 親測可用 <span class="fb-count">${fbStats.verified_count || 0}</span>
+            </button>
+          </div>
+        `;
         const verifiedResult = verifiedResultsMap[item.id];
         const verifiedBannerHtml = verifiedResult
           ? `<a href="${verifiedResult.result_url}" target="_blank" rel="noopener noreferrer" class="lottery-verified-pill"><i class="fa-solid fa-trophy"></i> 已開獎・查看中獎名單 ↗</a>`
@@ -5167,6 +5273,8 @@
             </div>
 
             <p class="qual-desc">${item.qualification || '請前往官方活動頁查看完整詳細資訊。'}</p>
+            ${fbWarningHtml}
+            ${fbRowHtml}
 
             <div class="card-actions">
               <button type="button" class="btn-joined ${isJoined ? 'is-joined' : ''}" data-joined-id="${item.id}" onclick="toggleJoinedEvent('${item.id}', event)" title="${isJoined ? '取消已參加標記' : '標記我已參加'}">
@@ -5578,6 +5686,93 @@
     let verifiedResultsMap = {};
     let currentDetailEvent = null;
     let currentIndexUser = null;
+    let eventFeedbackMap = {};
+
+    function getFeedbackVoterKey() {
+      const keyName = 'luckygo_feedback_voter_key';
+      try {
+        let k = localStorage.getItem(keyName);
+        if (!k) {
+          k = 'lg_' + Math.random().toString(36).slice(2) + '_' + Date.now().toString(36);
+          localStorage.setItem(keyName, k);
+        }
+        return k;
+      } catch (e) {
+        return 'lg_anon_session';
+      }
+    }
+
+    function getMyFeedbackVotes() {
+      try {
+        return JSON.parse(localStorage.getItem('luckygo_my_feedback_votes') || '{}') || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setMyFeedbackVote(eventId, voteType, active) {
+      try {
+        const all = getMyFeedbackVotes();
+        if (!all[eventId]) all[eventId] = {};
+        if (active) all[eventId][voteType] = true;
+        else delete all[eventId][voteType];
+        localStorage.setItem('luckygo_my_feedback_votes', JSON.stringify(all));
+      } catch (e) {}
+    }
+
+    async function loadEventFeedbackCounts() {
+      if (!sbIndexClient) return;
+      try {
+        const { data, error } = await sbIndexClient.rpc('get_event_feedback_counts');
+        if (!error && Array.isArray(data)) {
+          eventFeedbackMap = {};
+          data.forEach(row => {
+            eventFeedbackMap[row.event_id] = {
+              good_count: Number(row.good_count || 0),
+              invalid_count: Number(row.invalid_count || 0),
+              verified_count: Number(row.verified_count || 0)
+            };
+          });
+          if (allEvents.length > 0) renderEvents();
+        }
+      } catch (e) {}
+    }
+
+    async function toggleCardFeedback(eventId, voteType, ev) {
+      if (ev) ev.stopPropagation();
+      const myAll = getMyFeedbackVotes();
+      const wasActive = !!(myAll[eventId] && myAll[eventId][voteType]);
+      const nextActive = !wasActive;
+      const countField = voteType === 'good' ? 'good_count' : (voteType === 'invalid' ? 'invalid_count' : 'verified_count');
+
+      // 樂觀更新本地狀態與 UI
+      if (!eventFeedbackMap[eventId]) {
+        eventFeedbackMap[eventId] = { good_count: 0, invalid_count: 0, verified_count: 0 };
+      }
+      eventFeedbackMap[eventId][countField] = Math.max(0, (eventFeedbackMap[eventId][countField] || 0) + (nextActive ? 1 : -1));
+      setMyFeedbackVote(eventId, voteType, nextActive);
+      renderEvents();
+
+      if (!sbIndexClient) return;
+      try {
+        const { data, error } = await sbIndexClient.rpc('toggle_event_feedback', {
+          p_event_id: eventId,
+          p_vote_type: voteType,
+          p_voter_key: getFeedbackVoterKey()
+        });
+        if (!error && Array.isArray(data) && data.length > 0) {
+          const row = data[0];
+          eventFeedbackMap[eventId] = {
+            good_count: Number(row.good_count || 0),
+            invalid_count: Number(row.invalid_count || 0),
+            verified_count: Number(row.verified_count || 0)
+          };
+          setMyFeedbackVote(eventId, voteType, !!row.active);
+          renderEvents();
+        }
+      } catch (e) {}
+    }
+
 
     async function loadVerifiedLotteryResults() {
       if (!sbIndexClient) return;
