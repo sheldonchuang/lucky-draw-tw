@@ -5318,15 +5318,26 @@
       renderEvents();
     });
 
-    // 支援 URL ?q= 關鍵字自動搜尋（配合 JSON-LD SearchAction）
+    // 支援 URL ?q= 關鍵字自動搜尋與 ?event=ID 進站自動開啟活動詳情 Modal
     try {
-      const urlQ = new URLSearchParams(window.location.search).get('q');
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlQ = urlParams.get('q');
       if (urlQ && urlQ.trim()) {
         const searchEl = document.getElementById('searchInput');
         searchEl.value = urlQ.trim();
         searchQuery = urlQ.trim().toLowerCase();
         currentPage = 1;
         renderEvents();
+      }
+      const urlEventId = urlParams.get('event');
+      if (urlEventId && urlEventId.trim()) {
+        window.addEventListener('DOMContentLoaded', () => {
+          const targetId = urlEventId.trim();
+          const exists = (allEvents || []).some(e => e.id === targetId);
+          if (exists && typeof openModal === 'function') {
+            setTimeout(() => openModal(targetId), 120);
+          }
+        });
       }
     } catch (e) {}
 
@@ -7006,18 +7017,24 @@
       });
     }
 
+    function getLuckyGoEventUrl(ev) {
+      if (ev && ev.id) {
+        return 'https://luckygo-b74.pages.dev/?event=' + encodeURIComponent(ev.id);
+      }
+      return 'https://luckygo-b74.pages.dev/';
+    }
+
     async function copyEventShareText() {
       if (!currentDetailEvent) return;
       const ev = currentDetailEvent;
       const prize = ev.prizes && ev.prizes.length > 0 ? ev.prizes[0] : '依官方公佈為準';
       const deadlineText = ev.deadline ? `⏰ 活動截止：${ev.deadline}` : '⏰ 活動期間：請見官方頁';
-      const url = ev.activityUrl || ev.officialUrl || window.location.href;
+      const luckyUrl = getLuckyGoEventUrl(ev);
       const shareText = [
         `🎁 【${ev.brand || '精選好康'}】${ev.title}`,
         `🏆 焦點好康：${prize}`,
         deadlineText,
-        `👉 官方活動頁：${url}`,
-        `📌 更多台灣真實抽獎與買一送一：https://luckygo-b74.pages.dev/`
+        `👉 活動詳情與官方入口：${luckyUrl}`
       ].join('\n');
 
       try {
@@ -7711,14 +7728,14 @@
     }
 
     function getActiveShareUrl() {
-      return activeShareCardEvent?.activityUrl || activeShareCardEvent?.officialUrl || activeShareCardEvent?.url || 'https://luckygo-b74.pages.dev/';
+      return getLuckyGoEventUrl(activeShareCardEvent);
     }
 
     async function copyShareLink() {
       const url = getActiveShareUrl();
       try {
         await navigator.clipboard.writeText(url);
-        showShareToast('已複製活動連結！');
+        showShareToast('已複製 LuckyGo 專屬活動連結！');
       } catch (_) {
         showShareToast('複製失敗，請手動複製');
       }
