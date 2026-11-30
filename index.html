@@ -563,7 +563,7 @@
     .quick-promo-section {
       background: #F4F1EA;
       border-bottom: 1px solid var(--border);
-      padding: 1.25rem 1.25rem 1.15rem;
+      padding: 0.85rem 1.25rem 0.85rem;
     }
     .quick-promo-grid {
       max-width: 1120px;
@@ -704,254 +704,92 @@
       color: #FFFFFF;
     }
 
-    /* 四並排文青書籤卡：社群贈券牆 + 當月買一送一總整理 + 當月壽星優惠 + 台灣電商折扣碼 */
-    .hero-banner-trio {
+    /* 橫向圓形圖示捷徑列（類似蝦皮／超商 App 的圓形 Icon 區，大幅節省首屏空間） */
+    .icon-shortcut-strip {
       grid-column: 1 / -1;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.85rem;
-      margin-top: 0.15rem;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 0.45rem;
+      padding: 0.55rem 0.65rem;
+      background: #FFFEFB;
+      border: 1px solid #E2DBD0;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(45, 40, 30, 0.03);
     }
-    .community-hero-btn {
-      grid-column: 1 / -1;
+    .icon-shortcut-item {
       display: flex;
       flex-direction: column;
-      align-items: stretch;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.25rem 1.35rem;
-      border-radius: 14px;
-      border: 1px solid #DED6C9;
-      border-top: 4px solid #2D4B3E;
-      background: #FFFEFB;
-      color: var(--text);
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.35rem;
+      padding: 0.32rem 0.15rem;
+      border-radius: 10px;
       text-decoration: none;
-      box-shadow: 0 2px 8px rgba(45, 40, 30, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-banner-trio .community-hero-btn {
-      grid-column: auto;
-    }
-    .community-hero-btn:hover {
-      transform: translateY(-2px);
-      border-color: #BFB4A2;
-      border-top-color: #2D4B3E;
-      box-shadow: 0 8px 20px rgba(45, 40, 30, 0.08);
-    }
-    .community-hero-btn.bogo-hero-btn {
-      border-top-color: #B86843;
-    }
-    .community-hero-btn.bogo-hero-btn:hover {
-      border-top-color: #A0512D;
-    }
-    .community-hero-btn.coupon-hero-btn {
-      border-top-color: #466985;
-    }
-    .community-hero-btn.coupon-hero-btn:hover {
-      border-top-color: #32526B;
-    }
-    .community-hero-btn.birthday-hero-btn {
-      border-top-color: #9E4570;
-    }
-    .community-hero-btn.birthday-hero-btn:hover {
-      border-top-color: #7D3357;
-    }
-    .community-hero-btn.birthday-hero-btn .community-hero-icon {
-      background: #FDF2F7;
-      color: #9E4570;
-    }
-    .community-hero-btn.birthday-hero-btn .community-hero-cta {
-      background: #FDF2F7;
-      color: #9E4570;
-      border-color: #EBC8D9;
-    }
-    .community-hero-btn.birthday-hero-btn:hover .community-hero-cta {
-      background: #9E4570;
-      color: #FFFFFF;
-      border-color: #9E4570;
-    }
-    .community-hero-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.9rem;
-      min-width: 0;
-    }
-    .community-hero-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: #EBF1ED;
-      color: #2D4B3E;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      flex-shrink: 0;
-    }
-    .community-hero-btn.bogo-hero-btn .community-hero-icon {
-      background: #F9EFE8;
-      color: #A85432;
-    }
-    .community-hero-btn.coupon-hero-btn .community-hero-icon {
-      background: #EAF0F5;
-      color: #355873;
-    }
-    .community-hero-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-    .community-hero-title {
-      font-family: var(--font-serif);
-      font-size: 1.18rem;
-      font-weight: 700;
       color: var(--text);
-      line-height: 1.3;
-      letter-spacing: 0.01em;
+      transition: transform 0.18s ease, background 0.18s ease;
+      position: relative;
+      text-align: center;
     }
-    .community-hero-badge {
-      background: #F2ECE1;
-      color: #6B5B47;
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 0.14rem 0.55rem;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
+    .icon-shortcut-item:hover {
+      transform: translateY(-2px);
+      background: rgba(45, 75, 62, 0.04);
     }
-    .community-hero-sub {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 0.32rem;
-      line-height: 1.5;
-    }
-    .community-hero-cta {
+    .icon-shortcut-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      width: 100%;
-      background: #F3F6F4;
-      color: #2D4B3E;
-      border: 1px solid #D5E2DA;
-      font-size: 0.86rem;
+      font-size: 1.12rem;
+      position: relative;
+      transition: box-shadow 0.18s ease, transform 0.18s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+    .icon-shortcut-item:hover .icon-shortcut-circle {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .icon-shortcut-label {
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 0.6rem 1rem;
-      border-radius: 9px;
+      color: var(--text);
+      line-height: 1.2;
       white-space: nowrap;
-      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
-    .community-hero-btn:hover .community-hero-cta {
-      background: #2D4B3E;
+    .icon-shortcut-badge {
+      position: absolute;
+      top: -4px;
+      right: -6px;
+      font-size: 0.56rem;
+      font-weight: 700;
+      padding: 0.06rem 0.32rem;
+      border-radius: 999px;
       color: #FFFFFF;
-      border-color: #2D4B3E;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
     }
-    .community-hero-btn.bogo-hero-btn .community-hero-cta {
-      background: #FAF2EC;
-      color: #9A4A28;
-      border-color: #EAD3C4;
-    }
-    .community-hero-btn.bogo-hero-btn:hover .community-hero-cta {
-      background: #A85432;
-      color: #FFFFFF;
-      border-color: #A85432;
-    }
-    .community-hero-btn.coupon-hero-btn .community-hero-cta {
-      background: #EFF4F8;
-      color: #355873;
-      border-color: #CEDCE7;
-    }
-    .community-hero-btn.coupon-hero-btn:hover .community-hero-cta {
-      background: #355873;
-      color: #FFFFFF;
-      border-color: #355873;
-    }
-    .community-hero-btn.calendar-hero-btn {
-      background: linear-gradient(135deg, #F3F8F5 0%, #EBF3EE 100%);
-      border-color: #C4DBCD;
-    }
-    .community-hero-btn.calendar-hero-btn .community-hero-icon {
-      background: #2D5A43;
-    }
-    .community-hero-btn.calendar-hero-btn .community-hero-badge {
-      background: #E4F0E9;
-      color: #2D5A43;
-      border-color: #C4DBCD;
-    }
-    .community-hero-btn.calendar-hero-btn .community-hero-cta {
-      background: #EEF6F1;
-      color: #2D5A43;
-      border-color: #C4DBCD;
-    }
-    .community-hero-btn.calendar-hero-btn:hover .community-hero-cta {
-      background: #2D5A43;
-      color: #FFFFFF;
-      border-color: #2D5A43;
-    }
-    .community-hero-btn.payment-hero-btn {
-      background: linear-gradient(135deg, #F4F6FB 0%, #ECF0F8 100%);
-      border-color: #CCD6EA;
-    }
-    .community-hero-btn.payment-hero-btn .community-hero-icon {
-      background: #3B5B8C;
-    }
-    .community-hero-btn.payment-hero-btn .community-hero-badge {
-      background: #E8EEF8;
-      color: #3B5B8C;
-      border-color: #CCD6EA;
-    }
-    .community-hero-btn.payment-hero-btn .community-hero-cta {
-      background: #EDF2FA;
-      color: #3B5B8C;
-      border-color: #CCD6EA;
-    }
-    .community-hero-btn.payment-hero-btn:hover .community-hero-cta {
-      background: #3B5B8C;
-      color: #FFFFFF;
-      border-color: #3B5B8C;
-    }
-    .community-hero-btn.brand-hero-btn {
-      border-left: 4px solid #6C63FF;
-    }
-    .community-hero-btn.brand-hero-btn .community-hero-icon {
-      color: #6C63FF;
-    }
-    .community-hero-btn.brand-hero-btn .community-hero-badge {
-      background: rgba(108,99,255,.12);
-      color: #6C63FF;
-    }
-    .community-hero-btn.brand-hero-btn .community-hero-cta {
-      background: rgba(108,99,255,.08); color: #6C63FF;
-      border: 1px solid rgba(108,99,255,.2);
-    }
-    .community-hero-btn.brand-hero-btn:hover .community-hero-cta {
-      background: #6C63FF; color: #fff; border-color: #6C63FF;
-    }
-    .community-hero-btn.about-hero-btn {
-      border-left: 4px solid #2D4B3E;
-    }
-    .community-hero-btn.about-hero-btn .community-hero-icon {
-      color: #2D4B3E;
-    }
-    .community-hero-btn.about-hero-btn .community-hero-badge {
-      background: rgba(45,75,62,.12);
-      color: #2D4B3E;
-    }
-    .community-hero-btn.about-hero-btn .community-hero-cta {
-      background: rgba(45,75,62,.08); color: #2D4B3E;
-      border: 1px solid rgba(45,75,62,.2);
-    }
-    .community-hero-btn.about-hero-btn:hover .community-hero-cta {
-      background: #2D4B3E; color: #fff; border-color: #2D4B3E;
-    }
+    .icon-shortcut-badge.is-hot { background: #D9534F; }
+    .icon-shortcut-badge.is-new { background: #6C63FF; }
 
-    @media (max-width: 1080px) {
-      .hero-banner-trio {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+    /* 各捷徑專屬圓形色彩 */
+    .sc-community .icon-shortcut-circle { background: #EBF1ED; color: #2D4B3E; }
+    .sc-bogo .icon-shortcut-circle { background: #F9EFE8; color: #A85432; }
+    .sc-birthday .icon-shortcut-circle { background: #FDF2F7; color: #9E4570; }
+    .sc-coupons .icon-shortcut-circle { background: #EAF0F5; color: #355873; }
+    .sc-calendar .icon-shortcut-circle { background: #E4F0E9; color: #2D5A43; }
+    .sc-payment .icon-shortcut-circle { background: #E8EEF8; color: #3B5B8C; }
+    .sc-brand .icon-shortcut-circle { background: #EFEDFF; color: #6C63FF; }
+    .sc-about .icon-shortcut-circle { background: #F1EFEA; color: #4A6558; }
+
+    :root.dark .quick-promo-section { background: #181B19 !important; }
+    :root.dark .icon-shortcut-strip { background: var(--surface) !important; border-color: var(--border) !important; }
+    :root.dark .icon-shortcut-item:hover { background: rgba(255,255,255,0.05) !important; }
+    :root.dark .icon-shortcut-label { color: var(--text) !important; }
+    :root.dark .daily-lucky-strip { background: var(--surface) !important; border-color: var(--border) !important; }
 
     @media (max-width: 900px) {
       .quick-promo-grid {
@@ -960,61 +798,51 @@
       .quick-promo-btn.promo-supermarket {
         grid-column: 1 / -1;
       }
-      .hero-banner-trio {
-        grid-template-columns: 1fr;
+      .icon-shortcut-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.4rem 0.25rem;
+        padding: 0.5rem 0.4rem;
       }
     }
 
     @media (max-width: 720px) {
       .quick-promo-section {
-        padding: 0.85rem 0.75rem;
+        padding: 0.65rem 0.75rem;
       }
       .quick-promo-grid {
-        gap: 0.6rem;
+        gap: 0.5rem;
       }
       .quick-promo-btn {
-        padding: 0.75rem 0.8rem;
+        padding: 0.65rem 0.75rem;
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.55rem;
+        gap: 0.45rem;
       }
       .quick-promo-icon {
-        width: 36px;
-        height: 36px;
-        font-size: 1.05rem;
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
         border-radius: 9px;
       }
       .quick-promo-title {
-        font-size: 0.96rem;
+        font-size: 0.92rem;
       }
       .quick-promo-sub {
-        font-size: 0.74rem;
+        font-size: 0.72rem;
       }
       .quick-promo-cta {
         width: 100%;
         text-align: center;
-        padding: 0.38rem 0.5rem;
-        font-size: 0.75rem;
+        padding: 0.34rem 0.5rem;
+        font-size: 0.74rem;
       }
-      .community-hero-btn {
-        padding: 1.05rem 1rem;
-        gap: 0.85rem;
+      .icon-shortcut-circle {
+        width: 40px;
+        height: 40px;
+        font-size: 1.02rem;
       }
-      .community-hero-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 1.2rem;
-        border-radius: 10px;
-      }
-      .community-hero-title {
-        font-size: 1.1rem;
-      }
-      .community-hero-sub {
-        font-size: 0.8rem;
-      }
-      .community-hero-cta {
-        padding: 0.58rem 0.9rem;
-        font-size: 0.84rem;
+      .icon-shortcut-label {
+        font-size: 0.7rem;
       }
     }
 
@@ -1260,7 +1088,7 @@
     /* Hero 區域：書卷生活感雜誌標題 */
     .hero {
       background: linear-gradient(180deg, #F7F5F0 0%, #EDE9E1 100%);
-      padding: 3.5rem 1.5rem 2.5rem;
+      padding: 1.65rem 1.5rem 1.35rem;
       text-align: center;
       border-bottom: 1px solid var(--border);
     }
@@ -1302,7 +1130,7 @@
       color: var(--text-muted);
       font-size: 1rem;
       line-height: 1.6;
-      margin-bottom: 2rem;
+      margin-bottom: 1.15rem;
       font-weight: 400;
     }
 
@@ -3715,40 +3543,6 @@
   .hero p {
     font-size: 0.85rem !important;
   }
-  .hero-banner-trio {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 0.6rem !important;
-  }
-  .community-hero-btn {
-    padding: 0.78rem 0.7rem !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 0.45rem !important;
-    border-radius: 12px !important;
-  }
-  .community-hero-icon {
-    width: 34px !important;
-    height: 34px !important;
-    font-size: 0.95rem !important;
-  }
-  .community-hero-title {
-    font-size: 0.9rem !important;
-    line-height: 1.25 !important;
-  }
-  .community-hero-sub {
-    font-size: 0.72rem !important;
-    line-height: 1.3 !important;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .community-hero-cta {
-    width: 100%;
-    text-align: center;
-    font-size: 0.72rem !important;
-    padding: 0.28rem 0.45rem !important;
-  }
   /* 推薦卡片手機橫向滑動列 */
   .rec-section {
     padding: 0.95rem 0.9rem !important;
@@ -4056,122 +3850,8 @@
         <span class="quick-promo-cta">看每週特價 <i class="fa-solid fa-chevron-right"></i></span>
       </button>
 
-      <div class="hero-banner-trio">
-        <a href="./community.html" class="community-hero-btn">
-          <div class="community-hero-left">
-            <div class="community-hero-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
-            <div>
-              <div class="community-hero-title-row">
-                <span class="community-hero-title">LuckyGo 社群贈券牆</span>
-                <span class="community-hero-badge">NEW 上線</span>
-              </div>
-              <div class="community-hero-sub">網友閒置優惠券免費贈送・安全交換｜留言申請由分享者核准</div>
-            </div>
-          </div>
-          <span class="community-hero-cta">立即免費領券 <i class="fa-solid fa-arrow-right"></i></span>
-        </a>
-
-        <a href="./bogo-monthly.html" class="community-hero-btn bogo-hero-btn">
-          <div class="community-hero-left">
-            <div class="community-hero-icon"><i class="fa-solid fa-tags"></i></div>
-            <div>
-              <div class="community-hero-title-row">
-                <span class="community-hero-title">🏷️ 當月買一送一總整理</span>
-                <span class="community-hero-badge">每日更新</span>
-              </div>
-              <div class="community-hero-sub">咖啡・手搖飲・速食・超商・超市・火鍋一頁看完所有 BOGO</div>
-            </div>
-          </div>
-          <span class="community-hero-cta">看完整懶人包 <i class="fa-solid fa-arrow-right"></i></span>
-        </a>
-
-        <a href="./birthday-monthly.html" class="community-hero-btn birthday-hero-btn">
-          <div class="community-hero-left">
-            <div class="community-hero-icon"><i class="fa-solid fa-cake-candles"></i></div>
-            <div>
-              <div class="community-hero-title-row">
-                <span class="community-hero-title">🎂 當月壽星優惠懶人包</span>
-                <span class="community-hero-badge">生日必看</span>
-              </div>
-              <div class="community-hero-sub">火鍋加菜・燒肉招待・Buffet折扣・遊樂園免費入園</div>
-            </div>
-          </div>
-          <span class="community-hero-cta">看壽星專屬好康 <i class="fa-solid fa-arrow-right"></i></span>
-        </a>
-
-        <a href="./coupons.html" class="community-hero-btn coupon-hero-btn">
-          <div class="community-hero-left">
-            <div class="community-hero-icon"><i class="fa-solid fa-ticket"></i></div>
-            <div>
-              <div class="community-hero-title-row">
-                <span class="community-hero-title">🎟️ 台灣電商折扣碼／神券</span>
-                <span class="community-hero-badge">一鍵複製</span>
-              </div>
-              <div class="community-hero-sub">肯德基／必勝客隱藏碼・蝦皮／momo／Uber Eats／超商 APP</div>
-            </div>
-          </div>
-          <span class="community-hero-cta">立即查折扣碼 <i class="fa-solid fa-arrow-right"></i></span>
-        </a>
-
-        <a href="./calendar.html" class="community-hero-btn calendar-hero-btn">
-          <div class="community-hero-left">
-            <div class="community-hero-icon"><i class="fa-solid fa-calendar-days"></i></div>
-            <div>
-              <div class="community-hero-title-row">
-                <span class="community-hero-title">📅 活動行事曆</span>
-                <span class="community-hero-badge">截止日總覽</span>
-              </div>
-              <div class="community-hero-sub">月曆格狀查看每日截止活動・點擊日期快速展開不錯過</div>
-            </div>
-          </div>
-          <span class="community-hero-cta">開啟活動行事曆 <i class="fa-solid fa-arrow-right"></i></span>
-        </a>
-
-        <a href="./payment-deals.html" class="community-hero-btn payment-hero-btn">
-          <div class="community-hero-left">
-            <div class="community-hero-icon"><i class="fa-solid fa-credit-card"></i></div>
-            <div>
-              <div class="community-hero-title-row">
-                <span class="community-hero-title">💳 行動支付回饋專區</span>
-                <span class="community-hero-badge">省錢必看</span>
-              </div>
-              <div class="community-hero-sub">LINE Pay・全支付・悠遊付・台灣Pay・Apple Pay 高回饋攻略</div>
-            </div>
-          </div>
-          <span class="community-hero-cta">看行動支付回饋 <i class="fa-solid fa-arrow-right"></i></span>
-        </a>
-
-        <a href="./brand.html" class="community-hero-btn brand-hero-btn">
-          <div class="community-hero-left">
-            <div class="community-hero-icon"><i class="fa-solid fa-store"></i></div>
-            <div>
-              <div class="community-hero-title-row">
-                <span class="community-hero-title">🏷️ 品牌活動專區</span>
-                <span class="community-hero-badge">NEW</span>
-              </div>
-              <div class="community-hero-sub">依品牌瀏覽所有活動・追蹤喜愛品牌・192 個品牌一站搞定</div>
-            </div>
-          </div>
-          <span class="community-hero-cta">探索品牌專區 <i class="fa-solid fa-arrow-right"></i></span>
-        </a>
-
-        <a href="./about.html" class="community-hero-btn about-hero-btn">
-          <div class="community-hero-left">
-            <div class="community-hero-icon"><i class="fa-solid fa-circle-info"></i></div>
-            <div>
-              <div class="community-hero-title-row">
-                <span class="community-hero-title">📖 關於 LuckyGo</span>
-                <span class="community-hero-badge">透明數據</span>
-              </div>
-              <div class="community-hero-sub">認識平台理念・即時活動統計・技術架構與開發歷程</div>
-            </div>
-          </div>
-          <span class="community-hero-cta">了解更多 <i class="fa-solid fa-arrow-right"></i></span>
-        </a>
-      </div>
-
-      <!-- 每日好康推薦 ＋ 幸運轉盤入口 -->
-      <div class="daily-lucky-strip" id="dailyLuckyStrip">
+      <!-- 今日焦點：每日手氣推薦 ＋ 幸運轉盤入口（拉到第一屏最上方） -->
+      <div class="daily-lucky-strip" id="dailyLuckyStrip" style="grid-column: 1 / -1;">
         <div class="daily-lucky-left">
           <span class="daily-lucky-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> 今日手氣推薦</span>
           <span class="daily-lucky-pick-title" id="dailyLuckyTitle" onclick="openDailyPickDetail()">正在為您挑選今日精選好康...</span>
@@ -4182,6 +3862,60 @@
           </button>
         </div>
       </div>
+
+      <!-- 橫向圓形圖示捷徑列（類似蝦皮／超商 App，取代原本 8 張大書籤卡） -->
+      <nav class="icon-shortcut-strip" aria-label="好康專區捷徑">
+        <a href="./community.html" class="icon-shortcut-item sc-community" title="LuckyGo 社群贈券牆">
+          <div class="icon-shortcut-circle">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+          </div>
+          <span class="icon-shortcut-label">社群贈券</span>
+        </a>
+        <a href="./bogo-monthly.html" class="icon-shortcut-item sc-bogo" title="當月買一送一總整理">
+          <div class="icon-shortcut-circle">
+            <i class="fa-solid fa-tags"></i>
+            <span class="icon-shortcut-badge is-hot">HOT</span>
+          </div>
+          <span class="icon-shortcut-label">買一送一</span>
+        </a>
+        <a href="./birthday-monthly.html" class="icon-shortcut-item sc-birthday" title="當月壽星優惠懶人包">
+          <div class="icon-shortcut-circle">
+            <i class="fa-solid fa-cake-candles"></i>
+          </div>
+          <span class="icon-shortcut-label">壽星優惠</span>
+        </a>
+        <a href="./coupons.html" class="icon-shortcut-item sc-coupons" title="台灣電商折扣碼／神券">
+          <div class="icon-shortcut-circle">
+            <i class="fa-solid fa-ticket"></i>
+          </div>
+          <span class="icon-shortcut-label">折扣神券</span>
+        </a>
+        <a href="./calendar.html" class="icon-shortcut-item sc-calendar" title="活動行事曆">
+          <div class="icon-shortcut-circle">
+            <i class="fa-solid fa-calendar-days"></i>
+          </div>
+          <span class="icon-shortcut-label">活動行事曆</span>
+        </a>
+        <a href="./payment-deals.html" class="icon-shortcut-item sc-payment" title="行動支付回饋專區">
+          <div class="icon-shortcut-circle">
+            <i class="fa-solid fa-credit-card"></i>
+          </div>
+          <span class="icon-shortcut-label">行動支付</span>
+        </a>
+        <a href="./brand.html" class="icon-shortcut-item sc-brand" title="品牌活動專區（192 個品牌）">
+          <div class="icon-shortcut-circle">
+            <i class="fa-solid fa-store"></i>
+            <span class="icon-shortcut-badge is-new">NEW</span>
+          </div>
+          <span class="icon-shortcut-label">品牌專區</span>
+        </a>
+        <a href="./about.html" class="icon-shortcut-item sc-about" title="關於 LuckyGo">
+          <div class="icon-shortcut-circle">
+            <i class="fa-solid fa-circle-info"></i>
+          </div>
+          <span class="icon-shortcut-label">關於本站</span>
+        </a>
+      </nav>
     </div>
   </section>
 
