@@ -678,6 +678,68 @@
       color: #FFFFFF;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
+
+    .btn-fb {
+      background: #1877F2;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(24, 119, 242, 0.22);
+    }
+    .btn-fb:hover {
+      background: #1466D8;
+      transform: translateY(-1px);
+    }
+
+    /* FB 配套截圖畫廊 */
+    .promo-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 720px) {
+      .promo-gallery { grid-template-columns: 1fr; }
+    }
+    .promo-shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      box-shadow: 0 2px 8px rgba(45, 40, 30, 0.04);
+    }
+    .promo-shot-thumb {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: #FAF9F6;
+      cursor: zoom-in;
+    }
+    .promo-shot-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .promo-shot-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .promo-shot-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+    .promo-shot-actions .btn {
+      padding: 0.45rem 0.65rem;
+      font-size: 0.78rem;
+      flex: 1;
+      justify-content: center;
+    }
     .btn-threads:hover {
       background: #262626;
       transform: translateY(-1px);
@@ -924,6 +986,9 @@
       </button>
       <button class="nav-tab-btn" onclick="switchSection('members')">
         <i class="fa-solid fa-users"></i> 會員資料與管理 <span id="navMemberBadge" style="background:rgba(184,131,79,0.2);color:inherit;padding:0.08rem 0.45rem;border-radius:999px;font-size:0.75rem;margin-left:0.25rem;">--</span>
+      </button>
+      <button class="nav-tab-btn" onclick="switchSection('fb')">
+        <i class="fa-brands fa-facebook"></i> FB 社團一鍵貼文
       </button>
       <button class="nav-tab-btn" onclick="switchSection('threads')">
         <i class="fa-brands fa-threads"></i> Threads 一鍵發文推廣
@@ -1452,6 +1517,143 @@
         <div class="actions-bar">
           <button class="btn btn-copy" onclick="copyText('text-10')"><i class="fa-regular fa-copy"></i> 複製內文</button>
           <button class="btn btn-threads" onclick="postToThreads('text-10')"><i class="fa-brands fa-threads"></i> 直通 Threads 發文 ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. FB 社團一鍵發文推廣專區 ==================== -->
+    <div id="fbSection" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
+        <div>
+          <h2 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--text); margin-bottom: 0.25rem;">
+            <i class="fa-brands fa-facebook" style="color:#1877F2;"></i> FB 社團一鍵發文推廣中心
+          </h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">針對「省錢／抽獎／超商／禁外連」不同 FB 社團設計 6 款自然口吻文案，搭配手機截圖一鍵複製貼上！</p>
+        </div>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <button class="btn btn-copy" onclick="regenerateFbPosts(false)" style="padding: 0.45rem 0.85rem; font-size: 0.8rem; background: #FFFFFF;">
+            <i class="fa-solid fa-calendar-day"></i> 今日預設文案
+          </button>
+          <button class="btn btn-primary" onclick="regenerateFbPosts(true)" style="padding: 0.45rem 0.85rem; font-size: 0.8rem; background: #1877F2; color: #fff;">
+            <i class="fa-solid fa-shuffle"></i> 🎲 隨機換一批活動
+          </button>
+        </div>
+      </div>
+
+      <!-- 配套手機截圖區 -->
+      <div class="post-card" style="background: #F4F7FB; border-color: #D5E2F2;">
+        <div class="card-top" style="border-bottom-color: #E2EBF6;">
+          <span class="template-tag" style="color:#1877F2;"><i class="fa-solid fa-mobile-screen-button"></i> 配套手機宣傳截圖（建議貼文必附！）</span>
+          <span class="template-desc">點「複製圖片」後，在 FB 發文框直接按 Cmd+V / Ctrl+V 即可貼上</span>
+        </div>
+        <div class="promo-gallery">
+          <div class="promo-shot-card">
+            <img src="./assets/promo/mobile-1-hero.png" alt="首屏與今日優惠截圖" class="promo-shot-thumb" onclick="window.open(this.src, '_blank')">
+            <div class="promo-shot-title">截圖 1：首屏＋今日限定優惠</div>
+            <div class="promo-shot-desc">最推薦！一眼看到品牌 icon 與星期幾優惠，點擊率最高。</div>
+            <div class="promo-shot-actions">
+              <button class="btn btn-fb" onclick="copyPromoImage('./assets/promo/mobile-1-hero.png', this)"><i class="fa-regular fa-image"></i> 複製圖片</button>
+              <a class="btn btn-copy" href="./assets/promo/mobile-1-hero.png" download="LuckyGo_首屏與今日優惠.png"><i class="fa-solid fa-download"></i> 下載</a>
+            </div>
+          </div>
+          <div class="promo-shot-card">
+            <img src="./assets/promo/mobile-2-shortcuts.png" alt="快捷列與每日任務截圖" class="promo-shot-thumb" onclick="window.open(this.src, '_blank')">
+            <div class="promo-shot-title">截圖 2：8 圖示快捷列＋每日任務</div>
+            <div class="promo-shot-desc">適合省錢、賺點數、小資存錢社團，工具感最強。</div>
+            <div class="promo-shot-actions">
+              <button class="btn btn-fb" onclick="copyPromoImage('./assets/promo/mobile-2-shortcuts.png', this)"><i class="fa-regular fa-image"></i> 複製圖片</button>
+              <a class="btn btn-copy" href="./assets/promo/mobile-2-shortcuts.png" download="LuckyGo_快捷列與每日任務.png"><i class="fa-solid fa-download"></i> 下載</a>
+            </div>
+          </div>
+          <div class="promo-shot-card">
+            <img src="./assets/promo/mobile-3-cards.png" alt="活動卡片與社群回報截圖" class="promo-shot-thumb" onclick="window.open(this.src, '_blank')">
+            <div class="promo-shot-title">截圖 3：活動卡片＋社群回報</div>
+            <div class="promo-shot-desc">適合抽獎情報社團，看得出「好抽 / 親測可用」真實標籤。</div>
+            <div class="promo-shot-actions">
+              <button class="btn btn-fb" onclick="copyPromoImage('./assets/promo/mobile-3-cards.png', this)"><i class="fa-regular fa-image"></i> 複製圖片</button>
+              <a class="btn btn-copy" href="./assets/promo/mobile-3-cards.png" download="LuckyGo_活動卡片與社群回報.png"><i class="fa-solid fa-download"></i> 下載</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FB 文案 1：省錢／小資社團專用 -->
+      <div class="post-card">
+        <div class="card-top">
+          <span class="template-tag" style="color:#1877F2;"><i class="fa-solid fa-piggy-bank"></i> FB 文案 1：省錢／小資社團專用（懶人包分享款）</span>
+          <span class="template-desc">適合「省錢達人」「小資族省錢大作戰」，最不容易被當廣告</span>
+        </div>
+        <textarea id="fb-text-1" class="textarea-box" style="min-height: 220px;"></textarea>
+        <div class="actions-bar">
+          <button class="btn btn-copy" onclick="copyText('fb-text-1')"><i class="fa-regular fa-copy"></i> 複製文案</button>
+          <button class="btn btn-fb" onclick="postToFb('fb-text-1')"><i class="fa-brands fa-facebook"></i> 複製文案並開 FB 社團 ↗</button>
+        </div>
+      </div>
+
+      <!-- FB 文案 2：抽獎情報社團專用 -->
+      <div class="post-card">
+        <div class="card-top">
+          <span class="template-tag" style="color:#1877F2;"><i class="fa-solid fa-gift"></i> FB 文案 2：抽獎情報社團專用（今日精選 4 檔實戰款）</span>
+          <span class="template-desc">動態帶入今日進行中熱門大獎，適合「免費抽獎情報」社團</span>
+        </div>
+        <textarea id="fb-text-2" class="textarea-box" style="min-height: 220px;"></textarea>
+        <div class="actions-bar">
+          <button class="btn btn-copy" onclick="copyText('fb-text-2')"><i class="fa-regular fa-copy"></i> 複製文案</button>
+          <button class="btn btn-fb" onclick="postToFb('fb-text-2')"><i class="fa-brands fa-facebook"></i> 複製文案並開 FB 社團 ↗</button>
+        </div>
+      </div>
+
+      <!-- FB 文案 3：上班族咖啡／速食社團專用 -->
+      <div class="post-card">
+        <div class="card-top">
+          <span class="template-tag" style="color:#1877F2;"><i class="fa-solid fa-mug-hot"></i> FB 文案 3：上班族咖啡／速食社團專用（星期幾優惠款）</span>
+          <span class="template-desc">自動判斷今天星期幾，主推買一送一與速食優惠代碼</span>
+        </div>
+        <textarea id="fb-text-3" class="textarea-box" style="min-height: 220px;"></textarea>
+        <div class="actions-bar">
+          <button class="btn btn-copy" onclick="copyText('fb-text-3')"><i class="fa-regular fa-copy"></i> 複製文案</button>
+          <button class="btn btn-fb" onclick="postToFb('fb-text-3')"><i class="fa-brands fa-facebook"></i> 複製文案並開 FB 社團 ↗</button>
+        </div>
+      </div>
+
+      <!-- FB 文案 4：超商／發票集點社團專用 -->
+      <div class="post-card">
+        <div class="card-top">
+          <span class="template-tag" style="color:#1877F2;"><i class="fa-solid fa-store"></i> FB 文案 4：超商／發票集點社團專用（免抽獎直接領）</span>
+          <span class="template-desc">適合 7-11／全家／載具發票社團，主推確定拿得到的回饋</span>
+        </div>
+        <textarea id="fb-text-4" class="textarea-box" style="min-height: 220px;"></textarea>
+        <div class="actions-bar">
+          <button class="btn btn-copy" onclick="copyText('fb-text-4')"><i class="fa-regular fa-copy"></i> 複製文案</button>
+          <button class="btn btn-fb" onclick="postToFb('fb-text-4')"><i class="fa-brands fa-facebook"></i> 複製文案並開 FB 社團 ↗</button>
+        </div>
+      </div>
+
+      <!-- FB 文案 5：禁外連社團安全版（留言 +1） -->
+      <div class="post-card" style="border-color:#B4CEBF;">
+        <div class="card-top">
+          <span class="template-tag" style="color:#2D5A3C;"><i class="fa-solid fa-shield-halved"></i> FB 文案 5：嚴格禁外連社團安全版（留言 +1 取連結）</span>
+          <span class="template-desc">全文不含網址！最安全不被刪文，附下方一鍵複製回覆留言</span>
+        </div>
+        <textarea id="fb-text-5" class="textarea-box" style="min-height: 200px;"></textarea>
+        <div class="actions-bar" style="flex-wrap: wrap;">
+          <button class="btn btn-copy" onclick="copyText('fb-reply-5')"><i class="fa-solid fa-reply"></i> 複製「回覆 +1 網址」</button>
+          <button class="btn btn-copy" onclick="copyText('fb-text-5')"><i class="fa-regular fa-copy"></i> 複製貼文（無網址）</button>
+          <button class="btn btn-fb" onclick="postToFb('fb-text-5')"><i class="fa-brands fa-facebook"></i> 複製並開 FB 社團 ↗</button>
+        </div>
+        <input id="fb-reply-5" type="text" readonly value="這邊整理好了，免費免登入可以直接用 👉 https://luckygo-b74.pages.dev/" style="width:100%;margin-top:0.75rem;padding:0.45rem 0.75rem;font-size:0.8rem;border:1px solid var(--border);border-radius:6px;background:#F7F5F0;color:var(--text-muted);">
+      </div>
+
+      <!-- FB 文案 6：搶救過期票券＆大獎倒數款 -->
+      <div class="post-card">
+        <div class="card-top">
+          <span class="template-tag" style="color:#1877F2;"><i class="fa-solid fa-hourglass-half"></i> FB 文案 6：票券到期救星＆本月大獎倒數款</span>
+          <span class="template-desc">主推「票券到期前 3 天提醒」痛點，適合週末或月底發文</span>
+        </div>
+        <textarea id="fb-text-6" class="textarea-box" style="min-height: 220px;"></textarea>
+        <div class="actions-bar">
+          <button class="btn btn-copy" onclick="copyText('fb-text-6')"><i class="fa-regular fa-copy"></i> 複製文案</button>
+          <button class="btn btn-fb" onclick="postToFb('fb-text-6')"><i class="fa-brands fa-facebook"></i> 複製文案並開 FB 社團 ↗</button>
         </div>
       </div>
     </div>
@@ -2205,34 +2407,48 @@
       }
     }
 
-    // 切換分頁看板 (數據統計 vs 會員管理 vs Threads 發文 vs 週報訂閱)
+    // 切換分頁看板 (數據統計 vs 會員管理 vs FB 社團 vs Threads 發文 vs 週報訂閱)
     function switchSection(type) {
       const tabs = document.querySelectorAll('.nav-tab-btn');
       tabs.forEach(t => t.classList.remove('active'));
       const analyticsEl = document.getElementById('analyticsSection');
       const membersEl = document.getElementById('membersSection');
+      const fbEl = document.getElementById('fbSection');
       const threadsEl = document.getElementById('threadsSection');
       const nlEl = document.getElementById('newsletterAdminSection');
 
+      const tabIndexMap = { analytics: 0, members: 1, fb: 2, threads: 3, newsletter: 4 };
+      const idx = tabIndexMap[type] ?? 3;
+      if (tabs[idx]) tabs[idx].classList.add('active');
+
       if (type === 'analytics') {
-        tabs[0].classList.add('active');
         analyticsEl.style.display = 'block';
         membersEl.style.display = 'none';
+        if (fbEl) fbEl.style.display = 'none';
         threadsEl.style.display = 'block';
         if (nlEl) nlEl.style.display = 'none';
         analyticsEl.scrollIntoView({ behavior: 'smooth' });
       } else if (type === 'members') {
-        tabs[1].classList.add('active');
         analyticsEl.style.display = 'none';
         membersEl.style.display = 'block';
+        if (fbEl) fbEl.style.display = 'none';
         threadsEl.style.display = 'none';
         if (nlEl) nlEl.style.display = 'none';
         membersEl.scrollIntoView({ behavior: 'smooth' });
         if (!membersLoadedOnce) loadMembersData();
-      } else if (type === 'newsletter') {
-        if (tabs[3]) tabs[3].classList.add('active');
+      } else if (type === 'fb') {
         analyticsEl.style.display = 'none';
         membersEl.style.display = 'none';
+        if (fbEl) {
+          fbEl.style.display = 'block';
+          fbEl.scrollIntoView({ behavior: 'smooth' });
+        }
+        threadsEl.style.display = 'none';
+        if (nlEl) nlEl.style.display = 'none';
+      } else if (type === 'newsletter') {
+        analyticsEl.style.display = 'none';
+        membersEl.style.display = 'none';
+        if (fbEl) fbEl.style.display = 'none';
         threadsEl.style.display = 'none';
         if (nlEl) {
           nlEl.style.display = 'block';
@@ -2241,9 +2457,9 @@
         generateAdminWeeklyDigests();
         loadNewsletterSubscribers();
       } else {
-        tabs[2].classList.add('active');
         analyticsEl.style.display = 'block';
         membersEl.style.display = 'none';
+        if (fbEl) fbEl.style.display = 'none';
         threadsEl.style.display = 'block';
         if (nlEl) nlEl.style.display = 'none';
         threadsEl.scrollIntoView({ behavior: 'smooth' });
@@ -2493,6 +2709,173 @@
       const text = document.getElementById(textareaId).value;
       const url = `https://www.threads.net/intent/post?text=${encodeURIComponent(text)}`;
       window.open(url, '_blank');
+    }
+
+    // 生成 FB 社團 6 款高存活率推廣文案
+    function regenerateFbPosts(isRandom = false) {
+      const activeEvents = allEvents.filter(e => !isExpired(e));
+      const totalCount = activeEvents.length || 190;
+      const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+      const weekdayName = weekdays[BASE_DATE.getDay()];
+      const todayStr = `${BASE_DATE.getMonth() + 1}/${BASE_DATE.getDate()}（週${weekdayName}）`;
+      const siteUrl = 'https://luckygo-b74.pages.dev/';
+
+      const dayDealsMap = {
+        0: '週日假日限定：麥當勞／肯德基週末優惠碼、超商霜淇淋／咖啡第2件優惠',
+        1: '週一開工不憂鬱：伯朗咖啡買一送一、星巴克／超商週一限定優惠',
+        2: '週二限定：摩斯／漢堡王週二優惠、超商指定飲品折扣',
+        3: '週三小週末：麥當勞／必勝客優惠碼、全家／7-11 週三會員日',
+        4: '週四限定：星巴克／超商咖啡優惠、速食隱藏代碼',
+        5: '週五迎週末：超商五六日咖啡／霜淇淋買一送一、速食多人分享餐折扣',
+        6: '週六假日優惠：超商週末買一送一、百貨／餐廳週末抽獎活動'
+      };
+      const todayDealHint = dayDealsMap[BASE_DATE.getDay()] || dayDealsMap[1];
+
+      // 挑選出 4 檔進行中熱門抽獎
+      const prizePool = activeEvents.filter(e => !e.tags.includes('每日領點') && !e.tags.includes('限免遊戲'));
+      const top4 = pickRotatingItems(prizePool.length ? prizePool : activeEvents, 4, isRandom, 7);
+      const top4Lines = top4.map(e => `🎁 【${e.brand}】${e.title}（截止：${e.deadline || '依官方公告'}）`).join('\n');
+
+      // 挑選出 4 檔免抽獎／發票／超商優惠
+      const voucherPool = activeEvents.filter(e =>
+        e.tags.includes('發票換禮券') || e.tags.includes('買一送一') || e.tags.includes('超商') || e.tags.includes('免消費即抽')
+      );
+      const topVouchers = pickRotatingItems(voucherPool.length ? voucherPool : activeEvents, 4, isRandom, 13);
+      const voucherLines = topVouchers.map(e => `✅ 【${e.brand}】${e.title}`).join('\n');
+
+      // 挑選出即將截止大獎
+      const urgentSorted = [...activeEvents].sort((a, b) => (getRemainingDays(a.deadline) ?? 999) - (getRemainingDays(b.deadline) ?? 999));
+      const urgent3 = pickRotatingItems(urgentSorted.slice(0, 10), 3, isRandom, 3);
+      const urgentLines = urgent3.map(e => {
+        const d = getRemainingDays(e.deadline);
+        const tag = d === 0 ? '今天截止' : (d !== null && d <= 3 ? `剩 ${d} 天` : `至 ${e.deadline}`);
+        return `⏰ 【${e.brand}】${e.title}（${tag}）`;
+      }).join('\n');
+
+      // FB 文案 1：省錢／小資社團專用
+      const fb1 = document.getElementById('fb-text-1');
+      if (fb1) fb1.value =
+`📋 分享一個我自己每天都在用的免費抽獎＆省錢懶人包
+
+每次滑到品牌辦抽獎都想參加，但不是忘記截止日，就是根本不知道有這活動 😅
+後來乾脆自己整理成一個網頁，目前收錄了 ${totalCount} 檔還在進行中的台灣品牌抽獎與省錢優惠，每天自動更新過期標記 ⬇️
+
+🔗 ${siteUrl}
+
+幾個我覺得超實用的功能：
+✅ 全台抽獎一頁看完（全聯、7-11、全家、星巴克、麥當勞都有）
+📅 每天打開直接看「今天星期幾限定優惠」（像今天${todayStr}就是${todayDealHint}）
+👍 網友回報標籤：有人親測可用或已經額滿會直接標出來，不怕白忙
+🏷️ 個人票券夾：手邊有快過期的超商寄杯或禮券，到期前 3 天會提醒
+
+完全免費、免註冊就能用 🙌
+如果有我漏掉的好康活動歡迎留言補充，我再補進去！`;
+
+      // FB 文案 2：抽獎情報社團專用
+      const fb2 = document.getElementById('fb-text-2');
+      if (fb2) fb2.value =
+`🎯 【${todayStr} 台灣免費抽獎情報精選】
+
+幫大家從今天 ${totalCount} 檔進行中活動裡挑出這 4 個不錯的，趕快趁截止前去試試手氣 👇
+
+${top4Lines}
+
+上面只是其中幾檔，完整的 ${totalCount} 檔抽獎清單（含免消費即抽、發票登錄、官方直達連結）我都整理在這裡了，每天自動更新：
+🔗 ${siteUrl}
+
+💡 網頁上還有「好抽 / 額滿無效 / 親測可用」的回報按鈕，大家抽完也可以順手點一下幫社團友避雷！`;
+
+      // FB 文案 3：上班族咖啡／速食社團專用
+      const fb3 = document.getElementById('fb-text-3');
+      if (fb3) fb3.value =
+`☕️ 上班族午休／買飲料前先看這篇！
+
+今天是${todayStr}，幫大家把今天適用的咖啡＆速食優惠直接置頂整理好：
+👉 ${todayDealHint}
+
+每次買麥當勞、肯德基、必勝客、漢堡王或咖啡前，不用再一直翻限動找優惠碼了，我做了一個小工具打開 3 秒就能直接複製代碼：
+🔗 ${siteUrl}
+
+還有 7-11、全家寄杯特惠跟品牌免費抽獎（目前 ${totalCount} 檔），順手收藏起來每天點餐前看一眼省超多 💰`;
+
+      // FB 文案 4：超商／發票集點社團專用
+      const fb4 = document.getElementById('fb-text-4');
+      if (fb4) fb4.value =
+`🧾 超商族＆發票控看過來！不用靠運氣也能拿的優惠整理
+
+除了各品牌抽獎之外，今天整理了幾檔超商好康／發票回饋／免消費活動給大家：
+
+${voucherLines}
+
+完整的「發票換禮券」「超商買一送一」「每日免費領點數（LINE POINTS／蝦幣／街口幣）」我都分類放在同一個頁面了，每天自動更新：
+🔗 ${siteUrl}
+
+另外裡面還有一個「個人票券夾」功能，手邊的咖啡寄杯或折價券快過期前 3 天會自動提醒，再也不會放到過期心痛 😭`;
+
+      // FB 文案 5：嚴格禁外連社團安全版（無任何網址）
+      const fb5 = document.getElementById('fb-text-5');
+      if (fb5) fb5.value =
+`📋 有人跟我一樣很愛參加品牌免費抽獎跟搶超商買一送一嗎？
+
+之前常常看到活動才發現已經截止，後來乾脆自己寫了一個免費小網頁，把全台灣目前進行中的 ${totalCount} 檔品牌抽獎（全聯、7-11、全家、星巴克、麥當勞等）全部集中在一起，每天自動更新 🗓️
+
+裡面還有：
+1️⃣ 依今天星期幾自動置頂「當日咖啡／速食優惠」
+2️⃣ 網友實測「親測可用 / 已額滿」回報防踩雷
+3️⃣ 個人票券夾到期前 3 天提醒（不怕寄杯放到過期）
+
+完全免費、不用登入就能用！
+（怕違反社團版規不敢直接貼網址，有需要的朋友留言「+1」我再回覆或私訊給你 🙏）`;
+
+      // FB 文案 6：搶救過期票券＆大獎倒數款
+      const fb6 = document.getElementById('fb-text-6');
+      if (fb6) fb6.value =
+`⏳ 最後倒數！這幾檔抽獎再不抽就截止了（${todayStr} 更新）
+
+幫大家把快截止的活動抓出來提醒一下，還沒參加的趕快去填表單：
+
+${urgentLines}
+
+另外順便推一個裡面我最常被救到的功能——「過期票券救星」！
+手邊常有星巴克券、超商寄杯、百貨禮券忘記用嗎？記進去會在到期前 3 天提醒你，真的吃不完還能一鍵轉到社群贈券牆送給有緣人 💝
+
+全部 ${totalCount} 檔活動與免費工具都在這裡：
+🔗 ${siteUrl}`;
+    }
+
+    // 複製文案並開啟 FB 社團動態牆
+    function postToFb(textareaId) {
+      copyText(textareaId);
+      const toast = document.getElementById('toast');
+      if (toast) {
+        const prev = toast.innerHTML;
+        toast.innerHTML = '<i class="fa-solid fa-check-circle"></i> 已複製 FB 文案！到社團貼上 (Cmd+V / Ctrl+V) 即可發文';
+        setTimeout(() => { toast.innerHTML = prev; }, 3200);
+      }
+      window.open('https://www.facebook.com/groups/feed/', '_blank');
+    }
+
+    // 一鍵複製宣傳截圖 PNG 到剪貼簿
+    async function copyPromoImage(imgPath, btnEl) {
+      const origHtml = btnEl ? btnEl.innerHTML : '';
+      try {
+        const res = await fetch(imgPath);
+        const blob = await res.blob();
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        if (btnEl) {
+          btnEl.innerHTML = '<i class="fa-solid fa-check"></i> 已複製！直接 Cmd+V';
+          setTimeout(() => { btnEl.innerHTML = origHtml; }, 2500);
+        }
+        const toast = document.getElementById('toast');
+        if (toast) {
+          const prev = toast.innerHTML;
+          toast.innerHTML = '<i class="fa-solid fa-image"></i> 已複製截圖！到 FB 發文框按 Cmd+V / Ctrl+V 即可貼上圖片';
+          toast.classList.add('show');
+          setTimeout(() => { toast.classList.remove('show'); toast.innerHTML = prev; }, 2800);
+        }
+      } catch (err) {
+        alert('瀏覽器不支援直接複製圖片，請改點旁邊的「下載」按鈕後拖曳上傳！（' + (err.message || err) + '）');
+      }
     }
 
     // 複製全文到剪貼簿
@@ -3053,6 +3436,7 @@
       renderHotClicksFromData();
       syncCloudHotAnalytics();
       regenerateDailyPosts();
+      regenerateFbPosts();
       checkAdminSession().then(() => {
         loadLotteryReports();
         loadUserSubmissions();
