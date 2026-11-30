@@ -708,7 +708,7 @@
     .hero-banner-trio {
       grid-column: 1 / -1;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 0.85rem;
       margin-top: 0.15rem;
     }
@@ -867,6 +867,50 @@
       background: #355873;
       color: #FFFFFF;
       border-color: #355873;
+    }
+    .community-hero-btn.calendar-hero-btn {
+      background: linear-gradient(135deg, #F3F8F5 0%, #EBF3EE 100%);
+      border-color: #C4DBCD;
+    }
+    .community-hero-btn.calendar-hero-btn .community-hero-icon {
+      background: #2D5A43;
+    }
+    .community-hero-btn.calendar-hero-btn .community-hero-badge {
+      background: #E4F0E9;
+      color: #2D5A43;
+      border-color: #C4DBCD;
+    }
+    .community-hero-btn.calendar-hero-btn .community-hero-cta {
+      background: #EEF6F1;
+      color: #2D5A43;
+      border-color: #C4DBCD;
+    }
+    .community-hero-btn.calendar-hero-btn:hover .community-hero-cta {
+      background: #2D5A43;
+      color: #FFFFFF;
+      border-color: #2D5A43;
+    }
+    .community-hero-btn.payment-hero-btn {
+      background: linear-gradient(135deg, #F4F6FB 0%, #ECF0F8 100%);
+      border-color: #CCD6EA;
+    }
+    .community-hero-btn.payment-hero-btn .community-hero-icon {
+      background: #3B5B8C;
+    }
+    .community-hero-btn.payment-hero-btn .community-hero-badge {
+      background: #E8EEF8;
+      color: #3B5B8C;
+      border-color: #CCD6EA;
+    }
+    .community-hero-btn.payment-hero-btn .community-hero-cta {
+      background: #EDF2FA;
+      color: #3B5B8C;
+      border-color: #CCD6EA;
+    }
+    .community-hero-btn.payment-hero-btn:hover .community-hero-cta {
+      background: #3B5B8C;
+      color: #FFFFFF;
+      border-color: #3B5B8C;
     }
 
     @media (max-width: 1080px) {
@@ -4033,6 +4077,34 @@
             </div>
           </div>
           <span class="community-hero-cta">立即查折扣碼 <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+
+        <a href="./calendar.html" class="community-hero-btn calendar-hero-btn">
+          <div class="community-hero-left">
+            <div class="community-hero-icon"><i class="fa-solid fa-calendar-days"></i></div>
+            <div>
+              <div class="community-hero-title-row">
+                <span class="community-hero-title">📅 活動行事曆</span>
+                <span class="community-hero-badge">截止日總覽</span>
+              </div>
+              <div class="community-hero-sub">月曆格狀查看每日截止活動・點擊日期快速展開不錯過</div>
+            </div>
+          </div>
+          <span class="community-hero-cta">開啟活動行事曆 <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+
+        <a href="./payment-deals.html" class="community-hero-btn payment-hero-btn">
+          <div class="community-hero-left">
+            <div class="community-hero-icon"><i class="fa-solid fa-credit-card"></i></div>
+            <div>
+              <div class="community-hero-title-row">
+                <span class="community-hero-title">💳 行動支付回饋專區</span>
+                <span class="community-hero-badge">省錢必看</span>
+              </div>
+              <div class="community-hero-sub">LINE Pay・全支付・悠遊付・台灣Pay・Apple Pay 高回饋攻略</div>
+            </div>
+          </div>
+          <span class="community-hero-cta">看行動支付回饋 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
       </div>
 
