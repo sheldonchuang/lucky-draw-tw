@@ -7505,10 +7505,13 @@
     }
 
     function getLuckyGoEventUrl(ev) {
+      const origin = (window.location && /^https?:/.test(window.location.origin))
+        ? window.location.origin
+        : 'https://luckygo-b74.pages.dev';
       if (ev && ev.id) {
-        return 'https://luckygo-b74.pages.dev/?event=' + encodeURIComponent(ev.id);
+        return origin + '/event/' + encodeURIComponent(ev.id) + '.html';
       }
-      return 'https://luckygo-b74.pages.dev/';
+      return origin + '/';
     }
 
     async function copyEventShareText() {
