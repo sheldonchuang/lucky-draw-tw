@@ -1514,6 +1514,20 @@
     }
 
     init();
+
+    // 支援從首頁「個人票券夾」一鍵轉贈帶入 ?prefill_title=...&prefill_expiry=...
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const prefillTitle = params.get('prefill_title');
+      const prefillExpiry = params.get('prefill_expiry');
+      if (prefillTitle || prefillExpiry) {
+        if (typeof switchTab === 'function') switchTab('share');
+        const titleEl = document.getElementById('fTitle');
+        const expiryEl = document.getElementById('fExpiry');
+        if (titleEl && prefillTitle) titleEl.value = prefillTitle;
+        if (expiryEl && prefillExpiry) expiryEl.value = prefillExpiry;
+      }
+    } catch (e) {}
   </script>
 </body>
 </html>

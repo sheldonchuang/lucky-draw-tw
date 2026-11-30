@@ -5473,7 +5473,9 @@
             <img src="${imgUrl}" alt="${item.title}" class="card-thumb" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80';">
             <div class="card-overlay-badges">
               <div style="display:inline-flex; align-items:center; gap:0.3rem; flex-wrap:wrap;">
-                <span class="brand-pill">${item.brand}</span>
+                ${brandName && brandName !== '精選品牌'
+                  ? `<a href="./brand.html?b=${encodeURIComponent(brandName)}" class="brand-pill" style="text-decoration:none;" title="查看「${safeBrandAttr}」所有活動" onclick="event.stopPropagation()">${item.brand}</a>`
+                  : `<span class="brand-pill">${item.brand}</span>`}
                 ${followBtnHtml}
               </div>
               ${countdownHtml}
