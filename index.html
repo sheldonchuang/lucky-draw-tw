@@ -791,6 +791,228 @@
     :root.dark .icon-shortcut-label { color: var(--text) !important; }
     :root.dark .daily-lucky-strip { background: var(--surface) !important; border-color: var(--border) !important; }
 
+    /* ===== 每日領點簽到牆＋連續簽到天數 (Streak) ===== */
+    .daily-checkin-wall {
+      grid-column: 1 / -1;
+      background: #FFFEFB;
+      border: 1px solid #DED6C9;
+      border-left: 4px solid #D97706;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(45, 40, 30, 0.03);
+      transition: box-shadow 0.2s ease;
+    }
+    .daily-checkin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.58rem 0.95rem;
+      cursor: pointer;
+      user-select: none;
+      flex-wrap: wrap;
+    }
+    .daily-checkin-header:hover {
+      background: rgba(217, 119, 6, 0.04);
+    }
+    .daily-checkin-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .daily-checkin-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .checkin-progress-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      background: #F3EFE6;
+      color: #6B5B47;
+      border: 1px solid #E2DBD0;
+    }
+    .checkin-progress-pill.is-done {
+      background: #DCFCE7;
+      color: #166534;
+      border-color: #86EFAC;
+    }
+    .checkin-streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.14rem 0.6rem;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+    }
+    .checkin-streak-badge.is-hot {
+      background: linear-gradient(135deg, #FFEDD5, #FED7AA);
+      color: #C2410C;
+      border-color: #FB923C;
+    }
+    .daily-checkin-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-left: auto;
+    }
+    .checkin-mini-bar {
+      width: 68px;
+      height: 6px;
+      background: #EAE5DC;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .checkin-mini-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #D97706, #16A34A);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .btn-checkin-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #F1EFEA;
+      border: 1px solid #DCD6CA;
+      border-radius: 8px;
+      padding: 0.24rem 0.65rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .daily-checkin-body {
+      display: none;
+      padding: 0.2rem 0.95rem 0.85rem;
+      border-top: 1px dashed #E6E0D4;
+    }
+    .daily-checkin-wall.is-open .daily-checkin-body {
+      display: block;
+    }
+    .daily-checkin-wall.is-open .btn-checkin-toggle i {
+      transform: rotate(180deg);
+    }
+    .checkin-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+    }
+    .checkin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      border: 1px solid #E5DFD3;
+      background: #FAF8F3;
+      transition: all 0.18s ease;
+    }
+    .checkin-item:hover {
+      border-color: #C7BFA9;
+      background: #FFFDF8;
+    }
+    .checkin-item.is-checked {
+      background: #F0FDF4;
+      border-color: #86EFAC;
+    }
+    .checkin-link {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+      flex: 1;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .checkin-emoji {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .checkin-info {
+      min-width: 0;
+    }
+    .checkin-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .checkin-sub {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .checkin-check-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #CFC8BA;
+      background: #FFFFFF;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      transition: all 0.18s ease;
+    }
+    .checkin-check-btn:hover {
+      border-color: #16A34A;
+    }
+    .checkin-item.is-checked .checkin-check-btn {
+      background: #16A34A;
+      border-color: #16A34A;
+      color: #FFFFFF;
+    }
+    .checkin-footer-note {
+      margin-top: 0.55rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    :root.dark .daily-checkin-wall { background: var(--surface) !important; border-color: var(--border) !important; }
+    :root.dark .checkin-item { background: var(--surface-subtle) !important; border-color: var(--border) !important; }
+    :root.dark .checkin-item.is-checked { background: rgba(22, 163, 74, 0.16) !important; border-color: #22C55E !important; }
+    :root.dark .btn-checkin-toggle { background: var(--surface-subtle) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    @media (max-width: 960px) {
+      .checkin-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 520px) {
+      .checkin-grid {
+        grid-template-columns: 1fr;
+      }
+      .checkin-mini-bar {
+        display: none;
+      }
+    }
+
     @media (max-width: 900px) {
       .quick-promo-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -3860,6 +4082,32 @@
           <button type="button" class="btn-wheel-open" onclick="openLuckyWheelModal()">
             <i class="fa-solid fa-dharmachakra"></i> 幸運好康轉盤
           </button>
+        </div>
+      </div>
+
+      <!-- 可折疊：每日領點簽到牆＋連續簽到天數 (Streak) -->
+      <div class="daily-checkin-wall" id="dailyCheckinWall">
+        <div class="daily-checkin-header" onclick="toggleDailyCheckinWall()">
+          <div class="daily-checkin-left">
+            <span class="daily-checkin-title">✅ 今日領點任務</span>
+            <span class="checkin-progress-pill" id="checkinProgressPill">0 / 5</span>
+            <span class="checkin-streak-badge" id="checkinStreakBadge">🔥 已連續簽到 0 天</span>
+          </div>
+          <div class="daily-checkin-right">
+            <div class="checkin-mini-bar" aria-hidden="true">
+              <div class="checkin-mini-bar-fill" id="checkinMiniBarFill"></div>
+            </div>
+            <button type="button" class="btn-checkin-toggle" id="btnCheckinToggle" aria-expanded="false">
+              <span id="checkinToggleText">展開簽到</span> <i class="fa-solid fa-chevron-down"></i>
+            </button>
+          </div>
+        </div>
+        <div class="daily-checkin-body" id="dailyCheckinBody">
+          <div class="checkin-grid" id="dailyCheckinGrid"></div>
+          <div class="checkin-footer-note">
+            <span>💡 點擊任務名稱直接開啟官方領點頁並自動打勾；也可點右側圓鈕手動勾選。</span>
+            <span>⏰ 每天凌晨 00:00（台灣時間）自動重置</span>
+          </div>
         </div>
       </div>
 
@@ -8168,6 +8416,174 @@
       dismissBtn.addEventListener('click', () => {
         localStorage.setItem(DISMISS_KEY, String(Date.now()));
         bar.style.display = 'none';
+      });
+    })();
+  </script>
+  <script>
+    // ===== ✅ 每日領點簽到牆＋連續簽到天數 (Streak 🔥) =====
+    (function() {
+      const CHECKIN_TASKS = [
+        { id: 'shopee', emoji: '🦐', name: '蝦皮簽到', sub: '天天領蝦幣', url: 'https://shopee.tw/shopee-coins' },
+        { id: 'linepoints', emoji: '💚', name: 'LINE POINTS', sub: '任務看片賺點', url: 'https://points.line.me/' },
+        { id: 'openpoint', emoji: '🏪', name: 'OPENPOINT', sub: '7-11 每日簽到', url: 'https://www.openpoint.com.tw/' },
+        { id: 'familymart', emoji: '🟦', name: '全家 Fa 點', sub: '會員每日簽到', url: 'https://www.family.com.tw/Marketing/Member' },
+        { id: 'bank', emoji: '🏦', name: '銀行／支付簽到', sub: '街口・銀行任務', url: './payment-deals.html' }
+      ];
+
+      function getTaipeiDateStr(offsetDays = 0) {
+        const now = new Date();
+        // 轉為 UTC+8 台灣時間
+        const twMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (8 * 3600000) + (offsetDays * 86400000);
+        const d = new Date(twMs);
+        const y = d.getUTCFullYear();
+        const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+        const day = String(d.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getStorageKey() {
+        const uid = window.currentSupabaseUser && window.currentSupabaseUser.id;
+        return uid ? `luckygo_daily_checkin_uid_${uid}` : 'luckygo_daily_checkin_v1';
+      }
+
+      function loadState() {
+        const today = getTaipeiDateStr(0);
+        const yesterday = getTaipeiDateStr(-1);
+        let state = { lastDate: today, completedIds: [], streak: 0, lastStreakDate: '', prevStreak: 0 };
+        try {
+          const raw = localStorage.getItem(getStorageKey());
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state = Object.assign(state, parsed);
+            }
+          }
+        } catch (e) {}
+
+        // 若已跨日（台灣時間 00:00 後），自動重置今日勾選並檢查是否斷簽
+        if (state.lastDate !== today) {
+          state.completedIds = [];
+          state.lastDate = today;
+          if (state.lastStreakDate !== yesterday && state.lastStreakDate !== today) {
+            state.streak = 0;
+            state.prevStreak = 0;
+          } else {
+            state.prevStreak = state.streak || 0;
+          }
+          saveState(state);
+        }
+        return state;
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(getStorageKey(), JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function renderCheckinWall() {
+        const state = loadState();
+        const grid = document.getElementById('dailyCheckinGrid');
+        const pill = document.getElementById('checkinProgressPill');
+        const streakBadge = document.getElementById('checkinStreakBadge');
+        const barFill = document.getElementById('checkinMiniBarFill');
+        if (!grid || !pill || !streakBadge || !barFill) return;
+
+        const doneCount = state.completedIds.length;
+        const total = CHECKIN_TASKS.length;
+        const pct = Math.round((doneCount / total) * 100);
+
+        pill.textContent = doneCount === total ? `🎉 ${doneCount} / ${total} 完成` : `${doneCount} / ${total}`;
+        pill.className = 'checkin-progress-pill' + (doneCount === total ? ' is-done' : '');
+        barFill.style.width = `${pct}%`;
+
+        const streak = state.streak || 0;
+        if (streak > 0) {
+          streakBadge.textContent = streak >= 5 ? `🔥 連續簽到 ${streak} 天（超強！）` : `🔥 已連續簽到 ${streak} 天`;
+          streakBadge.className = 'checkin-streak-badge is-hot';
+        } else {
+          streakBadge.textContent = '🔥 簽到 1 項開始累計天數';
+          streakBadge.className = 'checkin-streak-badge';
+        }
+
+        grid.innerHTML = CHECKIN_TASKS.map(task => {
+          const checked = state.completedIds.includes(task.id);
+          const isExternal = task.url.startsWith('http');
+          const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+          return `
+            <div class="checkin-item ${checked ? 'is-checked' : ''}">
+              <a href="${task.url}" ${targetAttr} class="checkin-link" onclick="window._markCheckinDone('${task.id}')">
+                <span class="checkin-emoji">${task.emoji}</span>
+                <div class="checkin-info">
+                  <div class="checkin-name">${task.name}</div>
+                  <div class="checkin-sub">${task.sub} ↗</div>
+                </div>
+              </a>
+              <button type="button" class="checkin-check-btn" onclick="window._toggleCheckinTask('${task.id}', event)" title="${checked ? '取消勾選' : '標記已完成'}" aria-label="${task.name}">
+                <i class="fa-solid fa-check"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function updateStreakOnChange(state) {
+        const today = getTaipeiDateStr(0);
+        const yesterday = getTaipeiDateStr(-1);
+        if (state.completedIds.length > 0) {
+          if (state.lastStreakDate !== today) {
+            state.prevStreak = state.streak || 0;
+            state.streak = (state.lastStreakDate === yesterday) ? (state.prevStreak + 1) : 1;
+            state.lastStreakDate = today;
+          }
+        } else {
+          // 若今日全部取消勾選，恢復昨日原本天數
+          if (state.lastStreakDate === today) {
+            state.streak = state.prevStreak || 0;
+            state.lastStreakDate = state.prevStreak > 0 ? yesterday : '';
+          }
+        }
+      }
+
+      window._markCheckinDone = function(id) {
+        const state = loadState();
+        if (!state.completedIds.includes(id)) {
+          state.completedIds.push(id);
+          updateStreakOnChange(state);
+          saveState(state);
+          renderCheckinWall();
+        }
+      };
+
+      window._toggleCheckinTask = function(id, ev) {
+        if (ev) ev.stopPropagation();
+        const state = loadState();
+        const idx = state.completedIds.indexOf(id);
+        if (idx >= 0) {
+          state.completedIds.splice(idx, 1);
+        } else {
+          state.completedIds.push(id);
+        }
+        updateStreakOnChange(state);
+        saveState(state);
+        renderCheckinWall();
+      };
+
+      window.toggleDailyCheckinWall = function() {
+        const wall = document.getElementById('dailyCheckinWall');
+        const btn = document.getElementById('btnCheckinToggle');
+        const textEl = document.getElementById('checkinToggleText');
+        if (!wall || !btn || !textEl) return;
+        const isOpen = wall.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        textEl.textContent = isOpen ? '收合' : '展開簽到';
+        try { localStorage.setItem('luckygo_checkin_wall_open', isOpen ? '1' : '0'); } catch (e) {}
+      };
+
+      document.addEventListener('DOMContentLoaded', function() {
+        renderCheckinWall();
+        // 每 60 秒檢查一次是否跨過台灣時間 00:00
+        setInterval(renderCheckinWall, 60000);
       });
     })();
   </script>
