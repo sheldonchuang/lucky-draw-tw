@@ -791,6 +791,215 @@
     :root.dark .icon-shortcut-label { color: var(--text) !important; }
     :root.dark .daily-lucky-strip { background: var(--surface) !important; border-color: var(--border) !important; }
 
+    /* ===== 1. 今天星期幾智慧置頂條 ===== */
+    .weekday-smart-banner {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.95rem;
+      background: linear-gradient(135deg, #FFFDF7 0%, #FAF3E6 100%);
+      border: 1px solid #E5D7BF;
+      border-left: 4px solid #B8834F;
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+    .weekday-smart-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 1;
+      min-width: 220px;
+      flex-wrap: wrap;
+    }
+    .weekday-pill {
+      background: #2D4B3E;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .weekday-smart-text {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .weekday-smart-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .weekday-action-btn {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #D9C8AF;
+      background: #FFFFFF;
+      color: var(--primary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+    }
+    .weekday-action-btn:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* ===== 2. 個人票券夾 Modal ===== */
+    .wallet-urgent-badge {
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.08rem 0.38rem;
+      border-radius: 999px;
+      display: none;
+    }
+    .wallet-urgent-badge.show { display: inline-block; }
+    .wallet-form-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr auto;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      align-items: end;
+    }
+    .wallet-input {
+      width: 100%;
+      padding: 0.52rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+    .wallet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .wallet-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      background: #FAF8F5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .wallet-item.is-urgent {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+    }
+    .wallet-item.is-expired {
+      opacity: 0.6;
+    }
+    .wallet-item-actions {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .wallet-mini-btn {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .wallet-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .wallet-mini-btn.giveaway {
+      background: #EBF1ED;
+      border-color: #C4DBCD;
+      color: #2D4B3E;
+    }
+
+    /* ===== 3. 中獎曬單／吸歐氣牆 Modal ===== */
+    .btn-wins-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid #E5B98A;
+      background: #FFF7ED;
+      color: #B45309;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .btn-wins-open:hover {
+      background: #F59E0B;
+      color: #FFFFFF;
+      border-color: #F59E0B;
+    }
+    .win-post-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: #FFFEFB;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .btn-luck-boost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid #FDBA74;
+      background: linear-gradient(135deg, #FFF7ED, #FFEDD5);
+      color: #C2410C;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-luck-boost:hover {
+      transform: scale(1.04);
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.22);
+    }
+    .btn-luck-boost.is-boosted {
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      color: #FFFFFF;
+      border-color: #EA580C;
+    }
+    :root.dark .weekday-smart-banner { background: var(--surface) !important; border-color: var(--border) !important; }
+    :root.dark .weekday-action-btn { background: var(--surface-subtle) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    :root.dark .wallet-item, :root.dark .win-post-card { background: var(--surface-subtle) !important; border-color: var(--border) !important; }
+    :root.dark .wallet-input { background: var(--surface-subtle) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    @media (max-width: 680px) {
+      .wallet-form-grid { grid-template-columns: 1fr; }
+    }
+
     /* ===== 每日領點簽到牆＋連續簽到天數 (Streak) ===== */
     .daily-checkin-wall {
       grid-column: 1 / -1;
@@ -3942,6 +4151,11 @@
           <span class="fav-label-text">我的收藏</span>
           <span class="fav-count-badge" id="favCountBadge">0</span>
         </button>
+        <button type="button" class="btn-track-header" onclick="openWalletModal()" title="個人票券夾（到期自動倒數提醒）">
+          <i class="fa-solid fa-ticket" style="color:#B8834F;"></i>
+          <span class="track-label-text">票券夾</span>
+          <span class="wallet-urgent-badge" id="walletUrgentBadge">0</span>
+        </button>
         <button type="button" class="btn-track-header" onclick="openStatsModal()" title="查看個人抽獎戰績與省錢統計">
           <i class="fa-solid fa-trophy" style="color:var(--accent);"></i>
           <span class="track-label-text">我的戰績</span>
@@ -4117,6 +4331,9 @@
   <!-- 贊助商下方：並排兩大快捷專區按鈕 -->
   <section class="quick-promo-section" aria-label="熱門快查專區">
     <div class="quick-promo-grid">
+      <!-- 今天星期幾：動態飲食與好康智慧置頂 -->
+      <div class="weekday-smart-banner" id="weekdaySmartBanner"></div>
+
       <button type="button" class="quick-promo-btn promo-fastfood" onclick="openQuickPromo('fastfood')">
         <div class="quick-promo-left">
           <div class="quick-promo-icon"><i class="fa-solid fa-utensils"></i></div>
@@ -4166,6 +4383,9 @@
           <span class="daily-lucky-pick-title" id="dailyLuckyTitle" onclick="openDailyPickDetail()">正在為您挑選今日精選好康...</span>
         </div>
         <div class="daily-lucky-actions">
+          <button type="button" class="btn-wins-open" onclick="openLuckyWinsModal()">
+            🏆 中獎曬單／吸歐氣
+          </button>
           <button type="button" class="btn-wheel-open" onclick="openLuckyWheelModal()">
             <i class="fa-solid fa-dharmachakra"></i> 幸運好康轉盤
           </button>
@@ -6487,6 +6707,30 @@
         }
       });
 
+      // 2.5 個人票券夾到期倒數提醒（3 天內到期）
+      try {
+        const walletItems = JSON.parse(localStorage.getItem('luckygo_personal_wallet_v1') || '[]');
+        if (Array.isArray(walletItems)) {
+          walletItems.forEach(w => {
+            if (!w || !w.expiry) return;
+            const days = getRemainingDays(w.expiry);
+            if (days !== null && days >= 0 && days <= 3) {
+              const key = `wallet_urgent_${w.id}_${w.expiry}`;
+              notis.push({
+                key,
+                type: 'urgent',
+                badge: days === 0 ? '🎟️ 票券今日過期！' : `🎟️ 票券剩 ${days} 天過期`,
+                title: `自存票券：${w.brand ? w.brand + ' ' : ''}${w.title}`,
+                sub: `到期日：${w.expiry}｜再不用就浪費了，或一鍵轉到社群贈券牆送人！`,
+                url: './community.html',
+                actionText: '前往贈券牆送人 ↗',
+                unread: !readSet.has(key)
+              });
+            }
+          });
+        }
+      } catch (e) {}
+
       // 3. 追蹤品牌最新活動通知
       if (typeof getTrackedBrandNewEvents === 'function') {
         const trackedNew = getTrackedBrandNewEvents();
@@ -8781,6 +9025,393 @@
         setInterval(renderCheckinWall, 60000);
       });
     })();
+  </script>
+  <!-- 個人票券夾 Modal（過期票券救星） -->
+  <div class="modal-backdrop" id="walletModal" onclick="if(event.target===this) closeWalletModal()">
+    <div class="modal-box" style="max-width:620px; width:94%;">
+      <div class="modal-header">
+        <h3 style="font-family:var(--font-serif); margin:0;"><i class="fa-solid fa-ticket" style="color:var(--accent);"></i> 個人票券夾（過期救星）</h3>
+        <button class="modal-close" onclick="closeWalletModal()">&times;</button>
+      </div>
+      <div class="modal-body" style="padding:1rem 1.25rem;">
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.85rem;">
+          隨手記下快過期的星巴克券、超商寄杯、百貨禮券。到期前 3 天自動亮紅燈提醒，用不完也能一鍵轉贈到社群贈券牆！
+        </p>
+        <div class="wallet-form-grid">
+          <div>
+            <label style="font-size:0.74rem; font-weight:600; display:block; margin-bottom:0.2rem;">票券名稱 *</label>
+            <input type="text" id="walletTitleInput" class="wallet-input" placeholder="例：星巴克買一送一券 / 7-11 拿鐵寄杯">
+          </div>
+          <div>
+            <label style="font-size:0.74rem; font-weight:600; display:block; margin-bottom:0.2rem;">到期日 *</label>
+            <input type="date" id="walletExpiryInput" class="wallet-input">
+          </div>
+          <div>
+            <label style="font-size:0.74rem; font-weight:600; display:block; margin-bottom:0.2rem;">序號／備註</label>
+            <input type="text" id="walletNoteInput" class="wallet-input" placeholder="選填：兌換碼或備註">
+          </div>
+          <button type="button" class="btn-primary" onclick="addWalletItem()" style="padding:0.55rem 0.9rem; border-radius:8px; font-size:0.84rem; white-space:nowrap; cursor:pointer;">
+            <i class="fa-solid fa-plus"></i> 存入
+          </button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem; flex-wrap:wrap; gap:0.5rem;">
+          <span style="font-size:0.8rem; font-weight:700; color:var(--primary);" id="walletSummaryText">我的票券清單</span>
+          <button type="button" class="wallet-mini-btn" onclick="enableWalletBrowserNotify()">
+            <i class="fa-regular fa-bell"></i> 開啟到期瀏覽器推播提醒
+          </button>
+        </div>
+        <div class="wallet-list" id="walletListContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中獎曬單／吸歐氣牆 Modal -->
+  <div class="modal-backdrop" id="luckyWinsModal" onclick="if(event.target===this) closeLuckyWinsModal()">
+    <div class="modal-box" style="max-width:640px; width:94%;">
+      <div class="modal-header">
+        <h3 style="font-family:var(--font-serif); margin:0;">🏆 中獎曬單／吸歐氣牆</h3>
+        <button class="modal-close" onclick="closeLuckyWinsModal()">&times;</button>
+      </div>
+      <div class="modal-body" style="padding:1rem 1.25rem; max-height:78vh; overflow-y:auto;">
+        <div style="background:#FFFBF2; border:1px solid #F3D08A; border-radius:10px; padding:0.85rem 1rem; margin-bottom:1rem;">
+          <div style="font-size:0.86rem; font-weight:700; color:#92400E; margin-bottom:0.55rem;">
+            🎉 我也中獎了！曬單分享讓大家吸歐氣
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:0.5rem; margin-bottom:0.5rem;">
+            <input type="text" id="winNicknameInput" class="wallet-input" placeholder="你的暱稱（選填，預設匿名幸運星）">
+            <input type="text" id="winPrizeInput" class="wallet-input" placeholder="中獎獎品 *（例：7-11 100元禮券 / iPhone）">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1.4fr auto; gap:0.5rem;">
+            <input type="text" id="winBrandInput" class="wallet-input" placeholder="活動來源（例：全聯發票登錄）">
+            <input type="text" id="winMsgInput" class="wallet-input" placeholder="得獎感言（例：早上搭車隨手登錄就中了！）">
+            <button type="button" class="btn-primary" onclick="submitLuckyWin()" style="padding:0.5rem 0.9rem; border-radius:8px; font-size:0.84rem; white-space:nowrap; cursor:pointer;">
+              發佈曬單
+            </button>
+          </div>
+        </div>
+        <div id="luckyWinsListContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 1. 今天星期幾智慧置頂 =====
+    (function initWeekdaySmartBanner() {
+      const container = document.getElementById('weekdaySmartBanner');
+      if (!container) return;
+      const now = new Date();
+      const twMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (8 * 3600000);
+      const twDay = new Date(twMs).getUTCDay(); // 0=Sun ... 6=Sat
+
+      const WEEKDAY_CONFIG = {
+        1: { label: '週一限定', text: '週一開工提神！伯朗／星巴克／超商咖啡買一送一＆上班族早餐優惠', actions: [
+          { text: '☕ 咖啡買一送一', fn: "openQuickPromo('drinks')" },
+          { text: '🍔 速食優惠碼', fn: "openQuickPromo('fastfood')" }
+        ]},
+        2: { label: '週二省錢日', text: '週二限定！肯德基／必勝客隱藏優惠碼＆超商 APP 週二搶券', actions: [
+          { text: '🍗 速食優惠碼', fn: "openQuickPromo('fastfood')" },
+          { text: '🎟️ 電商折扣神券', href: './coupons.html' }
+        ]},
+        3: { label: '週三小週末', text: '週三特惠！手搖飲／超商咖啡寄杯加碼・電商週三折扣碼', actions: [
+          { text: '🧋 手搖咖啡券', fn: "openQuickPromo('drinks')" },
+          { text: '🏷️ 全部買一送一', href: './bogo-monthly.html' }
+        ]},
+        4: { label: '週四搶先看', text: '週四會員日！連鎖餐廳壽星禮・明日超商五六日特價搶先看', actions: [
+          { text: '🍽️ 餐廳優惠', fn: "openQuickPromo('fastfood')" },
+          { text: '🛒 超市DM搶先看', fn: "openQuickPromo('supermarket')" }
+        ]},
+        5: { label: '週五 Happy Friday', text: '7-11／全家「五六日康康五」霜淇淋與咖啡買一送一開跑！全聯週末特價', actions: [
+          { text: '🛒 超商五六日', fn: "openQuickPromo('supermarket')" },
+          { text: '☕ 週末咖啡特惠', fn: "openQuickPromo('drinks')" }
+        ]},
+        6: { label: '週六週末逛街', text: '週末必逛！百貨美食街聚餐・超商五六日買一送一・全聯好市多特價', actions: [
+          { text: '🛒 超市賣場特價', fn: "openQuickPromo('supermarket')" },
+          { text: '🍽️ 聚餐餐廳優惠', fn: "openQuickPromo('fastfood')" }
+        ]},
+        0: { label: '週日收心好康', text: '超商五六日最後一天！把下週上班的咖啡寄杯與折扣券先囤起來', actions: [
+          { text: '☕ 囤咖啡寄杯', fn: "openQuickPromo('drinks')" },
+          { text: '🛒 賣場最後特價', fn: "openQuickPromo('supermarket')" }
+        ]}
+      };
+
+      const cfg = WEEKDAY_CONFIG[twDay] || WEEKDAY_CONFIG[1];
+      const btnsHtml = cfg.actions.map(a => {
+        if (a.href) return `<a href="${a.href}" class="weekday-action-btn">${a.text} ↗</a>`;
+        return `<button type="button" class="weekday-action-btn" onclick="${a.fn}">${a.text}</button>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="weekday-smart-left">
+          <span class="weekday-pill">📅 ${cfg.label}</span>
+          <span class="weekday-smart-text">${cfg.text}</span>
+        </div>
+        <div class="weekday-smart-actions">${btnsHtml}</div>
+      `;
+    })();
+
+    // ===== 2. 個人票券夾（到期自動倒數提醒） =====
+    const WALLET_STORAGE_KEY = 'luckygo_personal_wallet_v1';
+
+    function loadWalletItems() {
+      try {
+        const list = JSON.parse(localStorage.getItem(WALLET_STORAGE_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    }
+
+    function saveWalletItems(list) {
+      try { localStorage.setItem(WALLET_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+      updateWalletUrgentBadge();
+      if (typeof refreshNotifications === 'function') refreshNotifications();
+    }
+
+    function updateWalletUrgentBadge() {
+      const badge = document.getElementById('walletUrgentBadge');
+      if (!badge) return;
+      const items = loadWalletItems();
+      const urgentCount = items.filter(w => {
+        const d = typeof getRemainingDays === 'function' ? getRemainingDays(w.expiry) : null;
+        return d !== null && d >= 0 && d <= 3;
+      }).length;
+      badge.textContent = urgentCount;
+      badge.classList.toggle('show', urgentCount > 0);
+    }
+
+    function openWalletModal() {
+      renderWalletList();
+      document.getElementById('walletModal')?.classList.add('active');
+    }
+
+    function closeWalletModal() {
+      document.getElementById('walletModal')?.classList.remove('active');
+    }
+
+    function addWalletItem() {
+      const titleEl = document.getElementById('walletTitleInput');
+      const expiryEl = document.getElementById('walletExpiryInput');
+      const noteEl = document.getElementById('walletNoteInput');
+      const title = (titleEl?.value || '').trim();
+      const expiry = (expiryEl?.value || '').trim();
+      const note = (noteEl?.value || '').trim();
+      if (!title) { alert('請輸入票券名稱'); titleEl?.focus(); return; }
+      if (!expiry) { alert('請選擇到期日'); expiryEl?.focus(); return; }
+
+      const items = loadWalletItems();
+      items.push({
+        id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        title,
+        expiry,
+        note,
+        createdAt: new Date().toISOString()
+      });
+      saveWalletItems(items);
+      if (titleEl) titleEl.value = '';
+      if (noteEl) noteEl.value = '';
+      renderWalletList();
+    }
+
+    function removeWalletItem(id) {
+      const items = loadWalletItems().filter(w => w.id !== id);
+      saveWalletItems(items);
+      renderWalletList();
+    }
+
+    function renderWalletList() {
+      const container = document.getElementById('walletListContainer');
+      const summary = document.getElementById('walletSummaryText');
+      if (!container) return;
+      const items = loadWalletItems().sort((a, b) => (a.expiry || '').localeCompare(b.expiry || ''));
+      if (summary) summary.textContent = `目前共 ${items.length} 張自存票券`;
+
+      if (items.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:1.8rem 1rem; color:var(--text-muted); font-size:0.86rem;">目前還沒有存入任何票券。<br>快把容易忘記的咖啡寄杯、買一送一券記下來吧！</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(w => {
+        const days = typeof getRemainingDays === 'function' ? getRemainingDays(w.expiry) : null;
+        const isExpired = days !== null && days < 0;
+        const isUrgent = days !== null && days >= 0 && days <= 3;
+        let statusText = `到期日：${w.expiry}`;
+        if (isExpired) statusText = `⚫ 已過期（${w.expiry}）`;
+        else if (days === 0) statusText = `🔥 今天到期！（${w.expiry}）`;
+        else if (isUrgent) statusText = `⚠️ 剩 ${days} 天到期！（${w.expiry}）`;
+        else if (days !== null) statusText = `剩 ${days} 天（${w.expiry}）`;
+
+        const giveawayUrl = `./community.html?prefill_title=${encodeURIComponent(w.title)}&prefill_expiry=${encodeURIComponent(w.expiry)}`;
+        return `
+          <div class="wallet-item ${isUrgent ? 'is-urgent' : ''} ${isExpired ? 'is-expired' : ''}">
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:700; font-size:0.9rem; color:var(--text);">${w.title}</div>
+              <div style="font-size:0.76rem; color:${isUrgent ? '#B91C1C' : 'var(--text-muted)'}; font-weight:${isUrgent ? '700' : '500'}; margin-top:0.15rem;">
+                ${statusText}${w.note ? ' ｜ 備註：' + w.note : ''}
+              </div>
+            </div>
+            <div class="wallet-item-actions">
+              ${w.note ? `<button type="button" class="wallet-mini-btn" onclick="navigator.clipboard?.writeText('${w.note.replace(/'/g, "\'")}').then(()=>alert('已複製序號/備註'))">複製備註</button>` : ''}
+              <a href="${giveawayUrl}" class="wallet-mini-btn giveaway" title="用不完直接轉去社群贈券牆送人">🎁 轉贈送人</a>
+              <button type="button" class="wallet-mini-btn" onclick="removeWalletItem('${w.id}')">已用/刪除</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function enableWalletBrowserNotify() {
+      if (!('Notification' in window)) {
+        alert('您的瀏覽器不支援桌面推播通知。');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          const items = loadWalletItems();
+          const urgent = items.filter(w => {
+            const d = typeof getRemainingDays === 'function' ? getRemainingDays(w.expiry) : null;
+            return d !== null && d >= 0 && d <= 3;
+          });
+          new Notification('LuckyGo 票券到期提醒已開啟', {
+            body: urgent.length > 0
+              ? `提醒您：目前有 ${urgent.length} 張票券將在 3 天內到期！`
+              : '我們會在票券到期前 3 天提醒您使用或轉贈。'
+          });
+        } else {
+          alert('您尚未授權瀏覽器通知權限。');
+        }
+      });
+    }
+
+    // ===== 3. 中獎曬單／吸歐氣牆 =====
+    const DEFAULT_LUCKY_WINS = [
+      { id: 'demo-1', nickname: '通勤小資族', prize_title: '7-ELEVEN 100元商品卡', source_brand: '全聯發票登錄', message: '每天早上搭捷運看 LuckyGo 順手登錄發票就抽中了！', luck_count: 42, created_at: '2026-11-29T08:30:00Z' },
+      { id: 'demo-2', nickname: '咖啡控小美', prize_title: '星巴克買一送一好友分享券', source_brand: 'LuckyGo 每日好康', message: '一早打開就看到限時活動，跟同事一人一半超划算！', luck_count: 28, created_at: '2026-11-28T11:15:00Z' },
+      { id: 'demo-3', nickname: '阿凱', prize_title: 'LINE POINTS 500 點', source_brand: '免消費填問卷抽獎', message: '免消費真的有抽到，分享歐氣給大家！', luck_count: 65, created_at: '2026-11-27T14:20:00Z' }
+    ];
+
+    function getBoostedWinsSet() {
+      try { return new Set(JSON.parse(localStorage.getItem('luckygo_boosted_wins_v1') || '[]')); } catch (e) { return new Set(); }
+    }
+
+    function openLuckyWinsModal() {
+      document.getElementById('luckyWinsModal')?.classList.add('active');
+      loadAndRenderLuckyWins();
+    }
+
+    function closeLuckyWinsModal() {
+      document.getElementById('luckyWinsModal')?.classList.remove('active');
+    }
+
+    async function loadAndRenderLuckyWins() {
+      const container = document.getElementById('luckyWinsListContainer');
+      if (!container) return;
+      container.innerHTML = '<div style="text-align:center; padding:1.5rem; color:var(--text-muted);">正在讀取最新歐氣榜...</div>';
+
+      let list = [];
+      try {
+        if (typeof sbIndexClient !== 'undefined' && sbIndexClient) {
+          const { data, error } = await sbIndexClient
+            .from('lucky_wins')
+            .select('*')
+            .order('created_at', { ascending: false })
+            .limit(30);
+          if (!error && Array.isArray(data) && data.length > 0) {
+            list = data;
+          }
+        }
+      } catch (e) {}
+
+      // 若資料庫尚無紀錄或尚未建表，合併本機與示範紀錄
+      if (list.length === 0) {
+        let localWins = [];
+        try { localWins = JSON.parse(localStorage.getItem('luckygo_local_wins_v1') || '[]'); } catch (e) {}
+        list = [...localWins, ...DEFAULT_LUCKY_WINS];
+      }
+
+      const boosted = getBoostedWinsSet();
+      container.innerHTML = list.map(item => {
+        const isBoosted = boosted.has(item.id);
+        const dateStr = item.created_at ? String(item.created_at).slice(0, 10) : '';
+        return `
+          <div class="win-post-card">
+            <div style="flex:1; min-width:220px;">
+              <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.25rem;">
+                <span style="font-weight:700; color:var(--primary); font-size:0.88rem;">🎉 ${item.prize_title}</span>
+                ${item.source_brand ? `<span style="font-size:0.72rem; background:var(--primary-light); color:var(--primary); padding:0.1rem 0.45rem; border-radius:6px; font-weight:600;">${item.source_brand}</span>` : ''}
+              </div>
+              ${item.message ? `<div style="font-size:0.82rem; color:var(--text); margin-bottom:0.25rem;">「${item.message}」</div>` : ''}
+              <div style="font-size:0.72rem; color:var(--text-muted);">by ${item.nickname || '匿名幸運星'} ・ ${dateStr}</div>
+            </div>
+            <button type="button" class="btn-luck-boost ${isBoosted ? 'is-boosted' : ''}" onclick="boostLuckyWin('${item.id}', this)">
+              🙏 吸歐氣 <span class="luck-num">${item.luck_count || 0}</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function boostLuckyWin(winId, btnEl) {
+      const boosted = getBoostedWinsSet();
+      if (boosted.has(winId)) return;
+      boosted.add(winId);
+      try { localStorage.setItem('luckygo_boosted_wins_v1', JSON.stringify([...boosted])); } catch (e) {}
+
+      const numEl = btnEl?.querySelector('.luck-num');
+      const cur = Number(numEl?.textContent || 0);
+      if (numEl) numEl.textContent = cur + 1;
+      btnEl?.classList.add('is-boosted');
+
+      if (!String(winId).startsWith('demo-') && !String(winId).startsWith('local-') && typeof sbIndexClient !== 'undefined' && sbIndexClient) {
+        try {
+          const { data, error } = await sbIndexClient.rpc('increment_lucky_win_luck', { p_win_id: winId });
+          if (!error && data !== null && numEl) numEl.textContent = data;
+        } catch (e) {}
+      }
+    }
+
+    async function submitLuckyWin() {
+      const nickname = (document.getElementById('winNicknameInput')?.value || '').trim() || '匿名幸運星';
+      const prizeTitle = (document.getElementById('winPrizeInput')?.value || '').trim();
+      const sourceBrand = (document.getElementById('winBrandInput')?.value || '').trim();
+      const message = (document.getElementById('winMsgInput')?.value || '').trim();
+      if (!prizeTitle) { alert('請填寫中獎獎品名稱！'); return; }
+
+      let savedToCloud = false;
+      if (typeof sbIndexClient !== 'undefined' && sbIndexClient) {
+        try {
+          const { error } = await sbIndexClient.from('lucky_wins').insert({
+            nickname,
+            prize_title: prizeTitle,
+            source_brand: sourceBrand,
+            message,
+            user_id: (typeof currentIndexUser !== 'undefined' && currentIndexUser) ? currentIndexUser.id : null
+          });
+          if (!error) savedToCloud = true;
+        } catch (e) {}
+      }
+
+      if (!savedToCloud) {
+        let localWins = [];
+        try { localWins = JSON.parse(localStorage.getItem('luckygo_local_wins_v1') || '[]'); } catch (e) {}
+        localWins.unshift({
+          id: 'local-' + Date.now(),
+          nickname,
+          prize_title: prizeTitle,
+          source_brand: sourceBrand,
+          message,
+          luck_count: 1,
+          created_at: new Date().toISOString()
+        });
+        try { localStorage.setItem('luckygo_local_wins_v1', JSON.stringify(localWins)); } catch (e) {}
+      }
+
+      document.getElementById('winPrizeInput').value = '';
+      document.getElementById('winBrandInput').value = '';
+      document.getElementById('winMsgInput').value = '';
+      loadAndRenderLuckyWins();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      updateWalletUrgentBadge();
+    });
   </script>
 </body>
 </html>

@@ -500,3 +500,52 @@ $$;
 
 grant execute on function public.get_event_feedback_counts() to anon, authenticated;
 grant execute on function public.toggle_event_feedback(text, text, text) to anon, authenticated;
+
+-- ============================================================================
+-- 13. 中獎曬單／吸歐氣牆（Lucky Wins & Luck Boost）
+-- ============================================================================
+create table if not exists public.lucky_wins (
+  id uuid primary key default gen_random_uuid(),
+  nickname text not null default '匿名幸運星',
+  prize_title text not null,
+  source_brand text default '',
+  message text default '',
+  luck_count bigint not null default 0,
+  user_id uuid references public.profiles(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_lucky_wins_created_at
+  on public.lucky_wins(created_at desc);
+
+alter table public.lucky_wins enable row level security;
+
+create policy "任何人皆可瀏覽中獎曬單"
+  on public.lucky_wins for select
+  using (true);
+
+create policy "任何人皆可張貼中獎曬單"
+  on public.lucky_wins for insert
+  with check (
+    coalesce(trim(prize_title), '') <> ''
+  );
+
+create or replace function public.increment_lucky_win_luck(p_win_id uuid)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_new_count bigint;
+begin
+  update public.lucky_wins
+  set luck_count = luck_count + 1
+  where id = p_win_id
+  returning luck_count into v_new_count;
+  return coalesce(v_new_count, 0);
+end;
+$$;
+
+grant select, insert on public.lucky_wins to anon, authenticated;
+grant execute on function public.increment_lucky_win_luck(uuid) to anon, authenticated;
