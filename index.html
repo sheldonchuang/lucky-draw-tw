@@ -4688,13 +4688,13 @@
           </button>
         </div>
 
-        <!-- LINE 通知分頁 -->
+        <!-- LINE 分享週報分頁 -->
         <div id="nlLinePanel" style="display:none;">
-          <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.55; margin-bottom:0.6rem; background:#F4F9F5; border:1px solid #D3E8D8; padding:0.55rem 0.75rem; border-radius:8px;">
+          <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.55; margin-bottom:0.75rem; background:#F4F9F5; border:1px solid #D3E8D8; padding:0.65rem 0.8rem; border-radius:8px;">
             <strong style="color:#069641;"><i class="fa-brands fa-line"></i> 即時將本週精選傳到自己的 LINE：</strong><br>
-            點下方綠色按鈕即可把「本週 Top 5 好康清單」轉傳到自己的 LINE 記事本或好友群組；若您有 LINE Notify 權杖亦可下方綁定每週自動推播。
+            點下方綠色按鈕即可把「本週 Top 5 好康清單」轉傳到自己的 LINE 記事本或好友群組，也能一鍵複製純文字週報！
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.7rem;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
             <button type="button" class="nl-line-btn" onclick="shareWeeklyTopToLine()">
               <i class="fa-brands fa-line"></i> 傳送本週精選到 LINE
             </button>
@@ -4702,12 +4702,6 @@
               <i class="fa-regular fa-copy"></i> 複製純文字週報
             </button>
           </div>
-          <div class="nl-input-row" style="margin-bottom:0.45rem;">
-            <input type="text" id="nlLineTokenInput" class="nl-input" placeholder="選填：輸入 LINE Notify Token 自動收週報">
-          </div>
-          <button type="button" id="nlLineSubmitBtn" class="nl-submit-btn" style="background:#2C6E49;" onclick="submitNewsletterSubscription('line')">
-            <i class="fa-solid fa-bell"></i> 綁定 LINE 週報通知
-          </button>
         </div>
 
         <div id="nlStatusMsg" class="nl-status-msg"></div>
@@ -7345,27 +7339,14 @@
         user_id: userId
       };
 
-      if (channel === 'email') {
-        const email = (document.getElementById('nlEmailInput')?.value || '').trim().toLowerCase();
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          showNlStatus('err', '<i class="fa-solid fa-circle-exclamation"></i> 請輸入有效的 Email 信箱。');
-          return;
-        }
-        payload.email = email;
-      } else {
-        const token = (document.getElementById('nlLineTokenInput')?.value || '').trim();
-        if (!token) {
-          showNlStatus('err', '<i class="fa-solid fa-circle-exclamation"></i> 請輸入您的 LINE Notify Token（或直接使用上方「傳送本週精選到 LINE」按鈕即時轉傳）。');
-          return;
-        }
-        payload.line_token = token;
-        if (typeof currentIndexUser !== 'undefined' && currentIndexUser?.email) {
-          payload.email = currentIndexUser.email.toLowerCase();
-          payload.channel = 'both';
-        }
+      const email = (document.getElementById('nlEmailInput')?.value || '').trim().toLowerCase();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showNlStatus('err', '<i class="fa-solid fa-circle-exclamation"></i> 請輸入有效的 Email 信箱。');
+        return;
       }
+      payload.email = email;
 
-      const btn = document.getElementById(channel === 'email' ? 'nlEmailSubmitBtn' : 'nlLineSubmitBtn');
+      const btn = document.getElementById('nlEmailSubmitBtn');
       const origHtml = btn ? btn.innerHTML : '';
       if (btn) {
         btn.disabled = true;

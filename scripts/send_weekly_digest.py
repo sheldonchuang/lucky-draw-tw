@@ -4,7 +4,6 @@ LuckyGo 台灣生活抽獎誌 — 每週精選好康週報產生與發送腳本
 支援：
 1. --dry-run 模式：僅產生 HTML 與 LINE 純文字預覽檔（不實際發信）
 2. Email 發送：支援 Resend API (RESEND_API_KEY) 或 Gmail SMTP (SMTP_USER / SMTP_PASS)
-3. LINE 推播：支援訂閱者個人 line_token 或站長全域 LINE_NOTIFY_TOKEN
 """
 
 import argparse
@@ -110,7 +109,7 @@ def fetch_subscribers() -> list[dict]:
     if not sb_url or not sb_key:
         return []
     req = urllib.request.Request(
-        f"{sb_url}/rest/v1/newsletter_subscribers?is_active=eq.true&select=email,channel,line_token,frequency",
+        f"{sb_url}/rest/v1/newsletter_subscribers?is_active=eq.true&select=email,channel,frequency",
         headers={
             "apikey": sb_key,
             "Authorization": f"Bearer {sb_key}",
@@ -156,18 +155,6 @@ def send_via_smtp(to_emails: list[str], subject: str, html_body: str, user: str,
             server.sendmail(user, [to_email], msg.as_string())
 
 
-def send_line_notify(token: str, message: str) -> None:
-    data = urllib.parse.urlencode({"message": message}).encode("utf-8")
-    req = urllib.request.Request(
-        "https://notify-api.line.me/api/notify",
-        data=data,
-        headers={"Authorization": f"Bearer {token}"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        resp.read()
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="僅輸出預覽檔，不實際寄送")
@@ -193,10 +180,6 @@ def main() -> None:
 
     subscribers = fetch_subscribers()
     emails = sorted({s["email"] for s in subscribers if s.get("email")})
-    line_tokens = sorted({s["line_token"] for s in subscribers if s.get("line_token")})
-    global_line = os.environ.get("LINE_NOTIFY_TOKEN", "").strip()
-    if global_line and global_line not in line_tokens:
-        line_tokens.append(global_line)
 
     resend_key = os.environ.get("RESEND_API_KEY", "").strip()
     smtp_user = os.environ.get("SMTP_USER", "").strip()
@@ -217,14 +200,6 @@ def main() -> None:
             print(f"共有 {len(emails)} 位 Email 訂閱者，但尚未設定 RESEND_API_KEY 或 SMTP_USER/SMTP_PASS，略過寄信。")
     else:
         print("目前無啟用中的 Email 訂閱者（或未設定 SUPABASE_SERVICE_ROLE_KEY）。")
-
-    if line_tokens:
-        for tok in line_tokens:
-            try:
-                send_line_notify(tok, line_text)
-            except Exception as exc:
-                print(f"LINE Notify 發送失敗: {exc}")
-        print(f"已發送 {len(line_tokens)} 則 LINE 週報推播。")
 
 
 if __name__ == "__main__":

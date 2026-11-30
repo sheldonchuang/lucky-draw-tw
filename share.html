@@ -1257,17 +1257,17 @@
         <div class="kpi-card">
           <div class="kpi-label">總訂閱人數</div>
           <div class="kpi-value" id="nlTotalCount">--</div>
-          <div class="kpi-sub">含 Email 與 LINE 通知</div>
+          <div class="kpi-sub">有效 Email 週報訂閱者</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Email 訂閱</div>
+          <div class="kpi-label">每週一精選週報</div>
           <div class="kpi-value" id="nlEmailCount">--</div>
-          <div class="kpi-sub">週一自動／手動寄送</div>
+          <div class="kpi-sub">週一早上自動／手動寄送</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">LINE Notify 綁定</div>
-          <div class="kpi-value" id="nlLineCount">--</div>
-          <div class="kpi-sub">推播權杖已登記</div>
+          <div class="kpi-label">每日即時快報</div>
+          <div class="kpi-value" id="nlDailyCount">--</div>
+          <div class="kpi-sub">高頻回訪追蹤讀者</div>
         </div>
       </div>
 
@@ -3022,11 +3022,11 @@
           .order('created_at', { ascending: false });
         if (error) throw error;
         const rows = data || [];
-        const emailCount = rows.filter(r => r.email).length;
-        const lineCount = rows.filter(r => r.line_token).length;
+        const weeklyCount = rows.filter(r => r.frequency !== 'daily').length;
+        const dailyCount = rows.filter(r => r.frequency === 'daily').length;
         document.getElementById('nlTotalCount').textContent = rows.length;
-        document.getElementById('nlEmailCount').textContent = emailCount;
-        document.getElementById('nlLineCount').textContent = lineCount;
+        document.getElementById('nlEmailCount').textContent = weeklyCount;
+        document.getElementById('nlDailyCount').textContent = dailyCount;
         const badge = document.getElementById('navNlBadge');
         if (badge) badge.textContent = rows.length;
 
