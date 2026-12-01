@@ -35,6 +35,8 @@
     }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -141,6 +143,23 @@
     .sort-select { padding: 0.55rem 0.8rem; border: 1px solid var(--border); border-radius: 9px; background: #FAF9F6; font-size: 0.84rem; font-weight: 600; color: var(--text); cursor: pointer; }
     .filter-toggle-btn { padding: 0.55rem 0.9rem; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-subtle); font-size: 0.84rem; font-weight: 600; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
     .filter-toggle-btn.has-active { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+    .near-trigger { padding: 0.55rem 0.9rem; border: 1px solid #C8DDD0; border-radius: 9px; background: #EEF7F1; font-size: 0.84rem; font-weight: 700; color: var(--primary); cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.15s; }
+    .near-trigger:hover { background: var(--primary); color: #FFFFFF; }
+    .near-trigger.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+    /* Near & Map Bar */
+    .near-panel { margin-top: 0.85rem; padding: 0.95rem 1rem; background: #F5F9F6; border: 1px solid #D3E3D8; border-radius: 10px; }
+    .near-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; font-size: 0.84rem; font-weight: 600; color: var(--primary); }
+    .near-tools { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; margin-top: 0.6rem; }
+    .near-input { flex: 1; min-width: 190px; padding: 0.44rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; background: #FFFFFF; font-size: 0.82rem; outline: none; }
+    .near-input:focus { border-color: var(--primary); }
+    .near-quick-cities { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.55rem; align-items: center; }
+    .near-city-pill { border: 1px solid #D3E3D8; background: #FFFFFF; color: var(--text-muted); padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.73rem; cursor: pointer; transition: all 0.15s; }
+    .near-city-pill:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+    .bday-map-box { margin-top: 0.75rem; height: 340px; width: 100%; border-radius: 10px; border: 1px solid var(--border); z-index: 1; background: #EAE6DF; }
+    .trip-map-box { height: 260px; width: 100%; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1rem; z-index: 1; background: #EAE6DF; }
+    .dist-badge { font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.48rem; border-radius: 5px; background: #E3F2FD; color: #1565C0; border: 1px solid #BBDEFB; }
+    .city-group-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin: 0.2rem 0.15rem 0.2rem 0.35rem; align-self: center; }
 
     .filter-rows { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.65rem; }
     .filt-row { display: flex; align-items: flex-start; gap: 0.65rem; flex-wrap: wrap; }
@@ -378,6 +397,7 @@
           </div>
           <select id="bdaySort" class="sort-select" onchange="applyFilters()" aria-label="排序方式">
             <option value="category">依分類分組（預設）</option>
+            <option value="distance">📍 依離我最近（附近模式）</option>
             <option value="savings">依預估省最多（高 → 低）</option>
             <option value="verified">依網友親測可用最多</option>
             <option value="deadline">依到期日由近到遠</option>
@@ -386,11 +406,56 @@
           <button class="filter-toggle-btn" id="btnToggleFilters" onclick="toggleFilterRows()">
             <i class="fa-solid fa-sliders"></i> 進階篩選 <span id="activeFilterCount"></span>
           </button>
+          <button class="near-trigger" id="btnNearMode" onclick="toggleNearPanel()">
+            <i class="fa-solid fa-location-dot"></i> 附近・地圖
+          </button>
+        </div>
+
+        <!-- 附近模式與互動地圖面板 -->
+        <div class="near-panel hidden" id="nearPanel">
+          <div class="near-head">
+            <span id="nearStatus"><i class="fa-solid fa-map-location-dot"></i> 選擇城市地標、輸入地址或定位，即可在地圖查看附近可兌換的壽星優惠門市！</span>
+            <div style="display:flex;gap:0.4rem;align-items:center;">
+              <button type="button" class="act-btn" id="btnToggleMapBox" onclick="toggleMapCanvas()">收合地圖</button>
+              <button type="button" class="act-btn" onclick="closeNearPanel()" title="關閉附近模式">✕</button>
+            </div>
+          </div>
+
+          <div class="near-tools">
+            <input type="search" id="nearPlaceInput" class="near-input" placeholder="輸入台灣地點（例：台北車站、逢甲夜市、高雄巨蛋）" onkeydown="if(event.key==='Enter')searchPlaceOnMap()">
+            <button type="button" class="btn-primary" style="padding:0.44rem 0.85rem;font-size:0.8rem;" onclick="searchPlaceOnMap()"><i class="fa-solid fa-magnifying-glass"></i> 查這裡</button>
+            <button type="button" class="act-btn" onclick="locateUserGPS()"><i class="fa-solid fa-crosshairs"></i> GPS 定位</button>
+            <label style="font-size:0.78rem;font-weight:600;color:var(--text);display:inline-flex;align-items:center;gap:0.3rem;">
+              半徑
+              <select id="nearRadiusKm" class="sort-select" style="padding:0.34rem 0.55rem;font-size:0.78rem;" onchange="onRadiusChanged()">
+                <option value="1">1 公里</option>
+                <option value="3">3 公里</option>
+                <option value="5" selected>5 公里</option>
+                <option value="10">10 公里</option>
+                <option value="30">30 公里</option>
+                <option value="50">50 公里</option>
+              </select>
+            </label>
+            <button type="button" class="act-btn hidden" id="btnSavePlace" onclick="saveCurrentPlace()"><i class="fa-regular fa-bookmark"></i> 存常用地點</button>
+          </div>
+
+          <div class="near-quick-cities" id="nearQuickCities">
+            <span style="font-size:0.73rem;color:var(--text-muted);font-weight:600;">快速切換：</span>
+          </div>
+          <div class="near-quick-cities hidden" id="nearSavedCities"></div>
+
+          <div id="bdayMapWrap">
+            <div id="bdayMap" class="bday-map-box"></div>
+            <div style="font-size:0.73rem;color:var(--text-muted);margin-top:0.4rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;">
+              <span>🗺️ 地圖圖資由 OpenStreetMap 免費提供；門市標記結合站內已知園區座標與 OSM 即時公開 POI。</span>
+              <span id="mapPoiStats"></span>
+            </div>
+          </div>
         </div>
 
         <div class="filter-rows" id="filterRows">
           <div class="filt-row">
-            <span class="filt-label">地區範圍</span>
+            <span class="filt-label">台灣縣市</span>
             <div class="chip-grp" id="chipsRegion"></div>
           </div>
           <div class="filt-row">
@@ -408,6 +473,7 @@
           <div class="filt-row">
             <span class="filt-label">其他條件</span>
             <div class="toggle-checks">
+              <label class="toggle-chk hidden" id="lblExactCity"><input type="checkbox" id="chkExactCity" onchange="applyFilters()"> 只看該縣市專屬／代表店（不含全台連鎖）</label>
               <label class="toggle-chk"><input type="checkbox" id="chkSolo" onchange="applyFilters()"> 一人也能用（免同行）</label>
               <label class="toggle-chk"><input type="checkbox" id="chkNoAdvance" onchange="applyFilters()"> 不需提前預約</label>
               <label class="toggle-chk"><input type="checkbox" id="chkHideUsed" onchange="applyFilters()"> 隱藏我已用過的</label>
@@ -497,6 +563,10 @@
 
       <div id="tripSummaryBar" style="background:#EEF7F1; border:1px solid #C5DFCD; border-radius:9px; padding:0.75rem 1rem; margin-bottom:1.15rem; font-size:0.86rem; color:#2D5A3C; font-weight:600;"></div>
 
+      <div id="tripMapWrap" class="hidden">
+        <div id="tripMap" class="trip-map-box"></div>
+      </div>
+
       <div id="tripTimeline"></div>
 
       <div style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border-subtle);">
@@ -565,8 +635,76 @@
     const KEY_PREP = 'luckygo_bday_prep_v1';         // { [id]: { reg: true, coupon: true } }
     const KEY_TRIP = 'luckygo_bday_trip_v1';         // array of event IDs
     const KEY_BIRTH = 'luckygo_bday_profile_v1';     // { month: 12, day: 15 }
+    const KEY_PLACES = 'luckygo_bday_saved_places_v1';
     const KEY_VOTER = 'luckygo_feedback_voter_key';
     const KEY_MY_VOTES = 'luckygo_my_feedback_votes';
+
+    const CITY_GROUPS = [
+      { label: '', items: ['全部縣市'] },
+      { label: '北區', items: ['台北市','新北市','基隆市','桃園市','新竹市','新竹縣','宜蘭縣'] },
+      { label: '中區', items: ['苗栗縣','台中市','彰化縣','南投縣','雲林縣'] },
+      { label: '南區', items: ['嘉義市','嘉義縣','台南市','高雄市','屏東縣'] },
+      { label: '東/離島', items: ['花蓮縣','台東縣','澎湖縣','金門縣','連江縣'] }
+    ];
+
+    const QUICK_PLACES = [
+      { name: '台北車站', lat: 25.0478, lon: 121.5170 },
+      { name: '新北板橋', lat: 25.0143, lon: 121.4638 },
+      { name: '桃園車站', lat: 24.9892, lon: 121.3135 },
+      { name: '新竹巨城', lat: 24.8095, lon: 120.9752 },
+      { name: '台中車站', lat: 24.1372, lon: 120.6869 },
+      { name: '台南車站', lat: 22.9971, lon: 120.2126 },
+      { name: '高雄巨蛋', lat: 22.6665, lon: 120.3025 },
+      { name: '花蓮車站', lat: 23.9933, lon: 121.6011 }
+    ];
+
+    const METRO_CITIES = ['台北市','新北市','桃園市','新竹市','台中市','台南市','高雄市'];
+    const MAINLAND_CITIES = ['台北市','新北市','基隆市','桃園市','新竹市','新竹縣','苗栗縣','台中市','彰化縣','南投縣','雲林縣','嘉義市','嘉義縣','台南市','高雄市','屏東縣','宜蘭縣','花蓮縣','台東縣'];
+    const ALL_CITIES = [...MAINLAND_CITIES, '澎湖縣', '金門縣', '連江縣'];
+
+    // 站內已知固定景點座標（僅官方樂園公開位置，非爬自任何優惠網站）
+    const KNOWN_LANDMARKS = [
+      { kw: /六福村/, name: '六福村主題遊樂園（新竹關西）', lat: 24.8203, lon: 121.1815, city: '新竹縣' },
+      { kw: /義大遊樂|義大世界/, name: '義大遊樂世界（高雄大樹）', lat: 22.7305, lon: 120.4088, city: '高雄市' },
+      { kw: /劍湖山/, name: '劍湖山世界（雲林古坑）', lat: 23.6195, lon: 120.5778, city: '雲林縣' },
+      { kw: /麗寶/, name: '麗寶樂園渡假區（台中后里）', lat: 24.3247, lon: 120.6997, city: '台中市' },
+      { kw: /遠雄|海洋公園/, name: '遠雄海洋公園（花蓮壽豐）', lat: 23.9001, lon: 121.6033, city: '花蓮縣' }
+    ];
+
+    // OSM POI 關鍵字配對自家品牌優惠
+    const OSM_BRAND_PATTERNS = [
+      { kw: /爭鮮|定食8|magic touch/i, match: /爭鮮|定食8/ },
+      { kw: /石二鍋|聚日式|青花驕|和牛涮|西堤|陶板屋|夏慕尼|品田|原燒|王品/i, match: /王品|原燒/ },
+      { kw: /築間/i, match: /築間/ },
+      { kw: /肉多多|狂一鍋/i, match: /肉多多|狂一鍋/ },
+      { kw: /馬辣|新馬辣|問鼎/i, match: /馬辣|問鼎/ },
+      { kw: /乾杯|老乾杯|黑毛屋/i, match: /乾杯/ },
+      { kw: /燒肉like/i, match: /燒肉Like/ },
+      { kw: /牛角|屋馬|茶六|碳佐麻里/i, match: /牛角|屋馬|茶六|碳佐麻里/ },
+      { kw: /一風堂|花月嵐|屯京|麵屋武藏/i, match: /一風堂|花月嵐|屯京|麵屋武藏/ },
+      { kw: /饗食天堂|饗饗|旭集|開飯|饗泰多/i, match: /饗賓|饗食天堂/ },
+      { kw: /漢來海港|漢來|島語/i, match: /漢來/ },
+      { kw: /瓦城|非常泰|時時香|1010湘|大心/i, match: /瓦城/ },
+      { kw: /涓豆腐|北村豆腐家|姜滿堂/i, match: /豆府/ },
+      { kw: /勝博殿|杏子|勝政|福勝亭/i, match: /勝博殿|勝政|豬排/ },
+      { kw: /mo-mo-paradise|北澤|潮肉|一番地/i, match: /Mo-Mo|壽喜燒/ },
+      { kw: /古拉爵|薄多義|貝里尼|洋城|默爾/i, match: /古拉爵|薄多義/ },
+      { kw: /金色三麥/i, match: /金色三麥/ },
+      { kw: /千葉火鍋|享千葉/i, match: /千葉/ },
+      { kw: /海底撈/i, match: /海底撈/ },
+      { kw: /春水堂|樺達|大茗|日出茶太/i, match: /春水堂|樺達/ },
+      { kw: /國賓影城|國賓大戲院/i, match: /國賓/ },
+      { kw: /星巴克|starbucks/i, match: /星巴克/ },
+      { kw: /路易莎|louisa/i, match: /路易莎/ },
+      { kw: /麥當勞|mcdonald/i, match: /麥當勞/ },
+      { kw: /肯德基|kfc/i, match: /肯德基/ },
+      { kw: /摩斯|mos/i, match: /摩斯/ },
+      { kw: /必勝客|pizza hut/i, match: /必勝客/ },
+      { kw: /漢堡王|burger king/i, match: /漢堡王/ },
+      { kw: /85度c|85°c/i, match: /85度C/ },
+      { kw: /7-eleven|7-11|統一超商/i, match: /7-ELEVEN|7-11/ },
+      { kw: /全家|familymart/i, match: /全家/ }
+    ];
 
     const SUPABASE_URL = 'https://vqlsxubuluoedjcfapqr.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZxbHN4dWJ1bHVvZWRqY2ZhcHFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NDQ0ODUsImV4cCI6MjExMTMyMDQ4NX0.1hZX7EV64NK40A-iJ-TTjBwUQCOoj5jcTzG3sRlQPXM';
@@ -584,7 +722,6 @@
       { id: 'other', name: '🎁 其他壽星好康', icon: '🎁', color: '#607D8B', slot: 'day', keywords: [] }
     ];
 
-    const REGIONS = ['全部地區', '全台連鎖', '北北基桃竹', '中彰投', '南高屏', '花東'];
     const TIERS = ['全部類型', '0元/免費招待', '半價/買一送一', '免費加菜/贈品'];
     const TIMINGS = ['全部期間', '有當日限定', '當月皆可用'];
     const MEMBERS = ['全部條件', '免辦會員(證件即用)', '需APP/LINE會員'];
@@ -632,12 +769,44 @@
       const text = `${e.brand || ''} ${e.title || ''} ${(e.prizes || []).join(' ')} ${e.qualification || ''}`;
       const catId = classifyEvent(e);
 
-      // Region inference
-      let region = '全台連鎖';
-      if (/六福村/.test(text)) region = '北北基桃竹';
-      else if (/麗寶|劍湖山|屋馬|茶六/.test(text)) region = '中彰投';
-      else if (/義大遊樂|義大世界|碳佐麻里/.test(text)) region = '南高屏';
-      else if (/遠雄|花蓮/.test(text)) region = '花東';
+      // Cities & Nationwide coverage inference (based on public brand footprints)
+      let cities = [];
+      let isNationwide = false;
+      let regionLabel = '全台連鎖';
+      let landmark = null;
+      for (const lm of KNOWN_LANDMARKS) {
+        if (lm.kw.test(text)) { landmark = lm; break; }
+      }
+
+      if (/六福村/.test(text)) {
+        cities = ['新竹縣']; regionLabel = '新竹縣';
+      } else if (/義大遊樂|義大世界/.test(text)) {
+        cities = ['高雄市']; regionLabel = '高雄市';
+      } else if (/劍湖山/.test(text)) {
+        cities = ['雲林縣']; regionLabel = '雲林縣';
+      } else if (/麗寶/.test(text)) {
+        cities = ['台中市']; regionLabel = '台中市';
+      } else if (/遠雄|海洋公園/.test(text)) {
+        cities = ['花蓮縣']; regionLabel = '花蓮縣';
+      } else if (/屋馬/.test(text) && /茶六/.test(text)) {
+        cities = ['台中市', '高雄市']; regionLabel = '台中・高雄';
+      } else if (/碳佐麻里/.test(text)) {
+        cities = ['台南市', '高雄市']; regionLabel = '台南・高雄';
+      } else if (/漢來|島語/.test(text)) {
+        cities = ['台北市', '桃園市', '台中市', '台南市', '高雄市']; regionLabel = '都會百貨(北桃中南高)';
+      } else if (/國賓/.test(text)) {
+        cities = ['台北市', '新北市', '桃園市', '台南市', '高雄市', '屏東縣', '金門縣']; regionLabel = '多縣市影城';
+      } else if (/千葉火鍋/.test(text)) {
+        cities = ['新北市', '桃園市', '苗栗縣', '台中市', '彰化縣', '雲林縣', '嘉義市', '台南市', '高雄市', '屏東縣', '宜蘭縣', '花蓮縣'];
+        regionLabel = '全台多縣市';
+      } else if (/海底撈|乾杯|老乾杯|金色三麥|薄多義|馬辣|問鼎|饗食天堂|饗賓|燒肉Like|Mo-Mo|一風堂|屯京|瓦城|豆府|勝博殿|春水堂/.test(text)) {
+        cities = [...METRO_CITIES, '基隆市', '嘉義市', '屏東縣', '宜蘭縣', '花蓮縣'];
+        regionLabel = '百貨／都會門市';
+      } else if (/7-ELEVEN|全家|麥當勞|星巴克|85度C/.test(text)) {
+        cities = ALL_CITIES; isNationwide = true; regionLabel = '全台(含離島)';
+      } else {
+        cities = MAINLAND_CITIES; isNationwide = true; regionLabel = '全台連鎖';
+      }
 
       // Deal tier
       let tier = '免費加菜/贈品';
@@ -703,7 +872,10 @@
 
       return {
         catId,
-        region,
+        cities,
+        isNationwide,
+        regionLabel,
+        landmark,
         tier,
         tierCls,
         timing,
@@ -727,7 +899,8 @@
       tab: 'browse',
       search: '',
       sort: 'category',
-      region: '全部地區',
+      city: '全部縣市',
+      exactCityOnly: false,
       tier: '全部類型',
       timing: '全部期間',
       member: '全部條件',
@@ -735,9 +908,17 @@
       noAdvanceOnly: false,
       hideUsed: false,
       onlyWished: false,
-      filtersExpanded: true
+      filtersExpanded: true,
+      nearActive: false,
+      mapVisible: true,
+      userLoc: null,        // { name, lat, lon }
+      nearbyMatches: {}     // { [eventId]: { distKm, storeName, lat, lon, source } }
     };
     let feedbackMap = {};
+    let mainMap = null;
+    let mainMapLayer = null;
+    let tripMap = null;
+    let tripMapLayer = null;
 
     // ===== Init Hero & Date =====
     const now = new Date();
@@ -834,7 +1015,27 @@
     }
 
     function renderAllChips() {
-      renderChipGroup('chipsRegion', REGIONS, state.region, val => { state.region = val; renderAllChips(); applyFilters(); });
+      const regEl = document.getElementById('chipsRegion');
+      regEl.innerHTML = CITY_GROUPS.map(g => {
+        const lbl = g.label ? `<span class="city-group-label">${escapeHtml(g.label)}</span>` : '';
+        const btns = g.items.map(c =>
+          `<button type="button" class="chip ${c === state.city ? 'active' : ''}" data-city="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+        ).join('');
+        return lbl + btns;
+      }).join('');
+      regEl.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.city = btn.dataset.city;
+          if (state.city === '全部縣市') {
+            state.exactCityOnly = false;
+            document.getElementById('chkExactCity').checked = false;
+          }
+          document.getElementById('lblExactCity').classList.toggle('hidden', state.city === '全部縣市');
+          renderAllChips();
+          applyFilters();
+        });
+      });
+
       renderChipGroup('chipsTier', TIERS, state.tier, val => { state.tier = val; renderAllChips(); applyFilters(); });
       renderChipGroup('chipsTiming', TIMINGS, state.timing, val => { state.timing = val; renderAllChips(); applyFilters(); });
       renderChipGroup('chipsMember', MEMBERS, state.member, val => { state.member = val; renderAllChips(); applyFilters(); });
@@ -848,7 +1049,8 @@
     window.resetAllFilters = function() {
       state.search = '';
       state.sort = 'category';
-      state.region = '全部地區';
+      state.city = '全部縣市';
+      state.exactCityOnly = false;
       state.tier = '全部類型';
       state.timing = '全部期間';
       state.member = '全部條件';
@@ -858,6 +1060,8 @@
       state.onlyWished = false;
       document.getElementById('bdaySearch').value = '';
       document.getElementById('bdaySort').value = 'category';
+      document.getElementById('chkExactCity').checked = false;
+      document.getElementById('lblExactCity').classList.add('hidden');
       document.getElementById('chkSolo').checked = false;
       document.getElementById('chkNoAdvance').checked = false;
       document.getElementById('chkHideUsed').checked = false;
@@ -1023,18 +1227,25 @@
         : '';
       const link = e.activityUrl || e.officialUrl || '#';
 
+      const nearMatch = state.nearbyMatches[e.id];
+      const distBadge = nearMatch
+        ? `<span class="dist-badge">📍 ${nearMatch.distKm.toFixed(1)} km · ${escapeHtml(nearMatch.storeName)}</span>`
+        : '';
+      const mapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((e.brand || '') + (state.city !== '全部縣市' ? ' ' + state.city : ' 台灣'))}`;
+
       return `
         <article class="deal-card ${isUsed ? 'is-used' : ''} ${isWished ? 'is-wished' : ''}">
           <div class="deal-badges">
             <div class="deal-brand"><i class="fa-solid fa-cake-candles"></i> ${escapeHtml(e.brand || '品牌')}</div>
             <span class="deal-type ${m.tierCls}">${escapeHtml(m.tier)}</span>
+            ${distBadge}
             <span class="deal-save-badge">預估省 ~NT$${m.estSavings}</span>
           </div>
           <div class="deal-title">${escapeHtml(e.title || '')}</div>
           ${qualStr}
           ${prizeStr}
           <div class="deal-meta-pills">
-            <span class="meta-pill">${escapeHtml(m.region)}</span>
+            <span class="meta-pill">${escapeHtml(m.regionLabel)}</span>
             <span class="meta-pill ${m.hasDay ? 'warn' : 'ok'}">${escapeHtml(m.timing)}</span>
             <span class="meta-pill ${m.needMember ? 'warn' : 'ok'}">${m.needMember ? '需APP/LINE會員' : '免會員·證件即用'}</span>
             ${m.needAdvance ? '<span class="meta-pill warn">需提前預約/註冊</span>' : ''}
@@ -1055,6 +1266,9 @@
             <button type="button" class="act-btn ${myVotes.invalid ? 'fb-warn-active' : ''}" onclick="toggleCardFeedback('${escapeHtml(e.id)}','invalid')" title="回報失效或異動">
               ⚠️ ${fb.invalid_count || 0}
             </button>
+            <a href="${escapeHtml(mapSearchUrl)}" target="_blank" rel="noopener noreferrer" class="act-btn" title="在 Google 地圖搜尋附近門市">
+              <i class="fa-solid fa-map-pin"></i>
+            </a>
             <button type="button" class="act-btn" onclick="shareSingleDeal('${escapeHtml(e.id)}')" title="分享給朋友">
               <i class="fa-solid fa-share-nodes"></i>
             </button>
@@ -1070,6 +1284,7 @@
     window.applyFilters = function() {
       state.search = (document.getElementById('bdaySearch').value || '').trim().toLowerCase();
       state.sort = document.getElementById('bdaySort').value;
+      state.exactCityOnly = document.getElementById('chkExactCity').checked;
       state.soloOnly = document.getElementById('chkSolo').checked;
       state.noAdvanceOnly = document.getElementById('chkNoAdvance').checked;
       state.hideUsed = document.getElementById('chkHideUsed').checked;
@@ -1077,6 +1292,7 @@
 
       const wishList = readJson(KEY_WISH, []);
       const usedMap = readJson(KEY_USED, {});
+      const radiusKm = parseFloat(document.getElementById('nearRadiusKm')?.value || '5');
 
       const filtered = bdayEvents.filter(e => {
         const m = e._meta;
@@ -1084,7 +1300,14 @@
           const hay = `${e.brand || ''} ${e.title || ''} ${e.qualification || ''} ${(e.prizes || []).join(' ')}`.toLowerCase();
           if (!hay.includes(state.search)) return false;
         }
-        if (state.region !== '全部地區' && m.region !== state.region && m.region !== '全台連鎖') return false;
+        if (state.city !== '全部縣市') {
+          if (!m.cities.includes(state.city)) return false;
+          if (state.exactCityOnly && m.isNationwide) return false;
+        }
+        if (state.nearActive && state.userLoc && Object.keys(state.nearbyMatches).length > 0 && state.sort === 'distance') {
+          const nm = state.nearbyMatches[e.id];
+          if (nm && nm.distKm > radiusKm) return false;
+        }
         if (state.tier !== '全部類型' && m.tier !== state.tier) return false;
         if (state.timing === '有當日限定' && !m.hasDay) return false;
         if (state.timing === '當月皆可用' && m.timing === '當日限定') return false;
@@ -1099,7 +1322,8 @@
 
       const activeCount = [
         state.search !== '',
-        state.region !== '全部地區',
+        state.city !== '全部縣市',
+        state.exactCityOnly,
         state.tier !== '全部類型',
         state.timing !== '全部期間',
         state.member !== '全部條件',
@@ -1109,7 +1333,11 @@
       document.getElementById('activeFilterCount').textContent = activeCount > 0 ? `(${activeCount})` : '';
       document.getElementById('btnToggleFilters').classList.toggle('has-active', activeCount > 0);
       document.getElementById('btnResetFilters').classList.toggle('hidden', activeCount === 0 && state.sort === 'category');
-      document.getElementById('filterSummary').textContent = `顯示 ${filtered.length} / ${bdayEvents.length} 筆壽星優惠`;
+      document.getElementById('filterSummary').textContent = `顯示 ${filtered.length} / ${bdayEvents.length} 筆壽星優惠` + (state.city !== '全部縣市' ? `（${state.city}${state.exactCityOnly ? '·不含全台連鎖' : ''}）` : '');
+
+      if (state.nearActive && state.userLoc) {
+        renderMainMap(filtered);
+      }
 
       const main = document.getElementById('mainContent');
       const tocWrap = document.getElementById('tocWrap');
@@ -1152,6 +1380,11 @@
       } else {
         tocWrap.classList.add('hidden');
         const sorted = [...filtered].sort((a, b) => {
+          if (state.sort === 'distance') {
+            const da = state.nearbyMatches[a.id]?.distKm ?? 9999;
+            const db = state.nearbyMatches[b.id]?.distKm ?? 9999;
+            return da - db || b._meta.estSavings - a._meta.estSavings;
+          }
           if (state.sort === 'savings') return b._meta.estSavings - a._meta.estSavings;
           if (state.sort === 'verified') {
             const vb = (feedbackMap[b.id]?.verified_count || 0) + (feedbackMap[b.id]?.good_count || 0);
@@ -1315,6 +1548,8 @@
         ? `🎯 目前行程共安排 <strong>${selected.length} 站</strong>，預估一日合計可省下 <strong style="font-size:1.05rem;">NT$ ${totalSave.toLocaleString('zh-TW')}</strong>！`
         : '尚未安排任何站點，可點上方「✨ 一鍵推薦高 CP 值一日行程」，或從下方自由勾選店家！';
 
+      renderTripMap(selected);
+
       const slots = [
         { id: 'day', title: '☀️ 上午・遊樂園 / 日間特惠（0元或半價衝第一波）' },
         { id: 'meal', title: '🍲 午 / 晚餐・火鍋 / 燒肉 / Buffet 壽星大餐' },
@@ -1402,6 +1637,298 @@
       navigator.clipboard.writeText(text).then(() => showToast('📋 已複製慶生行程表，快貼給朋友吧！'));
     };
 
+    // ===== Nearby & Interactive Leaflet Map Engine (100% OpenStreetMap + Own Data) =====
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function renderQuickCities() {
+      const quickEl = document.getElementById('nearQuickCities');
+      quickEl.innerHTML = '<span style="font-size:0.73rem;color:var(--text-muted);font-weight:600;">快速切換：</span>' +
+        QUICK_PLACES.map(p =>
+          `<button type="button" class="near-city-pill" onclick="setSearchLocation('${escapeHtml(p.name)}', ${p.lat}, ${p.lon})">${escapeHtml(p.name)}</button>`
+        ).join('');
+
+      const saved = readJson(KEY_PLACES, []);
+      const savedEl = document.getElementById('nearSavedCities');
+      if (saved.length > 0) {
+        savedEl.classList.remove('hidden');
+        savedEl.innerHTML = '<span style="font-size:0.73rem;color:var(--primary);font-weight:700;">⭐ 常用：</span>' +
+          saved.map((p, idx) =>
+            `<button type="button" class="near-city-pill" onclick="setSearchLocation('${escapeHtml(p.name)}', ${p.lat}, ${p.lon})">${escapeHtml(p.name)}</button>` +
+            `<button type="button" style="border:none;background:none;color:var(--text-muted);font-size:0.7rem;cursor:pointer;margin-right:0.35rem;" onclick="removeSavedPlace(${idx})" title="刪除">✕</button>`
+          ).join('');
+      } else {
+        savedEl.classList.add('hidden');
+      }
+    }
+
+    window.saveCurrentPlace = function() {
+      if (!state.userLoc) return;
+      const saved = readJson(KEY_PLACES, []);
+      if (!saved.some(p => p.name === state.userLoc.name)) {
+        saved.unshift({ name: state.userLoc.name, lat: state.userLoc.lat, lon: state.userLoc.lon });
+        writeJson(KEY_PLACES, saved.slice(0, 8));
+        renderQuickCities();
+        showToast(`⭐ 已儲存常用地點「${state.userLoc.name}」`);
+      }
+    };
+
+    window.removeSavedPlace = function(idx) {
+      const saved = readJson(KEY_PLACES, []);
+      saved.splice(idx, 1);
+      writeJson(KEY_PLACES, saved);
+      renderQuickCities();
+    };
+
+    window.toggleNearPanel = function() {
+      state.nearActive = !state.nearActive;
+      document.getElementById('nearPanel').classList.toggle('hidden', !state.nearActive);
+      document.getElementById('btnNearMode').classList.toggle('active', state.nearActive);
+      if (state.nearActive) {
+        if (!state.userLoc) {
+          // 預設先帶入台北車站座標讓地圖秒開，使用者可隨時點 GPS 定位或搜尋別的地方
+          setSearchLocation('台北車站', 25.0478, 121.5170);
+        } else {
+          setTimeout(() => { if (mainMap) mainMap.invalidateSize(); }, 80);
+        }
+      }
+    };
+
+    window.closeNearPanel = function() {
+      state.nearActive = false;
+      document.getElementById('nearPanel').classList.add('hidden');
+      document.getElementById('btnNearMode').classList.remove('active');
+    };
+
+    window.toggleMapCanvas = function() {
+      state.mapVisible = !state.mapVisible;
+      document.getElementById('bdayMapWrap').classList.toggle('hidden', !state.mapVisible);
+      document.getElementById('btnToggleMapBox').textContent = state.mapVisible ? '收合地圖' : '展開地圖';
+      if (state.mapVisible && mainMap) setTimeout(() => mainMap.invalidateSize(), 80);
+    };
+
+    window.onRadiusChanged = function() {
+      if (state.userLoc) {
+        setSearchLocation(state.userLoc.name, state.userLoc.lat, state.userLoc.lon);
+      }
+    };
+
+    window.locateUserGPS = function() {
+      if (!navigator.geolocation) return showToast('你的瀏覽器不支援 GPS 定位');
+      document.getElementById('nearStatus').textContent = '📡 正在取得你的 GPS 位置...';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          setSearchLocation('我目前的位置', pos.coords.latitude, pos.coords.longitude);
+        },
+        () => {
+          document.getElementById('nearStatus').textContent = '⚠️ 無法取得定位權限，請改輸入地名或點選快速城市！';
+        },
+        { enableHighAccuracy: false, timeout: 8000 }
+      );
+    };
+
+    window.searchPlaceOnMap = async function() {
+      const q = (document.getElementById('nearPlaceInput').value || '').trim();
+      if (!q) return showToast('請輸入地點名稱，例如：逢甲夜市');
+      document.getElementById('nearStatus').textContent = `🔍 正在搜尋「${q}」...`;
+      try {
+        const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=tw&limit=1&q=${encodeURIComponent(q)}`;
+        const res = await fetch(url, { headers: { 'Accept-Language': 'zh-TW' } });
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          const hit = data[0];
+          const shortName = (hit.display_name || q).split(',')[0];
+          setSearchLocation(shortName, parseFloat(hit.lat), parseFloat(hit.lon));
+        } else {
+          document.getElementById('nearStatus').textContent = `找不到「${q}」，試試輸入完整地標或縣市名稱！`;
+        }
+      } catch (e) {
+        document.getElementById('nearStatus').textContent = '⚠️ 地點查詢暫時忙碌，請點選快速城市或稍後重試。';
+      }
+    };
+
+    window.setSearchLocation = async function(name, lat, lon) {
+      state.userLoc = { name, lat, lon };
+      document.getElementById('btnSavePlace').classList.remove('hidden');
+      const radiusKm = parseFloat(document.getElementById('nearRadiusKm')?.value || '5');
+      document.getElementById('nearStatus').innerHTML = `📍 目前中心點：<strong>${escapeHtml(name)}</strong>（搜尋半徑 ${radiusKm} 公里內的門市與已知園區...）`;
+
+      // 1. 先計算站內已知地標座標距離
+      const matches = {};
+      bdayEvents.forEach(e => {
+        if (e._meta.landmark) {
+          const lm = e._meta.landmark;
+          const d = haversineKm(lat, lon, lm.lat, lm.lon);
+          matches[e.id] = { distKm: d, storeName: lm.name, lat: lm.lat, lon: lm.lon, source: 'landmark' };
+        }
+      });
+      state.nearbyMatches = matches;
+      applyFilters();
+
+      // 2. 向免費 OpenStreetMap Overpass API 查詢方圓內公開餐飲/咖啡/影城/超商 POI（上限 10km 以維持即時速度）
+      const osmRadiusM = Math.min(radiusKm, 10) * 1000;
+      const overpassQuery = `[out:json][timeout:12];(
+        node["amenity"~"restaurant|cafe|fast_food|cinema|ice_cream"](around:${osmRadiusM},${lat},${lon});
+        node["shop"~"convenience|bakery"](around:${osmRadiusM},${lat},${lon});
+        way["amenity"~"restaurant|cafe|fast_food|cinema"](around:${osmRadiusM},${lat},${lon});
+      );out center 180;`;
+
+      try {
+        const res = await fetch('https://overpass-api.de/api/interpreter', {
+          method: 'POST',
+          body: 'data=' + encodeURIComponent(overpassQuery)
+        });
+        if (res.ok) {
+          const json = await res.json();
+          const els = json.elements || [];
+          els.forEach(el => {
+            const pLat = el.lat ?? el.center?.lat;
+            const pLon = el.lon ?? el.center?.lon;
+            const tags = el.tags || {};
+            const poiName = tags['name:zh'] || tags.name || tags.brand || '';
+            if (!pLat || !pLon || !poiName) return;
+
+            for (const rule of OSM_BRAND_PATTERNS) {
+              if (rule.kw.test(poiName)) {
+                const dist = haversineKm(lat, lon, pLat, pLon);
+                bdayEvents.forEach(ev => {
+                  const evText = `${ev.brand || ''} ${ev.title || ''}`;
+                  if (rule.match.test(evText)) {
+                    if (!matches[ev.id] || dist < matches[ev.id].distKm) {
+                      matches[ev.id] = { distKm: dist, storeName: poiName, lat: pLat, lon: pLon, source: 'osm' };
+                    }
+                  }
+                });
+                break;
+              }
+            }
+          });
+          state.nearbyMatches = matches;
+          document.getElementById('nearStatus').innerHTML = `📍 中心點：<strong>${escapeHtml(name)}</strong> · 已於地圖標記 <strong>${Object.keys(matches).length}</strong> 筆可對應之門市/園區！`;
+          applyFilters();
+        }
+      } catch (err) {
+        document.getElementById('nearStatus').innerHTML = `📍 中心點：<strong>${escapeHtml(name)}</strong>（已標記站內知名園區；OSM 門市查詢逾時，每張卡片仍可使用 Google 地圖搜門市）`;
+      }
+    };
+
+    function renderMainMap(filteredEvents) {
+      if (typeof L === 'undefined' || !state.userLoc || !state.mapVisible) return;
+      const mapEl = document.getElementById('bdayMap');
+      if (!mapEl) return;
+
+      if (!mainMap) {
+        mainMap = L.map('bdayMap').setView([state.userLoc.lat, state.userLoc.lon], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 18
+        }).addTo(mainMap);
+        mainMapLayer = L.layerGroup().addTo(mainMap);
+      }
+
+      const radiusKm = parseFloat(document.getElementById('nearRadiusKm')?.value || '5');
+      mainMapLayer.clearLayers();
+
+      // 中心點藍點 + 半徑圓
+      L.circle([state.userLoc.lat, state.userLoc.lon], {
+        radius: radiusKm * 1000,
+        color: '#2D4B3E',
+        fillColor: '#3F6E56',
+        fillOpacity: 0.08,
+        weight: 1.5
+      }).addTo(mainMapLayer);
+
+      L.circleMarker([state.userLoc.lat, state.userLoc.lon], {
+        radius: 8,
+        color: '#FFFFFF',
+        weight: 2,
+        fillColor: '#1877F2',
+        fillOpacity: 1
+      }).bindPopup(`<strong>📍 ${escapeHtml(state.userLoc.name)}</strong>`).addTo(mainMapLayer);
+
+      let pinCount = 0;
+      const bounds = [[state.userLoc.lat, state.userLoc.lon]];
+      filteredEvents.forEach(e => {
+        const nm = state.nearbyMatches[e.id];
+        if (!nm) return;
+        // 若選了較小半徑（<=30km），只把半徑內點位加進自動縮放視野
+        const markerColor = nm.source === 'landmark' ? '#E65100' : '#9E4570';
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${nm.lat},${nm.lon}`;
+        const popupHtml = `
+          <div style="min-width:190px;font-family:var(--font-sans);">
+            <div style="font-weight:700;color:#9E4570;font-size:0.85rem;">🎂 ${escapeHtml(e.brand)}</div>
+            <div style="font-size:0.8rem;font-weight:600;margin:2px 0;">${escapeHtml(nm.storeName)}（${nm.distKm.toFixed(1)} km）</div>
+            <div style="font-size:0.75rem;color:#555;margin-bottom:6px;">${escapeHtml((e.title || '').slice(0, 42))}... · <strong>約省 $${e._meta.estSavings}</strong></div>
+            <div style="display:flex;gap:6px;">
+              <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;font-weight:600;color:#2D4B3E;">🗺️ 導航 ↗</a>
+              <button type="button" onclick="toggleWish('${escapeHtml(e.id)}')" style="font-size:0.74rem;padding:2px 6px;border-radius:4px;border:1px solid #ccc;background:#fff;cursor:pointer;">⭐ 收藏</button>
+            </div>
+          </div>
+        `;
+        L.circleMarker([nm.lat, nm.lon], {
+          radius: 7,
+          color: '#FFFFFF',
+          weight: 2,
+          fillColor: markerColor,
+          fillOpacity: 0.92
+        }).bindPopup(popupHtml).addTo(mainMapLayer);
+        pinCount++;
+        if (nm.distKm <= radiusKm) bounds.push([nm.lat, nm.lon]);
+      });
+
+      document.getElementById('mapPoiStats').textContent = `地圖上共標示 ${pinCount} 個據點（橘點=主題樂園、紅點=OSM 門市）`;
+      const zoom = radiusKm <= 1 ? 15 : radiusKm <= 3 ? 14 : radiusKm <= 5 ? 13 : radiusKm <= 10 ? 12 : 10;
+      mainMap.setView([state.userLoc.lat, state.userLoc.lon], zoom);
+      setTimeout(() => mainMap.invalidateSize(), 60);
+    }
+
+    function renderTripMap(selectedEvents) {
+      const wrap = document.getElementById('tripMapWrap');
+      if (typeof L === 'undefined' || !wrap) return;
+
+      const points = selectedEvents.map(e => {
+        const nm = state.nearbyMatches[e.id] || (e._meta.landmark ? {
+          lat: e._meta.landmark.lat, lon: e._meta.landmark.lon, storeName: e._meta.landmark.name
+        } : null);
+        return nm ? { event: e, lat: nm.lat, lon: nm.lon, storeName: nm.storeName } : null;
+      }).filter(Boolean);
+
+      if (points.length === 0) {
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      if (!tripMap) {
+        tripMap = L.map('tripMap').setView([points[0].lat, points[0].lon], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 18
+        }).addTo(tripMap);
+        tripMapLayer = L.layerGroup().addTo(tripMap);
+      }
+
+      tripMapLayer.clearLayers();
+      const latlngs = [];
+      points.forEach((pt, i) => {
+        latlngs.push([pt.lat, pt.lon]);
+        L.marker([pt.lat, pt.lon])
+          .bindPopup(`<strong>站點 ${i + 1}：${escapeHtml(pt.event.brand)}</strong><br>${escapeHtml(pt.storeName)}`)
+          .addTo(tripMapLayer);
+      });
+      if (latlngs.length > 1) {
+        L.polyline(latlngs, { color: '#2D4B3E', weight: 3, dashArray: '6, 6' }).addTo(tripMapLayer);
+      }
+      tripMap.fitBounds(latlngs, { padding: [30, 30], maxZoom: 13 });
+      setTimeout(() => tripMap.invalidateSize(), 80);
+    }
+
     // ===== Tab Switcher =====
     window.switchBdayTab = function(tabName) {
       state.tab = tabName;
@@ -1430,6 +1957,7 @@
     // ===== Boot =====
     loadMyBirthday();
     updateHeroStats();
+    renderQuickCities();
     renderAllChips();
     applyFilters();
     loadFeedbackCounts();
