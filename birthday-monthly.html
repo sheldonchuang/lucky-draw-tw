@@ -2302,13 +2302,29 @@
       }
     };
 
-    window.setSearchLocation = async function(name, lat, lon) {
+    const BDAY_STORE_MATCH = {
+      '7-ELEVEN': /7-ELEVEN|7-11/, '全家': /全家/, '萊爾富': /萊爾富/, 'OK超商': /OK超商/,
+      '麥當勞': /麥當勞/, '肯德基': /肯德基/, '摩斯漢堡': /摩斯/, '必勝客': /必勝客/, '漢堡王': /漢堡王/, '21世紀風味館': /21世紀/,
+      '星巴克': /星巴克/, '路易莎': /路易莎/, '85度C': /85度C/, 'CoCo都可': /CoCo/, '迷客夏': /迷客夏/,
+      '春水堂': /春水堂/, '天仁茗茶': /天仁茗茶/, '日出茶太': /日出茶太/, '亞尼克': /亞尼克/, '莫凡彼': /莫凡彼/,
+      '王品/石二鍋': /王品|石二鍋|聚|青花驕|和牛涮|西堤|陶板屋|夏慕尼|原燒/, '築間': /築間/, '肉多多': /肉多多|狂一鍋/,
+      '馬辣': /馬辣|問鼎/, '海底撈': /海底撈/, '千葉火鍋': /千葉/, '乾杯': /乾杯/, '燒肉Like': /燒肉Like/,
+      '牛角': /牛角/, '屋馬': /屋馬/, '茶六': /茶六/, '碳佐麻里': /碳佐麻里/, '爭鮮': /爭鮮|定食8/,
+      '一風堂': /一風堂/, '花月嵐': /花月嵐/, '大戶屋': /大戶屋/, '彌生軒': /彌生軒/, '開丼': /開丼/,
+      '饗食天堂': /饗賓|饗食天堂/, '漢來海港': /漢來/, '欣葉': /欣葉/, '瓦城': /瓦城/, '涓豆腐/北村': /豆府|北村豆腐家/,
+      '勝博殿': /勝博殿|勝政|福勝亭/, '添好運/點點心': /添好運|點點心|檀島/, '薄多義/古拉爵': /薄多義|古拉爵|Mo-Mo/,
+      '金色三麥': /金色三麥/, '貳樓': /貳樓/, 'TGI FRIDAYS': /TGI FRIDAYS/,
+      '國賓影城': /國賓/, '威秀影城': /威秀/, '錢櫃KTV': /錢櫃/, '好樂迪KTV': /好樂迪/,
+      'IKEA': /IKEA/, 'MUJI無印良品': /MUJI|無印/, '寶雅': /寶雅/, '康是美': /康是美/, '屈臣氏': /屈臣氏/, '誠品': /誠品/
+    };
+    let bdayStoresCache = null;
+
+    window.setSearchLocation = async function(name, lat, lon, keepZoom = false) {
       state.userLoc = { name, lat, lon };
       document.getElementById('btnSavePlace').classList.remove('hidden');
       const radiusKm = parseFloat(document.getElementById('nearRadiusKm')?.value || '5');
-      document.getElementById('nearStatus').innerHTML = `📍 目前中心點：<strong>${escapeHtml(name)}</strong>（搜尋半徑 ${radiusKm} 公里內的門市與已知園區...）`;
+      document.getElementById('nearStatus').innerHTML = `📍 目前中心點：<strong>${escapeHtml(name)}</strong>（搜尋半徑 ${radiusKm} km 內門市...）`;
 
-      // 1. 先計算站內已知地標座標距離
       const matches = {};
       bdayEvents.forEach(e => {
         if (e._meta.landmark) {
@@ -2317,54 +2333,37 @@
           matches[e.id] = { distKm: d, storeName: lm.name, lat: lm.lat, lon: lm.lon, source: 'landmark' };
         }
       });
-      state.nearbyMatches = matches;
-      applyFilters();
-
-      // 2. 向免費 OpenStreetMap Overpass API 查詢方圓內公開餐飲/咖啡/影城/超商 POI（上限 10km 以維持即時速度）
-      const osmRadiusM = Math.min(radiusKm, 10) * 1000;
-      const overpassQuery = `[out:json][timeout:12];(
-        node["amenity"~"restaurant|cafe|fast_food|cinema|ice_cream"](around:${osmRadiusM},${lat},${lon});
-        node["shop"~"convenience|bakery"](around:${osmRadiusM},${lat},${lon});
-        way["amenity"~"restaurant|cafe|fast_food|cinema"](around:${osmRadiusM},${lat},${lon});
-      );out center 180;`;
 
       try {
-        const res = await fetch('https://overpass-api.de/api/interpreter', {
-          method: 'POST',
-          body: 'data=' + encodeURIComponent(overpassQuery)
-        });
-        if (res.ok) {
+        if (!bdayStoresCache) {
+          const res = await fetch('./assets/stores-tw.json?v=20261201');
           const json = await res.json();
-          const els = json.elements || [];
-          els.forEach(el => {
-            const pLat = el.lat ?? el.center?.lat;
-            const pLon = el.lon ?? el.center?.lon;
-            const tags = el.tags || {};
-            const poiName = tags['name:zh'] || tags.name || tags.brand || '';
-            if (!pLat || !pLon || !poiName) return;
-
-            for (const rule of OSM_BRAND_PATTERNS) {
-              if (rule.kw.test(poiName)) {
-                const dist = haversineKm(lat, lon, pLat, pLon);
-                bdayEvents.forEach(ev => {
-                  const evText = `${ev.brand || ''} ${ev.title || ''}`;
-                  if (rule.match.test(evText)) {
-                    if (!matches[ev.id] || dist < matches[ev.id].distKm) {
-                      matches[ev.id] = { distKm: dist, storeName: poiName, lat: pLat, lon: pLon, source: 'osm' };
-                    }
-                  }
-                });
-                break;
+          bdayStoresCache = Array.isArray(json.stores) ? json.stores : [];
+        }
+        const latD = radiusKm / 111.0;
+        const lonD = radiusKm / 101.0;
+        for (let i = 0; i < bdayStoresCache.length; i++) {
+          const s = bdayStoresCache[i];
+          const bkey = s[0], sname = s[1], slat = s[2], slon = s[3];
+          if (Math.abs(slat - lat) > latD || Math.abs(slon - lon) > lonD) continue;
+          const rx = BDAY_STORE_MATCH[bkey];
+          if (!rx) continue;
+          const dist = haversineKm(lat, lon, slat, slon);
+          if (dist > radiusKm) continue;
+          bdayEvents.forEach(ev => {
+            if (rx.test(`${ev.brand || ''} ${ev.title || ''}`)) {
+              if (!matches[ev.id] || dist < matches[ev.id].distKm) {
+                matches[ev.id] = { distKm: dist, storeName: sname, lat: slat, lon: slon, source: 'store' };
               }
             }
           });
-          state.nearbyMatches = matches;
-          document.getElementById('nearStatus').innerHTML = `📍 中心點：<strong>${escapeHtml(name)}</strong> · 已於地圖標記 <strong>${Object.keys(matches).length}</strong> 筆可對應之門市/園區！`;
-          applyFilters();
         }
-      } catch (err) {
-        document.getElementById('nearStatus').innerHTML = `📍 中心點：<strong>${escapeHtml(name)}</strong>（已標記站內知名園區；OSM 門市查詢逾時，每張卡片仍可使用 Google 地圖搜門市）`;
-      }
+      } catch (e) {}
+
+      state.nearbyMatches = matches;
+      state._keepMapZoom = keepZoom;
+      document.getElementById('nearStatus').innerHTML = `📍 中心點：<strong>${escapeHtml(name)}</strong> · 已標記 <strong>${Object.keys(matches).length}</strong> 筆可對應門市/園區！`;
+      applyFilters();
     };
 
     function renderMainMap(filteredEvents) {
@@ -2379,6 +2378,9 @@
           maxZoom: 18
         }).addTo(mainMap);
         mainMapLayer = L.layerGroup().addTo(mainMap);
+        mainMap.on('click', ev => {
+          setSearchLocation(`地圖自選點 (${ev.latlng.lat.toFixed(4)}, ${ev.latlng.lng.toFixed(4)})`, ev.latlng.lat, ev.latlng.lng, true);
+        });
       }
 
       const radiusKm = parseFloat(document.getElementById('nearRadiusKm')?.value || '5');
@@ -2431,9 +2433,14 @@
         if (nm.distKm <= radiusKm) bounds.push([nm.lat, nm.lon]);
       });
 
-      document.getElementById('mapPoiStats').textContent = `地圖上共標示 ${pinCount} 個據點（橘點=主題樂園、紅點=OSM 門市）`;
+      document.getElementById('mapPoiStats').textContent = `地圖上共標示 ${pinCount} 個據點（橘點=園區、紅點=門市）`;
       const zoom = radiusKm <= 1 ? 15 : radiusKm <= 3 ? 14 : radiusKm <= 5 ? 13 : radiusKm <= 10 ? 12 : 10;
-      mainMap.setView([state.userLoc.lat, state.userLoc.lon], zoom);
+      if (state._keepMapZoom) {
+        mainMap.panTo([state.userLoc.lat, state.userLoc.lon], { animate: true });
+        state._keepMapZoom = false;
+      } else {
+        mainMap.setView([state.userLoc.lat, state.userLoc.lon], zoom);
+      }
       setTimeout(() => mainMap.invalidateSize(), 60);
     }
 

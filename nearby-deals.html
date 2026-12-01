@@ -548,128 +548,222 @@
       if (state.loc) setCenter(state.loc.name, state.loc.lat, state.loc.lon);
     };
 
-    // ===== Core: Set Center & Fetch Nearby Physical Stores via OSM Overpass =====
-    window.setCenter = async function(name, lat, lon) {
+    // 靜態圖資 brandKey 與站內活動比對規則
+    const STORE_BRAND_DEAL_MATCH = {
+      '7-ELEVEN': /7-ELEVEN|7-11/,
+      '全家': /全家/,
+      '萊爾富': /萊爾富/,
+      'OK超商': /OK超商/,
+      '全聯': /全聯/,
+      '家樂福': /家樂福/,
+      '愛買': /愛買/,
+      '好市多': /好市多|Costco/,
+      '麥當勞': /麥當勞/,
+      '肯德基': /肯德基/,
+      '摩斯漢堡': /摩斯/,
+      '必勝客': /必勝客/,
+      '漢堡王': /漢堡王/,
+      '21世紀風味館': /21世紀/,
+      '頂呱呱': /頂呱呱/,
+      '繼光香香雞': /繼光香香雞/,
+      '三商巧福': /三商巧福/,
+      '拿坡里': /拿坡里/,
+      '星巴克': /星巴克/,
+      '路易莎': /路易莎/,
+      '伯朗咖啡': /伯朗/,
+      'cama': /cama/i,
+      '85度C': /85度C/,
+      'CoCo都可': /CoCo/,
+      '迷客夏': /迷客夏/,
+      '麻古茶坊': /麻古/,
+      '珍煮丹': /珍煮丹/,
+      '春水堂': /春水堂/,
+      '天仁茗茶': /天仁茗茶/,
+      '日出茶太': /日出茶太/,
+      'Mister Donut': /Mister Donut/,
+      'COLD STONE': /COLD STONE/,
+      '亞尼克': /亞尼克/,
+      '莫凡彼': /莫凡彼/,
+      '王品/石二鍋': /王品|石二鍋|聚|青花驕|和牛涮|西堤|陶板屋|夏慕尼|原燒|12MINI/,
+      '築間': /築間/,
+      '肉多多': /肉多多|狂一鍋/,
+      '馬辣': /馬辣|問鼎/,
+      '海底撈': /海底撈/,
+      '千葉火鍋': /千葉/,
+      '乾杯': /乾杯/,
+      '燒肉Like': /燒肉Like/,
+      '牛角': /牛角/,
+      '屋馬': /屋馬/,
+      '茶六': /茶六/,
+      '碳佐麻里': /碳佐麻里/,
+      '爭鮮': /爭鮮|定食8/,
+      '壽司郎': /壽司郎/,
+      '藏壽司': /藏壽司/,
+      '丸亀製麵': /丸亀/,
+      '一風堂': /一風堂/,
+      '花月嵐': /花月嵐/,
+      '大戶屋': /大戶屋/,
+      '彌生軒': /彌生軒/,
+      '開丼': /開丼/,
+      '吉豚屋': /吉豚屋/,
+      '松屋': /松屋/,
+      '饗食天堂': /饗賓|饗食天堂/,
+      '漢來海港': /漢來/,
+      '欣葉': /欣葉/,
+      '瓦城': /瓦城/,
+      '涓豆腐/北村': /豆府|北村豆腐家/,
+      '勝博殿': /勝博殿|勝政|福勝亭/,
+      '添好運/點點心': /添好運|點點心|檀島/,
+      '薄多義/古拉爵': /薄多義|古拉爵|Mo-Mo/,
+      '金色三麥': /金色三麥/,
+      '貳樓': /貳樓/,
+      'TGI FRIDAYS': /TGI FRIDAYS/,
+      '國賓影城': /國賓/,
+      '威秀影城': /威秀/,
+      '秀泰影城': /秀泰/,
+      '錢櫃KTV': /錢櫃/,
+      '好樂迪KTV': /好樂迪/,
+      'IKEA': /IKEA/,
+      'MUJI無印良品': /MUJI|無印/,
+      '寶雅': /寶雅/,
+      '康是美': /康是美/,
+      '屈臣氏': /屈臣氏/,
+      '誠品': /誠品/,
+      '六福村': /六福村/,
+      '義大遊樂世界': /義大遊樂|義大世界/,
+      '劍湖山世界': /劍湖山/,
+      '麗寶樂園': /麗寶/,
+      '遠雄海洋公園': /遠雄/,
+      '小人國': /小人國/,
+      '九族文化村': /九族/,
+      '頑皮世界': /頑皮世界/,
+      '台北君悅凱菲屋': /凱菲屋/,
+      '豐FOOD海陸百匯': /豐FOOD/
+    };
+
+    let storesIndex = null;       // [[brandKey, storeName, lat, lon, cat], ...]
+    let storesPromise = null;
+    async function loadStoresIndex() {
+      if (storesIndex) return storesIndex;
+      if (!storesPromise) {
+        storesPromise = fetch('./assets/stores-tw.json?v=20261201')
+          .then(r => r.json())
+          .then(d => {
+            storesIndex = Array.isArray(d.stores) ? d.stores : [];
+            return storesIndex;
+          })
+          .catch(() => { storesIndex = []; return []; });
+      }
+      return storesPromise;
+    }
+
+    // 預先計算每一個 brandKey 對應到的站內實體好康陣列（O(1) 查詢）
+    const dealsByBrandKey = {};
+    function getDealsForBrandKey(bkey) {
+      if (dealsByBrandKey[bkey]) return dealsByBrandKey[bkey];
+      const rx = STORE_BRAND_DEAL_MATCH[bkey];
+      const matched = rx ? physicalDeals.filter(d => rx.test(`${d.brand || ''} ${d.title || ''}`)) : [];
+      dealsByBrandKey[bkey] = matched;
+      return matched;
+    }
+
+    // ===== Core: Set Center & Match Local Static Store Database Instantly =====
+    window.setCenter = async function(name, lat, lon, keepZoom = false) {
       state.loc = { name, lat, lon };
       document.getElementById('btnSavePlace').classList.remove('hidden');
       const radiusKm = parseFloat(document.getElementById('radiusSelect').value || '3');
-      document.getElementById('nearStatus').innerHTML = `📍 目前查詢點：<strong>${escapeHtml(name)}</strong>（搜尋半徑 ${radiusKm} 公里內實體門市...）`;
+      document.getElementById('nearStatus').innerHTML = `📍 查詢中心：<strong>${escapeHtml(name)}</strong>（搜尋半徑 ${radiusKm} km...）`;
 
-      // 先建構已知固定地標 POI
+      initOrUpdateMapView(keepZoom);
+
+      const stores = await loadStoresIndex();
+      const latDelta = radiusKm / 111.0;
+      const lonDelta = radiusKm / 101.0;
       const pois = [];
       const nearestMap = {};
 
-      physicalDeals.forEach(d => {
-        if (d._landmark) {
-          const lm = d._landmark;
-          const dist = haversineKm(lat, lon, lm.lat, lm.lon);
-          if (dist <= Math.max(radiusKm, 30)) {
-            pois.push({
-              storeName: lm.name,
-              lat: lm.lat,
-              lon: lm.lon,
-              distKm: dist,
-              cat: lm.cat,
-              matchedDeals: [d]
-            });
-          }
-          nearestMap[d.id] = { distKm: dist, storeName: lm.name, lat: lm.lat, lon: lm.lon, cat: lm.cat };
-        }
-      });
+      for (let i = 0; i < stores.length; i++) {
+        const s = stores[i];
+        const bkey = s[0], sname = s[1], slat = s[2], slon = s[3], scat = s[4];
+        // 快速矩形初篩 + 固定大型樂園例外（30km 內也納入距離提示）
+        const inBox = Math.abs(slat - lat) <= latDelta && Math.abs(slon - lon) <= lonDelta;
+        const isBigLandmark = (scat === 'fun' || bkey.includes('凱菲屋') || bkey.includes('豐FOOD'));
+        if (!inBox && !isBigLandmark) continue;
 
+        const dist = haversineKm(lat, lon, slat, slon);
+        const matchedDeals = getDealsForBrandKey(bkey);
+        if (matchedDeals.length === 0) continue;
+
+        if (dist <= radiusKm) {
+          pois.push({
+            storeName: sname,
+            brandKey: bkey,
+            lat: slat,
+            lon: slon,
+            distKm: dist,
+            cat: scat,
+            matchedDeals
+          });
+        }
+
+        for (let j = 0; j < matchedDeals.length; j++) {
+          const did = matchedDeals[j].id;
+          if (!nearestMap[did] || dist < nearestMap[did].distKm) {
+            nearestMap[did] = { distKm: dist, storeName: sname, lat: slat, lon: slon, cat: scat };
+          }
+        }
+      }
+
+      pois.sort((a, b) => a.distKm - b.distKm);
       state.poiList = pois;
       state.dealNearest = nearestMap;
-      initOrUpdateMapView();
+
+      const inRadiusDeals = Object.values(nearestMap).filter(v => v.distKm <= radiusKm).length;
+      document.getElementById('nearStatus').innerHTML = `📍 查詢點：<strong>${escapeHtml(name)}</strong> · 半徑 ${radiusKm} km 內共有 <strong>${pois.length}</strong> 間實體門市，對應 <strong>${inRadiusDeals}</strong> 檔可現場使用之好康！`;
+
       renderMapMarkers();
       renderDeals();
-
-      // 向免費 OpenStreetMap Overpass API 查詢方圓內實體門市（上限 10km 以保持即時反應）
-      const osmRadiusM = Math.min(radiusKm, 10) * 1000;
-      const q = `[out:json][timeout:15];(
-        node["amenity"~"restaurant|cafe|fast_food|cinema|ice_cream"](around:${osmRadiusM},${lat},${lon});
-        node["shop"~"convenience|supermarket|department_store|cosmetics|chemist|books|furniture|bakery|beverages|tea"](around:${osmRadiusM},${lat},${lon});
-        way["amenity"~"restaurant|cafe|fast_food|cinema"](around:${osmRadiusM},${lat},${lon});
-        way["shop"~"supermarket|department_store|furniture"](around:${osmRadiusM},${lat},${lon});
-      );out center 250;`;
-
-      try {
-        const res = await fetch('https://overpass-api.de/api/interpreter', {
-          method: 'POST',
-          body: 'data=' + encodeURIComponent(q)
-        });
-        if (res.ok) {
-          const json = await res.json();
-          const els = json.elements || [];
-          const seenStoreKey = new Set();
-
-          els.forEach(el => {
-            const pLat = el.lat ?? el.center?.lat;
-            const pLon = el.lon ?? el.center?.lon;
-            const tags = el.tags || {};
-            const poiName = tags['name:zh'] || tags.name || tags.brand || '';
-            if (!pLat || !pLon || !poiName) return;
-
-            for (const rule of OSM_BRAND_RULES) {
-              if (rule.kw.test(poiName)) {
-                const dist = haversineKm(lat, lon, pLat, pLon);
-                const matchedDeals = physicalDeals.filter(d => rule.match.test(`${d.brand || ''} ${d.title || ''}`));
-                if (matchedDeals.length === 0) break;
-
-                const sKey = `${poiName}_${pLat.toFixed(4)}_${pLon.toFixed(4)}`;
-                if (!seenStoreKey.has(sKey)) {
-                  seenStoreKey.add(sKey);
-                  pois.push({
-                    storeName: poiName,
-                    lat: pLat,
-                    lon: pLon,
-                    distKm: dist,
-                    cat: rule.cat,
-                    matchedDeals
-                  });
-                }
-
-                matchedDeals.forEach(d => {
-                  if (!nearestMap[d.id] || dist < nearestMap[d.id].distKm) {
-                    nearestMap[d.id] = { distKm: dist, storeName: poiName, lat: pLat, lon: pLon, cat: rule.cat };
-                  }
-                });
-                break;
-              }
-            }
-          });
-
-          state.poiList = pois;
-          state.dealNearest = nearestMap;
-          const inRadiusDeals = Object.values(nearestMap).filter(v => v.distKm <= radiusKm).length;
-          document.getElementById('nearStatus').innerHTML = `📍 查詢點：<strong>${escapeHtml(name)}</strong> · 半徑 ${radiusKm} km 內已匹配 <strong>${inRadiusDeals}</strong> 檔可現場使用之好康！`;
-          renderMapMarkers();
-          renderDeals();
-        }
-      } catch (err) {
-        document.getElementById('nearStatus').innerHTML = `📍 查詢點：<strong>${escapeHtml(name)}</strong>（OSM 門市即時查詢忙碌中，各優惠卡片仍附 Google 地圖搜門市）`;
-      }
     };
 
-    function initOrUpdateMapView() {
+    function initOrUpdateMapView(keepZoom = false) {
       if (typeof L === 'undefined' || !state.loc) return;
+      const radiusKm = parseFloat(document.getElementById('radiusSelect').value || '3');
+      const targetZoom = radiusKm <= 1 ? 15.5 : radiusKm <= 2 ? 14.5 : radiusKm <= 3 ? 14 : radiusKm <= 5 ? 13 : radiusKm <= 10 ? 12 : 10.5;
+
       if (!map) {
-        map = L.map('nearbyMap').setView([state.loc.lat, state.loc.lon], 14);
+        map = L.map('nearbyMap').setView([state.loc.lat, state.loc.lon], targetZoom);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           attribution: '&copy; OpenStreetMap contributors',
           maxZoom: 18
         }).addTo(map);
         mapLayer = L.layerGroup().addTo(map);
 
-        // 支援使用者直接在地圖上點選任何位置！
-        map.on('click', ev => {
-          const lat = ev.latlng.lat;
-          const lon = ev.latlng.lng;
-          setCenter(`地圖自選點 (${lat.toFixed(4)}, ${lon.toFixed(4)})`, lat, lon);
+        // 支援直接在地圖上點擊任何位置切換搜尋中心（保持當前縮放比例，手感絲滑！）
+        map.on('click', async ev => {
+          const clat = ev.latlng.lat;
+          const clon = ev.latlng.lng;
+          const fallbackName = `地圖自選點 (${clat.toFixed(4)}, ${clon.toFixed(4)})`;
+          await setCenter(fallbackName, clat, clon, true);
+          // 背景反查中文路名/行政區（不阻塞地圖顯示）
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${clat}&lon=${clon}&accept-language=zh-TW`);
+            if (res.ok) {
+              const info = await res.json();
+              const a = info.address || {};
+              const nice = [a.city || a.county || '', a.suburb || a.town || a.district || '', a.road || ''].filter(Boolean).join('');
+              if (nice && state.loc && Math.abs(state.loc.lat - clat) < 0.0001) {
+                state.loc.name = nice;
+                const statusEl = document.getElementById('nearStatus');
+                if (statusEl) statusEl.innerHTML = statusEl.innerHTML.replace(escapeHtml(fallbackName), escapeHtml(nice));
+              }
+            }
+          } catch (e) {}
         });
+      } else if (keepZoom) {
+        map.panTo([state.loc.lat, state.loc.lon], { animate: true });
+      } else {
+        map.setView([state.loc.lat, state.loc.lon], targetZoom);
       }
-      const radiusKm = parseFloat(document.getElementById('radiusSelect').value || '3');
-      const zoom = radiusKm <= 1 ? 15 : radiusKm <= 2 ? 14 : radiusKm <= 3 ? 13.5 : radiusKm <= 5 ? 13 : radiusKm <= 10 ? 12 : 10;
-      map.setView([state.loc.lat, state.loc.lon], zoom);
     }
 
     function dealMatchesCurrentFilters(d) {
@@ -715,10 +809,15 @@
       };
 
       let shownPins = 0;
-      state.poiList.forEach(poi => {
-        if (poi.distKm > radiusKm) return;
+      let totalMatching = 0;
+      const MAX_PINS = 150;
+      for (let i = 0; i < state.poiList.length; i++) {
+        const poi = state.poiList[i];
+        if (poi.distKm > radiusKm) continue;
         const visibleDeals = poi.matchedDeals.filter(dealMatchesCurrentFilters);
-        if (visibleDeals.length === 0) return;
+        if (visibleDeals.length === 0) continue;
+        totalMatching++;
+        if (shownPins >= MAX_PINS) continue;
 
         shownPins++;
         const color = catColorMap[poi.cat] || '#2D4B3E';
@@ -740,9 +839,11 @@
             <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.76rem;font-weight:700;color:#1877F2;">🗺️ Google 地圖導航 ↗</a>
           </div>
         `).addTo(mapLayer);
-      });
+      }
 
-      document.getElementById('poiCounter').textContent = `地圖上共標記 ${shownPins} 間符合條件之附近實體門市`;
+      document.getElementById('poiCounter').textContent = totalMatching > MAX_PINS
+        ? `半徑內有 ${totalMatching} 間門市，地圖顯示最近的 ${shownPins} 間（切換類別或縮小半徑可看更細）`
+        : `地圖上共標記 ${shownPins} 間符合條件之附近實體門市`;
     }
 
     // ===== Render Deals Grid =====

@@ -1,0 +1,60 @@
+name: Build Taiwan Chain Stores Map Data
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/build_stores.py'
+      - '.github/workflows/build-stores.yml'
+  schedule:
+    # 每月 1 號凌晨自動更新全台門市圖資
+    - cron: '0 18 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-stores:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install osmium-tool & Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y osmium-tool
+        continue-on-error: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Download Taiwan OpenStreetMap & Export POIs
+        run: |
+          curl -sL -o /tmp/tw.osm.pbf https://download.geofabrik.de/asia/taiwan-latest.osm.pbf
+          osmium tags-filter /tmp/tw.osm.pbf nwr/amenity nwr/shop nwr/tourism nwr/leisure -o /tmp/tw-poi.osm.pbf
+          osmium export /tmp/tw-poi.osm.pbf -f geojsonseq -o /tmp/tw-poi.geojsonl
+          ls -lh /tmp/tw-poi.geojsonl
+
+      - name: Build assets/stores-tw.json
+        run: |
+          python3 scripts/build_stores.py --geojsonl /tmp/tw-poi.geojsonl
+
+      - name: Commit and Push stores-tw.json
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add assets/stores-tw.json
+          if git diff --staged --quiet; then
+            echo "stores-tw.json 無變更"
+          else
+            git commit -m "chore(data): update Taiwan chain stores GeoJSON index"
+            git pull --rebase origin main
+            git push origin main
+          fi
