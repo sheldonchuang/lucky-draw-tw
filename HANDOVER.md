@@ -24,13 +24,16 @@
 ### 前台主要頁面
 1. **[index.html](./index.html)（主站首頁）**：
    - **頂部輪播橫幅**：展示卡片標示 **「免費友情曝光」**（4 組輪播）；Email 聯繫與合作按鈕維持 **「贊助商申請」**（`mailto:scottsherlockwholmes@gmail.com?subject=LuckyGo%20贊助商申請`）。
+   - **「☕ 請站長喝咖啡」小額贊助入口與彈窗（桌面＆手機雙適配）**：
+     - 入口包含桌機頁首按鈕（`.btn-coffee-header`）、手機導覽列右上固定膠囊鈕（`.btn-coffee-mobile`）、第一屏輕量提示條（`.coffee-strip`）、頁尾按鈕，以及 `nearby-deals.html`／`birthday-monthly.html` 導覽列連回 `index.html?coffee=1`。
+     - 點擊開啟 `#coffeeSupportModal`（`openCoffeeModal()`），含完整說明文案與「下次再說」（`closeCoffeeModal()` 退回主畫面）／「Portaly 請喝咖啡 ↗」（`https://portaly.cc/luckygo/support`）兩按鈕，並追蹤 GA4 事件 `open_coffee_modal`、`click_portaly_coffee`。
    - **快捷專區與星期智慧置頂**：速食優惠碼、咖啡手搖卷、連鎖餐廳、超市賣場（全聯／好市多／超商康康五），搭配週一～週日當日重點切換。
    - **分享防外流修正**：`getLuckyGoEventUrl()` 與 `getActiveShareUrl()` 統一導回 **`https://luckygo-b74.pages.dev/?event=xxx`**；分享圖卡（Canvas PNG）底部浮水印亦印出 `?event=xxx`，並內建 LINE / Facebook / Threads 一鍵分享。
    - **免資料庫「打包清單分享（`?list=id1,id2,id3`）」**：
      - 每張卡片與詳情 Modal 皆有 **「📦 打包」**（存於 `localStorage` `luckygo_pack_list_v1`）。
      - 底部懸浮 `#packFloatingBar` 一鍵產生 `https://luckygo-b74.pages.dev/?list=...` 網址與 Threads 推坑文案。
      - 他人點擊 `?list=` 進入時頂端自動展開 `#sharedListBanner`（「好友精選打包好康清單」），可逐一查看詳情、前往官網、一鍵全部收藏或套用再編輯。
-   - **支援 URL 參數**：`?event=<id>`（開啟詳情 Modal）、`?list=<id1,id2,...>`（開啟打包清單）、`?promo=supermarket|drinks|fastfood|restaurant`（直接展開對應專區彈窗）、`?q=<關鍵字>`（自動搜尋）。
+   - **支援 URL 參數**：`?event=<id>`（開啟詳情 Modal）、`?list=<id1,id2,...>`（開啟打包清單）、`?promo=supermarket|drinks|fastfood|restaurant`（直接展開對應專區彈窗）、`?coffee=1`（開啟請站長喝咖啡彈窗）、`?q=<關鍵字>`（自動搜尋）。
 2. **[nearby-deals.html](./nearby-deals.html)（📍 附近找好康互動地圖）**：
    - 使用預建靜態圖資 [stores-tw.json](./assets/stores-tw.json)（秒載 30,399 間門市）＋固定百貨地標（SOGO 忠孝/復興/天母/中壢/新竹/高雄、新光三越 信義/南西/站前/天母/台中中港/台南新天地/高雄左營、京站、樂園/Buffet）。
    - Leaflet Canvas 繪圖 + `fitBounds(radiusCircle.getBounds())` + 公制比例尺 + 北緣「半徑 X 公里範圍」標籤；點地圖任意位置保留目前縮放倍率平移並背景反查路名。
