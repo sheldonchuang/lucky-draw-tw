@@ -5725,6 +5725,14 @@
           }
         });
       }
+      const urlPromo = urlParams.get('promo');
+      if (urlPromo && ['fastfood', 'drinks', 'supermarket', 'restaurant'].includes(urlPromo.trim())) {
+        window.addEventListener('DOMContentLoaded', () => {
+          if (typeof openQuickPromo === 'function') {
+            setTimeout(() => openQuickPromo(urlPromo.trim()), 150);
+          }
+        });
+      }
     } catch (e) {}
 
     // 頂部贊助商 3 秒自動平滑輪播機制

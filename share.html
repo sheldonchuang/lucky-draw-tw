@@ -1390,6 +1390,89 @@
         </div>
       </div>
 
+      <!-- 📅 Threads 固定儀式感欄目（@dayscount 節奏・每週／每月 3 大高收藏轉發串文） -->
+      <div class="post-card" style="border: 2px solid #2D4B3E; background: linear-gradient(180deg, #F6FAF7 0%, #FFFFFF 100%); margin-bottom: 1.5rem;">
+        <div class="card-top" style="border-bottom-color: #DCE8E0;">
+          <div>
+            <span class="template-tag" style="color: #1F362C; font-size: 1rem;">
+              <i class="fa-solid fa-calendar-check"></i> Threads 固定儀式感欄目（對標 @dayscount 收藏轉發節奏）
+            </span>
+            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
+              建立 LuckyGo 專屬 Threads 固定欄目：每月 28 號＋每週日＋每週四晚上準時發，養出脆友固定回來收藏的儀式感！
+            </div>
+          </div>
+          <span id="ritualTodayBadge" style="font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 999px; background: #2D4B3E; color: #FFFFFF;">排程偵測中...</span>
+        </div>
+
+        <!-- 欄目切換導覽 -->
+        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.85rem;" id="ritualSubBar">
+          <button type="button" class="btn btn-copy ritual-tab-btn" data-ritual="m28" onclick="switchRitualView('m28', this)" style="padding: 0.36rem 0.8rem; font-size: 0.8rem; background: #2D4B3E; color: #fff; border-color: #2D4B3E;">
+            🗓️ 每月 28 號｜下月壽星＋免費大獎 Top10
+          </button>
+          <button type="button" class="btn btn-copy ritual-tab-btn" data-ritual="sun" onclick="switchRitualView('sun', this)" style="padding: 0.36rem 0.8rem; font-size: 0.8rem;">
+            ☕ 每週日晚上｜下週一～五咖啡速食生存日曆
+          </button>
+          <button type="button" class="btn btn-copy ritual-tab-btn" data-ritual="thu" onclick="switchRitualView('thu', this)" style="padding: 0.36rem 0.8rem; font-size: 0.8rem;">
+            🛒 每週四晚上｜週末五六日全聯／好市多／康康五必買
+          </button>
+        </div>
+
+        <!-- A. 每月 28 號 雙串文 -->
+        <div id="ritual-panel-m28">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem;">
+            <span style="font-size: 0.82rem; font-weight: 700; color: #9E4570;">
+              <i class="fa-solid fa-cake-candles"></i> 建議發文時間：每月 28 號 20:00（下個月預告收藏率最高！）
+            </span>
+            <select id="ritualMonthSelect" onchange="renderThreadsRitualColumns()" style="padding: 0.32rem 0.65rem; border: 1px solid var(--border); border-radius: 7px; font-size: 0.8rem; font-weight: 600; background: #fff;">
+              <option value="next" selected>下個月預告版（每月 28 號發文標準版）</option>
+              <option value="current">本月份整理版</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 0.85rem;">
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 0.35rem;">📌 串文 ①：《下個月壽星免費吃喝清單》（導流至 birthday-monthly.html）</div>
+            <textarea id="ritual-m28-bday" class="textarea-box" style="min-height: 230px;"></textarea>
+            <div class="actions-bar" style="margin-top: 0.45rem;">
+              <button class="btn btn-copy" onclick="copyText('ritual-m28-bday')"><i class="fa-regular fa-copy"></i> 複製壽星串文</button>
+              <button class="btn btn-threads" onclick="postToThreads('ritual-m28-bday')"><i class="fa-brands fa-threads"></i> 直通 Threads 發這篇 ↗</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size: 0.82rem; font-weight: 700; color: #A85432; margin-bottom: 0.35rem;">📌 串文 ②：《下個月免消費抽 iPhone／機票 Top 10》（導流至 首頁）</div>
+            <textarea id="ritual-m28-free10" class="textarea-box" style="min-height: 230px;"></textarea>
+            <div class="actions-bar" style="margin-top: 0.45rem;">
+              <button class="btn btn-copy" onclick="copyText('ritual-m28-free10')"><i class="fa-regular fa-copy"></i> 複製抽獎 Top10 串文</button>
+              <button class="btn btn-threads" onclick="postToThreads('ritual-m28-free10')"><i class="fa-brands fa-threads"></i> 直通 Threads 發這篇 ↗</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. 每週日晚上：週一～週五咖啡速食買一送一生存日曆 -->
+        <div id="ritual-panel-sun" style="display: none;">
+          <div style="font-size: 0.82rem; font-weight: 700; color: #00897B; margin-bottom: 0.45rem;">
+            <i class="fa-solid fa-mug-hot"></i> 建議發文時間：每週日晚上 20:30（對準上班族週一症候群，自動帶入下週一～週五日期！）
+          </div>
+          <textarea id="ritual-sun-workweek" class="textarea-box" style="min-height: 270px;"></textarea>
+          <div class="actions-bar" style="margin-top: 0.45rem;">
+            <button class="btn btn-copy" onclick="copyText('ritual-sun-workweek')"><i class="fa-regular fa-copy"></i> 複製上班族生存日曆</button>
+            <button class="btn btn-threads" onclick="postToThreads('ritual-sun-workweek')"><i class="fa-brands fa-threads"></i> 直通 Threads 發這篇 ↗</button>
+          </div>
+        </div>
+
+        <!-- C. 每週四晚上：週末五六日全聯／好市多／超商康康五必買清單 -->
+        <div id="ritual-panel-thu" style="display: none;">
+          <div style="font-size: 0.82rem; font-weight: 700; color: #355873; margin-bottom: 0.45rem;">
+            <i class="fa-solid fa-cart-shopping"></i> 建議發文時間：每週四晚上 20:00（自動帶入本週末五～日日期，導流至超市賣場特價區！）
+          </div>
+          <textarea id="ritual-thu-weekend" class="textarea-box" style="min-height: 270px;"></textarea>
+          <div class="actions-bar" style="margin-top: 0.45rem;">
+            <button class="btn btn-copy" onclick="copyText('ritual-thu-weekend')"><i class="fa-regular fa-copy"></i> 複製週末必買清單</button>
+            <button class="btn btn-threads" onclick="postToThreads('ritual-thu-weekend')"><i class="fa-brands fa-threads"></i> 直通 Threads 發這篇 ↗</button>
+          </div>
+        </div>
+      </div>
+
       <!-- 範本 1：超商族發票共鳴款 -->
       <div class="post-card">
         <div class="card-top">
@@ -2791,7 +2874,194 @@
       if (el11) {
         el11.value = `逛百貨先看這篇！今天幫大家自動整理 SOGO、新光三越、誠品、京站最新會員禮＆滿額優惠 🛍️\n\n${deptLines || '最新百貨公告每日自動同步更新中！'}\n\n📍 直接查離你最近的百貨據點與全部好康：\n👉 https://luckygo-b74.pages.dev/nearby-deals`;
       }
+
+      if (typeof renderThreadsRitualColumns === 'function') {
+        renderThreadsRitualColumns();
+      }
     }
+
+    window.switchRitualView = function(key, btnEl) {
+      ['m28', 'sun', 'thu'].forEach(k => {
+        const panel = document.getElementById('ritual-panel-' + k);
+        if (panel) panel.style.display = k === key ? 'block' : 'none';
+      });
+      document.querySelectorAll('#ritualSubBar .ritual-tab-btn').forEach(b => {
+        const active = b.dataset.ritual === key;
+        b.style.background = active ? '#2D4B3E' : '';
+        b.style.color = active ? '#fff' : '';
+        b.style.borderColor = active ? '#2D4B3E' : '';
+      });
+    };
+
+    window.renderThreadsRitualColumns = function() {
+      const now = BASE_DATE;
+      const dayOfMonth = now.getDate();
+      const dow = now.getDay(); // 0=Sun, 4=Thu
+      const badgeEl = document.getElementById('ritualTodayBadge');
+      let defaultTab = 'm28';
+      if (dayOfMonth >= 27 || dayOfMonth <= 2) {
+        if (badgeEl) badgeEl.textContent = '🔥 建議本波段主發：每月 28 號下月雙懶人包';
+        defaultTab = 'm28';
+      } else if (dow === 0 || dow === 1) {
+        if (badgeEl) badgeEl.textContent = '🔥 週日／週一黃金檔：上班族一～五生存日曆';
+        defaultTab = 'sun';
+      } else if (dow === 4 || dow === 5 || dow === 6) {
+        if (badgeEl) badgeEl.textContent = '🔥 週四／週末黃金檔：全聯好市多康康五必買';
+        defaultTab = 'thu';
+      } else {
+        if (badgeEl) badgeEl.textContent = '📅 固定節奏：每月28號・每週日・每週四晚間發文';
+      }
+      if (!window._ritualInitialized) {
+        window._ritualInitialized = true;
+        const btn = document.querySelector(`#ritualSubBar .ritual-tab-btn[data-ritual="${defaultTab}"]`);
+        switchRitualView(defaultTab, btn);
+      }
+
+      const active = allEvents.filter(e => !e.is_expired);
+      const curMonth = now.getMonth() + 1;
+      const nextMonth = (now.getMonth() + 1) % 12 + 1;
+      const modeEl = document.getElementById('ritualMonthSelect');
+      const targetMonth = (modeEl && modeEl.value === 'current') ? curMonth : nextMonth;
+
+      // ===== 1. 每月 28 號 ①：《下個月壽星免費吃喝清單》 =====
+      const bdayList = active.filter(e => (e.tags || []).includes('壽星好康'));
+      const bdayCount = bdayList.length || 67;
+      const parkPicks = bdayList.filter(e => /六福村|義大|劍湖山|麗寶|遠雄|小人國|九族|頑皮/.test(`${e.brand} ${e.title}`)).slice(0, 3);
+      const eatPicks = bdayList.filter(e => /薄多義|凱菲屋|豐FOOD|漢來|饗食|王品|瓦城|馬辣|築間|貳樓|金色三麥/.test(`${e.brand} ${e.title}`)).slice(0, 5);
+      const giftPicks = bdayList.filter(e => /IKEA|MUJI|無印|寶雅|國賓|威秀|錢櫃|好樂迪|星巴克/.test(`${e.brand} ${e.title}`)).slice(0, 4);
+
+      const fmtBday = (e) => {
+        const cleanTitle = (e.title || '').replace(/^【[^】]+】/, '').trim();
+        return `• ${e.brand}：${cleanTitle.slice(0, 38)}`;
+      };
+      const m28BdayEl = document.getElementById('ritual-m28-bday');
+      if (m28BdayEl) {
+        m28BdayEl.value =
+`🎂 ${targetMonth} 月壽星先收藏！先別急著過生日，這張【${targetMonth}月壽星免費吃喝＋0元入園懶人包】存起來真的省好幾千 🙌
+
+幫大家整理好全台 ${bdayCount} 筆實測有效壽星優惠（含生日前一定要先領券的餐廳提醒）：
+
+🎢 【0 元免費進樂園】
+${parkPicks.map(fmtBday).join('\n') || '• 六福村／義大遊樂世界／劍湖山／麗寶：當月或當日壽星超殺優惠'}
+
+🍽️ 【餐廳幾歲送幾隻／同行免費】
+${eatPicks.map(fmtBday).join('\n') || '• 凱菲屋／豐FOOD／薄多義／貳樓／金色三麥：免費吃喝送好禮'}
+
+🛍️ 【生日前必領百元禮金＆免費電影】
+${giftPicks.map(fmtBday).join('\n') || '• IKEA／MUJI無印良品／寶雅／國賓影城：當月領生日禮金或免費看電影'}
+
+⚠️ 脆友避坑提醒：王品集團／饗賓集團／金色三麥多數都要「生日前幾天先註冊 APP 會員」才收得到生日券，28 號看到這篇現在就去領！
+
+📍 22 縣市＋商圈排行程地圖（看看你家附近一次順路能換幾家）：
+👉 https://luckygo-b74.pages.dev/birthday-monthly
+（Tag 下個月生日的朋友，叫他請客不要客氣 👇）`;
+      }
+
+      // ===== 2. 每月 28 號 ②：《下個月免消費抽 iPhone／機票 Top 10》 =====
+      const freePool = active.filter(e => (e.tags || []).includes('免消費'));
+      const highValRegex = /iPhone|機票|日本|韓國|來回|Switch|PS5|Dyson|家電|汽車|機車|黃金|現金|萬元|禮券|10,000|5,000|iPad|MacBook/i;
+      const scoredFree = [...freePool].sort((a, b) => {
+        const aScore = (highValRegex.test(`${a.title} ${(a.prizes || []).join(' ')}`) ? 100 : 0) - (getRemainingDays(a.deadline) ?? 99);
+        const bScore = (highValRegex.test(`${b.title} ${(b.prizes || []).join(' ')}`) ? 100 : 0) - (getRemainingDays(b.deadline) ?? 99);
+        return bScore - aScore;
+      });
+      const top10Free = scoredFree.slice(0, 10);
+      const numEmoji = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
+      const top10Lines = top10Free.map((e, i) => {
+        const cleanTitle = (e.title || '').replace(/^【[^】]+】/, '').slice(0, 32);
+        const prize = (e.prizes && e.prizes[0]) ? e.prizes[0].slice(0, 22) : '官方大獎';
+        return `${numEmoji[i] || (i + 1) + '.'} 【${e.brand}】${cleanTitle}\n    🎁 ${prize}（至 ${e.deadline || '官網公告'}）`;
+      }).join('\n');
+
+      const m28FreeEl = document.getElementById('ritual-m28-free10');
+      if (m28FreeEl) {
+        m28FreeEl.value =
+`✈️ 不花半毛錢就能抽！${targetMonth} 月最新【免消費抽 iPhone／機票／大獎 Top 10】懶人包幫大家排好了👇
+
+很多人不想為了抽獎硬湊發票，我直接把全台「0 元免消費、填表／按讚／簽到就能抽」的官方活動篩出前 10 名：
+
+${top10Lines || '目前每日持續更新最新免消費大獎中！'}
+
+以上全部免發票、過期的都自動濾掉了，點進去直接開官方活動頁參加：
+👉 https://luckygo-b74.pages.dev/
+（建議直接設成手機捷徑，睡前花 1 分鐘點完一波 🍀）`;
+      }
+
+      // ===== 3. 每週日晚上：《下週一～週五上班族咖啡／速食買一送一生存日曆》 =====
+      const nextMonOffset = dow === 0 ? 1 : (dow === 1 ? 0 : (8 - dow));
+      const fmtMD = (offset) => {
+        const d = new Date(now.getTime() + offset * 86400000);
+        return `${d.getMonth() + 1}/${d.getDate()}`;
+      };
+      const monStr = fmtMD(nextMonOffset);
+      const tueStr = fmtMD(nextMonOffset + 1);
+      const wedStr = fmtMD(nextMonOffset + 2);
+      const thuStr = fmtMD(nextMonOffset + 3);
+      const friStr = fmtMD(nextMonOffset + 4);
+
+      const drinkNews = active.filter(e => e.promo_group === 'drinks' || /星巴克|路易莎|7-ELEVEN|全家|CoCo|迷客夏|咖啡|手搖/.test(`${e.brand} ${e.title}`)).slice(0, 4);
+      const fastNews = active.filter(e => e.promo_group === 'fastfood' || /麥當勞|肯德基|必勝客|漢堡王|摩斯|頂呱呱/.test(`${e.brand} ${e.title}`)).slice(0, 4);
+      const cleanOne = (e, fb) => e ? `【${e.brand}】${(e.title || '').replace(/^【[^】]+】/, '').slice(0, 36)}` : fb;
+
+      const sunEl = document.getElementById('ritual-sun-workweek');
+      if (sunEl) {
+        sunEl.value =
+`☕ 禮拜一要上班了先存這篇！幫大家整理好下週一～週五【${monStr}～${friStr} 上班族咖啡＆速食買一送一生存日曆】💼
+
+進辦公室別再默默買原價了，照著這張日曆點直接省一半👇
+
+📅 週一 ${monStr}（收心提神日）
+☕ ${cleanOne(drinkNews[0], '星巴克／7-11／全家 咖啡寄杯＆買一送一')}
+
+📅 週二 ${tueStr}（小資午餐加菜）
+🍔 ${cleanOne(fastNews[0], '麥當勞／摩斯漢堡 單點買一送一＆APP優惠券')}
+
+📅 週三 ${wedStr}（小週末下午茶）
+🧋 ${cleanOne(drinkNews[1], 'CoCo都可／路易莎／迷客夏 週三好友日＆第二杯半價')}
+
+📅 週四 ${thuStr}（速食隱藏優惠碼）
+🍕 ${cleanOne(fastNews[1], '肯德基／必勝客／漢堡王 5 碼隱藏優惠代碼 55折起')}
+
+📅 週五 ${friStr}（撐過一週慶功）
+🎉 ${cleanOne(drinkNews[2] || fastNews[2], '超商／手搖飲買一送一＋週末康康五搶先開跑')}
+
+🔥 一鍵複製所有咖啡買一送一＆速食隱藏代碼：
+👉 https://luckygo-b74.pages.dev/bogo-monthly
+📍 點地圖找公司附近門市優惠：https://luckygo-b74.pages.dev/nearby-deals
+（先收藏＋轉傳到公司下午茶群組，下週一就用得到！）`;
+      }
+
+      // ===== 4. 每週四晚上：《週末五六日全聯／好市多／超商康康五必買清單》 =====
+      const nextFriOffset = dow <= 5 ? (5 - dow) : (12 - dow);
+      const wFri = fmtMD(nextFriOffset);
+      const wSat = fmtMD(nextFriOffset + 1);
+      const wSun = fmtMD(nextFriOffset + 2);
+
+      const supPx = active.filter(e => /全聯/.test(`${e.brand} ${e.title}`)).slice(0, 2);
+      const supCostco = active.filter(e => /好市多|Costco/i.test(`${e.brand} ${e.title}`)).slice(0, 2);
+      const supCvs = active.filter(e => /7-ELEVEN|7-11|全家|康康五|萊爾富|家樂福|大潤發|屈臣氏|寶雅/.test(`${e.brand} ${e.title}`)).slice(0, 3);
+
+      const thuEl = document.getElementById('ritual-thu-weekend');
+      if (thuEl) {
+        thuEl.value =
+`🛒 明天就是週末五六日（${wFri}～${wSun}）！採買前先看這篇【全聯／好市多／超商康康五 週末必買省錢清單】🧾
+
+每週四晚上幫大家把最新 DM 特價、買一送一與會員折價重點先抓出來👇
+
+🥬 【全聯福利中心・週末買一送一／省錢攻略】
+${supPx.map(e => '• ' + (e.title || '').replace(/^【即時情報】/, '').slice(0, 44)).join('\n') || '• 生鮮蔬菜、日用品全聯買一送一與第二件半價每週五準時更新'}
+
+📦 【好市多 Costco・本週必搶黑五／折價商品】
+${supCostco.map(e => '• ' + (e.title || '').replace(/^【即時情報】/, '').slice(0, 44)).join('\n') || '• 好市多本週會員護照折價家電、零食與生鮮必買總整理'}
+
+🏪 【7-11／全家康康五／量販藥妝・五六日限定】
+${supCvs.map(e => '• ' + (e.title || '').replace(/^【即時情報】/, '').slice(0, 44)).join('\n') || '• 全家康康五買一送一（冰淇淋／咖啡／飲料）、7-11 週末優惠'}
+
+💡 結帳前點這裡一次看所有超市賣場完整特價清單＆折價券：
+👉 https://luckygo-b74.pages.dev/?promo=supermarket
+（先把要補貨的筆記存起來，明天週末直接照清單掃貨不踩雷 🙌）`;
+      }
+    };
 
     // 直通 Threads 發文
     function postToThreads(textareaId) {
