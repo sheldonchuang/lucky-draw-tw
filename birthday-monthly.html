@@ -1304,7 +1304,8 @@
     window.shareSingleDeal = function(eventId) {
       const ev = eventById[eventId];
       if (!ev) return;
-      const pageUrl = `${location.origin}/event/${encodeURIComponent(eventId)}.html`;
+      const origin = (window.location && /^https?:/.test(window.location.origin)) ? window.location.origin : 'https://luckygo-b74.pages.dev';
+      const pageUrl = `${origin}/?event=${encodeURIComponent(eventId)}`;
       const shareText = `🎂【${ev.brand} 壽星優惠】${ev.title}\n👉 ${pageUrl}`;
       if (navigator.share) {
         navigator.share({ title: `${ev.brand} 壽星優惠`, text: shareText, url: pageUrl }).catch(() => {});

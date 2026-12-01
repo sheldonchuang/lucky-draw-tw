@@ -2898,6 +2898,143 @@
       color: var(--primary);
       border-color: #9EC1AA;
     }
+    .btn-pack {
+      padding: 0.55rem 0.62rem;
+      background: var(--surface);
+      color: #8C5B2C;
+      border: 1px solid #E5D4BF;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-pack:hover {
+      background: var(--accent-light);
+      border-color: var(--accent);
+    }
+    .btn-pack.is-packed {
+      background: #8C5B2C;
+      color: #FFFFFF;
+      border-color: #8C5B2C;
+    }
+    /* 📦 打包清單懸浮工具列與分享檢視橫幅 */
+    .pack-floating-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(860px, calc(100vw - 32px));
+      background: #1F362C;
+      color: #FAF7F2;
+      border: 1px solid #3F6353;
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      box-shadow: 0 12px 32px rgba(20, 32, 26, 0.35);
+      z-index: 880;
+      display: none;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .pack-floating-bar.show {
+      display: flex;
+    }
+    .pack-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .pack-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      max-height: 68px;
+      overflow-y: auto;
+    }
+    .pack-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #FAF7F2;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .pack-chip button {
+      background: none;
+      border: none;
+      color: #F5D99A;
+      cursor: pointer;
+      font-size: 0.78rem;
+      line-height: 1;
+      padding: 0;
+    }
+    .pack-bar-actions {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pack-act-btn {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: #FFFFFF;
+      padding: 0.38rem 0.78rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+    }
+    .pack-act-btn:hover { background: rgba(255,255,255,0.24); }
+    .pack-act-btn.primary { background: #F5D99A; color: #1F362C; border-color: #F5D99A; }
+    .pack-act-btn.primary:hover { background: #FFE6B3; }
+    .shared-list-banner {
+      display: none;
+      background: linear-gradient(135deg, #FBF7EE 0%, #F2F7F4 100%);
+      border: 2px solid #2D4B3E;
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 8px 24px rgba(45,75,62,0.1);
+    }
+    .shared-list-banner.show { display: block; }
+    .shared-list-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+    .shared-list-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    :root.dark .shared-list-banner { background: #1B2420 !important; border-color: #4D7A65 !important; }
+    :root.dark .shared-list-card { background: var(--surface) !important; border-color: var(--border) !important; }
+    @media (max-width: 640px) {
+      .pack-floating-bar { bottom: 10px; width: calc(100vw - 20px); padding: 0.65rem 0.78rem; }
+      .pack-act-btn { font-size: 0.73rem; padding: 0.34rem 0.62rem; }
+    }
     .hide-joined-toggle {
       display: inline-flex;
       align-items: center;
@@ -4652,6 +4789,35 @@
       <div style="font-size: 0.8rem;">※ 點擊「前往官方活動」直達品牌官網登錄</div>
     </div>
 
+    <!-- 🎯 分享連結打包清單檢視區 (?list=id1,id2,id3) -->
+    <section class="shared-list-banner" id="sharedListBanner" aria-label="好友精選打包清單">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; flex-wrap:wrap;">
+        <div>
+          <h2 id="sharedListHeading" style="font-family:var(--font-serif); font-size:1.22rem; color:var(--primary); margin:0 0 0.25rem;">
+            <i class="fa-solid fa-box-open"></i> 好友精選打包好康清單
+          </h2>
+          <p id="sharedListSub" style="font-size:0.84rem; color:var(--text-muted); margin:0;">
+            有人幫你挑好最值得參加的活動，不用一檔檔找，照順序點開直接參加！
+          </p>
+        </div>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <button type="button" class="btn-detail" onclick="favAllSharedPack()" style="padding:0.42rem 0.75rem; font-size:0.78rem; background:#FFF6F5; border-color:#E8CFCB; color:#A83834;">
+            <i class="fa-solid fa-heart"></i> 全部加入收藏
+          </button>
+          <button type="button" class="btn-detail" onclick="adoptSharedPackToMine()" style="padding:0.42rem 0.75rem; font-size:0.78rem; background:#FBF5ED; border-color:#E5D4BF; color:#8C5B2C;">
+            <i class="fa-solid fa-box"></i> 套用到我的打包
+          </button>
+          <button type="button" class="btn-detail" onclick="copyCurrentSharedListUrl()" style="padding:0.42rem 0.75rem; font-size:0.78rem;">
+            <i class="fa-regular fa-copy"></i> 複製清單網址
+          </button>
+          <button type="button" class="btn-detail" onclick="closeSharedPackList()" style="padding:0.42rem 0.75rem; font-size:0.78rem;">
+            ✕ 關閉看全部
+          </button>
+        </div>
+      </div>
+      <div class="shared-list-items" id="sharedListItems"></div>
+    </section>
+
     <div class="card-grid" id="eventsGrid">
       <!-- 卡片將由 JS 動態生成 -->
     </div>
@@ -4697,6 +4863,9 @@
           </button>
           <button type="button" id="modalJoinedBtn" onclick="toggleJoinedFromDetail()" style="flex:1; min-width:130px; padding:0.65rem; border-radius:10px; border:1px solid #C8DDD0; background:#F4F9F6; color:var(--primary); font-size:0.84rem; font-weight:700; cursor:pointer;">
             <i class="fa-regular fa-circle-check"></i> 標記我已參加
+          </button>
+          <button type="button" id="modalPackBtn" onclick="togglePackFromDetail()" style="flex:1; min-width:130px; padding:0.65rem; border-radius:10px; border:1px solid #E5D4BF; background:#FBF5ED; color:#8C5B2C; font-size:0.84rem; font-weight:700; cursor:pointer;">
+            <i class="fa-solid fa-box"></i> 加入打包清單
           </button>
           <button type="button" id="modalShareCopyBtn" onclick="copyEventShareText()" style="flex:1; min-width:140px; padding:0.65rem; border-radius:10px; border:1px solid #E8D5C4; background:var(--accent-light); color:#8A5A2B; font-size:0.84rem; font-weight:700; cursor:pointer;">
             <i class="fa-solid fa-share-nodes"></i> 複製分享文案
@@ -5477,6 +5646,7 @@
           : '';
         const card = document.createElement('div');
         const isJoined = isEventJoined(item.id);
+        const isPacked = isEventPacked(item.id);
         card.className = `event-card ${expired ? 'is-expired' : ''} ${isJoined ? 'is-joined' : ''}`;
         card.innerHTML = `
           <div class="card-thumb-wrapper">
@@ -5511,6 +5681,9 @@
             <div class="card-actions">
               <button type="button" class="btn-joined ${isJoined ? 'is-joined' : ''}" data-joined-id="${item.id}" onclick="toggleJoinedEvent('${item.id}', event)" title="${isJoined ? '取消已參加標記' : '標記我已參加'}">
                 <i class="${isJoined ? 'fa-solid' : 'fa-regular'} fa-circle-check"></i> ${isJoined ? '已參加' : '參加'}
+              </button>
+              <button type="button" class="btn-pack ${isPacked ? 'is-packed' : ''}" data-pack-id="${item.id}" onclick="togglePackItem('${item.id}', event)" title="${isPacked ? '從打包清單移除' : '加入打包清單，一鍵分享給好友'}">
+                <i class="fa-solid ${isPacked ? 'fa-check' : 'fa-box'}"></i> ${isPacked ? '已打包' : '打包'}
               </button>
               <button class="btn-detail" onclick="openModal('${item.id}')">
                 <i class="fa-solid fa-circle-info"></i> 詳情
@@ -5669,6 +5842,7 @@
 
       updateModalFavBtn(item.id);
       updateModalJoinedBtn(item.id);
+      if (typeof updateModalPackBtn === 'function') updateModalPackBtn(item.id);
       const shareBtn = document.getElementById('modalShareCopyBtn');
       if (shareBtn) {
         shareBtn.innerHTML = '<i class="fa-solid fa-share-nodes"></i> 複製分享文案';
@@ -5730,6 +5904,15 @@
         window.addEventListener('DOMContentLoaded', () => {
           if (typeof openQuickPromo === 'function') {
             setTimeout(() => openQuickPromo(urlPromo.trim()), 150);
+          }
+        });
+      }
+      const urlList = urlParams.get('list');
+      if (urlList && urlList.trim()) {
+        window.addEventListener('DOMContentLoaded', () => {
+          const ids = urlList.split(',').map(s => decodeURIComponent(s.trim())).filter(Boolean);
+          if (ids.length > 0 && typeof openSharedPackList === 'function') {
+            setTimeout(() => openSharedPackList(ids), 120);
           }
         });
       }
@@ -7527,7 +7710,7 @@
         ? window.location.origin
         : 'https://luckygo-b74.pages.dev';
       if (ev && ev.id) {
-        return origin + '/event/' + encodeURIComponent(ev.id) + '.html';
+        return origin + '/?event=' + encodeURIComponent(ev.id);
       }
       return origin + '/';
     }
@@ -7575,6 +7758,7 @@
       initBrandTracking();
       initDailyLuckyWidget();
       updateJoinedUI();
+      if (typeof renderPackFloatingBar === 'function') renderPackFloatingBar();
     } else {
       fetch('./events.json')
         .then(r => r.json())
@@ -7585,6 +7769,7 @@
           initBrandTracking();
           initDailyLuckyWidget();
           updateJoinedUI();
+          if (typeof renderPackFloatingBar === 'function') renderPackFloatingBar();
         })
         .catch(err => {
           console.error('載入 events.json 失敗:', err);
@@ -8036,11 +8221,37 @@
         <button type="button" class="share-card-btn btn-line" onclick="shareToLine()">
           <i class="fa-brands fa-line btn-icon"></i> 分享到 LINE
         </button>
+        <button type="button" class="share-card-btn" onclick="shareToThreads()" style="background:#111; color:#fff; border-color:#111;">
+          <i class="fa-brands fa-threads btn-icon"></i> 分享到 Threads
+        </button>
         <button type="button" class="share-card-btn btn-facebook" onclick="shareToFacebook()">
           <i class="fa-brands fa-facebook btn-icon"></i> 分享到 Facebook
         </button>
       </div>
       <div class="share-toast" id="shareCardToast">已複製連結！</div>
+    </div>
+  </div>
+
+  <!-- 📦 底部懸浮「打包清單分享」工具列 -->
+  <div class="pack-floating-bar" id="packFloatingBar" aria-label="我的打包分享清單">
+    <div class="pack-bar-top">
+      <span id="packBarCountText">📦 已打包 0 檔活動（建議挑 3～5 檔最剛好！）</span>
+      <button type="button" onclick="clearPackList()" style="background:none;border:none;color:#D6CEC2;font-size:0.75rem;cursor:pointer;text-decoration:underline;">清空清單</button>
+    </div>
+    <div class="pack-chips-row" id="packChipsRow"></div>
+    <div class="pack-bar-actions">
+      <button type="button" class="pack-act-btn primary" onclick="copyPackUrl()">
+        <i class="fa-solid fa-link"></i> 一鍵複製打包連結 (?list=...)
+      </button>
+      <button type="button" class="pack-act-btn" onclick="copyPackThreadsPost()">
+        <i class="fa-brands fa-threads"></i> 複製 Threads 推坑文案
+      </button>
+      <button type="button" class="pack-act-btn" onclick="sharePackToLine()">
+        <i class="fa-brands fa-line"></i> 傳給 LINE 好友
+      </button>
+      <button type="button" class="pack-act-btn" onclick="openSharedPackList(getPackedIds())">
+        <i class="fa-solid fa-eye"></i> 預覽清單頁
+      </button>
     </div>
   </div>
 
@@ -8207,12 +8418,13 @@
       ctx.font = '600 24px "Noto Sans TC", sans-serif';
       wrapCanvasText(ctx, prizeStr, 92, boxY + 76, W - 184, 32, 1);
 
-      // 底部浮水印
+      // 底部浮水印（統一導回 LuckyGo 專屬活動連結，不再導出外站）
       ctx.fillStyle = '#736F68';
-      ctx.font = '500 20px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
-      ctx.fillText('https://luckygo-b74.pages.dev/', 68, H - 50);
+      ctx.font = '500 18px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+      const cardShareUrl = getLuckyGoEventUrl(ev);
+      ctx.fillText(cardShareUrl.length > 52 ? cardShareUrl.slice(0, 52) + '…' : cardShareUrl, 68, H - 50);
       ctx.textAlign = 'right';
-      ctx.fillText('掃描或點擊連結立即參加 →', W - 68, H - 50);
+      ctx.fillText('點開圖卡網址立即參加 →', W - 68, H - 50);
       ctx.textAlign = 'left';
     }
 
@@ -8255,9 +8467,265 @@
       window.open('https://line.me/R/msg/text/?' + encodeURIComponent(`🎁 ${title}\n👉 ${url}`), '_blank', 'noopener,noreferrer');
     }
 
+    function shareToThreads() {
+      const url = getActiveShareUrl();
+      const brand = activeShareCardEvent?.brand || 'LuckyGo精選';
+      const title = activeShareCardEvent?.title || '好康活動';
+      const text = `🎁 【${brand}】${title}\n點進去就能看參加條件＆官方入口👇\n${url}`;
+      window.open('https://www.threads.net/intent/post?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+    }
+
     function shareToFacebook() {
       const url = getActiveShareUrl();
       window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener,noreferrer');
+    }
+
+    // ===== 📦 打包清單分享 (?list=id1,id2,id3) =====
+    const PACK_LIST_KEY = 'luckygo_pack_list_v1';
+    let currentSharedPackIds = [];
+
+    function getPackedIds() {
+      try {
+        const raw = localStorage.getItem(PACK_LIST_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePackedIds(ids) {
+      try {
+        localStorage.setItem(PACK_LIST_KEY, JSON.stringify(ids));
+      } catch (e) {}
+    }
+
+    function isEventPacked(id) {
+      return getPackedIds().includes(id);
+    }
+
+    function buildPackShareUrl(ids) {
+      const origin = (window.location && /^https?:/.test(window.location.origin))
+        ? window.location.origin
+        : 'https://luckygo-b74.pages.dev';
+      const clean = (ids || []).filter(Boolean).slice(0, 20);
+      return `${origin}/?list=${clean.map(encodeURIComponent).join(',')}`;
+    }
+
+    function togglePackItem(eventId, evt) {
+      if (evt) {
+        evt.preventDefault();
+        evt.stopPropagation();
+      }
+      const ids = getPackedIds();
+      const idx = ids.indexOf(eventId);
+      if (idx >= 0) {
+        ids.splice(idx, 1);
+      } else {
+        ids.push(eventId);
+      }
+      savePackedIds(ids);
+      renderPackFloatingBar();
+      if (currentDetailEvent && currentDetailEvent.id === eventId) {
+        updateModalPackBtn(eventId);
+      }
+    }
+
+    function togglePackFromDetail() {
+      if (!currentDetailEvent) return;
+      togglePackItem(currentDetailEvent.id);
+    }
+
+    function updateModalPackBtn(eventId) {
+      const btn = document.getElementById('modalPackBtn');
+      if (!btn) return;
+      const packed = isEventPacked(eventId);
+      if (packed) {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> 已加入打包清單';
+        btn.style.background = '#8C5B2C';
+        btn.style.color = '#FFFFFF';
+        btn.style.borderColor = '#8C5B2C';
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-box"></i> 加入打包清單';
+        btn.style.background = '#FBF5ED';
+        btn.style.color = '#8C5B2C';
+        btn.style.borderColor = '#E5D4BF';
+      }
+    }
+
+    function renderPackFloatingBar() {
+      const ids = getPackedIds();
+      const bar = document.getElementById('packFloatingBar');
+      const countEl = document.getElementById('packBarCountText');
+      const chipsEl = document.getElementById('packChipsRow');
+
+      // 同步所有卡片按鈕狀態
+      document.querySelectorAll('.btn-pack[data-pack-id]').forEach(btn => {
+        const id = btn.getAttribute('data-pack-id');
+        const packed = ids.includes(id);
+        btn.classList.toggle('is-packed', packed);
+        btn.title = packed ? '從打包清單移除' : '加入打包清單，一鍵分享給好友';
+        btn.innerHTML = `<i class="fa-solid ${packed ? 'fa-check' : 'fa-box'}"></i> ${packed ? '已打包' : '打包'}`;
+      });
+
+      if (!bar) return;
+      if (ids.length === 0) {
+        bar.classList.remove('show');
+        return;
+      }
+      bar.classList.add('show');
+      if (countEl) {
+        countEl.textContent = `📦 已打包 ${ids.length} 檔活動${ids.length < 3 ? '（再選幾檔 3～5 檔超好分享！）' : '（隨時一鍵生成專屬連結）'}`;
+      }
+      if (chipsEl) {
+        chipsEl.innerHTML = ids.map(id => {
+          const ev = allEvents.find(e => e.id === id);
+          const label = ev ? `${ev.brand || ''}・${(ev.title || '').slice(0, 14)}` : id;
+          const safeId = id.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          return `<span class="pack-chip">${label} <button type="button" onclick="togglePackItem('${safeId}', event)" title="移除">✕</button></span>`;
+        }).join('');
+      }
+    }
+
+    function clearPackList() {
+      savePackedIds([]);
+      renderPackFloatingBar();
+      if (currentDetailEvent) updateModalPackBtn(currentDetailEvent.id);
+    }
+
+    async function copyTextWithFallback(txt) {
+      try {
+        await navigator.clipboard.writeText(txt);
+        return true;
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    function notifyBarToast(msg) {
+      if (typeof showShareToast === 'function') {
+        const toast = document.getElementById('shareCardToast');
+        if (toast && document.getElementById('shareCardModal')?.classList.contains('active')) {
+          showShareToast(msg);
+          return;
+        }
+      }
+      alert(msg);
+    }
+
+    async function copyPackUrl() {
+      const ids = getPackedIds();
+      if (ids.length === 0) return;
+      const url = buildPackShareUrl(ids);
+      await copyTextWithFallback(url);
+      notifyBarToast(`🔗 已複製「${ids.length} 檔活動打包連結」！貼給朋友即可一鍵全開：\n${url}`);
+    }
+
+    async function copyPackThreadsPost() {
+      const ids = getPackedIds();
+      if (ids.length === 0) return;
+      const url = buildPackShareUrl(ids);
+      const picked = ids.map(id => allEvents.find(e => e.id === id)).filter(Boolean);
+      const lines = picked.map((e, i) => {
+        const prize = (e.prizes && e.prizes[0]) ? `（${e.prizes[0]}）` : '';
+        return `${i + 1}. 【${e.brand || '精選'}】${e.title}${prize}`;
+      }).join('\n');
+      const post = `🎁 我幫大家挑好這波最值得參加的 ${picked.length} 檔省錢／抽獎好康，點這個清單一鍵全抽👇\n\n${lines}\n\n👉 直接打開我的專屬打包清單（不用一檔檔找）：\n${url}`;
+      await copyTextWithFallback(post);
+      notifyBarToast(`🧵 已複製「${picked.length} 檔 Threads 推坑文案＋打包連結」！可直接貼上發文`);
+    }
+
+    function sharePackToLine() {
+      const ids = getPackedIds();
+      if (ids.length === 0) return;
+      const url = buildPackShareUrl(ids);
+      const text = `🎁 我打包了 ${ids.length} 檔超讚的台灣抽獎／省錢好康，點這個連結一鍵參加👇\n${url}`;
+      window.open('https://line.me/R/msg/text/?' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+    }
+
+    function openSharedPackList(ids) {
+      const banner = document.getElementById('sharedListBanner');
+      const itemsEl = document.getElementById('sharedListItems');
+      const headEl = document.getElementById('sharedListHeading');
+      const subEl = document.getElementById('sharedListSub');
+      if (!banner || !itemsEl) return;
+
+      const resolved = (ids || []).map(id => allEvents.find(e => e.id === id)).filter(Boolean);
+      currentSharedPackIds = resolved.map(e => e.id);
+      if (resolved.length === 0) {
+        banner.classList.remove('show');
+        return;
+      }
+
+      if (headEl) headEl.innerHTML = `<i class="fa-solid fa-box-open"></i> 好友精選打包好康清單（共 ${resolved.length} 檔）`;
+      if (subEl) subEl.textContent = '照清單一檔一檔點擊參加，不用自己大海撈針！點擊右上可一次收藏或再編輯分享。';
+
+      itemsEl.innerHTML = resolved.map((ev, idx) => {
+        const prize = (ev.prizes && ev.prizes[0]) ? ev.prizes[0] : '官方好康';
+        const officialUrl = ev.activityUrl || ev.officialUrl || '#';
+        const safeId = ev.id.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const expired = isExpired(ev);
+        return `
+          <div class="shared-list-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+              <span style="font-size:0.74rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:6px;background:var(--primary-light);color:var(--primary);">#${idx + 1} ${ev.brand || '精選品牌'}</span>
+              <span style="font-size:0.72rem;color:${expired ? '#9E4540' : 'var(--text-muted)'};font-weight:600;">${expired ? '已截止' : (ev.deadline ? '至 ' + ev.deadline : '進行中')}</span>
+            </div>
+            <div style="font-weight:700;font-size:0.88rem;line-height:1.4;color:var(--text);">${ev.title}</div>
+            <div style="font-size:0.78rem;color:#8C5B2C;font-weight:600;">🏆 ${prize}</div>
+            <div style="display:flex;gap:0.4rem;margin-top:auto;padding-top:0.4rem;">
+              <button type="button" class="btn-detail" onclick="openModal('${safeId}')" style="padding:0.35rem 0.65rem;font-size:0.76rem;flex:1;">詳情</button>
+              <a href="${officialUrl}" target="_blank" rel="noopener noreferrer" class="btn-direct" onclick="trackEventClick('${safeId}', 'pack_list_direct')" style="padding:0.35rem 0.7rem;font-size:0.76rem;flex:1.4;">前往參加 ↗</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      banner.classList.add('show');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeSharedPackList() {
+      const banner = document.getElementById('sharedListBanner');
+      if (banner) banner.classList.remove('show');
+      if (window.history && window.history.replaceState) {
+        const u = new URL(window.location.href);
+        u.searchParams.delete('list');
+        window.history.replaceState({}, '', u.pathname + u.search + u.hash);
+      }
+    }
+
+    async function favAllSharedPack() {
+      if (!currentSharedPackIds.length) return;
+      for (const id of currentSharedPackIds) {
+        if (!isFavoriteEvent(id)) {
+          await toggleFavorite(id);
+        }
+      }
+      alert(`❤️ 已將清單內全部 ${currentSharedPackIds.length} 檔活動加入你的收藏！`);
+    }
+
+    function adoptSharedPackToMine() {
+      if (!currentSharedPackIds.length) return;
+      const merged = Array.from(new Set([...getPackedIds(), ...currentSharedPackIds]));
+      savePackedIds(merged);
+      renderPackFloatingBar();
+      alert(`📦 已套用這 ${currentSharedPackIds.length} 檔活動到你的打包清單，可再增減並產生新連結！`);
+    }
+
+    async function copyCurrentSharedListUrl() {
+      if (!currentSharedPackIds.length) return;
+      const url = buildPackShareUrl(currentSharedPackIds);
+      await copyTextWithFallback(url);
+      alert(`🔗 已複製清單專屬連結：\n${url}`);
     }
 
     // ===== 🤖 聊天式問答好康查詢邏輯 =====
