@@ -354,6 +354,23 @@ def main():
     if args.geojsonl and os.path.exists(args.geojsonl):
         load_osm_geojsonl(args.geojsonl, seen, stores)
 
+    # 若既有的靜態圖資存在且本次 Overpass 因限流抓較少，合併既有門市以避免品牌與店數流失
+    if os.path.exists(OUT_PATH):
+        try:
+            with open(OUT_PATH, "r", encoding="utf-8") as f:
+                prev_stores = json.load(f).get("stores") or []
+            if prev_stores:
+                prev_brands = {s[0] for s in prev_stores if len(s) >= 5}
+                new_brands = {s[0] for s in stores}
+                if len(stores) < int(len(prev_stores) * 0.95) or len(new_brands) < len(prev_brands):
+                    merged_from_prev = 0
+                    for ps in prev_stores:
+                        if len(ps) >= 5 and add_store(seen, stores, ps[0], ps[1], ps[2], ps[3], ps[4]):
+                            merged_from_prev += 1
+                    notes.append(f"Merged {merged_from_prev} existing stores to guard against partial Overpass limits")
+        except Exception as ex:
+            notes.append(f"Prev stores merge skipped: {ex}")
+
     stores.sort(key=lambda x: (x[0], x[2], x[3]))
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     by_cat = {}
