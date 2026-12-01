@@ -2372,11 +2372,16 @@
       if (!mapEl) return;
 
       if (!mainMap) {
-        mainMap = L.map('bdayMap').setView([state.userLoc.lat, state.userLoc.lon], 13);
+        mainMap = L.map('bdayMap', {
+          preferCanvas: true,
+          zoomSnap: 0.25,
+          zoomDelta: 0.5
+        }).setView([state.userLoc.lat, state.userLoc.lon], 13);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           attribution: '&copy; OpenStreetMap contributors',
           maxZoom: 18
         }).addTo(mainMap);
+        L.control.scale({ imperial: false, maxWidth: 120 }).addTo(mainMap);
         mainMapLayer = L.layerGroup().addTo(mainMap);
         mainMap.on('click', ev => {
           setSearchLocation(`地圖自選點 (${ev.latlng.lat.toFixed(4)}, ${ev.latlng.lng.toFixed(4)})`, ev.latlng.lat, ev.latlng.lng, true);
@@ -2387,18 +2392,27 @@
       mainMapLayer.clearLayers();
 
       // 中心點藍點 + 半徑圓
-      L.circle([state.userLoc.lat, state.userLoc.lon], {
+      const radiusCircle = L.circle([state.userLoc.lat, state.userLoc.lon], {
         radius: radiusKm * 1000,
         color: '#2D4B3E',
         fillColor: '#3F6E56',
         fillOpacity: 0.08,
-        weight: 1.5
+        weight: 2,
+        dashArray: '6, 4'
+      }).addTo(mainMapLayer);
+
+      L.marker([state.userLoc.lat + (radiusKm / 111.32), state.userLoc.lon], {
+        interactive: false,
+        icon: L.divIcon({
+          className: '',
+          html: `<div style="transform:translate(-50%,-50%);background:#2D4B3E;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,0.25);">半徑 ${radiusKm} 公里範圍</div>`
+        })
       }).addTo(mainMapLayer);
 
       L.circleMarker([state.userLoc.lat, state.userLoc.lon], {
         radius: 8,
         color: '#FFFFFF',
-        weight: 2,
+        weight: 2.5,
         fillColor: '#1877F2',
         fillOpacity: 1
       }).bindPopup(`<strong>📍 ${escapeHtml(state.userLoc.name)}</strong>`).addTo(mainMapLayer);
@@ -2434,12 +2448,11 @@
       });
 
       document.getElementById('mapPoiStats').textContent = `地圖上共標示 ${pinCount} 個據點（橘點=園區、紅點=門市）`;
-      const zoom = radiusKm <= 1 ? 15 : radiusKm <= 3 ? 14 : radiusKm <= 5 ? 13 : radiusKm <= 10 ? 12 : 10;
       if (state._keepMapZoom) {
         mainMap.panTo([state.userLoc.lat, state.userLoc.lon], { animate: true });
         state._keepMapZoom = false;
       } else {
-        mainMap.setView([state.userLoc.lat, state.userLoc.lon], zoom);
+        mainMap.fitBounds(radiusCircle.getBounds(), { padding: [24, 24], animate: true, maxZoom: 16 });
       }
       setTimeout(() => mainMap.invalidateSize(), 60);
     }

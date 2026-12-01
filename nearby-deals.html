@@ -508,8 +508,7 @@
     window.selectCat = function(catId) {
       state.cat = catId;
       renderCatChips();
-      renderMapMarkers();
-      renderDeals();
+      renderDeals(false);
     };
 
     // ===== Geolocation & Address Search =====
@@ -668,24 +667,69 @@
     }
 
     // ===== Core: Set Center & Match Local Static Store Database Instantly =====
+    let searchSeq = 0;
+
+    function ensureMapInitialized(lat, lon) {
+      if (typeof L === 'undefined' || map) return;
+      map = L.map('nearbyMap', {
+        preferCanvas: true,
+        zoomSnap: 0.25,
+        zoomDelta: 0.5
+      }).setView([lat, lon], 14);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 18
+      }).addTo(map);
+      L.control.scale({ imperial: false, maxWidth: 120 }).addTo(map);
+      mapLayer = L.layerGroup().addTo(map);
+
+      // 支援直接在地圖上點擊任何位置切換搜尋中心（保持當前縮放比例，手感絲滑！）
+      map.on('click', async ev => {
+        const clat = ev.latlng.lat;
+        const clon = ev.latlng.lng;
+        const fallbackName = `地圖自選點 (${clat.toFixed(4)}, ${clon.toFixed(4)})`;
+        await setCenter(fallbackName, clat, clon, true);
+        // 背景反查中文路名/行政區（不阻塞地圖顯示）
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${clat}&lon=${clon}&accept-language=zh-TW`);
+          if (res.ok) {
+            const info = await res.json();
+            const a = info.address || {};
+            const nice = [a.city || a.county || '', a.suburb || a.town || a.district || '', a.road || ''].filter(Boolean).join('');
+            if (nice && state.loc && Math.abs(state.loc.lat - clat) < 0.0001) {
+              state.loc.name = nice;
+              const statusEl = document.getElementById('nearStatus');
+              if (statusEl) statusEl.innerHTML = statusEl.innerHTML.replace(escapeHtml(fallbackName), escapeHtml(nice));
+            }
+          }
+        } catch (e) {}
+      });
+    }
+
     window.setCenter = async function(name, lat, lon, keepZoom = false) {
+      const mySeq = ++searchSeq;
       state.loc = { name, lat, lon };
       document.getElementById('btnSavePlace').classList.remove('hidden');
       const radiusKm = parseFloat(document.getElementById('radiusSelect').value || '3');
       document.getElementById('nearStatus').innerHTML = `📍 查詢中心：<strong>${escapeHtml(name)}</strong>（搜尋半徑 ${radiusKm} km...）`;
 
-      initOrUpdateMapView(keepZoom);
+      ensureMapInitialized(lat, lon);
+      if (map && keepZoom) {
+        map.panTo([lat, lon], { animate: true });
+      }
 
       const stores = await loadStoresIndex();
-      const latDelta = radiusKm / 111.0;
-      const lonDelta = radiusKm / 101.0;
+      if (mySeq !== searchSeq) return;
+
+      const latDelta = radiusKm / 110.5;
+      const lonDelta = radiusKm / 99.5;
       const pois = [];
       const nearestMap = {};
 
       for (let i = 0; i < stores.length; i++) {
         const s = stores[i];
         const bkey = s[0], sname = s[1], slat = s[2], slon = s[3], scat = s[4];
-        // 快速矩形初篩 + 固定大型樂園例外（30km 內也納入距離提示）
+        // 快速矩形初篩 + 固定大型樂園例外（納入距離提示）
         const inBox = Math.abs(slat - lat) <= latDelta && Math.abs(slon - lon) <= lonDelta;
         const isBigLandmark = (scat === 'fun' || bkey.includes('凱菲屋') || bkey.includes('豐FOOD'));
         if (!inBox && !isBigLandmark) continue;
@@ -719,52 +763,10 @@
       state.dealNearest = nearestMap;
 
       const inRadiusDeals = Object.values(nearestMap).filter(v => v.distKm <= radiusKm).length;
-      document.getElementById('nearStatus').innerHTML = `📍 查詢點：<strong>${escapeHtml(name)}</strong> · 半徑 ${radiusKm} km 內共有 <strong>${pois.length}</strong> 間實體門市，對應 <strong>${inRadiusDeals}</strong> 檔可現場使用之好康！`;
+      document.getElementById('nearStatus').innerHTML = `📍 查詢點：<strong>${escapeHtml(name)}</strong> · 半徑 ${radiusKm} km 內共有 <strong>${pois.length.toLocaleString()}</strong> 間實體門市，對應 <strong>${inRadiusDeals}</strong> 檔可現場使用之好康！`;
 
-      renderMapMarkers();
-      renderDeals();
+      renderDeals(!keepZoom);
     };
-
-    function initOrUpdateMapView(keepZoom = false) {
-      if (typeof L === 'undefined' || !state.loc) return;
-      const radiusKm = parseFloat(document.getElementById('radiusSelect').value || '3');
-      const targetZoom = radiusKm <= 1 ? 15.5 : radiusKm <= 2 ? 14.5 : radiusKm <= 3 ? 14 : radiusKm <= 5 ? 13 : radiusKm <= 10 ? 12 : 10.5;
-
-      if (!map) {
-        map = L.map('nearbyMap').setView([state.loc.lat, state.loc.lon], targetZoom);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; OpenStreetMap contributors',
-          maxZoom: 18
-        }).addTo(map);
-        mapLayer = L.layerGroup().addTo(map);
-
-        // 支援直接在地圖上點擊任何位置切換搜尋中心（保持當前縮放比例，手感絲滑！）
-        map.on('click', async ev => {
-          const clat = ev.latlng.lat;
-          const clon = ev.latlng.lng;
-          const fallbackName = `地圖自選點 (${clat.toFixed(4)}, ${clon.toFixed(4)})`;
-          await setCenter(fallbackName, clat, clon, true);
-          // 背景反查中文路名/行政區（不阻塞地圖顯示）
-          try {
-            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${clat}&lon=${clon}&accept-language=zh-TW`);
-            if (res.ok) {
-              const info = await res.json();
-              const a = info.address || {};
-              const nice = [a.city || a.county || '', a.suburb || a.town || a.district || '', a.road || ''].filter(Boolean).join('');
-              if (nice && state.loc && Math.abs(state.loc.lat - clat) < 0.0001) {
-                state.loc.name = nice;
-                const statusEl = document.getElementById('nearStatus');
-                if (statusEl) statusEl.innerHTML = statusEl.innerHTML.replace(escapeHtml(fallbackName), escapeHtml(nice));
-              }
-            }
-          } catch (e) {}
-        });
-      } else if (keepZoom) {
-        map.panTo([state.loc.lat, state.loc.lon], { animate: true });
-      } else {
-        map.setView([state.loc.lat, state.loc.lon], targetZoom);
-      }
-    }
 
     function dealMatchesCurrentFilters(d) {
       const kw = (document.getElementById('kwFilter').value || '').trim().toLowerCase();
@@ -778,18 +780,97 @@
       return true;
     }
 
-    function renderMapMarkers() {
+    // 依「同心圓環 × 方位角扇區 + 品牌多樣性」均勻挑選地圖標記，避免全部擠在市中心超商
+    function pickDistributedPois(matchingPois, centerLat, centerLon, radiusKm, maxPins) {
+      if (matchingPois.length <= maxPins) return matchingPois;
+
+      const RINGS = 6;
+      const SECTORS = 12;
+      const buckets = Array.from({ length: RINGS * SECTORS }, () => []);
+      const seenBrands = new Set();
+      const chosen = [];
+      const chosenSet = new Set();
+
+      // 第一輪：確保半徑內每個出現的品牌至少有一間（及樂園地標）能出現在地圖上
+      for (let i = 0; i < matchingPois.length && chosen.length < Math.floor(maxPins * 0.35); i++) {
+        const poi = matchingPois[i];
+        if (!seenBrands.has(poi.brandKey) || poi.cat === 'fun') {
+          seenBrands.add(poi.brandKey);
+          chosen.push(poi);
+          chosenSet.add(i);
+        }
+      }
+
+      // 分組放入 6 個距離環 × 12 個方向扇區（覆蓋 0% 到 100% 半徑）
+      for (let i = 0; i < matchingPois.length; i++) {
+        if (chosenSet.has(i)) continue;
+        const poi = matchingPois[i];
+        const ring = Math.min(RINGS - 1, Math.floor((poi.distKm / Math.max(radiusKm, 0.1)) * RINGS));
+        const angle = Math.atan2(poi.lat - centerLat, poi.lon - centerLon); // [-PI, PI]
+        const sector = Math.min(SECTORS - 1, Math.floor(((angle + Math.PI) / (2 * Math.PI)) * SECTORS));
+        buckets[ring * SECTORS + sector].push(poi);
+      }
+
+      // 第二輪：跨所有圓環與方位輪詢抽取，優先挑選該格子尚未出現的品牌
+      const bucketIdx = new Int32Array(buckets.length);
+      const bucketBrands = Array.from({ length: buckets.length }, () => new Set());
+      let progress = true;
+      while (chosen.length < maxPins && progress) {
+        progress = false;
+        for (let b = 0; b < buckets.length && chosen.length < maxPins; b++) {
+          const arr = buckets[b];
+          if (bucketIdx[b] >= arr.length) continue;
+          // 盡量挑該區還沒出現過的品牌
+          let pickedIdx = -1;
+          for (let k = bucketIdx[b]; k < Math.min(arr.length, bucketIdx[b] + 12); k++) {
+            if (!bucketBrands[b].has(arr[k].brandKey)) {
+              pickedIdx = k;
+              break;
+            }
+          }
+          if (pickedIdx === -1) pickedIdx = bucketIdx[b];
+          const picked = arr[pickedIdx];
+          if (pickedIdx !== bucketIdx[b]) {
+            arr[pickedIdx] = arr[bucketIdx[b]];
+            arr[bucketIdx[b]] = picked;
+          }
+          bucketIdx[b]++;
+          bucketBrands[b].add(picked.brandKey);
+          chosen.push(picked);
+          progress = true;
+        }
+      }
+
+      return chosen;
+    }
+
+    function renderMapMarkers(fitRadiusBounds = false) {
       if (!map || !mapLayer || !state.loc) return;
       const radiusKm = parseFloat(document.getElementById('radiusSelect').value || '3');
       mapLayer.clearLayers();
 
-      L.circle([state.loc.lat, state.loc.lon], {
+      const radiusCircle = L.circle([state.loc.lat, state.loc.lon], {
         radius: radiusKm * 1000,
         color: '#2D4B3E',
         fillColor: '#3F6E56',
-        fillOpacity: 0.08,
-        weight: 1.5
+        fillOpacity: 0.07,
+        weight: 2,
+        dashArray: '6, 4'
       }).addTo(mapLayer);
+
+      // 在搜尋圓北緣顯示清晰的半徑範圍標籤
+      const northEdgeLat = state.loc.lat + (radiusKm / 111.32);
+      L.marker([northEdgeLat, state.loc.lon], {
+        interactive: false,
+        icon: L.divIcon({
+          className: '',
+          html: `<div style="transform:translate(-50%,-50%);background:#2D4B3E;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,0.25);">半徑 ${radiusKm} 公里範圍</div>`
+        })
+      }).addTo(mapLayer);
+
+      if (fitRadiusBounds) {
+        map.fitBounds(radiusCircle.getBounds(), { padding: [24, 24], animate: true, maxZoom: 16 });
+      }
 
       L.circleMarker([state.loc.lat, state.loc.lon], {
         radius: 9,
@@ -797,7 +878,7 @@
         weight: 2.5,
         fillColor: '#1877F2',
         fillOpacity: 1
-      }).bindPopup(`<strong>📍 ${escapeHtml(state.loc.name)}</strong><br><span style="font-size:0.75rem;">點擊地圖其他處即可移動位置</span>`).addTo(mapLayer);
+      }).bindPopup(`<strong>📍 ${escapeHtml(state.loc.name)}</strong><br><span style="font-size:0.75rem;">目前搜尋半徑：${radiusKm} 公里（點擊地圖其他處即可移動位置）</span>`).addTo(mapLayer);
 
       const catColorMap = {
         drinks: '#00897B',
@@ -808,18 +889,21 @@
         birthday: '#9E4570'
       };
 
-      let shownPins = 0;
-      let totalMatching = 0;
-      const MAX_PINS = 150;
+      const matchingPois = [];
       for (let i = 0; i < state.poiList.length; i++) {
         const poi = state.poiList[i];
         if (poi.distKm > radiusKm) continue;
         const visibleDeals = poi.matchedDeals.filter(dealMatchesCurrentFilters);
         if (visibleDeals.length === 0) continue;
-        totalMatching++;
-        if (shownPins >= MAX_PINS) continue;
+        matchingPois.push({ ...poi, _visibleDeals: visibleDeals });
+      }
 
-        shownPins++;
+      const maxPins = radiusKm <= 1 ? 160 : radiusKm <= 2 ? 210 : radiusKm <= 3 ? 250 : radiusKm <= 5 ? 310 : radiusKm <= 10 ? 380 : 460;
+      const pinsToDraw = pickDistributedPois(matchingPois, state.loc.lat, state.loc.lon, radiusKm, maxPins);
+
+      for (let i = 0; i < pinsToDraw.length; i++) {
+        const poi = pinsToDraw[i];
+        const visibleDeals = poi._visibleDeals;
         const color = catColorMap[poi.cat] || '#2D4B3E';
         const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${poi.lat},${poi.lon}`;
         const listHtml = visibleDeals.slice(0, 3).map(d =>
@@ -841,20 +925,26 @@
         `).addTo(mapLayer);
       }
 
-      document.getElementById('poiCounter').textContent = totalMatching > MAX_PINS
-        ? `半徑內有 ${totalMatching} 間門市，地圖顯示最近的 ${shownPins} 間（切換類別或縮小半徑可看更細）`
-        : `地圖上共標記 ${shownPins} 間符合條件之附近實體門市`;
+      document.getElementById('poiCounter').textContent = matchingPois.length > pinsToDraw.length
+        ? `半徑 ${radiusKm} km 內共 ${matchingPois.length.toLocaleString()} 間門市；地圖跨區平均顯示 ${pinsToDraw.length} 間（縮小半徑或篩選類別可看更細）`
+        : `半徑 ${radiusKm} km 內共標記 ${pinsToDraw.length} 間符合條件之實體門市`;
     }
 
     // ===== Render Deals Grid =====
-    window.renderDeals = function() {
+    window.renderDeals = function(fitRadiusBounds = false) {
       const onlyMatched = document.getElementById('chkOnlyMatched').checked;
       const sortMode = document.getElementById('sortMode').value;
       const radiusKm = parseFloat(document.getElementById('radiusSelect').value || '3');
 
-      let list = physicalDeals.filter(dealMatchesCurrentFilters);
+      const baseList = physicalDeals.filter(dealMatchesCurrentFilters);
+      const inRadiusCount = baseList.filter(d => {
+        const nm = state.dealNearest[d.id];
+        return nm && nm.distKm <= radiusKm;
+      }).length;
+
+      let list = baseList;
       if (onlyMatched) {
-        list = list.filter(d => {
+        list = baseList.filter(d => {
           const nm = state.dealNearest[d.id];
           return nm && nm.distKm <= radiusKm;
         });
@@ -877,8 +967,10 @@
         return (a.brand || '').localeCompare(b.brand || '', 'zh-Hant');
       });
 
-      document.getElementById('listCounter').textContent = `共 ${list.length} 檔好康`;
-      renderMapMarkers();
+      document.getElementById('listCounter').textContent = onlyMatched
+        ? `半徑 ${radiusKm} km 內共 ${list.length} 檔有門市好康`
+        : `顯示全部 ${list.length} 檔（半徑 ${radiusKm} km 內 ${inRadiusCount} 檔有門市）`;
+      renderMapMarkers(fitRadiusBounds);
 
       const container = document.getElementById('dealsContainer');
       if (list.length === 0) {
