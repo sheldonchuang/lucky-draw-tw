@@ -1528,7 +1528,7 @@
           <h2 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--text); margin-bottom: 0.25rem;">
             <i class="fa-brands fa-facebook" style="color:#1877F2;"></i> FB 社團一鍵發文推廣中心
           </h2>
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">針對「省錢／抽獎／超商／禁外連」不同 FB 社團設計 6 款自然口吻文案，搭配手機截圖一鍵複製貼上！</p>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">針對「省錢／抽獎／超商／壽星攻略／Dcard／禁外連」不同社團設計 9 款自然口吻文案，搭配手機截圖一鍵複製貼上！</p>
         </div>
         <div style="display: flex; gap: 0.5rem; align-items: center;">
           <button class="btn btn-copy" onclick="regenerateFbPosts(false)" style="padding: 0.45rem 0.85rem; font-size: 0.8rem; background: #FFFFFF;">
@@ -1655,6 +1655,47 @@
           <button class="btn btn-copy" onclick="copyText('fb-text-6')"><i class="fa-regular fa-copy"></i> 複製文案</button>
           <button class="btn btn-fb" onclick="postToFb('fb-text-6')"><i class="fa-brands fa-facebook"></i> 複製文案並開 FB 社團 ↗</button>
         </div>
+      </div>
+
+      <!-- 文案 7：🎂 壽星攻略專區・67筆優惠＋排行程地圖（FB社團專用） -->
+      <div class="post-card" style="border-color:#E8C5D4; background:#FFFBFD;">
+        <div class="card-top" style="border-bottom-color:#F6E4EC;">
+          <span class="template-tag" style="color:#9E4570;"><i class="fa-solid fa-cake-candles"></i> FB 文案 7：🎂 壽星攻略專區・67 筆優惠＋排行程地圖引流款</span>
+          <span class="template-desc">月初／週末轉發率超高！主推 22 縣市篩選、商圈地圖、省錢試算</span>
+        </div>
+        <textarea id="fb-text-7" class="textarea-box" style="min-height: 240px;"></textarea>
+        <div class="actions-bar">
+          <button class="btn btn-copy" onclick="copyText('fb-text-7')"><i class="fa-regular fa-copy"></i> 複製文案</button>
+          <button class="btn btn-fb" onclick="postToFb('fb-text-7')"><i class="fa-brands fa-facebook"></i> 複製文案並開 FB 社團 ↗</button>
+        </div>
+      </div>
+
+      <!-- 文案 8：🎂 Dcard 省錢板／優惠情報板專用 -->
+      <div class="post-card" style="border-color:#C5DAE9; background:#F9FCFF;">
+        <div class="card-top" style="border-bottom-color:#E1EEF7;">
+          <span class="template-tag" style="color:#006AA6;"><i class="fa-solid fa-graduation-cap"></i> 文案 8：🎂 Dcard 省錢板專用（壽星地圖＋避坑整理）</span>
+          <span class="template-desc">含 Dcard 標題＋完整攻略文，適合平日早 8～9 點發在省錢板</span>
+        </div>
+        <textarea id="fb-text-8" class="textarea-box" style="min-height: 250px;"></textarea>
+        <div class="actions-bar" style="flex-wrap:wrap;">
+          <button class="btn btn-copy" onclick="copyText('fb-text-8')"><i class="fa-regular fa-copy"></i> 複製全文</button>
+          <button class="btn btn-primary" style="background:#006AA6; color:#fff;" onclick="postToDcard('fb-text-8')"><i class="fa-solid fa-paper-plane"></i> 複製並開 Dcard 省錢板 ↗</button>
+        </div>
+      </div>
+
+      <!-- 文案 9：🎂 壽星攻略・禁外連社團安全版（留言 +1） -->
+      <div class="post-card" style="border-color:#B4CEBF;">
+        <div class="card-top">
+          <span class="template-tag" style="color:#2D5A3C;"><i class="fa-solid fa-shield-halved"></i> FB 文案 9：🎂 壽星攻略・禁外連社團安全版（留言 +1 取連結）</span>
+          <span class="template-desc">全文不含網址！最安全不被刪文，附下方一鍵複製回覆留言</span>
+        </div>
+        <textarea id="fb-text-9" class="textarea-box" style="min-height: 215px;"></textarea>
+        <div class="actions-bar" style="flex-wrap: wrap;">
+          <button class="btn btn-copy" onclick="copyText('fb-reply-9')"><i class="fa-solid fa-reply"></i> 複製「回覆 +1 網址」</button>
+          <button class="btn btn-copy" onclick="copyText('fb-text-9')"><i class="fa-regular fa-copy"></i> 複製貼文（無網址）</button>
+          <button class="btn btn-fb" onclick="postToFb('fb-text-9')"><i class="fa-brands fa-facebook"></i> 複製並開 FB 社團 ↗</button>
+        </div>
+        <input id="fb-reply-9" type="text" readonly value="這邊是做好的免費壽星攻略＆排行程地圖，免登入可直接用 👉 https://luckygo-b74.pages.dev/birthday-monthly" style="width:100%;margin-top:0.75rem;padding:0.45rem 0.75rem;font-size:0.8rem;border:1px solid var(--border);border-radius:6px;background:#F7F5F0;color:var(--text-muted);">
       </div>
     </div>
 
@@ -2841,6 +2882,73 @@ ${urgentLines}
 
 全部 ${totalCount} 檔活動與免費工具都在這裡：
 🔗 ${siteUrl}`;
+
+      // ===== 🎂 壽星攻略專區推廣文案 (7~9) =====
+      const bdayEvents = activeEvents.filter(e => (e.tags || []).includes('壽星好康'));
+      const bdayCount = bdayEvents.length || 67;
+      const curMonth = BASE_DATE.getMonth() + 1;
+      const bdayUrl = 'https://luckygo-b74.pages.dev/birthday-monthly';
+
+      const fb7 = document.getElementById('fb-text-7');
+      if (fb7) fb7.value =
+`🎂 【${curMonth} 月壽星必收！整理了 ${bdayCount} 筆全台生日優惠＋一鍵排行程地圖】
+
+這個月（或下個月）生日的人先存起來！
+每次找壽星優惠都只知道那幾家，還常常忘記哪幾間要提前加會員才領得到券 😭
+所以我幫大家做了一個免費的「台灣壽星攻略工具」，目前已整理 ${bdayCount} 筆官方優惠：
+
+🔗 ${bdayUrl}
+
+幾個超實用的功能（不用註冊就能用）：
+📍 **台灣 22 縣市＋附近地圖**：直接搜你家附近或選縣市（還可排除全台連鎖，抓出該縣市必去 0 元樂園！）
+⏰ **註冊死線提醒**：自動分出「需提前訂位/辦會員」vs「當月現場帶身分證就能用」，不怕錯過領券日
+🗺️ **一趟用最多商圈地圖＆排行程**：告訴你台北信義、台中七期、高雄巨蛋等商圈一次能領幾家，還能直接開 Google Maps 導航整條慶生路線！
+💰 **省錢戰績試算**：用過哪幾家打勾，自動幫你算出今年生日總共省了多少錢
+
+隨手舉幾個本月熱門好康：
+🔥 台北君悅凱菲屋／豐FOOD：4人同行壽星免費
+🔥 六福村／義大：當日壽星 0 元免費入園
+🔥 IKEA／MUJI無印良品／寶雅：當月領百元以上折抵禮金
+🔥 貳樓／金色三麥／國賓影城：免費蛋糕／免費電影票
+
+👇 幫身邊這個月生日的朋友按個讚或 Tag 他一起去吃！
+${bdayUrl}`;
+
+      const fb8 = document.getElementById('fb-text-8');
+      if (fb8) fb8.value =
+`【Dcard 省錢板標題建議】
+整理了一個「全台 ${bdayCount} 家壽星優惠＋排行程地圖」免費網頁，不用登入就能用！
+
+---（以下複製內文）---
+
+大家好～
+因為自己跟朋友每次過生日都在問「這家壽星有沒有免費」「那家要不要提前辦會員」
+滑懶人包又常常滑到去年過期的資訊 😭
+
+乾脆自己寫了一個免費的台灣壽星優惠攻略網頁，目前已收錄 **${bdayCount} 筆**官方查證中的優惠（持續更新中）：
+👉 ${bdayUrl}
+
+跟一般靜態文章比較不一樣的功能：
+1️⃣ **依 22 縣市 & 門檻篩選**：可以勾「一人也能用（免同行）」、「免辦會員帶身分證直接用」、「不需提前預約」，社恐或臨時起意慶生超好用！
+2️⃣ **附近・免費地圖模式**：輸入地標（例如台北車站、逢甲、高雄巨蛋）或 GPS 定位，直接在地圖上看方圓內有哪些壽星門市
+3️⃣ **註冊死線分類**：幫你把「必須提前註冊 APP／訂位」的餐廳（像王品、饗賓、馬辣、金色三麥）單獨標紅區，生日前一週打開看一次就不怕漏掉
+4️⃣ **生日排行程＋一趟用最多商圈**：告訴你哪個百貨商圈一趟可以同時用掉最多家（例如信義區、板橋大遠百、台中七期、高雄巨蛋），排完還能直接匯出成 Google Maps 多點路線或複製到 LINE 約朋友！
+5️⃣ **累計省錢紀錄**：吃過用過的打勾，系統自動加總今年生日省了多少錢 💰
+
+完全免費、免註冊就能用，有漏掉你愛吃的壽星神店也歡迎留言告訴我，我再補進去！🙏`;
+
+      const fb9 = document.getElementById('fb-text-9');
+      if (fb9) fb9.value =
+`🎂 ${curMonth} 月壽星先舉手！這篇先存起來真的差很多 🙌
+
+以前過生日都只吃一頓飯就結束，後來自己把全台 ${bdayCount} 家官方壽星優惠（含飯店 Buffet 4人同行免費、樂園當日 0 元入園、IKEA／無印良品／寶雅生日金、國賓免費電影票、KTV 贈餐券）做成一個免費小工具！
+
+裡面最方便的是：
+✅ 可篩選「一人也能用」「免辦會員帶證件直接吃」
+✅ 自動標出「哪些餐廳生日前一定要先辦 APP／提前訂位」
+✅ 內建地圖直接看「哪個百貨商圈一趟可以順路領最多家」＋一鍵排行程！
+
+（怕違反社團版規不敢直接貼網址，想看這個免費壽星地圖工具的朋友請留言「+1」或「生日快樂」，我回覆給你 🙏）`;
     }
 
     // 複製文案並開啟 FB 社團動態牆
@@ -2853,6 +2961,18 @@ ${urgentLines}
         setTimeout(() => { toast.innerHTML = prev; }, 3200);
       }
       window.open('https://www.facebook.com/groups/feed/', '_blank');
+    }
+
+    // 複製文案並開啟 Dcard 省錢板
+    function postToDcard(textareaId) {
+      copyText(textareaId);
+      const toast = document.getElementById('toast');
+      if (toast) {
+        const prev = toast.innerHTML;
+        toast.innerHTML = '<i class="fa-solid fa-check-circle"></i> 已複製 Dcard 標題與內文！到省錢板貼上即可發文';
+        setTimeout(() => { toast.innerHTML = prev; }, 3200);
+      }
+      window.open('https://www.dcard.tw/f/savemoney', '_blank');
     }
 
     // 一鍵複製宣傳截圖 PNG 到剪貼簿
