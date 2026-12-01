@@ -636,7 +636,7 @@
       let region = '全台連鎖';
       if (/六福村/.test(text)) region = '北北基桃竹';
       else if (/麗寶|劍湖山|屋馬|茶六/.test(text)) region = '中彰投';
-      else if (/義大|碳佐麻里/.test(text)) region = '南高屏';
+      else if (/義大遊樂|義大世界|碳佐麻里/.test(text)) region = '南高屏';
       else if (/遠雄|花蓮/.test(text)) region = '花東';
 
       // Deal tier
@@ -670,7 +670,7 @@
         estSavings = parseInt(saveMatch[1], 10);
       } else if (/六福村/.test(text)) {
         estSavings = 1199;
-      } else if (/義大/.test(text)) {
+      } else if (/義大遊樂|義大世界/.test(text)) {
         estSavings = 899;
       } else if (/麗寶/.test(text)) {
         estSavings = 449;
