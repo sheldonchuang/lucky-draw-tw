@@ -232,26 +232,21 @@ def load_osm_geojsonl(path, seen, stores):
 
 
 def load_overpass_taiwan(seen, stores, notes):
-    """在 GitHub Actions 環境直接透過 Overpass QL 分批查詢台灣連鎖品牌門市（用台灣 bbox 避免 area 查詢失敗）"""
+    """使用 Overpass 標籤索引查詢（node+標籤過濾+無全局正則掃描）極速取得台灣連鎖門市"""
     tw_bbox_ov = "21.8,119.2,25.4,122.1"
     batches = [
-        ("超市量販", r"全聯|家樂福|愛買|好市多|Costco"),
-        ("速食連鎖", r"麥當勞|肯德基|摩斯|必勝客|漢堡王|21世紀|頂呱呱|繼光香香雞|三商巧福|拿坡里"),
-        ("咖啡茶飲", r"星巴克|Starbucks|路易莎|Louisa|伯朗|cama|85度C|CoCo|迷客夏|麻古|珍煮丹|春水堂|天仁|日出茶太|Mister Donut|COLD STONE|亞尼克|莫凡彼"),
-        ("火鍋燒肉", r"王品|石二鍋|西堤|陶板屋|聚日式|和牛涮|青花驕|夏慕尼|品田|原燒|築間|肉多多|狂一鍋|馬辣|問鼎|海底撈|千葉|乾杯|燒肉Like|牛角|屋馬|茶六|碳佐麻里"),
-        ("日料美食街", r"爭鮮|定食8|壽司郎|藏壽司|丸亀|丸龜|一風堂|花月嵐|大戶屋|彌生軒|開丼|吉豚屋|松屋|饗食天堂|饗饗|旭集|開飯|饗泰多|漢來|欣葉"),
-        ("主題餐廳", r"瓦城|時時香|大心|涓豆腐|北村豆腐家|勝博殿|杏子|福勝亭|添好運|點點心|檀島|薄多義|古拉爵|金色三麥|貳樓|FRIDAYS"),
-        ("影城KTV生活", r"國賓影城|威秀|秀泰|錢櫃|好樂迪|IKEA|宜家|無印良品|MUJI|寶雅|康是美|屈臣氏|誠品"),
+        ("超市量販與美妝生活", f'node["shop"~"supermarket|cosmetics|chemist|department_store|furniture|books"]({tw_bbox_ov});way["shop"~"supermarket|department_store|furniture"]({tw_bbox_ov});'),
+        ("速食與影城KTV", f'node["amenity"~"fast_food|cinema"]({tw_bbox_ov});way["amenity"~"fast_food|cinema"]({tw_bbox_ov});'),
+        ("咖啡茶飲與甜點", f'node["amenity"~"cafe|ice_cream"]({tw_bbox_ov});node["shop"~"bakery|beverages|tea"]({tw_bbox_ov});'),
+        ("連鎖餐廳與火鍋燒肉", f'node["amenity"="restaurant"]["name"~"王品|石二鍋|西堤|陶板屋|聚|和牛涮|青花驕|夏慕尼|品田|原燒|築間|肉多多|狂一鍋|馬辣|問鼎|海底撈|千葉|乾杯|燒肉|牛角|屋馬|茶六|碳佐麻里|爭鮮|定食8|壽司郎|藏壽司|丸亀|丸龜|一風堂|花月嵐|大戶屋|彌生軒|開丼|吉豚屋|松屋|饗食|饗饗|旭集|開飯|饗泰多|漢來|欣葉|瓦城|時時香|大心|涓豆腐|北村|勝博殿|杏子|福勝亭|添好運|點點心|檀島|薄多義|古拉爵|金色三麥|貳樓|FRIDAYS|錢櫃|好樂迪"]({tw_bbox_ov});'),
     ]
     endpoints = [
         "https://overpass-api.de/api/interpreter",
         "https://lz4.overpass-api.de/api/interpreter",
-        "https://z.overpass-api.de/api/interpreter",
-        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     ]
     total_matched = 0
-    for label, pat in batches:
-        ql = f'[out:json][timeout:45];(nwr["name"~"{pat}",i]({tw_bbox_ov});nwr["brand"~"{pat}",i]({tw_bbox_ov}););out center;'
+    for label, body in batches:
+        ql = f'[out:json][timeout:25];({body});out center;'
         els = None
         for ep in endpoints:
             try:
@@ -260,13 +255,13 @@ def load_overpass_taiwan(seen, stores, notes):
                     data=("data=" + urllib.parse.quote(ql)).encode("utf-8"),
                     headers={"User-Agent": "LuckyGo-StoreBuilder/1.0"},
                 )
-                with urllib.request.urlopen(req, timeout=55) as r:
+                with urllib.request.urlopen(req, timeout=28) as r:
                     res_json = json.loads(r.read().decode("utf-8"))
                     els = res_json.get("elements", [])
                     notes.append(f"Overpass[{label}]@{ep.split('/')[2]}={len(els)}")
                     break
             except Exception as ex:
-                notes.append(f"Overpass[{label}]@{ep.split('/')[2]} ERR:{str(ex)[:60]}")
+                notes.append(f"Overpass[{label}]@{ep.split('/')[2]} ERR:{str(ex)[:50]}")
         if not els:
             continue
         for el in els:
@@ -284,7 +279,7 @@ def load_overpass_taiwan(seen, stores, notes):
                     add_store(seen, stores, bkey, name, lat, lon, cat)
                     total_matched += 1
                     break
-        time.sleep(1.5)
+        time.sleep(1.0)
     print(f"Total Overpass matched stores: {total_matched}")
     return total_matched
 
@@ -300,6 +295,7 @@ def load_photon_gentle(seen, stores, notes):
         "國賓影城", "威秀影城", "錢櫃", "好樂迪", "IKEA", "無印良品", "寶雅", "康是美", "屈臣氏", "誠品",
     ]
     added = 0
+    consec_err = 0
     for term in terms:
         for _, lat, lon in hubs:
             params = urllib.parse.urlencode({
@@ -307,7 +303,8 @@ def load_photon_gentle(seen, stores, notes):
                 "location_bias_scale": 0.6, "bbox": "119.2,21.8,122.1,25.4", "limit": 50
             })
             try:
-                data = fetch_json(f"https://photon.komoot.io/api/?{params}", timeout=10)
+                data = fetch_json(f"https://photon.komoot.io/api/?{params}", timeout=6)
+                consec_err = 0
                 for f in data.get("features", []):
                     props = f.get("properties") or {}
                     if props.get("countrycode") != "TW":
@@ -324,9 +321,13 @@ def load_photon_gentle(seen, stores, notes):
                             added += 1
                             break
             except Exception as ex:
+                consec_err += 1
                 notes.append(f"Photon[{term}] ERR:{str(ex)[:40]}")
+                if consec_err >= 3:
+                    notes.append(f"Photon_aborted_added={added}")
+                    return
                 break
-            time.sleep(0.22)
+            time.sleep(0.25)
     notes.append(f"Photon_added={added}")
     print(f"Photon gentle added: {added}")
 
