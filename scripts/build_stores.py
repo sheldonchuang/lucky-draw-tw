@@ -231,22 +231,27 @@ def load_osm_geojsonl(path, seen, stores):
     print(f"Matched {matched} POIs from OSM GeoJSONSeq")
 
 
-def load_overpass_taiwan(seen, stores):
-    """在 GitHub Actions 環境直接透過 Overpass QL 分批查詢台灣連鎖品牌門市（免下載 329MB PBF）"""
+def load_overpass_taiwan(seen, stores, notes):
+    """在 GitHub Actions 環境直接透過 Overpass QL 分批查詢台灣連鎖品牌門市（用台灣 bbox 避免 area 查詢失敗）"""
+    tw_bbox_ov = "21.8,119.2,25.4,122.1"
     batches = [
-        ("速食與超市量販", r"全聯|家樂福|愛買|好市多|Costco|麥當勞|肯德基|摩斯|必勝客|漢堡王|21世紀|頂呱呱|繼光香香雞|三商巧福|拿坡里"),
-        ("咖啡手搖與甜點", r"星巴克|Starbucks|路易莎|Louisa|伯朗|cama|85度C|CoCo|都可|迷客夏|麻古|珍煮丹|春水堂|天仁|日出茶太|Mister Donut|COLD STONE|亞尼克|莫凡彼"),
-        ("連鎖餐廳與火鍋燒肉", r"王品|石二鍋|西堤|陶板屋|聚日式|和牛涮|青花驕|夏慕尼|品田|原燒|築間|肉多多|狂一鍋|馬辣|問鼎|海底撈|千葉|乾杯|燒肉Like|牛角|屋馬|茶六|碳佐麻里|爭鮮|定食8|壽司郎|藏壽司|丸亀|丸龜|一風堂|花月嵐|大戶屋|彌生軒|開丼|吉豚屋|松屋|饗食天堂|饗饗|旭集|開飯|饗泰多|漢來|欣葉|瓦城|時時香|大心|涓豆腐|北村豆腐家|勝博殿|杏子|福勝亭|添好運|點點心|檀島|薄多義|古拉爵|金色三麥|貳樓|FRIDAYS"),
-        ("影城KTV與美妝生活", r"國賓影城|威秀|秀泰|錢櫃|好樂迪|IKEA|宜家|無印良品|MUJI|寶雅|康是美|屈臣氏|誠品"),
+        ("超市量販", r"全聯|家樂福|愛買|好市多|Costco"),
+        ("速食連鎖", r"麥當勞|肯德基|摩斯|必勝客|漢堡王|21世紀|頂呱呱|繼光香香雞|三商巧福|拿坡里"),
+        ("咖啡茶飲", r"星巴克|Starbucks|路易莎|Louisa|伯朗|cama|85度C|CoCo|迷客夏|麻古|珍煮丹|春水堂|天仁|日出茶太|Mister Donut|COLD STONE|亞尼克|莫凡彼"),
+        ("火鍋燒肉", r"王品|石二鍋|西堤|陶板屋|聚日式|和牛涮|青花驕|夏慕尼|品田|原燒|築間|肉多多|狂一鍋|馬辣|問鼎|海底撈|千葉|乾杯|燒肉Like|牛角|屋馬|茶六|碳佐麻里"),
+        ("日料美食街", r"爭鮮|定食8|壽司郎|藏壽司|丸亀|丸龜|一風堂|花月嵐|大戶屋|彌生軒|開丼|吉豚屋|松屋|饗食天堂|饗饗|旭集|開飯|饗泰多|漢來|欣葉"),
+        ("主題餐廳", r"瓦城|時時香|大心|涓豆腐|北村豆腐家|勝博殿|杏子|福勝亭|添好運|點點心|檀島|薄多義|古拉爵|金色三麥|貳樓|FRIDAYS"),
+        ("影城KTV生活", r"國賓影城|威秀|秀泰|錢櫃|好樂迪|IKEA|宜家|無印良品|MUJI|寶雅|康是美|屈臣氏|誠品"),
     ]
     endpoints = [
         "https://overpass-api.de/api/interpreter",
         "https://lz4.overpass-api.de/api/interpreter",
         "https://z.overpass-api.de/api/interpreter",
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     ]
     total_matched = 0
     for label, pat in batches:
-        ql = f'[out:json][timeout:45];area["ISO3166-1"="TW"]->.tw;(nwr["name"~"{pat}",i](area.tw););out center;'
+        ql = f'[out:json][timeout:45];(nwr["name"~"{pat}",i]({tw_bbox_ov});nwr["brand"~"{pat}",i]({tw_bbox_ov}););out center;'
         els = None
         for ep in endpoints:
             try:
@@ -258,10 +263,10 @@ def load_overpass_taiwan(seen, stores):
                 with urllib.request.urlopen(req, timeout=55) as r:
                     res_json = json.loads(r.read().decode("utf-8"))
                     els = res_json.get("elements", [])
-                    print(f"Overpass [{label}] via {ep}: {len(els)} raw elements")
+                    notes.append(f"Overpass[{label}]@{ep.split('/')[2]}={len(els)}")
                     break
             except Exception as ex:
-                print(f"Overpass [{label}] failed on {ep}: {ex}")
+                notes.append(f"Overpass[{label}]@{ep.split('/')[2]} ERR:{str(ex)[:60]}")
         if not els:
             continue
         for el in els:
@@ -280,7 +285,50 @@ def load_overpass_taiwan(seen, stores):
                     total_matched += 1
                     break
         time.sleep(1.5)
-    print(f"Total Overpass matched stores added/checked: {total_matched}")
+    print(f"Total Overpass matched stores: {total_matched}")
+    return total_matched
+
+
+def load_photon_gentle(seen, stores, notes):
+    """若 Overpass 無法使用，以低併發溫和節流呼叫 Photon API 補齊主要門市"""
+    hubs = [("台北", 25.0478, 121.5170), ("台中", 24.1477, 120.6736), ("高雄", 22.6273, 120.3014)]
+    terms = [
+        "全聯", "家樂福", "好市多", "麥當勞", "肯德基", "摩斯漢堡", "必勝客", "漢堡王",
+        "星巴克", "路易莎", "85度C", "CoCo都可", "迷客夏", "春水堂",
+        "石二鍋", "王品", "築間", "肉多多", "馬辣", "海底撈", "千葉火鍋", "乾杯", "屋馬", "茶六",
+        "爭鮮", "壽司郎", "藏壽司", "丸亀製麵", "饗食天堂", "漢來海港", "瓦城", "金色三麥", "貳樓",
+        "國賓影城", "威秀影城", "錢櫃", "好樂迪", "IKEA", "無印良品", "寶雅", "康是美", "屈臣氏", "誠品",
+    ]
+    added = 0
+    for term in terms:
+        for _, lat, lon in hubs:
+            params = urllib.parse.urlencode({
+                "q": term, "lat": lat, "lon": lon,
+                "location_bias_scale": 0.6, "bbox": "119.2,21.8,122.1,25.4", "limit": 50
+            })
+            try:
+                data = fetch_json(f"https://photon.komoot.io/api/?{params}", timeout=10)
+                for f in data.get("features", []):
+                    props = f.get("properties") or {}
+                    if props.get("countrycode") != "TW":
+                        continue
+                    if (props.get("osm_key") or "") not in ("amenity", "shop", "tourism", "leisure", "building"):
+                        continue
+                    name = (props.get("name") or "").strip()
+                    coords = (f.get("geometry") or {}).get("coordinates") or []
+                    if not name or len(coords) < 2:
+                        continue
+                    for bkey, cat, rx in OSM_BRAND_PATTERNS:
+                        if rx.search(name):
+                            add_store(seen, stores, bkey, name, coords[1], coords[0], cat)
+                            added += 1
+                            break
+            except Exception as ex:
+                notes.append(f"Photon[{term}] ERR:{str(ex)[:40]}")
+                break
+            time.sleep(0.22)
+    notes.append(f"Photon_added={added}")
+    print(f"Photon gentle added: {added}")
 
 
 def main():
@@ -291,6 +339,7 @@ def main():
 
     seen = set()
     stores = []
+    notes = []
 
     for lm in KNOWN_LANDMARKS:
         add_store(seen, stores, lm[0], lm[1], lm[2], lm[3], lm[4])
@@ -298,16 +347,23 @@ def main():
     load_cvs_github(seen, stores)
 
     if args.overpass:
-        load_overpass_taiwan(seen, stores)
+        ov_cnt = load_overpass_taiwan(seen, stores, notes)
+        if ov_cnt < 300:
+            load_photon_gentle(seen, stores, notes)
 
     if args.geojsonl and os.path.exists(args.geojsonl):
         load_osm_geojsonl(args.geojsonl, seen, stores)
 
     stores.sort(key=lambda x: (x[0], x[2], x[3]))
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    by_cat = {}
+    for s in stores:
+        by_cat[s[4]] = by_cat.get(s[4], 0) + 1
     payload = {
         "updated": time.strftime("%Y-%m-%d"),
         "count": len(stores),
+        "by_cat": by_cat,
+        "notes": notes[:30],
         "stores": stores,
     }
     with open(OUT_PATH, "w", encoding="utf-8") as f:
