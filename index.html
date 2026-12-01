@@ -533,6 +533,136 @@
       color: #8C5E3C;
     }
 
+    /* ☕ 請站長喝咖啡（顯眼但輕巧不干擾閱讀，支援桌機與手機版） */
+    .btn-coffee-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid #E5B975;
+      background: linear-gradient(135deg, #FFF5E1 0%, #FBE6BD 100%);
+      color: #7A4414;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(184, 131, 79, 0.16);
+    }
+    .btn-coffee-header:hover {
+      background: linear-gradient(135deg, #FCE7C2 0%, #F5D18E 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(184, 131, 79, 0.24);
+    }
+    .brand-row-mobile-wrap {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .btn-coffee-mobile {
+      display: none;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #E5B975;
+      background: linear-gradient(135deg, #FFF5E1 0%, #FBE6BD 100%);
+      color: #7A4414;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .coffee-strip {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.62rem 1rem;
+      border-radius: 10px;
+      border: 1px dashed #DFB984;
+      background: linear-gradient(135deg, #FFFDF8 0%, #FBF3E4 100%);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .coffee-strip:hover {
+      border-color: #C58A3E;
+      box-shadow: 0 4px 12px rgba(184, 131, 79, 0.14);
+      transform: translateY(-1px);
+    }
+    .coffee-strip-text {
+      font-size: 0.82rem;
+      color: #5E3A19;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    .coffee-strip-cta {
+      flex-shrink: 0;
+      background: #8C4E19;
+      color: #FFFFFF;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .coffee-modal-actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+    .btn-coffee-later {
+      flex: 1;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-coffee-later:hover {
+      background: #EAE6DE;
+      color: var(--text);
+    }
+    .btn-coffee-go {
+      flex: 1.4;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #8C4E19 0%, #B86F2D 100%);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 12px rgba(140, 78, 25, 0.25);
+      transition: all 0.15s;
+    }
+    .btn-coffee-go:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(140, 78, 25, 0.32);
+    }
+    :root.dark .coffee-strip {
+      background: #231D15 !important;
+      border-color: #6B5233 !important;
+    }
+    :root.dark .coffee-strip-text { color: #EED9BC !important; }
+    :root.dark .btn-coffee-header,
+    :root.dark .btn-coffee-mobile {
+      background: #332717 !important;
+      border-color: #7A5C32 !important;
+      color: #F6D8A8 !important;
+    }
+
     .badge-live {
       display: inline-flex;
       align-items: center;
@@ -4141,8 +4271,33 @@
     gap: 0.55rem;
     padding: 0.65rem 0.9rem;
   }
-  .brand-logo {
+  .brand-row-mobile-wrap {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .btn-coffee-mobile {
+    display: inline-flex !important;
+  }
+  .btn-coffee-header {
+    display: none !important;
+  }
+  .coffee-strip {
+    flex-direction: column;
+    align-items: flex-start !important;
+    padding: 0.62rem 0.85rem !important;
+    gap: 0.45rem !important;
+  }
+  .coffee-strip-cta {
+    align-self: flex-end;
+  }
+  .coffee-modal-actions {
+    flex-direction: column-reverse;
+  }
+  .brand-logo {
+    justify-content: flex-start;
   }
   .header-actions-wrap {
     flex-wrap: nowrap !important;
@@ -4229,8 +4384,8 @@
   }
   .card-actions {
     display: grid !important;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 0.45rem !important;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 0.4rem !important;
   }
   .card-actions .btn-direct {
     grid-column: 1 / -1;
@@ -4261,15 +4416,20 @@
   <!-- 頂部導航 -->
   <header>
     <div class="nav-container">
-      <a href="#" class="brand-logo">
-        <div class="brand-icon">
-          <i class="fa-solid fa-gift"></i>
-        </div>
-        <div>
-          <span>LuckyGo</span>
-          <span style="font-size: 0.85rem; font-family: var(--font-sans); font-weight: 500; color: var(--text-muted); margin-left: 0.5rem; letter-spacing: 0.05em;">生活抽獎誌</span>
-        </div>
-      </a>
+      <div class="brand-row-mobile-wrap">
+        <a href="#" class="brand-logo">
+          <div class="brand-icon">
+            <i class="fa-solid fa-gift"></i>
+          </div>
+          <div>
+            <span>LuckyGo</span>
+            <span style="font-size: 0.85rem; font-family: var(--font-sans); font-weight: 500; color: var(--text-muted); margin-left: 0.5rem; letter-spacing: 0.05em;">生活抽獎誌</span>
+          </div>
+        </a>
+        <button type="button" class="btn-coffee-mobile" onclick="openCoffeeModal()" aria-label="請站長喝咖啡">
+          ☕ 請喝咖啡
+        </button>
+      </div>
       <div class="header-actions-wrap" style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-end;">
         <div class="badge-live">
           <span class="badge-live-dot"></span>
@@ -4312,6 +4472,9 @@
         </button>
         <button type="button" class="btn-darkmode-toggle" id="darkModeToggleBtn" onclick="toggleDarkMode()" title="切換深色模式 / 淺色模式" aria-label="切換深色模式">
           <i class="fa-solid fa-moon" id="darkModeIcon"></i>
+        </button>
+        <button type="button" class="btn-coffee-header" onclick="openCoffeeModal()" title="請站長喝杯 60 元咖啡支持網站換正式網域">
+          ☕ 請站長喝咖啡
         </button>
         <a href="mailto:scottsherlockwholmes@gmail.com?subject=LuckyGo%20贊助商申請" class="btn-sponsor">
           <i class="fa-solid fa-envelope"></i> 贊助商申請
@@ -4528,6 +4691,14 @@
             <i class="fa-solid fa-dharmachakra"></i> 幸運好康轉盤
           </button>
         </div>
+      </div>
+
+      <!-- ☕ 請站長喝咖啡（輕巧醒目提示條，不干擾使用） -->
+      <div class="coffee-strip" onclick="openCoffeeModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openCoffeeModal()" aria-label="請站長喝咖啡支持換正式網域">
+        <div class="coffee-strip-text">
+          ☕ <strong>全站 100% 免費</strong>（頂部那排其實是朋友免費借放撐場面的 😂）有省到飲料錢或抽中好康，歡迎請我喝杯 $60 咖啡集資換正式網域！
+        </div>
+        <span class="coffee-strip-cta">☕ 請站長喝咖啡 →</span>
       </div>
 
       <!-- 可折疊：每日領點簽到牆＋連續簽到天數 (Streak) -->
@@ -5248,6 +5419,31 @@
     </div>
   </div>
 
+  <!-- ☕ 請站長喝咖啡 Modal -->
+  <div class="modal-backdrop" id="coffeeSupportModal" onclick="if(event.target===this) closeCoffeeModal()" role="dialog" aria-modal="true" aria-labelledby="coffeeModalTitle">
+    <div class="modal-card" style="max-width:450px;">
+      <div class="modal-header" style="background:linear-gradient(135deg, #FFF7E8 0%, #FBF0D9 100%); border-bottom-color:#EBD8B5;">
+        <div id="coffeeModalTitle" style="font-size:1.05rem; font-weight:800; color:#7A4414; display:flex; align-items:center; gap:0.45rem;">
+          <span>☕</span> 請站長喝杯 60 元咖啡
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeCoffeeModal()" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-content-inner" style="padding:1.35rem 1.4rem 1.4rem;">
+        <p style="font-size:0.95rem; line-height:1.78; color:var(--text); margin:0;">
+          LuckyGo 所有功能都是免費的（對，最上面那排贊助商其實是朋友看我版面太乾，免費借我放上去撐場面的，一毛錢都沒收 😂）。如果你剛好在這邊省下了一杯飲料錢，或抽中了什麼好東西，歡迎請我喝杯 60元咖啡，集滿幾杯我就去把現在這串亂碼網址換成正式網域！
+        </p>
+        <div class="coffee-modal-actions">
+          <button type="button" class="btn-coffee-later" onclick="closeCoffeeModal()">
+            下次再說
+          </button>
+          <a href="https://portaly.cc/luckygo/support" target="_blank" rel="noopener noreferrer" class="btn-coffee-go" onclick="trackCoffeeSupport()">
+            <i class="fa-solid fa-mug-hot"></i> Portaly 請喝咖啡 ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 頁腳 -->
   <footer>
     <div style="max-width: 580px; margin: 0 auto 1.75rem; padding: 1.5rem; background: #FAF8F5; border: 1px solid var(--border); border-radius: 10px;">
@@ -5257,9 +5453,14 @@
       <p style="color: var(--text-muted); font-size: 0.825rem; margin-bottom: 0.875rem; line-height: 1.6;">
         歡迎各大優質品牌、生活選品、公關行銷洽詢活動刊登與贊助合作。
       </p>
-      <a href="mailto:scottsherlockwholmes@gmail.com?subject=LuckyGo%20贊助商申請" style="display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; font-size: 0.85rem; color: var(--primary); text-decoration: none; background: #FFFFFF; padding: 0.45rem 1rem; border-radius: 6px; border: 1px solid var(--border); transition: all 0.2s ease;">
-        <i class="fa-regular fa-envelope"></i> scottsherlockwholmes@gmail.com
-      </a>
+      <div style="display:flex; justify-content:center; gap:0.65rem; flex-wrap:wrap;">
+        <a href="mailto:scottsherlockwholmes@gmail.com?subject=LuckyGo%20贊助商申請" style="display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; font-size: 0.85rem; color: var(--primary); text-decoration: none; background: #FFFFFF; padding: 0.45rem 1rem; border-radius: 6px; border: 1px solid var(--border); transition: all 0.2s ease;">
+          <i class="fa-regular fa-envelope"></i> scottsherlockwholmes@gmail.com
+        </a>
+        <button type="button" onclick="openCoffeeModal()" style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:700; font-size:0.85rem; color:#7A4414; background:#FFF5E1; padding:0.45rem 1rem; border-radius:6px; border:1px solid #E5B975; cursor:pointer;">
+          ☕ 請站長喝咖啡（集資換網域）
+        </button>
+      </div>
     </div>
     <div style="margin-bottom: 1rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
       <a href="nearby-deals.html" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500;">📍 附近找好康地圖</a>
@@ -5916,7 +6117,27 @@
           }
         });
       }
+      if (urlParams.get('coffee') === '1') {
+        window.addEventListener('DOMContentLoaded', () => {
+          if (typeof openCoffeeModal === 'function') setTimeout(() => openCoffeeModal(), 150);
+        });
+      }
     } catch (e) {}
+
+    function openCoffeeModal() {
+      const m = document.getElementById('coffeeSupportModal');
+      if (m) m.classList.add('active');
+      if (window.gtag) gtag('event', 'open_coffee_modal');
+    }
+
+    function closeCoffeeModal() {
+      const m = document.getElementById('coffeeSupportModal');
+      if (m) m.classList.remove('active');
+    }
+
+    function trackCoffeeSupport() {
+      if (window.gtag) gtag('event', 'click_portaly_coffee', { value: 60, currency: 'TWD' });
+    }
 
     // 頂部贊助商 3 秒自動平滑輪播機制
     let currentSponsorIndex = 0;
