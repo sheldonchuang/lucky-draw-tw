@@ -257,6 +257,20 @@
     .trip-slot { border-left: 3px solid var(--primary); padding-left: 1rem; margin-bottom: 1.25rem; }
     .trip-slot-title { font-size: 0.95rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
     .trip-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0.85rem; background: #FAF9F6; border: 1px solid var(--border-subtle); border-radius: 8px; margin-bottom: 0.45rem; flex-wrap: wrap; }
+    .plan-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; align-items: center; }
+    .plan-tab-pill { border: 1px solid var(--border); background: #FAF9F6; padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text-muted); transition: all 0.15s; }
+    .plan-tab-pill.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .plan-step-card { border: 1px solid var(--border-subtle); background: #FAF9F6; border-radius: 10px; padding: 0.8rem 0.95rem; margin-bottom: 0.65rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .plan-step-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+    .plan-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #FFFFFF; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+    .plan-note-input { width: 100%; padding: 0.38rem 0.65rem; border: 1px solid var(--border); border-radius: 7px; background: #FFFFFF; font-size: 0.8rem; color: var(--text); outline: none; }
+    .plan-note-input:focus { border-color: var(--primary); }
+    .venue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.8rem; }
+    .venue-card { border: 1px solid var(--border-subtle); background: #FAF9F6; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .venue-card-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; cursor: pointer; }
+    .venue-deals-list { margin-top: 0.4rem; padding-top: 0.55rem; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.35rem; }
+    .shared-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.8rem; }
+    .shared-card { border: 1px solid var(--border-subtle); background: #FAF9F6; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
 
     .btn-primary { background: var(--primary); color: #FFFFFF; border: none; padding: 0.55rem 1rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
     .btn-primary:hover { background: var(--primary-hover); }
@@ -551,17 +565,37 @@
 
   <!-- ==================== 分頁 4：生日排行程 ==================== -->
   <section id="panel-trip" class="content hidden">
+    <!-- 4-1 我的行程 -->
     <div class="panel-box">
-      <h2><i class="fa-solid fa-route" style="color: var(--primary);"></i> 生日一日省錢攻略排行程</h2>
-      <p class="panel-sub">從你的收藏清單自動依照「☀️ 白天樂園娛樂 → 🍲 午晚餐大餐 → ☕ 下午茶甜點 → 🎬 晚上看電影」排列路線並計算總價值，還可直接複製約朋友！</p>
+      <h2><i class="fa-solid fa-route" style="color: var(--primary);"></i> 我的生日行程規劃</h2>
+      <p class="panel-sub">設定哪一天、排要去哪幾家店、上下調整順序、記下訂位或攜帶證件備註；還能直接開 Google Maps 導航路線或產生分享連結給朋友！</p>
 
-      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; margin-bottom:1.15rem;">
-        <button class="btn-primary" onclick="autoRecommendTrip()"><i class="fa-solid fa-wand-magic-sparkles"></i> 一鍵推薦高 CP 值一日行程</button>
-        <button class="btn-outline" onclick="copyTripPlan()"><i class="fa-regular fa-copy"></i> 複製 LINE 慶生行程表</button>
-        <button class="btn-outline" style="border-color:var(--border); color:var(--text-muted);" onclick="clearTripSelection()">清空行程重選</button>
+      <div class="plan-tabs" id="planSwitcherBar"></div>
+
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center; margin-bottom:0.9rem; padding:0.75rem 0.9rem; background:#FAF9F6; border:1px solid var(--border-subtle); border-radius:9px;">
+        <label style="font-size:0.82rem; font-weight:600; display:inline-flex; align-items:center; gap:0.35rem;">
+          行程名稱
+          <input type="text" id="planTitleInput" class="plan-note-input" style="width:175px;" placeholder="例：生日大吃大喝日" onchange="updateActivePlanMeta()">
+        </label>
+        <label style="font-size:0.82rem; font-weight:600; display:inline-flex; align-items:center; gap:0.35rem;">
+          出發日期
+          <input type="date" id="planDateInput" class="plan-note-input" style="width:145px;" onchange="updateActivePlanMeta()">
+        </label>
+        <div style="margin-left:auto; display:flex; gap:0.4rem; flex-wrap:wrap;">
+          <button type="button" class="act-btn" onclick="createNewPlan()"><i class="fa-solid fa-plus"></i> 新增行程</button>
+          <button type="button" class="act-btn" onclick="deleteActivePlan()" title="刪除此行程"><i class="fa-regular fa-trash-can"></i> 刪除</button>
+        </div>
       </div>
 
-      <div id="tripSummaryBar" style="background:#EEF7F1; border:1px solid #C5DFCD; border-radius:9px; padding:0.75rem 1rem; margin-bottom:1.15rem; font-size:0.86rem; color:#2D5A3C; font-weight:600;"></div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem;">
+        <button class="btn-primary" onclick="autoRecommendTrip()"><i class="fa-solid fa-wand-magic-sparkles"></i> 一鍵推薦一日高省路線</button>
+        <button class="btn-outline" onclick="openTripGoogleMaps()"><i class="fa-solid fa-map-location-dot"></i> Google Maps 開整條路線 ↗</button>
+        <button class="btn-outline" onclick="copyTripPlan()"><i class="fa-regular fa-copy"></i> 複製 LINE 行程表</button>
+        <button class="btn-outline" onclick="copyTripShareLink()"><i class="fa-solid fa-share-nodes"></i> 複製分享連結</button>
+        <button class="btn-outline" style="border-color:var(--border); color:var(--text-muted);" onclick="clearTripSelection()">清空重選</button>
+      </div>
+
+      <div id="tripSummaryBar" style="background:#EEF7F1; border:1px solid #C5DFCD; border-radius:9px; padding:0.75rem 1rem; margin-bottom:1rem; font-size:0.86rem; color:#2D5A3C; font-weight:600;"></div>
 
       <div id="tripMapWrap" class="hidden">
         <div id="tripMap" class="trip-map-box"></div>
@@ -569,12 +603,40 @@
 
       <div id="tripTimeline"></div>
 
-      <div style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border-subtle);">
-        <h3 style="font-size:0.98rem; margin-bottom:0.6rem; color:var(--text);">
-          <i class="fa-solid fa-circle-plus" style="color:var(--accent);"></i> 自由勾選要排進行程的優惠（優先顯示你已收藏的店家）：
+      <div style="margin-top:1.35rem; padding-top:1rem; border-top:1px solid var(--border-subtle);">
+        <h3 style="font-size:0.96rem; margin-bottom:0.6rem; color:var(--text);">
+          <i class="fa-solid fa-circle-plus" style="color:var(--accent);"></i> 加入／勾選站點到此行程（⭐ 為你收藏的店家）：
         </h3>
-        <div id="tripPickerGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:0.55rem;"></div>
+        <div id="tripPickerGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(255px, 1fr)); gap:0.55rem;"></div>
       </div>
+    </div>
+
+    <!-- 4-2 精選主題行程（一鍵套用） -->
+    <div class="panel-box">
+      <h2><i class="fa-solid fa-compass" style="color: var(--accent);"></i> 精選慶生路線範本（一鍵變成你的行程）</h2>
+      <p class="panel-sub">懶得自己想順序？直接挑一條實戰組合套用到你的行程表，再微調日期和備註就好！</p>
+      <div class="shared-grid" id="sharedTripsGrid"></div>
+    </div>
+
+    <!-- 4-3 一趟用最多（商圈聚集推薦＋商圈地圖） -->
+    <div class="panel-box">
+      <h2><i class="fa-solid fa-shop" style="color: var(--bday-rose);"></i> 一趟用最多：台灣熱門百貨／商圈攻略</h2>
+      <p class="panel-sub">看看去哪個商圈逛一趟就能同時領到最多家壽星優惠！圓圈越大代表可兌換店家越多，點擊商圈可展開清單並一鍵全部加入行程。</p>
+
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; margin-bottom:0.9rem;">
+        <select id="venueCityFilter" class="sort-select" onchange="renderVenuesSection()" aria-label="商圈縣市">
+          <option value="">全部縣市商圈</option>
+        </select>
+        <select id="venueSortMode" class="sort-select" onchange="renderVenuesSection()" aria-label="商圈排序">
+          <option value="count">依可用店家數（多 → 少）</option>
+          <option value="wish">依我收藏的店家數</option>
+          <option value="near">📍 依離我最近</option>
+        </select>
+        <button type="button" class="act-btn" onclick="locateForVenues()"><i class="fa-solid fa-crosshairs"></i> 定位算商圈距離</button>
+      </div>
+
+      <div id="venuesMap" class="trip-map-box" style="height:300px;"></div>
+      <div class="venue-grid" id="venueListGrid"></div>
     </div>
   </section>
 
@@ -1533,60 +1595,183 @@
         renderGroup('🟢 現場出示身分證即可用（免提前註冊）', 'dg-green', walkin, '臨時起意過生日也能立刻用！帶好身分證／健保卡直接臨櫃享受優惠。');
     };
 
-    // ===== Render Panel 4: 生日排行程 =====
-    window.renderTripPanel = function() {
-      let tripIds = readJson(KEY_TRIP, []);
-      const wishList = readJson(KEY_WISH, []);
-      if (tripIds.length === 0 && wishList.length > 0) {
-        tripIds = wishList.slice(0, 4);
-        writeJson(KEY_TRIP, tripIds);
+    // ===== Render Panel 4: 我的行程 + 精選範本 + 一趟用最多 =====
+    const KEY_PLANS = 'luckygo_bday_plans_v2';
+    let venuesMap = null;
+    let venuesMapLayer = null;
+    let expandedVenueId = null;
+
+    // 台灣 10 大代表性百貨／車站商圈（純公開商圈地標與百貨連鎖分布常識）
+    const TAIWAN_VENUES = [
+      { id: 'v-xinyi', name: '台北信義計畫區（101／新光A8-A11／微風）', city: '台北市', lat: 25.0361, lon: 121.5673, desc: '百貨密集度全台最高！饗食天堂、海底撈、乾杯、金色三麥、築間、星巴克走路 5 分鐘全包。', match: /饗賓|饗食天堂|海底撈|乾杯|金色三麥|築間|王品|瓦城|豆府|勝博殿|Mo-Mo|一風堂|燒肉Like|春水堂|星巴克|路易莎|7-ELEVEN|全家/ },
+      { id: 'v-taipei-main', name: '台北車站／京站／西門商圈', city: '台北市', lat: 25.0478, lon: 121.5170, desc: '交通最方便！看國賓/西門電影＋吃火鍋燒肉＋連鎖速食手搖飲一次滿足。', match: /國賓|饗賓|饗食天堂|海底撈|馬辣|金色三麥|薄多義|王品|築間|肉多多|爭鮮|勝博殿|一風堂|Mo-Mo|春水堂|星巴克|麥當勞|肯德基/ },
+      { id: 'v-banqiao', name: '新北板橋新板特區（大遠百／誠品／麗寶）', city: '新北市', lat: 25.0141, lon: 121.4648, desc: '新北首選！大遠百饗食天堂、海底撈、金色三麥、古拉爵、千葉火鍋全在旁邊。', match: /饗賓|饗食天堂|海底撈|金色三麥|薄多義|千葉|王品|築間|瓦城|豆府|爭鮮|星巴克|路易莎|麥當勞/ },
+      { id: 'v-taoyuan', name: '桃園中壢／青埔／站前商圈', city: '桃園市', lat: 24.9892, lon: 121.3135, desc: '高鐵青埔 Xpark 旁華泰名品城／新光影城，或站前百貨聚餐看電影。', match: /國賓|漢來|饗賓|乾杯|金色三麥|馬辣|千葉|王品|築間|肉多多|瓦城|爭鮮|星巴克|麥當勞/ },
+      { id: 'v-hsinchu', name: '新竹巨城 Big City（可順遊六福村）', city: '新竹市', lat: 24.8095, lon: 120.9752, desc: '新竹人壽星必逛！巨城一站集結饗食天堂、海底撈、金色三麥、燒肉、拉麵與手搖。', match: /饗賓|饗食天堂|海底撈|金色三麥|乾杯|王品|築間|肉多多|瓦城|豆府|勝博殿|春水堂|爭鮮|星巴克/ },
+      { id: 'v-taichung', name: '台中七期／勤美／大遠百（可搭麗寶）', city: '台中市', lat: 24.1649, lon: 120.6442, desc: '台中燒肉戰區！屋馬、茶六、漢來海港、饗食天堂、海底撈、金色三麥超集中。', match: /屋馬|茶六|漢來|饗賓|饗食天堂|海底撈|乾杯|金色三麥|千葉|王品|築間|肉多多|瓦城|春水堂|爭鮮|星巴克/ },
+      { id: 'v-tainan', name: '台南西門新光／南紡夢時代商圈', city: '台南市', lat: 22.9870, lon: 120.1978, desc: '碳佐麻里、漢來海港、饗食天堂、國賓影城、瓦城與各大火鍋品牌一次攻略。', match: /碳佐麻里|漢來|國賓|饗賓|饗食天堂|金色三麥|千葉|王品|築間|肉多多|瓦城|爭鮮|星巴克|85度C/ },
+      { id: 'v-kaohsiung-arena', name: '高雄巨蛋／義享天地（可搭義大世界）', city: '高雄市', lat: 22.6665, lon: 120.3025, desc: '北高雄必逛！漢來海港、茶六、海底撈、金色三麥、饗食天堂、牛角都在捷運紅線旁。', match: /漢來|茶六|海底撈|金色三麥|饗賓|饗食天堂|乾杯|王品|築間|肉多多|瓦城|春水堂|爭鮮|星巴克/ },
+      { id: 'v-kaohsiung-dream', name: '高雄夢時代／三多商圈', city: '高雄市', lat: 22.5951, lon: 120.3069, desc: '吃饗食天堂／漢來／千葉＋看電影＋領甜點飲料，輕軌捷運直達超方便。', match: /饗賓|饗食天堂|漢來|國賓|千葉|薄多義|王品|築間|豆府|勝博殿|爭鮮|星巴克|麥當勞/ },
+      { id: 'v-hualien', name: '花蓮遠百／東大門（順遊遠雄海洋公園）', city: '花蓮縣', lat: 23.9772, lon: 121.6004, desc: '白天免費／特惠逛遠雄海洋公園，晚上回市區吃千葉火鍋、王品、築間、超商飲品！', match: /遠雄|千葉|王品|築間|肉多多|爭鮮|星巴克|路易莎|85度C|麥當勞|肯德基|7-ELEVEN|全家/ }
+    ];
+
+    function getPlansStore() {
+      let store = readJson(KEY_PLANS, null);
+      if (!store || !Array.isArray(store.plans) || store.plans.length === 0) {
+        const legacyIds = readJson(KEY_TRIP, []);
+        const wishList = readJson(KEY_WISH, []);
+        const initIds = legacyIds.length > 0 ? legacyIds : wishList.slice(0, 4);
+        const defDate = `${curYear}-${String(curMonth).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+        store = {
+          activeId: 'plan-1',
+          plans: [{
+            id: 'plan-1',
+            title: `${curMonth}月壽星慶生計畫`,
+            date: defDate,
+            stops: initIds.map(id => ({ id, note: '' }))
+          }]
+        };
+        writeJson(KEY_PLANS, store);
       }
+      return store;
+    }
 
-      const selected = tripIds.map(id => eventById[id]).filter(Boolean);
-      const totalSave = selected.reduce((s, e) => s + e._meta.estSavings, 0);
-      document.getElementById('tripSummaryBar').innerHTML = selected.length > 0
-        ? `🎯 目前行程共安排 <strong>${selected.length} 站</strong>，預估一日合計可省下 <strong style="font-size:1.05rem;">NT$ ${totalSave.toLocaleString('zh-TW')}</strong>！`
-        : '尚未安排任何站點，可點上方「✨ 一鍵推薦高 CP 值一日行程」，或從下方自由勾選店家！';
+    function savePlansStore(store) {
+      writeJson(KEY_PLANS, store);
+      const active = store.plans.find(p => p.id === store.activeId) || store.plans[0];
+      if (active) writeJson(KEY_TRIP, active.stops.map(s => s.id));
+    }
 
-      renderTripMap(selected);
+    function getActivePlan(store) {
+      return store.plans.find(p => p.id === store.activeId) || store.plans[0];
+    }
 
-      const slots = [
-        { id: 'day', title: '☀️ 上午・遊樂園 / 日間特惠（0元或半價衝第一波）' },
-        { id: 'meal', title: '🍲 午 / 晚餐・火鍋 / 燒肉 / Buffet 壽星大餐' },
-        { id: 'tea', title: '☕ 下午茶・甜點 / 咖啡 / 飲料買一送一' },
-        { id: 'night', title: '🎬 晚上・免費看電影 / 慶生娛樂' }
-      ];
+    window.switchActivePlan = function(planId) {
+      const store = getPlansStore();
+      store.activeId = planId;
+      savePlansStore(store);
+      renderTripPanel();
+    };
 
-      document.getElementById('tripTimeline').innerHTML = slots.map(sl => {
-        const list = selected.filter(e => e._meta.tripSlot === sl.id);
-        return `
-          <div class="trip-slot">
-            <div class="trip-slot-title">${sl.title}</div>
-            ${list.length > 0 ? list.map(e => `
-              <div class="trip-row">
-                <div>
-                  <span class="deal-brand" style="margin-right:0.35rem;">${escapeHtml(e.brand)}</span>
-                  <strong style="font-size:0.86rem;">${escapeHtml(e.title)}</strong>
+    window.createNewPlan = function() {
+      const store = getPlansStore();
+      const newId = 'plan-' + Date.now();
+      const defDate = `${curYear}-${String(curMonth).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      store.plans.push({
+        id: newId,
+        title: `新慶生行程 ${store.plans.length + 1}`,
+        date: defDate,
+        stops: []
+      });
+      store.activeId = newId;
+      savePlansStore(store);
+      renderTripPanel();
+      showToast('➕ 已建立新行程分頁');
+    };
+
+    window.deleteActivePlan = function() {
+      const store = getPlansStore();
+      if (store.plans.length <= 1) {
+        const p = getActivePlan(store);
+        p.stops = [];
+        savePlansStore(store);
+        renderTripPanel();
+        return showToast('已清空目前行程內容');
+      }
+      store.plans = store.plans.filter(p => p.id !== store.activeId);
+      store.activeId = store.plans[0].id;
+      savePlansStore(store);
+      renderTripPanel();
+      showToast('已刪除該行程');
+    };
+
+    window.updateActivePlanMeta = function() {
+      const store = getPlansStore();
+      const plan = getActivePlan(store);
+      plan.title = (document.getElementById('planTitleInput').value || '').trim() || '我的生日行程';
+      plan.date = document.getElementById('planDateInput').value || '';
+      savePlansStore(store);
+      renderPlanTabs(store);
+    };
+
+    function renderPlanTabs(store) {
+      const bar = document.getElementById('planSwitcherBar');
+      if (!bar) return;
+      bar.innerHTML = store.plans.map(p =>
+        `<button type="button" class="plan-tab-pill ${p.id === store.activeId ? 'active' : ''}" onclick="switchActivePlan('${escapeHtml(p.id)}')">
+          📅 ${escapeHtml(p.title)} (${p.stops.length}站)
+        </button>`
+      ).join('');
+    }
+
+    window.renderTripPanel = function() {
+      const store = getPlansStore();
+      const plan = getActivePlan(store);
+      const wishList = readJson(KEY_WISH, []);
+
+      renderPlanTabs(store);
+      document.getElementById('planTitleInput').value = plan.title || '';
+      document.getElementById('planDateInput').value = plan.date || '';
+
+      // 過濾掉已不存在的 id
+      const validStops = plan.stops.filter(s => !!eventById[s.id]);
+      const selectedEvents = validStops.map(s => eventById[s.id]);
+      const totalSave = selectedEvents.reduce((sum, e) => sum + e._meta.estSavings, 0);
+
+      document.getElementById('tripSummaryBar').innerHTML = validStops.length > 0
+        ? `🎯 「<strong>${escapeHtml(plan.title)}</strong>」${plan.date ? `（${escapeHtml(plan.date)}）` : ''}共排了 <strong>${validStops.length} 站</strong>，預估合計可省下 <strong style="font-size:1.05rem;">NT$ ${totalSave.toLocaleString('zh-TW')}</strong>！`
+        : '目前這個行程還是空的！你可以按「✨ 一鍵推薦」、套用下方範本，或從下方自由勾選想去的店。';
+
+      renderTripMap(selectedEvents);
+
+      const timelineEl = document.getElementById('tripTimeline');
+      if (validStops.length === 0) {
+        timelineEl.innerHTML = `<div class="empty-cat" style="padding:1.25rem;">尚未加入任何站點，請從下方勾選店家或直接一鍵推薦 👇</div>`;
+      } else {
+        timelineEl.innerHTML = validStops.map((stop, idx) => {
+          const e = eventById[stop.id];
+          const m = e._meta;
+          const nm = state.nearbyMatches[e.id] || (m.landmark ? { lat: m.landmark.lat, lon: m.landmark.lon, storeName: m.landmark.name } : null);
+          const link = e.activityUrl || e.officialUrl || '#';
+          return `
+            <div class="plan-step-card">
+              <div class="plan-step-head">
+                <div style="display:flex;align-items:flex-start;gap:0.55rem;flex:1;min-width:210px;">
+                  <span class="plan-num">${idx + 1}</span>
+                  <div>
+                    <div style="display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.2rem;">
+                      <span class="deal-brand">${escapeHtml(e.brand)}</span>
+                      <span class="deal-type ${m.tierCls}">${escapeHtml(m.tier)}</span>
+                      <span style="font-size:0.74rem;font-weight:700;color:#A66A1F;">約省 $${m.estSavings}</span>
+                      ${m.needAdvance ? '<span class="meta-pill warn">需提前預約/註冊</span>' : ''}
+                    </div>
+                    <div style="font-weight:700;font-size:0.88rem;line-height:1.4;">${escapeHtml(e.title)}</div>
+                    ${nm ? `<div style="font-size:0.74rem;color:var(--primary);margin-top:2px;">📍 ${escapeHtml(nm.storeName)}</div>` : ''}
+                  </div>
                 </div>
-                <div style="display:flex;align-items:center;gap:0.5rem;">
-                  <span style="font-size:0.78rem;font-weight:700;color:#A66A1F;">約省 $${e._meta.estSavings}</span>
-                  <button class="act-btn" onclick="toggleTripItem('${escapeHtml(e.id)}')">移除</button>
+                <div style="display:flex;gap:0.32rem;flex-wrap:wrap;align-items:center;">
+                  <button type="button" class="act-btn" onclick="moveTripStop(${idx}, -1)" ${idx === 0 ? 'disabled style="opacity:0.4;"' : ''} title="上移">▲</button>
+                  <button type="button" class="act-btn" onclick="moveTripStop(${idx}, 1)" ${idx === validStops.length - 1 ? 'disabled style="opacity:0.4;"' : ''} title="下移">▼</button>
+                  <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="act-btn">詳情 ↗</a>
+                  <button type="button" class="act-btn" onclick="toggleTripItem('${escapeHtml(e.id)}')" title="移除">✕</button>
                 </div>
               </div>
-            `).join('') : '<div style="font-size:0.8rem;color:var(--text-muted);padding:0.25rem 0;">（此時段尚未安排店家）</div>'}
-          </div>
-        `;
-      }).join('');
+              <input type="text" class="plan-note-input" placeholder="寫備註（例：12:00 訂位／記得帶身分證／先註冊 APP）"
+                value="${escapeHtml(stop.note || '')}" onchange="updateStopNote(${idx}, this.value)">
+            </div>
+          `;
+        }).join('');
+      }
 
-      // Picker grid: wished first, then highest savings
+      // Picker grid
+      const activeIds = validStops.map(s => s.id);
       const sortedPool = [...bdayEvents].sort((a, b) => {
         const aw = wishList.includes(a.id) ? 1 : 0;
         const bw = wishList.includes(b.id) ? 1 : 0;
         return bw - aw || b._meta.estSavings - a._meta.estSavings;
       });
-
       document.getElementById('tripPickerGrid').innerHTML = sortedPool.map(e => {
-        const checked = tripIds.includes(e.id);
+        const checked = activeIds.includes(e.id);
         const isWished = wishList.includes(e.id);
         return `
           <label class="toggle-chk" style="background:${checked ? '#EEF7F1' : '#FAF9F6'};border:1px solid ${checked ? '#81C784' : 'var(--border-subtle)'};padding:0.55rem 0.7rem;border-radius:8px;align-items:flex-start;">
@@ -1598,44 +1783,357 @@
           </label>
         `;
       }).join('');
+
+      renderSharedTripsSection();
+      renderVenuesSection();
+    };
+
+    window.moveTripStop = function(idx, dir) {
+      const store = getPlansStore();
+      const plan = getActivePlan(store);
+      const target = idx + dir;
+      if (target < 0 || target >= plan.stops.length) return;
+      const tmp = plan.stops[idx];
+      plan.stops[idx] = plan.stops[target];
+      plan.stops[target] = tmp;
+      savePlansStore(store);
+      renderTripPanel();
+    };
+
+    window.updateStopNote = function(idx, note) {
+      const store = getPlansStore();
+      const plan = getActivePlan(store);
+      if (plan.stops[idx]) {
+        plan.stops[idx].note = note;
+        savePlansStore(store);
+        showToast('📝 已儲存站點備註');
+      }
     };
 
     window.toggleTripItem = function(eventId) {
-      let list = readJson(KEY_TRIP, []);
-      const idx = list.indexOf(eventId);
-      if (idx === -1) list.push(eventId); else list.splice(idx, 1);
-      writeJson(KEY_TRIP, list);
+      const store = getPlansStore();
+      const plan = getActivePlan(store);
+      const idx = plan.stops.findIndex(s => s.id === eventId);
+      if (idx === -1) plan.stops.push({ id: eventId, note: '' });
+      else plan.stops.splice(idx, 1);
+      savePlansStore(store);
       renderTripPanel();
     };
 
     window.autoRecommendTrip = function() {
+      const store = getPlansStore();
+      const plan = getActivePlan(store);
       const picks = [];
+      const defaultNotes = {
+        day: '記得帶身分證／健保卡正本',
+        meal: '建議提前一天電話訂位並告知當月壽星',
+        tea: '先開官方 APP／LINE 看今日買一送一券',
+        night: '確認電影場次與會員優惠條件'
+      };
       ['day', 'meal', 'tea', 'night'].forEach(slot => {
         const best = bdayEvents
           .filter(e => e._meta.tripSlot === slot)
           .sort((a, b) => b._meta.estSavings - a._meta.estSavings)[0];
-        if (best) picks.push(best.id);
+        if (best) picks.push({ id: best.id, note: defaultNotes[slot] || '' });
       });
-      writeJson(KEY_TRIP, picks);
+      plan.stops = picks;
+      savePlansStore(store);
       renderTripPanel();
       showToast('✨ 已為你挑選各時段最省組合！');
     };
 
     window.clearTripSelection = function() {
-      writeJson(KEY_TRIP, []);
+      const store = getPlansStore();
+      const plan = getActivePlan(store);
+      plan.stops = [];
+      savePlansStore(store);
       renderTripPanel();
     };
 
+    window.openTripGoogleMaps = function() {
+      const store = getPlansStore();
+      const plan = getActivePlan(store);
+      const stops = plan.stops.map(s => eventById[s.id]).filter(Boolean);
+      if (stops.length === 0) return showToast('請先加入至少 1 個站點喔！');
+      const waypoints = stops.map(e => {
+        const nm = state.nearbyMatches[e.id] || e._meta.landmark;
+        return nm ? `${nm.lat},${nm.lon}` : encodeURIComponent(e.brand + ' 台灣');
+      });
+      if (waypoints.length === 1) {
+        window.open(`https://www.google.com/maps/search/?api=1&query=${waypoints[0]}`, '_blank');
+      } else {
+        const dest = waypoints[waypoints.length - 1];
+        const mids = waypoints.slice(0, -1).join('|');
+        window.open(`https://www.google.com/maps/dir/?api=1&destination=${dest}&waypoints=${encodeURIComponent(mids)}`, '_blank');
+      }
+    };
+
     window.copyTripPlan = function() {
-      const tripIds = readJson(KEY_TRIP, []);
-      const selected = tripIds.map(id => eventById[id]).filter(Boolean);
-      if (selected.length === 0) return showToast('請先選幾家店或點「一鍵推薦」喔！');
-      const totalSave = selected.reduce((s, e) => s + e._meta.estSavings, 0);
-      const slotMap = { day: '☀️ 上午玩樂', meal: '🍲 午晚餐', tea: '☕ 下午茶', night: '🎬 晚上行程' };
-      const lines = selected.map(e => `${slotMap[e._meta.tripSlot] || '🎁'}｜【${e.brand}】${e.title}（約省 $${e._meta.estSavings}）`).join('\n');
-      const text = `🎂 我的生日一日省錢行程（預計共省 NT$${totalSave}）：\n\n${lines}\n\n👉 壽星攻略原文：${location.href}`;
+      const store = getPlansStore();
+      const plan = getActivePlan(store);
+      const valid = plan.stops.filter(s => !!eventById[s.id]);
+      if (valid.length === 0) return showToast('請先選幾家店或點「一鍵推薦」喔！');
+      const totalSave = valid.reduce((sum, s) => sum + eventById[s.id]._meta.estSavings, 0);
+      const lines = valid.map((s, i) => {
+        const e = eventById[s.id];
+        return `${i + 1}. 【${e.brand}】${e.title}（約省 $${e._meta.estSavings}）` + (s.note ? `\n   📝 備註：${s.note}` : '');
+      }).join('\n');
+      const text = `🎂 ${plan.title}${plan.date ? ` (${plan.date})` : ''}｜預計共省 NT$${totalSave}：\n\n${lines}\n\n👉 壽星攻略原文：${location.href.split('?')[0]}`;
       navigator.clipboard.writeText(text).then(() => showToast('📋 已複製慶生行程表，快貼給朋友吧！'));
     };
+
+    window.copyTripShareLink = function() {
+      const store = getPlansStore();
+      const plan = getActivePlan(store);
+      if (!plan.stops.length) return showToast('行程還是空的，先加入站點再分享吧！');
+      const payload = {
+        t: plan.title,
+        d: plan.date,
+        s: plan.stops.map(x => [x.id, x.note || ''])
+      };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      const shareUrl = `${location.origin}${location.pathname}?trip=${encodeURIComponent(encoded)}`;
+      navigator.clipboard.writeText(shareUrl).then(() => showToast('🔗 已複製行程分享連結！朋友打開即可一鍵匯入！'));
+    };
+
+    function checkImportedTripUrl() {
+      try {
+        const params = new URLSearchParams(location.search);
+        const raw = params.get('trip');
+        if (!raw) return;
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (parsed && Array.isArray(parsed.s)) {
+          const store = getPlansStore();
+          const newId = 'plan-shared-' + Date.now();
+          store.plans.unshift({
+            id: newId,
+            title: (parsed.t || '朋友分享的行程') + ' (匯入)',
+            date: parsed.d || '',
+            stops: parsed.s.filter(x => eventById[x[0]]).map(x => ({ id: x[0], note: x[1] || '' }))
+          });
+          store.activeId = newId;
+          savePlansStore(store);
+          history.replaceState(null, '', location.pathname);
+          switchBdayTab('trip');
+          showToast('🎉 已匯入朋友分享的生日行程！');
+        }
+      } catch (e) {}
+    }
+
+    // ===== 4-2 精選主題行程範本 =====
+    const CURATED_TEMPLATES = [
+      {
+        id: 'tpl-north',
+        title: '🎢 新竹＋大台北・樂園 0 元＋燒肉蛋糕＋免費電影暴省組',
+        tag: '北區高省首選',
+        keywords: [/六福村/, /乾杯/, /星巴克|春水堂/, /國賓影城/],
+        notes: ['當日壽星 0 元入園，記得帶身分證', '提前訂位並加 KANPAI GO 會員領燒肉蛋糕', '喝杯下午茶休息一下', '國賓會員領當月免費電影票']
+      },
+      {
+        id: 'tpl-taichung',
+        title: '🥩 台中慶生之旅・麗寶半價＋屋馬茶六＋甜點吃喝組',
+        tag: '中區美食首選',
+        keywords: [/麗寶/, /屋馬|茶六/, /金色三麥|薄多義/, /85度C|春水堂/],
+        notes: ['當月壽星 450 元玩樂園＋摩天輪', '超人氣燒肉壽星折扣/畫盤甜點', '揪朋友吃蛋糕或炸雞翅山', '外帶飲品蛋糕完美收尾']
+      },
+      {
+        id: 'tpl-kaohsiung',
+        title: '🌊 高雄港都狂歡・義大 0 元入園＋漢來海港＋影城組',
+        tag: '南區必衝',
+        keywords: [/義大遊樂|義大世界/, /漢來海港/, /茶六|碳佐麻里/, /國賓影城/],
+        notes: ['當日壽星 0 元免費入園（需搭1位全票）', '漢來海港生蠔海鮮吃到飽壽星折扣', '高雄必吃燒肉慶生', '晚上看免費電影']
+      },
+      {
+        id: 'tpl-solo',
+        title: '💰 小資一人慶生・免同行免訂位・帶身分證就出發',
+        tag: '一人友善・零壓力',
+        keywords: [/千葉/, /爭鮮/, /路易莎|星巴克/, /國賓影城/],
+        notes: ['享味卡 5 折／一般壽星 75 折一人也能吃', 'APP 領當月壽星禮', '領咖啡買一送一或會員折扣', '自己看一場免費電影超享受']
+      }
+    ];
+
+    function resolveTemplateStops(tpl) {
+      const stops = [];
+      tpl.keywords.forEach((kw, i) => {
+        const match = bdayEvents.find(e => kw.test(`${e.brand} ${e.title}`) && !stops.some(s => s.id === e.id));
+        if (match) stops.push({ id: match.id, note: tpl.notes[i] || '' });
+      });
+      return stops;
+    }
+
+    function renderSharedTripsSection() {
+      const grid = document.getElementById('sharedTripsGrid');
+      if (!grid) return;
+      grid.innerHTML = CURATED_TEMPLATES.map(tpl => {
+        const stops = resolveTemplateStops(tpl);
+        const total = stops.reduce((s, st) => s + (eventById[st.id]?._meta.estSavings || 0), 0);
+        const brands = stops.map(st => eventById[st.id]?.brand).filter(Boolean).join(' → ');
+        return `
+          <div class="shared-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+              <span class="meta-pill ok">${escapeHtml(tpl.tag)}</span>
+              <span style="font-size:0.75rem;font-weight:700;color:#A66A1F;">約省 NT$${total.toLocaleString('zh-TW')}</span>
+            </div>
+            <div style="font-weight:700;font-size:0.9rem;line-height:1.4;">${escapeHtml(tpl.title)}</div>
+            <div style="font-size:0.76rem;color:var(--text-muted);line-height:1.45;">路線：${escapeHtml(brands)}</div>
+            <button type="button" class="btn-outline" style="margin-top:auto;padding:0.42rem 0.75rem;font-size:0.78rem;justify-content:center;" onclick="applyCuratedTemplate('${escapeHtml(tpl.id)}')">
+              <i class="fa-solid fa-clone"></i> 一鍵套用到我的行程
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.applyCuratedTemplate = function(tplId) {
+      const tpl = CURATED_TEMPLATES.find(t => t.id === tplId);
+      if (!tpl) return;
+      const store = getPlansStore();
+      const plan = getActivePlan(store);
+      plan.title = tpl.title.split('・')[0].replace(/^[^\u4e00-\u9fff]+/, '').trim() || tpl.title;
+      plan.stops = resolveTemplateStops(tpl);
+      savePlansStore(store);
+      renderTripPanel();
+      document.getElementById('panel-trip').scrollIntoView({ behavior: 'smooth' });
+      showToast('✨ 已套用精選慶生路線到你的行程！');
+    };
+
+    // ===== 4-3 一趟用最多（商圈聚集推薦＋地圖） =====
+    function renderVenuesSection() {
+      const cityFilterEl = document.getElementById('venueCityFilter');
+      if (cityFilterEl && cityFilterEl.options.length <= 1) {
+        const cities = [...new Set(TAIWAN_VENUES.map(v => v.city))];
+        cities.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          cityFilterEl.appendChild(opt);
+        });
+      }
+
+      const cityFilter = cityFilterEl?.value || '';
+      const sortMode = document.getElementById('venueSortMode')?.value || 'count';
+      const wishList = readJson(KEY_WISH, []);
+
+      let venues = TAIWAN_VENUES.map(v => {
+        const matchingDeals = bdayEvents.filter(e => v.match.test(`${e.brand} ${e.title}`));
+        const wishedCount = matchingDeals.filter(e => wishList.includes(e.id)).length;
+        const distKm = state.userLoc ? haversineKm(state.userLoc.lat, state.userLoc.lon, v.lat, v.lon) : null;
+        return { ...v, deals: matchingDeals, wishedCount, distKm };
+      });
+
+      if (cityFilter) venues = venues.filter(v => v.city === cityFilter);
+
+      venues.sort((a, b) => {
+        if (sortMode === 'wish') return b.wishedCount - a.wishedCount || b.deals.length - a.deals.length;
+        if (sortMode === 'near') return (a.distKm ?? 9999) - (b.distKm ?? 9999);
+        return b.deals.length - a.deals.length;
+      });
+
+      // 渲染商圈地圖
+      renderVenuesMap(venues);
+
+      const grid = document.getElementById('venueListGrid');
+      grid.innerHTML = venues.map(v => {
+        const isOpen = expandedVenueId === v.id;
+        return `
+          <div class="venue-card">
+            <div class="venue-card-head" onclick="toggleVenueExpand('${escapeHtml(v.id)}')">
+              <div>
+                <div style="display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.2rem;">
+                  <span class="meta-pill">${escapeHtml(v.city)}</span>
+                  <span class="meta-pill ok">可用 ${v.deals.length} 家優惠</span>
+                  ${v.wishedCount > 0 ? `<span class="meta-pill warn">⭐ 含你收藏 ${v.wishedCount} 家</span>` : ''}
+                  ${v.distKm !== null ? `<span class="dist-badge">${v.distKm.toFixed(1)} km</span>` : ''}
+                </div>
+                <div style="font-weight:700;font-size:0.9rem;">${escapeHtml(v.name)}</div>
+              </div>
+              <span style="font-size:0.85rem;color:var(--text-muted);">${isOpen ? '▲' : '▼'}</span>
+            </div>
+            <div style="font-size:0.77rem;color:var(--text-muted);line-height:1.45;">${escapeHtml(v.desc)}</div>
+            <div style="display:flex;gap:0.4rem;margin-top:0.2rem;">
+              <button type="button" class="act-btn" onclick="toggleVenueExpand('${escapeHtml(v.id)}')">${isOpen ? '收合名單' : `展開 ${v.deals.length} 家名單`}</button>
+              <button type="button" class="act-btn primary-link" style="margin-left:auto;" onclick="addVenueTopDealsToTrip('${escapeHtml(v.id)}')">+ 加入行程(前4家)</button>
+            </div>
+            ${isOpen ? `
+              <div class="venue-deals-list">
+                ${v.deals.map(d => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;font-size:0.76rem;padding:0.25rem 0;border-bottom:1px dashed var(--border-subtle);">
+                    <span><strong>${escapeHtml(d.brand)}</strong> · 約省 $${d._meta.estSavings}</span>
+                    <button type="button" class="act-btn" style="padding:0.18rem 0.45rem;font-size:0.7rem;" onclick="toggleTripItem('${escapeHtml(d.id)}')">+ 行程</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleVenueExpand = function(venueId) {
+      expandedVenueId = (expandedVenueId === venueId) ? null : venueId;
+      renderVenuesSection();
+    };
+
+    window.addVenueTopDealsToTrip = function(venueId) {
+      const v = TAIWAN_VENUES.find(x => x.id === venueId);
+      if (!v) return;
+      const matching = bdayEvents.filter(e => v.match.test(`${e.brand} ${e.title}`))
+        .sort((a, b) => b._meta.estSavings - a._meta.estSavings)
+        .slice(0, 4);
+      const store = getPlansStore();
+      const plan = getActivePlan(store);
+      plan.title = `${v.city}・${v.name.split('（')[0]} 之旅`;
+      plan.stops = matching.map(e => ({ id: e.id, note: `地點：${v.name.split('（')[0]}` }));
+      savePlansStore(store);
+      renderTripPanel();
+      document.getElementById('panel-trip').scrollIntoView({ behavior: 'smooth' });
+      showToast(`🛍️ 已把「${v.name.split('（')[0]}」熱門 ${matching.length} 家優惠加入行程！`);
+    };
+
+    window.locateForVenues = function() {
+      if (!navigator.geolocation) return showToast('瀏覽器不支援 GPS 定位');
+      navigator.geolocation.getCurrentPosition(pos => {
+        state.userLoc = { name: '目前位置', lat: pos.coords.latitude, lon: pos.coords.longitude };
+        document.getElementById('venueSortMode').value = 'near';
+        renderVenuesSection();
+        showToast('📍 已依離你最近的商圈排序！');
+      }, () => showToast('無法取得 GPS 權限，請改用縣市篩選'));
+    };
+
+    function renderVenuesMap(venues) {
+      if (typeof L === 'undefined') return;
+      const el = document.getElementById('venuesMap');
+      if (!el) return;
+      if (!venuesMap) {
+        venuesMap = L.map('venuesMap').setView([23.75, 120.95], 7);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 18
+        }).addTo(venuesMap);
+        venuesMapLayer = L.layerGroup().addTo(venuesMap);
+      }
+      venuesMapLayer.clearLayers();
+      const bounds = [];
+      venues.forEach(v => {
+        bounds.push([v.lat, v.lon]);
+        const r = Math.min(22, Math.max(9, Math.round(v.deals.length * 0.75)));
+        L.circleMarker([v.lat, v.lon], {
+          radius: r,
+          color: '#FFFFFF',
+          weight: 2,
+          fillColor: v.wishedCount > 0 ? '#E65100' : '#9E4570',
+          fillOpacity: 0.85
+        }).bindPopup(`
+          <div style="font-family:var(--font-sans);min-width:170px;">
+            <strong style="color:#9E4570;">${escapeHtml(v.name)}</strong><br>
+            <span style="font-size:0.78rem;">一次可用 <b>${v.deals.length}</b> 家壽星優惠</span><br>
+            <button type="button" onclick="addVenueTopDealsToTrip('${escapeHtml(v.id)}')" style="margin-top:6px;padding:3px 8px;border-radius:5px;border:none;background:#2D4B3E;color:#fff;font-size:0.75rem;cursor:pointer;">+ 套用此商圈行程</button>
+          </div>
+        `).addTo(venuesMapLayer);
+      });
+      if (bounds.length > 0) venuesMap.fitBounds(bounds, { padding: [25, 25], maxZoom: 12 });
+      setTimeout(() => venuesMap.invalidateSize(), 80);
+    }
 
     // ===== Nearby & Interactive Leaflet Map Engine (100% OpenStreetMap + Own Data) =====
     function haversineKm(lat1, lon1, lat2, lon2) {
@@ -1961,6 +2459,7 @@
     renderAllChips();
     applyFilters();
     loadFeedbackCounts();
+    checkImportedTripUrl();
   })();
   </script>
 </body>
