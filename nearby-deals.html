@@ -307,7 +307,21 @@
       { kw: /頑皮世界/, name: '頑皮世界野生動物園（台南學甲）', lat: 23.2662, lon: 120.2145, cat: 'fun' },
       { kw: /凱菲屋|君悅/, name: '台北君悅酒店 凱菲屋', lat: 25.0352, lon: 121.5629, cat: 'restaurant' },
       { kw: /豐FOOD|典華/, name: '大直典華 豐FOOD海陸百匯', lat: 25.0837, lon: 121.5553, cat: 'restaurant' },
-      { kw: /MUCROWN|松仁威秀/, name: '台北松仁威秀 MUVIE CINEMAS', lat: 25.0358, lon: 121.5681, cat: 'fun' }
+      { kw: /MUCROWN|松仁威秀/, name: '台北松仁威秀 MUVIE CINEMAS', lat: 25.0358, lon: 121.5681, cat: 'fun' },
+      { kw: /SOGO.*忠孝|忠孝館/, brand: '遠東 SOGO', name: '遠東 SOGO 台北忠孝館', lat: 25.0418, lon: 121.5447, cat: 'retail' },
+      { kw: /SOGO.*復興|復興館/, brand: '遠東 SOGO', name: '遠東 SOGO 台北復興館', lat: 25.0412, lon: 121.5435, cat: 'retail' },
+      { kw: /SOGO.*天母|天母館/, brand: '遠東 SOGO', name: '遠東 SOGO 台北天母館', lat: 25.1049, lon: 121.5249, cat: 'retail' },
+      { kw: /SOGO.*中壢|中壢店/, brand: '遠東 SOGO', name: '遠東 SOGO 中壢店', lat: 24.9628, lon: 121.2248, cat: 'retail' },
+      { kw: /SOGO.*新竹|新竹店/, brand: '遠東 SOGO', name: '遠東 SOGO 新竹店', lat: 24.8099, lon: 120.9746, cat: 'retail' },
+      { kw: /SOGO.*高雄|高雄店/, brand: '遠東 SOGO', name: '遠東 SOGO 高雄店', lat: 22.6134, lon: 120.3054, cat: 'retail' },
+      { kw: /新光三越.*信義|信義新天地/, brand: '新光三越', name: '新光三越 台北信義新天地', lat: 25.0361, lon: 121.5672, cat: 'retail' },
+      { kw: /新光三越.*南西/, brand: '新光三越', name: '新光三越 台北南西店', lat: 25.0524, lon: 121.5208, cat: 'retail' },
+      { kw: /新光三越.*站前/, brand: '新光三越', name: '新光三越 台北站前店', lat: 25.0462, lon: 121.5152, cat: 'retail' },
+      { kw: /新光三越.*天母/, brand: '新光三越', name: '新光三越 台北天母店', lat: 25.1147, lon: 121.5316, cat: 'retail' },
+      { kw: /新光三越.*台中|中港/, brand: '新光三越', name: '新光三越 台中中港店', lat: 24.1650, lon: 120.6435, cat: 'retail' },
+      { kw: /新光三越.*台南|新天地/, brand: '新光三越', name: '新光三越 台南新天地', lat: 22.9870, lon: 120.1979, cat: 'retail' },
+      { kw: /新光三越.*左營/, brand: '新光三越', name: '新光三越 高雄左營店', lat: 22.6879, lon: 120.3095, cat: 'retail' },
+      { kw: /京站/, brand: '京站', name: '京站時尚廣場（台北車站）', lat: 25.0493, lon: 121.5177, cat: 'retail' }
     ];
 
     // OSM 公開門市名稱與品牌關鍵字比對規則（覆蓋全台餐飲/手搖/速食/超商/超市/影城/美妝/生活）
@@ -415,7 +429,7 @@
         cat = 'fastfood';
       } else if (e.promo_group === 'restaurant' || /王品|石二鍋|築間|肉多多|馬辣|海底撈|千葉|乾杯|燒肉|牛角|屋馬|茶六|碳佐麻里|爭鮮|壽司郎|藏壽司|丸亀|一風堂|花月嵐|饗食天堂|饗賓|漢來|欣葉|瓦城|豆府|勝博殿|薄多義|古拉爵|金色三麥|貳樓|TGI|凱菲屋|豐FOOD|火鍋|餐廳|Buffet/.test(text)) {
         cat = 'restaurant';
-      } else if (/IKEA|MUJI|無印|寶雅|康是美|屈臣氏|誠品|特賣會|百貨/.test(text)) {
+      } else if (e.promo_group === 'retail' || tags.includes('百貨公告') || /IKEA|MUJI|無印|寶雅|康是美|屈臣氏|誠品|SOGO|新光三越|京站|遠東百貨|微風|特賣會|百貨/.test(text)) {
         cat = 'retail';
       } else if (tags.includes('壽星好康')) {
         cat = 'birthday';
@@ -628,6 +642,9 @@
       '康是美': /康是美/,
       '屈臣氏': /屈臣氏/,
       '誠品': /誠品/,
+      '遠東 SOGO': /SOGO|遠東SOGO/,
+      '新光三越': /新光三越/,
+      '京站': /京站/,
       '六福村': /六福村/,
       '義大遊樂世界': /義大遊樂|義大世界/,
       '劍湖山世界': /劍湖山/,
@@ -759,6 +776,36 @@
       }
 
       pois.sort((a, b) => a.distKm - b.distKm);
+
+      // 加入百貨固定專館地標（SOGO／新光三越／京站等），讓各百貨官方公告在地圖上也能點擊查看
+      const landmarkSeen = new Set();
+      for (let i = 0; i < KNOWN_LANDMARKS.length; i++) {
+        const lm = KNOWN_LANDMARKS[i];
+        if (!lm.brand) continue;
+        const dist = haversineKm(lat, lon, lm.lat, lm.lon);
+        const matchedDeals = physicalDeals.filter(d => lm.kw.test(`${d.brand || ''} ${d.title || ''} ${d.dept_branch || ''}`) || (d.brand === lm.brand && /全台|全館/.test(d.title || '')));
+        if (matchedDeals.length === 0) continue;
+        if (dist <= radiusKm && !landmarkSeen.has(lm.name)) {
+          landmarkSeen.add(lm.name);
+          pois.push({
+            storeName: lm.name,
+            brandKey: lm.brand,
+            lat: lm.lat,
+            lon: lm.lon,
+            distKm: dist,
+            cat: lm.cat || 'retail',
+            matchedDeals
+          });
+        }
+        for (let j = 0; j < matchedDeals.length; j++) {
+          const did = matchedDeals[j].id;
+          if (!nearestMap[did] || dist < nearestMap[did].distKm) {
+            nearestMap[did] = { distKm: dist, storeName: lm.name, lat: lm.lat, lon: lm.lon, cat: lm.cat || 'retail' };
+          }
+        }
+      }
+      pois.sort((a, b) => a.distKm - b.distKm);
+
       state.poiList = pois;
       state.dealNearest = nearestMap;
 

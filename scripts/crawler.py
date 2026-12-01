@@ -1,5 +1,6 @@
 import urllib.request
 import urllib.parse
+import http.cookiejar
 import re
 import json
 import time
@@ -2651,6 +2652,486 @@ def smart_deduplicate_news(events):
 
     return non_news + kept
 
+def _clean_block_html(raw_html):
+    """保留區塊換行並移除內聯標籤，避免「滿 <span>3,500</span> 元」被拆斷"""
+    if not raw_html:
+        return []
+    txt = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', raw_html, flags=re.S | re.I)
+    txt = re.sub(r'</?(?:br|p|div|li|tr|td|th|h[1-6]|section|article)[^>]*>', '\n', txt, flags=re.I)
+    txt = re.sub(r'<[^>]+>', '', txt)
+    lines = []
+    for ln in txt.splitlines():
+        clean_ln = re.sub(r'\s+', ' ', unescape(ln)).strip()
+        if clean_ln:
+            lines.append(clean_ln)
+    return lines
+
+
+def _extract_promo_highlights(lines, fallback_title=''):
+    """從百貨公告內文抽取「消費門檻／會員券／兌換地點／贈品」等可分享重點"""
+    skip_rx = re.compile(
+        r'二、三聯|手寫發票|發票遺失|本公司保留|遠東Garden City|Copyright|隱私權|注意事項|'
+        r'無法累積快樂購|蓋章後恕不|禮換單|修改室|儲值之發票|已兌畢|最新活動內容\|'
+    )
+    hit_rx = re.compile(
+        r'憑券|會員|卡友|來店禮|滿\s*[\d,，]+\s*元|單筆|累計|累積|免費|買一送一|買1送1|'
+        r'現抵|折抵|贈|送|兌換|點數|飲品|餐飲|APP|限量|加碼|抽'
+    )
+    picked = []
+    for ln in lines:
+        if len(ln) < 6 or len(ln) > 220:
+            continue
+        if skip_rx.search(ln):
+            continue
+        if ln == fallback_title or ln.endswith('遠東SOGO百貨'):
+            continue
+        if hit_rx.search(ln):
+            if ln not in picked:
+                picked.append(ln)
+            if len(picked) >= 3:
+                break
+    summary = '｜'.join(picked) if picked else fallback_title
+    # 嘗試抽出具體贈品或折扣詞作為 prizes（避開「兌換地點／時間／方式／完畢」）
+    prize_m = re.search(r'(?:即可兌換|可兌換|兌換(?!(?:地點|時間|方式|諮詢|處|櫃|完畢|後|過))|免費送|免費領|即贈|加贈|可獲贈|贈送|現抵|抽)\s*[「『]?([^「」『』。\n｜]{3,28})[」』]?', summary)
+    if not prize_m:
+        prize_m = re.search(r'(?:滿[\d,，]+元[^。｜]{0,12}(?:送|贈|折|抵|換)[^。｜]{2,22})', summary)
+    prize = prize_m.group(0).strip() if prize_m else '百貨會員／滿額好康優惠'
+    return summary[:240], prize[:45]
+
+
+def _parse_date_range(text, default_year):
+    """解析公告中的起迄日期，回傳 (start_str, end_str)"""
+    if not text:
+        return None, None
+    # 完整年月日範圍：2026/12/3 ~ 2026/12/27 或 2026.11.18~2026.12.14
+    m = re.search(r'(20\d{2})[./-](\d{1,2})[./-](\d{1,2})\s*[~～\-－至]\s*(?:(20\d{2})[./-])?(\d{1,2})[./-](\d{1,2})', text)
+    if m:
+        y1, m1, d1 = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        y2 = int(m.group(4)) if m.group(4) else y1
+        m2, d2 = int(m.group(5)), int(m.group(6))
+        if not m.group(4) and m2 < m1:
+            y2 += 1
+        return f"{y1:04d}/{m1:02d}/{d1:02d}", f"{y2:04d}/{m2:02d}/{d2:02d}"
+    # 月/日範圍：12/3(四)~12/27(日) 或 12/1-12/31
+    m = re.search(r'(?<!\d)(\d{1,2})[./](\d{1,2})(?:\([^)]+\))?\s*[~～\-－至]\s*(\d{1,2})[./](\d{1,2})', text)
+    if m:
+        m1, d1, m2, d2 = int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4))
+        y1 = default_year
+        y2 = default_year + (1 if m2 < m1 else 0)
+        return f"{y1:04d}/{m1:02d}/{d1:02d}", f"{y2:04d}/{m2:02d}/{d2:02d}"
+    # 單一完整日期：2026/12/3
+    m = re.search(r'(20\d{2})[./-](\d{1,2})[./-](\d{1,2})', text)
+    if m:
+        dt = f"{int(m.group(1)):04d}/{int(m.group(2)):02d}/{int(m.group(3)):02d}"
+        return dt, dt
+    return None, None
+
+
+def _build_dept_tags(text, default_dining=False):
+    tags = ['百貨公告', '熱門好康']
+    if any(k in text for k in ['買一送一', '買1送1', '半價', '折', '現抵', '抵用券', '優惠券', '滿額', '滿千']):
+        tags.insert(0, '買一送一')
+    if any(k in text for k in ['壽星', '生日']):
+        tags.append('壽星好康')
+    if any(k in text for k in ['抽', '好禮', '機票']):
+        tags.append('大獎抽獎')
+    if default_dining or any(k in text for k in ['餐飲', '美食', '餐廳', '飲品', '咖啡', '茶', '火鍋', '燒肉', '珍奶', 'YABI', '瓦城']):
+        promo_group = 'restaurant'
+    else:
+        promo_group = 'retail'
+    return list(dict.fromkeys(tags)), promo_group
+
+
+def crawl_department_stores_live(today):
+    """即時自動爬取台灣各大百貨（SOGO／新光三越／誠品生活／京站）最新官方公告與餐飲券優惠"""
+    print("=== 正在即時爬取百貨公司（SOGO／新光三越／誠品／京站）最新公告 ===")
+    cj = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+    opener.addheaders = [
+        ('User-Agent', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'),
+        ('Accept', 'text/html,application/xhtml+xml,application/json,*/*;q=0.9'),
+        ('Accept-Language', 'zh-TW,zh;q=0.9'),
+    ]
+    dept_events = []
+
+    # 1. 遠東 SOGO 百貨官網直爬（全台＋忠孝／復興／天母／中壢／新竹／高雄）
+    sogo_branches = [
+        ('tp1', 'SOGO 台北忠孝館'),
+        ('tp2', 'SOGO 台北復興館'),
+        ('tm', 'SOGO 台北天母館'),
+        ('zl', 'SOGO 中壢店'),
+        ('hcbc', 'SOGO 新竹店'),
+        ('ks', 'SOGO 高雄店'),
+        ('home', '遠東 SOGO 全台'),
+    ]
+    sogo_skip_rx = re.compile(r'招募中|APP新版功能|得獎名單|中獎名單|已兌畢|公休|營業時間調整')
+    sogo_seen = set()
+    sogo_added = 0
+    for code, branch_name in sogo_branches:
+        candidates = []
+        for sub_path in ('newslist', 'newsdate'):
+            try:
+                html = opener.open(f'https://info.sogo.com.tw/{code}/{sub_path}', timeout=10).read().decode('utf-8', errors='replace')
+                for href, inner in re.findall(r'<a[^>]+href=["\'](/' + code + r'/news/\d+)["\'][^>]*>(.*?)</a>', html, re.S):
+                    txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', unescape(inner))).strip()
+                    if txt and not sogo_skip_rx.search(txt):
+                        candidates.append((href, txt))
+            except Exception:
+                pass
+        # 優先保留較新的活動（ID 前綴 26/27）
+        unique_links = []
+        seen_href = set()
+        for href, txt in candidates:
+            if href not in seen_href:
+                seen_href.add(href)
+                unique_links.append((href, txt))
+        branch_picked = 0
+        for href, raw_txt in unique_links:
+            if branch_picked >= 3:
+                break
+            news_id = href.rsplit('/', 1)[-1]
+            # 檢查清單卡片日期是否已明顯過期
+            sd, ed = _parse_date_range(raw_txt, today.year)
+            if ed:
+                try:
+                    if datetime.strptime(ed, '%Y/%m/%d').date() < today:
+                        continue
+                except Exception:
+                    pass
+            elif news_id[:2].isdigit() and int(news_id[:2]) < (today.year % 100):
+                continue
+
+            full_url = f'https://info.sogo.com.tw{href}'
+            try:
+                dhtml = opener.open(full_url, timeout=10).read().decode('utf-8', errors='replace')
+            except Exception:
+                continue
+            desc_m = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)["\']', dhtml, re.I)
+            title_clean = unescape(desc_m.group(1)).strip() if desc_m else raw_txt
+            if not title_clean or sogo_skip_rx.search(title_clean):
+                continue
+            dedup_title_key = f"{title_clean[:18]}"
+            # 若全館同題目已收錄，僅略過重複全館文；各分館若日期或門檻不同則保留分館標示
+            if code == 'home' and dedup_title_key in sogo_seen:
+                continue
+
+            body = dhtml.split('<body', 1)[-1]
+            lines = _clean_block_html(body)
+            summary, prize = _extract_promo_highlights(lines, title_clean)
+            if not sd or not ed:
+                sd2, ed2 = _parse_date_range(' '.join(lines[:15]), today.year)
+                sd = sd or sd2
+                ed = ed or ed2
+            if ed:
+                try:
+                    if datetime.strptime(ed, '%Y/%m/%d').date() < today:
+                        continue
+                except Exception:
+                    pass
+            dl = ed or (today + timedelta(days=14)).strftime('%Y/%m/%d')
+            og_img_m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', dhtml, re.I)
+            img_url = og_img_m.group(1) if og_img_m else 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80'
+
+            tags, promo_group = _build_dept_tags(f"{title_clean} {summary}")
+            sogo_seen.add(dedup_title_key)
+            branch_picked += 1
+            sogo_added += 1
+            dept_events.append({
+                'id': f'dept-sogo-{code}-{news_id}',
+                'title': f'【{branch_name}】{title_clean}',
+                'brand': '遠東 SOGO',
+                'dept_branch': branch_name,
+                'tags': tags,
+                'promo_group': promo_group,
+                'time': f"{sd or today.strftime('%Y/%m/%d')} ~ {dl}",
+                'deadline': dl,
+                'qualification': f'[{branch_name}] {summary}',
+                'prizes': [prize],
+                'imageUrl': img_url,
+                'activityUrl': full_url,
+                'officialUrl': f'https://info.sogo.com.tw/{code}/newslist'
+            })
+    print(f"  [百貨直爬] 遠東 SOGO 各館取得 {sogo_added} 檔即時官方公告")
+
+    # 2. 新光三越官網 JSON ASR API 直爬（首頁焦點＋全台 13 個分店）
+    skm_added = 0
+    try:
+        opener.open('https://www.skm.com.tw/', timeout=10).read()
+        req_tok = urllib.request.Request(
+            'https://www.skm.com.tw/asr/token',
+            data=b'{}',
+            headers={'Content-Type': 'application/json; charset=UTF-8', 'X-Requested-With': 'ASR', 'Referer': 'https://www.skm.com.tw/', 'Origin': 'https://www.skm.com.tw'}
+        )
+        tok = json.loads(opener.open(req_tok, timeout=10).read().decode('utf-8')).get('token')
+        if tok:
+            def _call_skm(method, params):
+                payload = json.dumps({'batchId': 1, 'page': '/', 'calls': [{'id': 0, 'worker': 'CustomWorker_V4', 'method': method, 'params': params}]}).encode('utf-8')
+                req = urllib.request.Request(
+                    f'https://www.skm.com.tw/asr/call/CustomWorker_V4.{method}.asr',
+                    data=payload,
+                    headers={'Content-Type': 'application/json; charset=UTF-8', 'X-Requested-With': 'ASR', 'X-ASR-Token': tok, 'Referer': 'https://www.skm.com.tw/', 'Origin': 'https://www.skm.com.tw'}
+                )
+                return json.loads(opener.open(req, timeout=12).read().decode('utf-8'))['replies'][0]['data']
+
+            skm_raw_items = []
+            try:
+                idx_data = _call_skm('Get_V4_Index_Content_V2', [])
+                for blk in (idx_data or []):
+                    if blk.get('type') == 'IndexBanner':
+                        skm_raw_items.append(('新光三越 全台', blk))
+                    elif blk.get('type') == 'MediaList':
+                        for sub in (blk.get('list') or []):
+                            skm_raw_items.append(('新光三越 全台', sub))
+            except Exception:
+                pass
+
+            skm_branches = [
+                ('1', '新光三越 台北信義新天地'), ('2', '新光三越 台北站前店'), ('3', '新光三越 台北南西店'),
+                ('4', '新光三越 台北天母店'), ('6', '新光三越 桃園站前店'), ('7', '新光三越 台中中港店'),
+                ('8', '新光三越 嘉義垂楊店'), ('9', '新光三越 SKM Park'), ('10', '新光三越 台南新天地'),
+                ('11', '新光三越 高雄三多店'), ('12', '新光三越 高雄左營店'), ('13', '新光三越 Diamond Towers'),
+                ('15', '新光三越 台南小北門店')
+            ]
+            for bid, bname in skm_branches:
+                try:
+                    bdata = _call_skm('Get_V4_StoreBranch_Index_Content', [bid])
+                    if isinstance(bdata, dict):
+                        real_bname = f"新光三越 {bdata.get('branchName') or bname.replace('新光三越 ', '')}"
+                        for lst_key in ('list_banner', 'list_new'):
+                            for item in (bdata.get(lst_key) or []):
+                                skm_raw_items.append((real_bname, item))
+                except Exception:
+                    pass
+
+            promo_rx = re.compile(r'卡友|贈獎|美食|優惠|點數|滿額|週年慶|來店禮|買一送一|買1送1|折|贈|送|抽|券|餐廳|免費|9\s*折|聯名卡|LINE Pay')
+            skm_skip_rx = re.compile(r'紙袋減量|Gold Lounge|戰陀螺|男裝時尚|服務資訊')
+            by_key = {}
+            for bname, item in skm_raw_items:
+                title = clean_text(item.get('title') or '')
+                short_desc = clean_text(item.get('short_desc') or '')
+                sort_t = clean_text(item.get('sort_title') or '')
+                href = (item.get('href_url') or item.get('redirect_url') or '').strip()
+                if not title or not href or skm_skip_rx.search(title):
+                    continue
+                if not promo_rx.search(f"{sort_t} {title} {short_desc}"):
+                    continue
+                pstime = (item.get('pstime') or '').strip()[:10]
+                petime = (item.get('petime') or '').strip()[:10]
+                if petime:
+                    try:
+                        ed_dt = datetime.strptime(petime, '%Y/%m/%d').date()
+                        if ed_dt < today:
+                            continue
+                    except Exception:
+                        pass
+                key = href.split('#')[0]
+                if key not in by_key:
+                    by_key[key] = {'branches': [bname], 'item': item, 'title': title, 'short_desc': short_desc, 'sort_t': sort_t, 'pstime': pstime, 'petime': petime, 'href': href}
+                elif bname not in by_key[key]['branches']:
+                    by_key[key]['branches'].append(bname)
+
+            # 平衡各地區分店＋全台焦點，避免同一分館洗版
+            ranked = list(by_key.values())
+            ranked.sort(key=lambda x: (0 if (x['petime'] and int(x['petime'][:4]) <= today.year + 1) else 1, len(x['branches'])))
+            branch_quota = {}
+            picked_skm = []
+            for rec in ranked:
+                b0 = '全台' if ('新光三越 全台' in rec['branches'] or len(rec['branches']) >= 4) else rec['branches'][0]
+                cap = 6 if b0 == '全台' else 3
+                if branch_quota.get(b0, 0) >= cap:
+                    continue
+                branch_quota[b0] = branch_quota.get(b0, 0) + 1
+                picked_skm.append(rec)
+                if len(picked_skm) >= 18:
+                    break
+            for rec in picked_skm:
+                branches_lbl = '新光三越 全台' if ('新光三越 全台' in rec['branches'] or len(rec['branches']) >= 4) else '、'.join(rec['branches'][:2])
+                ed_raw = rec['petime']
+                try:
+                    ed_dt = datetime.strptime(ed_raw, '%Y/%m/%d').date() if ed_raw else today + timedelta(days=21)
+                    if ed_dt.year > today.year + 1:
+                        ed_dt = today + timedelta(days=30)
+                except Exception:
+                    ed_dt = today + timedelta(days=21)
+                dl = ed_dt.strftime('%Y/%m/%d')
+                sd = rec['pstime'] or today.strftime('%Y/%m/%d')
+                desc_txt = rec['short_desc'] or rec['title']
+                tags, promo_group = _build_dept_tags(f"{rec['sort_t']} {rec['title']} {desc_txt}", default_dining=(rec['sort_t'] == '美食'))
+                prize_m = re.search(r'(?:最高|可抵|送|贈|折|抽|拿)\s*([^，。；!\n]{3,28})', f"{rec['title']} {desc_txt}")
+                prize = prize_m.group(0).strip() if prize_m else f"新光三越 {rec['sort_t'] or '會員'}優惠"
+                hid = hashlib.md5(rec['href'].encode('utf-8')).hexdigest()[:8]
+                skm_added += 1
+                dept_events.append({
+                    'id': f'dept-skm-{hid}',
+                    'title': f"【{branches_lbl}】{rec['title']}",
+                    'brand': '新光三越',
+                    'dept_branch': branches_lbl,
+                    'tags': tags,
+                    'promo_group': promo_group,
+                    'time': f"{sd} ~ {dl}",
+                    'deadline': dl,
+                    'qualification': f"[{branches_lbl}] {desc_txt[:220]}",
+                    'prizes': [prize[:45]],
+                    'imageUrl': rec['item'].get('img') or 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80',
+                    'activityUrl': rec['href'],
+                    'officialUrl': 'https://www.skm.com.tw/eventz'
+                })
+    except Exception as ex:
+        print(f"  [百貨直爬] 新光三越 ASR 失敗: {ex}")
+    print(f"  [百貨直爬] 新光三越取得 {skm_added} 檔即時官方公告")
+
+    # 3. 京站時尚廣場官網直爬（https://www.qsquare.com.tw/event-list.php?lv01_type=ALL）
+    qs_added = 0
+    try:
+        qhtml = opener.open('https://www.qsquare.com.tw/event-list.php?lv01_type=ALL', timeout=10).read().decode('utf-8', errors='replace')
+        qlinks = re.findall(r'href=["\'](event-detail\.php\?[^"\']+)["\'][^>]*>(.*?)</a>', qhtml, re.S)
+        qseen = set()
+        for rel, inner in qlinks:
+            if qs_added >= 6:
+                break
+            if rel in qseen:
+                continue
+            qseen.add(rel)
+            txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', unescape(inner))).strip()
+            if not txt or '已兌畢' in txt:
+                continue
+            sd, ed = _parse_date_range(txt, today.year)
+            if ed:
+                try:
+                    if datetime.strptime(ed, '%Y/%m/%d').date() < today:
+                        continue
+                except Exception:
+                    pass
+            detail_url = f"https://www.qsquare.com.tw/{rel.replace('&amp;', '&')}"
+            q_img = 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80'
+            try:
+                dhtml = opener.open(detail_url, timeout=8).read().decode('utf-8', errors='replace')
+                og_im = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', dhtml, re.I)
+                if og_im:
+                    q_img = og_im.group(1)
+                q_body = dhtml.split('<div class="event-info">', 1)[-1].split('<footer', 1)[0]
+                lines = _clean_block_html(q_body)
+                summary, prize = _extract_promo_highlights(lines, txt)
+            except Exception:
+                summary, prize = txt, '京站 Q 卡／來店贈禮'
+            title_clean = re.sub(r'20\d{2}\.\d{1,2}\.\d{1,2}\s*[~～-]\s*(?:20\d{2}\.)?\d{1,2}\.\d{1,2}', '', txt).strip()
+            dl = ed or (today + timedelta(days=14)).strftime('%Y/%m/%d')
+            tags, promo_group = _build_dept_tags(f"{title_clean} {summary}")
+            hid = hashlib.md5(rel.encode('utf-8')).hexdigest()[:8]
+            qs_added += 1
+            dept_events.append({
+                'id': f'dept-qsquare-{hid}',
+                'title': f'【京站時尚廣場】{title_clean[:68]}',
+                'brand': '京站',
+                'dept_branch': '京站時尚廣場（台北車站）',
+                'tags': tags,
+                'promo_group': promo_group,
+                'time': f"{sd or today.strftime('%Y/%m/%d')} ~ {dl}",
+                'deadline': dl,
+                'qualification': f"[京站時尚廣場] {summary}",
+                'prizes': [prize],
+                'imageUrl': q_img,
+                'activityUrl': detail_url,
+                'officialUrl': 'https://www.qsquare.com.tw/event-list.php?lv01_type=ALL'
+            })
+    except Exception as ex:
+        print(f"  [百貨直爬] 京站官網失敗: {ex}")
+    print(f"  [百貨直爬] 京站時尚廣場取得 {qs_added} 檔即時官方公告")
+
+    # 4. 誠品生活（迷誠品 meet.eslite.com 官方報導）＆百貨會員／餐飲聯名快報（Google News RSS）
+    eslite_queries = [
+        ('誠品生活', 'site:meet.eslite.com (優惠 OR 會員 OR 買一送一 OR 滿千送百 OR 滿額 OR 送 OR 贈 OR 憑券 OR 抽)'),
+        ('誠品南西/餐飲', '("誠品南西" OR "誠品松菸" OR "誠品新店" OR "誠品生活480" OR "誠品生活新板") (優惠 OR 會員 OR 買一送一 OR 憑券 OR 送 OR 滿額 OR 免費)'),
+        ('百貨餐飲聯名', '("SOGO" OR "新光三越" OR "誠品" OR "微風" OR "遠百") ("買一送一" OR "會員卡" OR "憑券" OR "免費送" OR "滿額贈" OR "來店禮")'),
+    ]
+    rss_seen = set()
+    rss_added = 0
+    eslite_branches = ['誠品南西', '誠品生活南西', '誠品松菸', '誠品新店', '誠品生活新板', '誠品生活480', '誠品西門', '誠品線上', 'R79']
+    for q_label, query in eslite_queries:
+        try:
+            u = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+            xml_data = opener.open(u, timeout=10).read()
+            root = ET.fromstring(xml_data)
+            per_feed = 0
+            for item in root.findall('.//item'):
+                raw_title = (item.findtext('title') or '').strip()
+                link = (item.findtext('link') or '').strip()
+                pub_str = (item.findtext('pubDate') or '').strip()
+                if not raw_title or not link or not pub_str:
+                    continue
+                try:
+                    pub_dt = parsedate_to_datetime(pub_str).date()
+                except Exception:
+                    continue
+                age_days = (today - pub_dt).days
+                if age_days < 0 or age_days > 25:
+                    continue
+                title_clean = re.sub(r'\s+-\s+[^-]+$', '', raw_title).strip()
+                if re.search(r'得獎名單|中獎名單|服務資訊|對談|座談會|營收|億元|董事會|股價', title_clean):
+                    continue
+                if not re.search(r'優惠|會員|買一送一|買1送1|贈|送|滿千|滿額|折|抽|憑券|來店禮|免費|加購', title_clean):
+                    continue
+                # 檢查標題內日期若已截止則略過
+                sd, ed = _parse_date_range(title_clean, today.year)
+                if ed:
+                    try:
+                        if datetime.strptime(ed, '%Y/%m/%d').date() < today:
+                            continue
+                    except Exception:
+                        pass
+                elif age_days > 14:
+                    continue
+
+                if '誠品' in title_clean or '迷誠品' in raw_title:
+                    brand_name = '誠品生活'
+                elif 'SOGO' in title_clean.upper():
+                    brand_name = '遠東 SOGO'
+                elif '新光三越' in title_clean:
+                    brand_name = '新光三越'
+                elif '微風' in title_clean:
+                    brand_name = '微風廣場'
+                elif '遠百' in title_clean or '遠東百貨' in title_clean:
+                    brand_name = '遠東百貨'
+                else:
+                    brand_name = '百貨生活'
+
+                branch_hit = next((b for b in eslite_branches if b in title_clean), brand_name)
+                dedup_k = re.sub(r'[^\w\u4e00-\u9fff]+', '', title_clean)[:14]
+                if dedup_k in rss_seen:
+                    continue
+                rss_seen.add(dedup_k)
+
+                dl = ed or (pub_dt + timedelta(days=14)).strftime('%Y/%m/%d')
+                tags, promo_group = _build_dept_tags(title_clean)
+                prize_m = re.search(r'(?:送|贈|抽|加購|抵|換)\s*([^，。｜!\n]{3,28})', title_clean)
+                prize = prize_m.group(0).strip() if prize_m else '百貨會員／消費滿額禮'
+                hid = hashlib.md5(dedup_k.encode('utf-8')).hexdigest()[:8]
+                per_feed += 1
+                rss_added += 1
+                dept_events.append({
+                    'id': f'dept-rss-{hid}',
+                    'title': f'【{branch_hit}】{title_clean}',
+                    'brand': brand_name,
+                    'dept_branch': branch_hit,
+                    'tags': tags,
+                    'promo_group': promo_group,
+                    'time': f"{sd or pub_dt.strftime('%Y/%m/%d')} ~ {dl}",
+                    'deadline': dl,
+                    'qualification': f"[{branch_hit}] {title_clean}（發布日 {pub_dt.strftime('%Y/%m/%d')}，點擊連結查看完整憑券／會員／門市適用細則）",
+                    'prizes': [prize[:45]],
+                    'imageUrl': 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80',
+                    'activityUrl': link,
+                    'officialUrl': link
+                })
+                if per_feed >= 6:
+                    break
+        except Exception as ex:
+            print(f"  [百貨快報] {q_label} 失敗: {ex}")
+    print(f"  [百貨快報] 誠品生活＆百貨餐飲聯名取得 {rss_added} 則")
+
+    return dept_events
+
+
 if __name__ == '__main__':
     today = datetime.now().date()
     print(f"=== 開始執行每日自動更新流程，當前基準日期: {today} ===")
@@ -2684,6 +3165,9 @@ if __name__ == '__main__':
     # 2.5 即時爬取各大品牌官網與每日優惠情報
     live_brand_events = crawl_brand_official_and_news(today)
 
+    # 2.6 即時爬取台灣百貨公司（SOGO／新光三越／誠品生活／京站）公告與餐飲券優惠
+    live_dept_events = crawl_department_stores_live(today)
+
     # 3. 動態生成當日最新生活情報（買一送一、壽星好康、每日賺點、稅捐處發票換禮券）
     dynamic_intelligence_events = get_dynamic_free_intelligence(today)
 
@@ -2697,8 +3181,8 @@ if __name__ == '__main__':
     seen_ids = set()
     combined_events = []
     
-    # 優先加入即時限免遊戲、品牌官網即時活動與動態情報
-    for e in live_epic_events + live_brand_events + dynamic_intelligence_events + additional_events + mobile_payment_events:
+    # 優先加入即時限免遊戲、品牌官網即時活動、百貨即時公告與動態情報
+    for e in live_epic_events + live_brand_events + live_dept_events + dynamic_intelligence_events + additional_events + mobile_payment_events:
         if e['id'] not in seen_ids:
             seen_ids.add(e['id'])
             combined_events.append(e)

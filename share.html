@@ -1519,6 +1519,19 @@
           <button class="btn btn-threads" onclick="postToThreads('text-10')"><i class="fa-brands fa-threads"></i> 直通 Threads 發文 ↗</button>
         </div>
       </div>
+
+      <!-- 範本 11：百貨最新公告精華（SOGO／新光三越／誠品生活／京站） -->
+      <div class="post-card" style="border-color:#D7C4E2; background:#FCF9FE;">
+        <div class="card-top" style="border-bottom-color:#EDE1F5;">
+          <span class="template-tag" style="color:#6A1B9A;"><i class="fa-solid fa-bag-shopping"></i> 範本十一：🏬 百貨最新公告速報（SOGO／新光三越／誠品／京站）</span>
+          <span class="template-desc">自動爬取各百貨分店滿額贈、卡友禮、會員消費贈飲最新公告</span>
+        </div>
+        <textarea id="text-11" class="textarea-box" style="min-height: 220px;"></textarea>
+        <div class="actions-bar">
+          <button class="btn btn-copy" onclick="copyText('text-11')"><i class="fa-regular fa-copy"></i> 複製內文</button>
+          <button class="btn btn-threads" onclick="postToThreads('text-11')"><i class="fa-brands fa-threads"></i> 直通 Threads 發文 ↗</button>
+        </div>
+      </div>
     </div>
 
     <!-- ==================== 4. FB 社團一鍵發文推廣專區 ==================== -->
@@ -1696,6 +1709,27 @@
           <button class="btn btn-fb" onclick="postToFb('fb-text-9')"><i class="fa-brands fa-facebook"></i> 複製並開 FB 社團 ↗</button>
         </div>
         <input id="fb-reply-9" type="text" readonly value="這邊是做好的免費壽星攻略＆排行程地圖，免登入可直接用 👉 https://luckygo-b74.pages.dev/birthday-monthly" style="width:100%;margin-top:0.75rem;padding:0.45rem 0.75rem;font-size:0.8rem;border:1px solid var(--border);border-radius:6px;background:#F7F5F0;color:var(--text-muted);">
+      </div>
+
+      <!-- 文案 10：🏬 今日百貨公告精華（SOGO／新光三越／誠品生活／京站） -->
+      <div class="post-card" style="border-color:#D7C4E2; background:#FCF9FE;">
+        <div class="card-top" style="border-bottom-color:#EDE1F5;">
+          <span class="template-tag" style="color:#6A1B9A;"><i class="fa-solid fa-bag-shopping"></i> FB 文案 10：🏬 今日百貨最新公告精華（自動爬蟲即時產出）</span>
+          <span class="template-desc">自動彙整 SOGO／新光三越／誠品／京站 當期卡友禮、會員消費贈品、餐飲滿額好康</span>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.75rem;" id="deptFilterBar">
+          <button type="button" class="btn btn-copy dept-filter-btn active" onclick="renderDeptSharePost('all', this)" style="padding:0.28rem 0.7rem;font-size:0.78rem;background:#6A1B9A;color:#fff;border-color:#6A1B9A;">全部百貨</button>
+          <button type="button" class="btn btn-copy dept-filter-btn" onclick="renderDeptSharePost('SOGO', this)" style="padding:0.28rem 0.7rem;font-size:0.78rem;">遠東 SOGO</button>
+          <button type="button" class="btn btn-copy dept-filter-btn" onclick="renderDeptSharePost('新光三越', this)" style="padding:0.28rem 0.7rem;font-size:0.78rem;">新光三越</button>
+          <button type="button" class="btn btn-copy dept-filter-btn" onclick="renderDeptSharePost('誠品', this)" style="padding:0.28rem 0.7rem;font-size:0.78rem;">誠品生活</button>
+          <button type="button" class="btn btn-copy dept-filter-btn" onclick="renderDeptSharePost('京站', this)" style="padding:0.28rem 0.7rem;font-size:0.78rem;">京站</button>
+        </div>
+        <textarea id="fb-text-10" class="textarea-box" style="min-height: 260px;"></textarea>
+        <div class="actions-bar" style="flex-wrap:wrap;">
+          <button class="btn btn-copy" onclick="copyText('fb-text-10')"><i class="fa-regular fa-copy"></i> 複製百貨精華文案</button>
+          <button class="btn btn-fb" onclick="postToFb('fb-text-10')"><i class="fa-brands fa-facebook"></i> 複製並開 FB 社團 ↗</button>
+          <button class="btn btn-primary" style="background:#006AA6; color:#fff;" onclick="postToDcard('fb-text-10')"><i class="fa-solid fa-paper-plane"></i> 複製並開 Dcard 省錢板 ↗</button>
+        </div>
       </div>
     </div>
 
@@ -2743,6 +2777,20 @@
         '別自己默默買原價了！這幾家咖啡跟手搖飲今天有買一送一／寄杯特惠：'
       ], 10);
       document.getElementById('text-10').value = `${hook10}\n\n【${todayStr} 咖啡手搖卷買一送一整理】\n\n${drinkText10.trim()}\n\n我在網頁上方放了「咖啡手搖卷」大按鈕，星巴克、路易莎、7-11／全家寄杯跟知名手搖飲每天自動更新：\n👉 https://luckygo-b74.pages.dev/\n\n（快傳給今天要一起分買一送一的同事！）`;
+
+      // 範本 11：百貨最新公告速報（SOGO／新光三越／誠品／京站）
+      const deptEvents = activeEvents.filter(e => (e.tags || []).includes('百貨公告') || /SOGO|新光三越|誠品|京站|遠東百貨/.test(`${e.brand || ''} ${e.title || ''}`));
+      const deptPick = pickRotatingItems(deptEvents.slice(0, 18), 5, isRandom, 11);
+      const deptLines = deptPick.map(e => {
+        const cleanTitle = (e.title || '').replace(/^【[^】]+】/, '').trim();
+        const branchTag = e.dept_branch || e.brand || '百貨';
+        const shortQual = (e.qualification || '').replace(/^\[[^\]]+\]\s*/, '').slice(0, 90);
+        return `🏬 ${branchTag}｜${cleanTitle}\n   👉 ${shortQual}（至 ${e.deadline || '官網公告'}）`;
+      }).join('\n');
+      const el11 = document.getElementById('text-11');
+      if (el11) {
+        el11.value = `逛百貨先看這篇！今天幫大家自動整理 SOGO、新光三越、誠品、京站最新會員禮＆滿額優惠 🛍️\n\n${deptLines || '最新百貨公告每日自動同步更新中！'}\n\n📍 直接查離你最近的百貨據點與全部好康：\n👉 https://luckygo-b74.pages.dev/nearby-deals`;
+      }
     }
 
     // 直通 Threads 發文
@@ -2949,7 +2997,49 @@ ${bdayUrl}`;
 ✅ 內建地圖直接看「哪個百貨商圈一趟可以順路領最多家」＋一鍵排行程！
 
 （怕違反社團版規不敢直接貼網址，想看這個免費壽星地圖工具的朋友請留言「+1」或「生日快樂」，我回覆給你 🙏）`;
+
+      if (typeof renderDeptSharePost === 'function') renderDeptSharePost('all');
     }
+
+    window.renderDeptSharePost = function(deptFilter, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('#deptFilterBar .dept-filter-btn').forEach(b => {
+          b.style.background = '';
+          b.style.color = '';
+          b.style.borderColor = '';
+        });
+        btnEl.style.background = '#6A1B9A';
+        btnEl.style.color = '#fff';
+        btnEl.style.borderColor = '#6A1B9A';
+      }
+      const nowEvents = allEvents.filter(e => !e.is_expired);
+      let items = nowEvents.filter(e => (e.tags || []).includes('百貨公告') || /SOGO|新光三越|誠品|京站|遠東百貨/.test(`${e.brand || ''} ${e.title || ''}`));
+      if (deptFilter && deptFilter !== 'all') {
+        items = items.filter(e => `${e.brand || ''} ${e.title || ''} ${e.dept_branch || ''}`.includes(deptFilter));
+      }
+      const label = deptFilter === 'all' ? 'SOGO・新光三越・誠品生活・京站' : deptFilter;
+      const picked = items.slice(0, 8);
+      const bodyLines = picked.map((e, idx) => {
+        const branch = e.dept_branch || e.brand || '百貨門市';
+        const cleanTitle = (e.title || '').replace(/^【[^】]+】/, '').trim();
+        const detail = (e.qualification || '').replace(/^\[[^\]]+\]\s*/, '').replace(/（發布日[^）]+）/g, '').trim();
+        return `${idx + 1}. 【${branch}】${cleanTitle}\n   🎁 ${detail.slice(0, 110)}\n   ⏰ 期間：${e.time || e.deadline || '依現場公告'}`;
+      }).join('\n\n');
+
+      const fb10 = document.getElementById('fb-text-10');
+      if (fb10) {
+        fb10.value =
+`🏬 【${BASE_DATE.getMonth() + 1}/${BASE_DATE.getDate()} 最新百貨好康公告整理｜${label}】
+
+出門逛街吃飯前先看這篇！幫大家自動爬好最新官方百貨卡友禮、會員消費贈禮與餐廳滿額優惠，不用自己一間一間點網頁 👇
+
+${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部最新優惠！'}
+
+🗺️ 點地圖直接查「離你最近的百貨＆連鎖餐飲優惠」：
+👉 https://luckygo-b74.pages.dev/nearby-deals
+🔗 全部好康總覽：https://luckygo-b74.pages.dev/`;
+      }
+    };
 
     // 複製文案並開啟 FB 社團動態牆
     function postToFb(textareaId) {
