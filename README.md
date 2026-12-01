@@ -33,4 +33,4 @@ python3 -m http.server 8080
 
 ## 贊助商申請與品牌合作
 
-- 聯絡信箱：`scottsherlockwholmes@gmail.com`（合作方案詳見 [contact.html](./contact.html)）
+- 聯絡信箱：`luckygotwoneandonly@gmail.com`（合作方案詳見 [contact.html](./contact.html)）
