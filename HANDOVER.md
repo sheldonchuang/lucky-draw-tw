@@ -1,0 +1,110 @@
+# LuckyGo 台灣生活抽獎誌 — 完整技術與營運交接文件 (Handover)
+
+> **最後更新**：2026-12-01
+> **正式上線網址**：https://luckygo-b74.pages.dev/
+> **GitHub 倉庫**：`sheldonchuang/lucky-draw-tw`（分支 `main`，自動部署至 Cloudflare Pages 與 GitHub Pages）
+> **商務／贊助聯繫信箱**：`scottsherlockwholmes@gmail.com`
+
+---
+
+## 一、目前線上核心數據快照（2026-12-01 實測）
+
+| 項目 | 目前規模 | 資料檔案 |
+| :--- | :--- | :--- |
+| 站內收錄活動總數 | **705 檔**（進行中 **261 檔**、歷史存檔 **444 檔**） | [events.json](./events.json) / [data.js](./data.js) |
+| 百貨公司即時公告 | **57 檔**（SOGO 21 + 新光三越 18 + 京站 6 + 誠品/聯名 12） | `dept-*` 前綴活動 |
+| 壽星專區優惠 | **67 檔** | [birthday-monthly.html](./birthday-monthly.html) |
+| 全台連鎖門市靜態圖資 | **30,399 間**實體門市、涵蓋 **89 個**連鎖品牌 | [stores-tw.json](./assets/stores-tw.json) |
+| SSG 靜態活動單頁 | **705 頁**（活躍 261 頁納入 `sitemap.xml`） | `event/<id>.html` / [sitemap.xml](./sitemap.xml) |
+
+---
+
+## 二、全站頁面與功能模組架構
+
+### 前台主要頁面
+1. **[index.html](./index.html)（主站首頁）**：
+   - **頂部輪播橫幅**：展示卡片標示 **「免費友情曝光」**（4 組輪播）；Email 聯繫與合作按鈕維持 **「贊助商申請」**（`mailto:scottsherlockwholmes@gmail.com?subject=LuckyGo%20贊助商申請`）。
+   - **快捷專區與星期智慧置頂**：速食優惠碼、咖啡手搖卷、連鎖餐廳、超市賣場（全聯／好市多／超商康康五），搭配週一～週日當日重點切換。
+   - **分享防外流修正**：`getLuckyGoEventUrl()` 與 `getActiveShareUrl()` 統一導回 **`https://luckygo-b74.pages.dev/?event=xxx`**；分享圖卡（Canvas PNG）底部浮水印亦印出 `?event=xxx`，並內建 LINE / Facebook / Threads 一鍵分享。
+   - **免資料庫「打包清單分享（`?list=id1,id2,id3`）」**：
+     - 每張卡片與詳情 Modal 皆有 **「📦 打包」**（存於 `localStorage` `luckygo_pack_list_v1`）。
+     - 底部懸浮 `#packFloatingBar` 一鍵產生 `https://luckygo-b74.pages.dev/?list=...` 網址與 Threads 推坑文案。
+     - 他人點擊 `?list=` 進入時頂端自動展開 `#sharedListBanner`（「好友精選打包好康清單」），可逐一查看詳情、前往官網、一鍵全部收藏或套用再編輯。
+   - **支援 URL 參數**：`?event=<id>`（開啟詳情 Modal）、`?list=<id1,id2,...>`（開啟打包清單）、`?promo=supermarket|drinks|fastfood|restaurant`（直接展開對應專區彈窗）、`?q=<關鍵字>`（自動搜尋）。
+2. **[nearby-deals.html](./nearby-deals.html)（📍 附近找好康互動地圖）**：
+   - 使用預建靜態圖資 [stores-tw.json](./assets/stores-tw.json)（秒載 30,399 間門市）＋固定百貨地標（SOGO 忠孝/復興/天母/中壢/新竹/高雄、新光三越 信義/南西/站前/天母/台中中港/台南新天地/高雄左營、京站、樂園/Buffet）。
+   - Leaflet Canvas 繪圖 + `fitBounds(radiusCircle.getBounds())` + 公制比例尺 + 北緣「半徑 X 公里範圍」標籤；點地圖任意位置保留目前縮放倍率平移並背景反查路名。
+   - `pickDistributedPois` 依「6 同心圓環 × 12 方位扇區＋品牌多樣性」均勻抽樣（`1km -> 160`、`2km -> 210`、`3km -> 250`、`5km -> 310`、`10km -> 380`、`30km -> 460` 標記），避免市中心超商擠滿額度。
+3. **[birthday-monthly.html](./birthday-monthly.html)（🎂 當月壽星攻略與排行程地圖）**：
+   - 支援 22 縣市／門檻篩選（一人可用／免會員／免預約）、註冊死線提醒、附近地圖（一樣使用靜態 `stores-tw.json` 與 `fitBounds` + 保留縮放）、商圈一趟用最多家推薦、多點排行程與 Google Maps 路線匯出、省錢試算；單筆分享同樣導回 `/?event=xxx`。
+4. **其他功能子頁**：
+   - [bogo-monthly.html](./bogo-monthly.html)（買一送一／速食優惠碼）
+   - [coupons.html](./coupons.html)（折扣碼庫）
+   - [invoice-deals.html](./invoice-deals.html)（發票換禮券）
+   - [payment-deals.html](./payment-deals.html)（行動支付回饋）
+   - [brand.html](./brand.html)（品牌專頁）
+   - [calendar.html](./calendar.html)（截止日行事曆）
+   - [community.html](./community.html)（社群贈券與開獎回報）
+   - [contact.html](./contact.html)、[about.html](./about.html)、[guide.html](./guide.html)、[privacy.html](./privacy.html)
+
+---
+
+## 三、站長推廣後台（[share.html](./share.html)）
+
+網址：`https://luckygo-b74.pages.dev/share`
+
+1. **Threads 固定儀式感欄目（對標 @dayscount 節奏）**：
+   - **每月 28 號 20:00**：`《下個月壽星免費吃喝清單》`（導流 `/birthday-monthly`）＋`《下個月免消費抽 iPhone／機票 Top 10》`（導流首頁 `/`），支援切換「下個月預告版／本月份整理版」。
+   - **每週日 20:30**：`《下週一～週五上班族咖啡／速食買一送一生存日曆》`（自動算下週一～五精準日期，導流 `/bogo-monthly` 與 `/nearby-deals`）。
+   - **每週四 20:00**：`《週末五六日全聯／好市多／超商康康五必買清單》`（自動算五六日精準日期，導流 `/?promo=supermarket`）。
+2. **Threads 每日自動輪換範本 1～11**：含發票共鳴、免消費、iPhone家電、壽星、咖啡早鳥與 **範本十一「🏬 百貨最新公告速報」**。
+3. **FB／Dcard 社團一鍵發文中心（文案 1～10）**：含防刪文禁外連留言 `+1` 版、壽星攻略 FB／Dcard 版，以及 **FB 文案 10「百貨精華產生器」**（支援一鍵切換 全部／遠東 SOGO／新光三越／誠品生活／京站）。
+4. **站務數據與週報／截圖工具**：Supabase 會員分享統計、週報文案複製、手機宣傳截圖一鍵複製。
+
+---
+
+## 四、自動化爬蟲與 GitHub Actions 排程
+
+| 工作流檔案 | 觸發時間（台灣時間） | 腳本與功能 |
+| :--- | :--- | :--- |
+| [daily-update.yml](./.github/workflows/daily-update.yml) | 每日 `00:00` 及 `08:00`（支援手動觸發） | 執行 `scripts/crawler.py` 與 `scripts/build_ssg.py`，產出 `events.json`、`data.js`、`sitemap.xml`、`feed.xml`、`event/*.html` 並自動 commit/push |
+| [build-stores.yml](./.github/workflows/build-stores.yml) | 每月 1 號 `11:00` 及程式異動時 | 執行 `scripts/build_stores.py --overpass` 更新 `assets/stores-tw.json`（內建合併保護：若 Overpass 遇限流未達完整筆數，自動保留既有門市避免掉店數） |
+| [weekly-digest.yml](./.github/workflows/weekly-digest.yml) | 每週一 `08:30` | 執行 `scripts/send_weekly_digest.py` 寄送週報 |
+| [deploy-pages.yml](./.github/workflows/deploy-pages.yml) | 每次推送至 `main` | 同步部署至 GitHub Pages（Cloudflare Pages 亦監聽 `main` 自動部署） |
+
+### 百貨自動爬蟲明細（[crawler.py](./scripts/crawler.py) `crawl_department_stores_live`）
+- **遠東 SOGO**：直爬 `info.sogo.com.tw` 全館及忠孝／復興／天母／中壢／新竹／高雄館 `/newslist` 與 `/newsdate` 詳情頁，以區塊保留方式解析滿額門檻、APP 來店禮與兌換樓層。
+- **新光三越**：透過官網 `/asr/token`＋`CustomWorker_V4` JSON API 抓取首頁焦點與全台 13 個分館有效活動。
+- **京站時尚廣場**：直爬 `qsquare.com.tw/event-list.php` 與詳情頁 `.event-info`／`.event-section`。
+- **誠品生活＆聯名快報**：因 `meet.eslite.com` 直接請求回傳 HTTP 403，透過公開 Google News RSS（`site:meet.eslite.com` 與誠品南西／松菸／新店／新板／480 及各大百貨餐飲關鍵字）追蹤近期有效活動，不繞過任何反爬蟲機制。
+
+---
+
+## 五、外部服務與環境密鑰
+
+- **Supabase**：專案 URL `vqlsxubuluoedjcfapqr.supabase.co`（前台使用 anon key，週報腳本於 GitHub Secrets 讀取 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`、`RESEND_API_KEY`、`SMTP_USER`、`SMTP_PASS`）。
+- **Google Analytics 4**：`G-2ZKHDTYL1Z`
+- **PWA**：[manifest.json](./manifest.json) 與 [sw.js](./sw.js)（HTML / `data.js` / `events.json` 採 Network-First，避免使用者看到舊版資料）。
+
+---
+
+## 六、常用維運與本機測試指令
+
+```bash
+cd /Users/sheldonair/.gemini/antigravity/scratch/lucky-draw-tw
+
+# 1. 手動跑每日爬蟲與靜態頁面重建
+python3 scripts/crawler.py && python3 scripts/build_ssg.py
+
+# 2. 檢查前端 JS 語法（macOS 內建 JavaScriptCore）
+/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc -e "print('ok')"
+
+# 3. 本機預覽網站
+python3 -m http.server 8080
+```
+
+### 日常營運建議節奏
+1. **每週四晚間 20:00**：進 `/share` 複製「週末五六日全聯／好市多／超商康康五必買清單」發 Threads（導流 `/?promo=supermarket`）。
+2. **每週日晚間 20:30**：進 `/share` 複製「下週一～週五上班族生存日曆」發 Threads（導流 `/bogo-monthly`）。
+3. **每月 28 號 20:00**：進 `/share` 發「下個月壽星免費吃喝清單」與「下個月免消費抽 iPhone／機票 Top 10」。
+4. **日常社群突發推坑**：在首頁勾選 3～5 檔活動點下方「打包」，直接甩 `?list=...` 專屬連結給 Threads / LINE 好友。
