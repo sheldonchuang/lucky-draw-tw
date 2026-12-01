@@ -8,14 +8,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
-  <title>2026年12月壽星優惠懶人包｜全台生日免費、壽星招待、折扣整理｜LuckyGo</title>
-  <meta name="description" content="2026年12月全台壽星優惠懶人包！火鍋壽星免費加菜、燒肉生日招待、Buffet壽星折扣、遊樂園免費入園⋯每日自動更新，當月壽星必看！">
-  <meta name="keywords" content="壽星優惠,生日優惠,壽星免費,壽星折扣,生日免費吃,壽星買一送一,壽星加菜,壽星招待,當月壽星,生日月優惠,2026,12月,懶人包,總整理">
+  <title>2026年12月壽星優惠懶人包｜全台生日免費、省錢試算、排行程攻略｜LuckyGo</title>
+  <meta name="description" content="2026年12月全台壽星優惠懶人包！支援地區・會員・免費層級多維篩選、我的生日待辦清單與省錢統計、註冊死線提醒、一日慶生排行程，當月壽星必看！">
+  <meta name="keywords" content="壽星優惠,生日優惠,壽星免費,壽星折扣,生日免費吃,壽星買一送一,壽星加菜,壽星招待,當月壽星,生日月優惠,壽星排行程,2026,12月,懶人包">
   <link rel="canonical" href="https://luckygo-b74.pages.dev/birthday-monthly.html">
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="2026年12月壽星優惠懶人包｜LuckyGo 台灣生活抽獎誌">
-  <meta property="og:description" content="火鍋、燒肉、Buffet、遊樂園⋯全台當月壽星專屬免費招待與折扣，每日自動更新一頁看完！">
+  <meta property="og:description" content="火鍋、燒肉、Buffet、遊樂園⋯全台當月壽星專屬免費招待與折扣，支援條件篩選、省錢試算與慶生行程規劃！">
   <meta property="og:url" content="https://luckygo-b74.pages.dev/birthday-monthly.html">
   <meta property="og:site_name" content="LuckyGo 台灣生活抽獎誌">
   <meta property="og:locale" content="zh_TW">
@@ -34,9 +34,10 @@
       gtag('config', window.LUCKYGO_GA4_ID);
     }
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- JSON-LD Structured Data for SEO -->
@@ -45,7 +46,7 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "2026年12月全台壽星優惠懶人包",
-    "description": "每日即時更新的全台壽星生日優惠懶人包，涵蓋火鍋、燒肉、日料、Buffet、甜點、遊樂園等分類。",
+    "description": "每日即時更新的全台壽星生日優惠懶人包，支援地區、會員條件篩選、待辦清單、省錢試算與排行程攻略。",
     "url": "https://luckygo-b74.pages.dev/birthday-monthly.html",
     "publisher": {
       "@type": "Organization",
@@ -67,110 +68,209 @@
       --accent: #B8834F;
       --accent-light: #F9F3EC;
       --success: #3F6E56;
+      --success-bg: #E8F5E9;
       --danger: #9E4540;
+      --danger-bg: #FDECEA;
+      --bday-rose: #9E4570;
+      --bday-rose-bg: #FDF2F7;
+      --bday-gold: #F5D99A;
       --text: #272B28;
       --text-muted: #736F68;
       --border: #E5E0D8;
       --border-subtle: #ECE8E0;
       --card-shadow: 0 2px 8px rgba(45, 40, 30, 0.04), 0 1px 2px rgba(45, 40, 30, 0.02);
-      --card-hover-shadow: 0 10px 22px -2px rgba(45, 40, 30, 0.07), 0 4px 8px -2px rgba(45, 40, 30, 0.03);
+      --card-hover-shadow: 0 10px 22px -2px rgba(45, 40, 30, 0.08), 0 4px 8px -2px rgba(45, 40, 30, 0.03);
       --radius: 12px;
       --font-serif: 'Noto Serif TC', serif;
       --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
-      --birthday-pink: #E8A0BF;
-      --birthday-gold: #F5D99A;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-sans); }
     body { background-color: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+    .hidden { display: none !important; }
 
     /* Nav */
-    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 100; }
-    .nav-container { max-width: 1260px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.85rem 1.5rem; position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1260px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
     .brand-logo { text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
     .brand-icon { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1rem; }
-    .brand-logo span:first-of-type { font-family: var(--font-serif); font-weight: 900; font-size: 1.3rem; color: var(--primary); letter-spacing: -0.01em; }
-    .nav-links { display: flex; gap: 0.75rem; align-items: center; }
-    .nav-links a { text-decoration: none; font-size: 0.85rem; font-weight: 500; color: var(--text-muted); padding: 0.4rem 0.75rem; border-radius: 8px; transition: all 0.2s; }
+    .brand-logo span:first-of-type { font-family: var(--font-serif); font-weight: 900; font-size: 1.25rem; color: var(--primary); letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; font-size: 0.82rem; font-weight: 500; color: var(--text-muted); padding: 0.38rem 0.7rem; border-radius: 8px; transition: all 0.2s; }
     .nav-links a:hover { color: var(--primary); background: var(--primary-light); }
     .nav-links a.active { color: var(--primary); background: var(--primary-light); font-weight: 600; }
 
-    /* Hero — birthday festive gradient */
-    .hero { background: linear-gradient(135deg, #6B3A5E 0%, #3A5063 50%, #2D4B3E 100%); color: white; padding: 3rem 1.5rem 2.5rem; text-align: center; position: relative; overflow: hidden; }
+    /* Hero */
+    .hero { background: linear-gradient(135deg, #6B3A5E 0%, #3A5063 52%, #2D4B3E 100%); color: white; padding: 2.3rem 1.5rem 2.6rem; text-align: center; position: relative; overflow: hidden; }
     .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Ctext x='10' y='42' font-size='28' opacity='0.06'%3E🎂%3C/text%3E%3C/svg%3E"); }
-    .hero h1 { font-family: var(--font-serif); font-size: 2rem; font-weight: 900; margin-bottom: 0.75rem; line-height: 1.4; position: relative; }
-    .hero h1 .month-num { color: var(--birthday-gold); }
-    .hero p { font-size: 1rem; opacity: 0.9; max-width: 640px; margin: 0 auto 1.25rem; line-height: 1.65; position: relative; }
-    .hero-stats { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; position: relative; }
-    .hero-stat { background: rgba(255,255,255,0.12); padding: 0.6rem 1.2rem; border-radius: 10px; text-align: center; }
-    .hero-stat-num { font-size: 1.5rem; font-weight: 700; display: block; }
-    .hero-stat-label { font-size: 0.75rem; opacity: 0.8; }
-    .last-update { font-size: 0.75rem; opacity: 0.65; margin-top: 1rem; position: relative; }
+    .hero h1 { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 900; margin-bottom: 0.6rem; line-height: 1.35; position: relative; }
+    .hero h1 .month-num { color: var(--bday-gold); }
+    .hero p { font-size: 0.95rem; opacity: 0.92; max-width: 680px; margin: 0 auto 1.15rem; line-height: 1.6; position: relative; }
+    .hero-stats { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; }
+    .hero-stat { background: rgba(255,255,255,0.13); backdrop-filter: blur(4px); padding: 0.55rem 1.1rem; border-radius: 10px; text-align: center; min-width: 108px; border: 1px solid rgba(255,255,255,0.14); }
+    .hero-stat-num { font-size: 1.35rem; font-weight: 700; display: block; }
+    .hero-stat-label { font-size: 0.72rem; opacity: 0.85; }
+    .hero-stat.highlight { background: rgba(245, 217, 154, 0.2); border-color: rgba(245, 217, 154, 0.45); }
+    .hero-stat.highlight .hero-stat-num { color: var(--bday-gold); }
+    .last-update { font-size: 0.74rem; opacity: 0.72; margin-top: 0.85rem; position: relative; }
 
-    /* Birthday tip banner */
-    .bday-tip { max-width: 1260px; margin: -1.25rem auto 0; padding: 0 1.5rem; position: relative; z-index: 10; }
-    .bday-tip-inner { background: linear-gradient(135deg, #FFF8F0 0%, #FFF5F7 100%); border: 1px solid #F0D9C0; border-radius: var(--radius); padding: 1rem 1.25rem; display: flex; align-items: flex-start; gap: 0.65rem; box-shadow: var(--card-shadow); }
-    .bday-tip-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
-    .bday-tip-text { font-size: 0.82rem; color: var(--text); line-height: 1.6; }
-    .bday-tip-text strong { color: var(--danger); }
+    /* Sub-Tabs Switcher */
+    .bday-tabs-wrap { max-width: 1260px; margin: -1.35rem auto 0; padding: 0 1.5rem; position: relative; z-index: 20; }
+    .bday-tabs { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; box-shadow: var(--card-shadow); }
+    .bday-tab-btn { border: none; background: transparent; padding: 0.68rem 0.75rem; border-radius: 9px; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.45rem; transition: all 0.2s; }
+    .bday-tab-btn:hover { background: var(--surface-subtle); color: var(--text); }
+    .bday-tab-btn.active { background: var(--primary); color: #FFFFFF; box-shadow: 0 2px 6px rgba(45,75,62,0.22); }
+    .bday-tab-badge { font-size: 0.72rem; padding: 0.08rem 0.45rem; border-radius: 999px; background: rgba(0,0,0,0.08); font-weight: 700; }
+    .bday-tab-btn.active .bday-tab-badge { background: rgba(255,255,255,0.22); color: #FFFFFF; }
+
+    /* Birthday Profile Bar */
+    .bday-profile-bar { max-width: 1260px; margin: 0.9rem auto 0; padding: 0 1.5rem; }
+    .bday-profile-inner { background: linear-gradient(135deg, #FFF9F2 0%, #FFF4F8 100%); border: 1px solid #EED6C4; border-radius: var(--radius); padding: 0.8rem 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .bday-profile-left { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; font-size: 0.84rem; }
+    .bday-profile-left select { padding: 0.32rem 0.55rem; border-radius: 7px; border: 1px solid var(--border); background: #FFFFFF; font-size: 0.82rem; font-weight: 600; color: var(--text); }
+    .countdown-pill { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.72rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: #FFFFFF; border: 1px solid #E8C5D4; color: var(--bday-rose); }
+    .countdown-pill.is-now { background: var(--bday-rose); color: #FFFFFF; border-color: var(--bday-rose); }
+
+    /* Filter & Search Bar */
+    .controls-panel { max-width: 1260px; margin: 0.9rem auto 0; padding: 0 1.5rem; }
+    .controls-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.15rem; box-shadow: var(--card-shadow); }
+    .search-sort-row { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+    .search-input-wrap { flex: 1; min-width: 220px; position: relative; }
+    .search-input-wrap i { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.85rem; }
+    .search-input-wrap input { width: 100%; padding: 0.58rem 0.85rem 0.58rem 2.2rem; border: 1px solid var(--border); border-radius: 9px; font-size: 0.88rem; background: #FAF9F6; outline: none; transition: border-color 0.2s, background 0.2s; }
+    .search-input-wrap input:focus { border-color: var(--primary); background: #FFFFFF; }
+    .sort-select { padding: 0.55rem 0.8rem; border: 1px solid var(--border); border-radius: 9px; background: #FAF9F6; font-size: 0.84rem; font-weight: 600; color: var(--text); cursor: pointer; }
+    .filter-toggle-btn { padding: 0.55rem 0.9rem; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-subtle); font-size: 0.84rem; font-weight: 600; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .filter-toggle-btn.has-active { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+
+    .filter-rows { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.65rem; }
+    .filt-row { display: flex; align-items: flex-start; gap: 0.65rem; flex-wrap: wrap; }
+    .filt-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); min-width: 62px; padding-top: 0.32rem; }
+    .chip-grp { display: flex; flex-wrap: wrap; gap: 0.4rem; flex: 1; }
+    .chip { border: 1px solid var(--border); background: #FAF9F6; color: var(--text-muted); padding: 0.28rem 0.72rem; border-radius: 999px; font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); font-weight: 600; }
+    .toggle-checks { display: flex; flex-wrap: wrap; gap: 0.85rem; padding-top: 0.2rem; align-items: center; }
+    .toggle-chk { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--text); cursor: pointer; user-select: none; }
+    .toggle-chk input { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; }
+    .results-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 0.8rem; font-size: 0.8rem; color: var(--text-muted); flex-wrap: wrap; gap: 0.5rem; }
+    .reset-btn { border: none; background: transparent; color: var(--danger); font-size: 0.78rem; font-weight: 600; cursor: pointer; text-decoration: underline; }
 
     /* TOC */
-    .toc { max-width: 1260px; margin: 1rem auto 0; padding: 0 1.5rem; position: relative; z-index: 10; }
-    .toc-inner { background: var(--surface); border-radius: var(--radius); box-shadow: var(--card-shadow); padding: 1.25rem 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-    .toc-label { font-weight: 600; font-size: 0.85rem; color: var(--text-muted); margin-right: 0.5rem; white-space: nowrap; }
-    .toc-btn { text-decoration: none; font-size: 0.8rem; font-weight: 500; color: var(--primary); background: var(--primary-light); padding: 0.4rem 0.85rem; border-radius: 20px; transition: all 0.2s; white-space: nowrap; cursor: pointer; border: none; }
+    .toc { max-width: 1260px; margin: 0.85rem auto 0; padding: 0 1.5rem; }
+    .toc-inner { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem 1.15rem; display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .toc-label { font-weight: 600; font-size: 0.82rem; color: var(--text-muted); margin-right: 0.25rem; white-space: nowrap; }
+    .toc-btn { font-size: 0.78rem; font-weight: 500; color: var(--primary); background: var(--primary-light); padding: 0.34rem 0.75rem; border-radius: 20px; transition: all 0.2s; white-space: nowrap; cursor: pointer; border: none; }
     .toc-btn:hover { background: var(--primary); color: white; }
-    .toc-btn .toc-count { font-size: 0.7rem; opacity: 0.7; margin-left: 0.25rem; }
+    .toc-btn .toc-count { font-size: 0.7rem; opacity: 0.75; margin-left: 0.2rem; }
 
     /* Content */
-    .content { max-width: 1260px; margin: 2rem auto; padding: 0 1.5rem; flex: 1; }
+    .content { max-width: 1260px; margin: 1.5rem auto 2rem; padding: 0 1.5rem; flex: 1; width: 100%; }
 
     /* Category Section */
-    .cat-section { margin-bottom: 2.5rem; }
-    .cat-header { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--border); }
-    .cat-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: white; flex-shrink: 0; }
-    .cat-header h2 { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; color: var(--text); }
+    .cat-section { margin-bottom: 2.25rem; }
+    .cat-header { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 1rem; padding-bottom: 0.65rem; border-bottom: 2px solid var(--border); }
+    .cat-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; color: white; flex-shrink: 0; }
+    .cat-header h2 { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--text); }
     .cat-header .cat-count { font-size: 0.8rem; color: var(--text-muted); font-weight: 400; margin-left: 0.5rem; }
 
     /* Deal Cards */
-    .deal-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem; }
-    .deal-card { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 1.15rem 1.25rem; transition: all 0.25s ease; display: flex; flex-direction: column; gap: 0.5rem; }
+    .deal-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(345px, 1fr)); gap: 1rem; }
+    .deal-card { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 1.1rem 1.2rem; transition: all 0.22s ease; display: flex; flex-direction: column; gap: 0.55rem; position: relative; }
     .deal-card:hover { box-shadow: var(--card-hover-shadow); border-color: var(--border); transform: translateY(-2px); }
-    .deal-brand { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 600; color: #9E4570; background: #FDF2F7; padding: 0.2rem 0.6rem; border-radius: 6px; width: fit-content; }
-    .deal-title { font-weight: 600; font-size: 0.95rem; color: var(--text); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .deal-meta { display: flex; align-items: center; gap: 0.75rem; font-size: 0.78rem; color: var(--text-muted); flex-wrap: wrap; }
-    .deal-meta i { width: 14px; text-align: center; }
-    .deal-deadline { color: var(--danger); font-weight: 600; }
-    .deal-type { font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 5px; display: inline-flex; align-items: center; gap: 0.2rem; }
+    .deal-card.is-used { opacity: 0.78; background: #FAF9F6; }
+    .deal-card.is-wished { border-color: #DFB565; box-shadow: 0 2px 10px rgba(184,131,79,0.12); }
+
+    .deal-badges { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .deal-brand { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.74rem; font-weight: 700; color: var(--bday-rose); background: var(--bday-rose-bg); padding: 0.18rem 0.55rem; border-radius: 6px; }
+    .deal-type { font-size: 0.7rem; font-weight: 600; padding: 0.16rem 0.48rem; border-radius: 5px; display: inline-flex; align-items: center; gap: 0.2rem; }
     .deal-type.type-free { background: #E8F5E9; color: #2E7D32; }
     .deal-type.type-discount { background: #FFF3E0; color: #E65100; }
     .deal-type.type-gift { background: #F3E5F5; color: #7B1FA2; }
-    .deal-prizes { font-size: 0.8rem; color: var(--success); line-height: 1.5; }
+    .deal-save-badge { font-size: 0.7rem; font-weight: 700; padding: 0.16rem 0.5rem; border-radius: 5px; background: #FEF6E6; color: #A66A1F; border: 1px solid #F2DFB6; margin-left: auto; }
+    .deal-meta-pills { display: flex; flex-wrap: wrap; gap: 0.32rem; }
+    .meta-pill { font-size: 0.7rem; padding: 0.14rem 0.45rem; border-radius: 4px; background: var(--surface-subtle); color: var(--text-muted); }
+    .meta-pill.warn { background: #FFF7EC; color: #B45309; }
+    .meta-pill.ok { background: #EEF7F1; color: #2D5A3C; }
+
+    .deal-title { font-weight: 600; font-size: 0.94rem; color: var(--text); line-height: 1.48; }
+    .deal-qual { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .deal-prizes { font-size: 0.79rem; color: var(--success); line-height: 1.45; }
     .deal-prizes i { margin-right: 0.25rem; }
-    .deal-link { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; font-weight: 600; color: var(--primary); text-decoration: none; padding: 0.35rem 0.85rem; border: 1px solid var(--primary); border-radius: 8px; margin-top: auto; width: fit-content; transition: all 0.2s; }
-    .deal-link:hover { background: var(--primary); color: white; }
+    .deal-meta { display: flex; align-items: center; gap: 0.75rem; font-size: 0.76rem; color: var(--text-muted); flex-wrap: wrap; }
+    .deal-deadline { color: var(--danger); font-weight: 600; }
+
+    .card-warning { background: #FFF3F2; border: 1px solid #F3C4BF; color: #9E4540; font-size: 0.74rem; font-weight: 600; padding: 0.35rem 0.55rem; border-radius: 6px; display: flex; align-items: center; gap: 0.35rem; }
+
+    .deal-actions { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem; border-top: 1px solid var(--border-subtle); }
+    .act-btn { font-size: 0.75rem; font-weight: 600; padding: 0.34rem 0.62rem; border-radius: 7px; border: 1px solid var(--border); background: #FFFFFF; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 0.28rem; transition: all 0.15s; text-decoration: none; }
+    .act-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .act-btn.wished { background: #FEF6E6; border-color: #E2B864; color: #9C6216; }
+    .act-btn.used { background: #E8F5E9; border-color: #81C784; color: #2E7D32; }
+    .act-btn.fb-active { background: #EBF1ED; border-color: var(--primary); color: var(--primary); }
+    .act-btn.fb-warn-active { background: #FDECEA; border-color: #E5A9A4; color: var(--danger); }
+    .act-btn.primary-link { background: var(--primary); border-color: var(--primary); color: #FFFFFF; margin-left: auto; }
+    .act-btn.primary-link:hover { background: var(--primary-hover); color: #FFFFFF; }
+
+    /* Panels for Mine / Deadlines / Trip */
+    .panel-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; margin-bottom: 1.25rem; box-shadow: var(--card-shadow); }
+    .panel-box h2 { font-family: var(--font-serif); font-size: 1.22rem; color: var(--text); margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.5rem; }
+    .panel-sub { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5; }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+    .summary-card { background: #FAF9F6; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.9rem 1rem; }
+    .summary-val { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .summary-val.gold { color: #B87320; }
+    .summary-lbl { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    .wl-item { border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.95rem 1rem; margin-bottom: 0.75rem; background: #FFFFFF; display: flex; flex-direction: column; gap: 0.5rem; }
+    .wl-item.done { background: #F8FAF8; border-color: #CDE2D3; }
+    .wl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
+    .wl-controls { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; font-size: 0.78rem; }
+    .wl-save-input { width: 82px; padding: 0.24rem 0.45rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.78rem; text-align: right; }
+
+    .deadline-group { margin-bottom: 1.4rem; }
+    .deadline-group-title { font-size: 0.96rem; font-weight: 700; margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.75rem; border-radius: 8px; }
+    .dg-red { background: #FDECEA; color: #9E4540; }
+    .dg-amber { background: #FFF7EC; color: #B45309; }
+    .dg-green { background: #EEF7F1; color: #2D5A3C; }
+    .dl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 0.75rem; }
+    .dl-card { background: #FAF9F6; border: 1px solid var(--border-subtle); border-radius: 9px; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+
+    .trip-slot { border-left: 3px solid var(--primary); padding-left: 1rem; margin-bottom: 1.25rem; }
+    .trip-slot-title { font-size: 0.95rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+    .trip-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0.85rem; background: #FAF9F6; border: 1px solid var(--border-subtle); border-radius: 8px; margin-bottom: 0.45rem; flex-wrap: wrap; }
+
+    .btn-primary { background: var(--primary); color: #FFFFFF; border: none; padding: 0.55rem 1rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #FFFFFF; color: var(--primary); border: 1px solid var(--primary); padding: 0.52rem 0.95rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .btn-outline:hover { background: var(--primary-light); }
 
     /* Empty state */
-    .empty-cat { color: var(--text-muted); font-size: 0.9rem; padding: 1.5rem; text-align: center; background: var(--surface-subtle); border-radius: var(--radius); }
+    .empty-cat { color: var(--text-muted); font-size: 0.9rem; padding: 2rem 1rem; text-align: center; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }
+
+    /* Toast */
+    .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(20px); background: #272B28; color: #FFFFFF; padding: 0.65rem 1.2rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 200; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* Back to top */
-    .back-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: white; border: none; cursor: pointer; font-size: 1.1rem; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 50; transition: all 0.2s; }
-    .back-top:hover { background: var(--primary-hover); transform: scale(1.1); }
+    .back-top { position: fixed; bottom: 2rem; right: 1.5rem; width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: white; border: none; cursor: pointer; font-size: 1.1rem; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 50; transition: all 0.2s; }
+    .back-top:hover { background: var(--primary-hover); transform: scale(1.08); }
 
     /* SEO long text */
-    .seo-text { max-width: 800px; margin: 2rem auto; padding: 2rem 1.5rem; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border-subtle); }
+    .seo-text { max-width: 880px; margin: 1.5rem auto 2rem; padding: 1.75rem 1.5rem; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border-subtle); }
     .seo-text h2 { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 0.75rem; }
     .seo-text h3 { font-size: 0.95rem; font-weight: 600; color: var(--primary); margin: 1rem 0 0.4rem; }
-    .seo-text p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 0.75rem; }
+    .seo-text p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 0.7rem; }
 
     /* Footer */
     footer { background: #F1EFEA; border-top: 1px solid var(--border); padding: 2.25rem 1.5rem; margin-top: auto; text-align: center; font-size: 0.825rem; color: var(--text-muted); }
 
-    @media (max-width: 640px) {
-      .hero h1 { font-size: 1.5rem; }
+    @media (max-width: 720px) {
+      .hero h1 { font-size: 1.48rem; }
+      .bday-tabs { grid-template-columns: repeat(2, 1fr); }
+      .bday-tab-btn { font-size: 0.8rem; padding: 0.58rem 0.5rem; }
       .deal-list { grid-template-columns: 1fr; }
-      .toc-inner { padding: 1rem; }
-      .nav-links a { font-size: 0.75rem; padding: 0.35rem 0.5rem; }
-      .bday-tip-inner { flex-direction: column; align-items: center; text-align: center; }
+      .nav-links a { font-size: 0.74rem; padding: 0.3rem 0.48rem; }
+      .bday-tabs-wrap, .bday-profile-bar, .controls-panel, .toc, .content { padding: 0 0.9rem; }
     }
   </style>
 </head>
@@ -183,13 +283,13 @@
         <div class="brand-icon"><i class="fa-solid fa-gift"></i></div>
         <div>
           <span>LuckyGo</span>
-          <span style="font-size: 0.85rem; font-family: var(--font-sans); font-weight: 500; color: var(--text-muted); margin-left: 0.5rem; letter-spacing: 0.05em;">生活抽獎誌</span>
+          <span style="font-size: 0.82rem; font-family: var(--font-sans); font-weight: 500; color: var(--text-muted); margin-left: 0.35rem;">生活抽獎誌</span>
         </div>
       </a>
       <div class="nav-links">
         <a href="index.html">🏠 抽獎總覽</a>
         <a href="bogo-monthly.html">🏷️ 買一送一</a>
-        <a href="birthday-monthly.html" class="active">🎂 壽星優惠</a>
+        <a href="birthday-monthly.html" class="active">🎂 壽星攻略</a>
         <a href="coupons.html">🎟️ 折扣碼庫</a>
         <a href="community.html">👥 社群</a>
       </div>
@@ -199,10 +299,10 @@
   <!-- Hero -->
   <section class="hero">
     <h1>
-      <i class="fa-solid fa-cake-candles" style="margin-right: 0.4rem; font-size: 1.6rem;"></i>
-      <span class="month-num" id="heroMonth">12</span>月 壽星優惠懶人包
+      <i class="fa-solid fa-cake-candles" style="margin-right: 0.35rem; font-size: 1.5rem;"></i>
+      <span class="month-num" id="heroMonth">12</span>月 壽星優惠攻略中心
     </h1>
-    <p>火鍋加菜、燒肉招待、Buffet 折扣、遊樂園免費入園⋯每日自動更新，當月壽星必看的所有免費＆折扣好康！</p>
+    <p>依地區、會員條件、免費層級快速篩選，記錄你用過哪些優惠、累積省下多少元，還能自動排好一日慶生行程！</p>
     <div class="hero-stats">
       <div class="hero-stat">
         <span class="hero-stat-num" id="statTotal">0</span>
@@ -212,43 +312,206 @@
         <span class="hero-stat-num" id="statBrands">0</span>
         <span class="hero-stat-label">品牌參與</span>
       </div>
+      <div class="hero-stat highlight">
+        <span class="hero-stat-num" id="statSaved">NT$ 0</span>
+        <span class="hero-stat-label">我已累積省下</span>
+      </div>
       <div class="hero-stat">
-        <span class="hero-stat-num" id="statCategories">0</span>
-        <span class="hero-stat-label">分類</span>
+        <span class="hero-stat-num" id="statWished">0</span>
+        <span class="hero-stat-label">待辦收藏數</span>
       </div>
     </div>
     <div class="last-update">
-      <i class="fa-solid fa-clock"></i> 資料每日自動更新 · 最後更新：<span id="lastUpdate"></span>
+      <i class="fa-solid fa-clock"></i> 站內即時資料同步 · 最後更新：<span id="lastUpdate"></span>
     </div>
   </section>
 
-  <!-- Birthday Tip -->
-  <div class="bday-tip">
-    <div class="bday-tip-inner">
-      <span class="bday-tip-icon">💡</span>
-      <div class="bday-tip-text">
-        <strong>壽星優惠小提醒：</strong>大部分餐廳壽星優惠需出示「身分證」或「健保卡」證明當月生日，建議用餐前先致電確認是否需要「預約」、「幾人同行」、「是否限定平日」等條件。部分優惠限 APP 會員才可使用，記得提前下載註冊！
+  <!-- 四大分頁切換 -->
+  <div class="bday-tabs-wrap">
+    <div class="bday-tabs" role="tablist">
+      <button class="bday-tab-btn active" data-tab="browse" onclick="switchBdayTab('browse')">
+        <i class="fa-solid fa-tags"></i> 優惠篩選 <span class="bday-tab-badge" id="tabBadgeBrowse">0</span>
+      </button>
+      <button class="bday-tab-btn" data-tab="mine" onclick="switchBdayTab('mine')">
+        <i class="fa-solid fa-list-check"></i> 我的待辦＆省錢 <span class="bday-tab-badge" id="tabBadgeMine">0</span>
+      </button>
+      <button class="bday-tab-btn" data-tab="deadlines" onclick="switchBdayTab('deadlines')">
+        <i class="fa-solid fa-hourglass-half"></i> 註冊死線提醒
+      </button>
+      <button class="bday-tab-btn" data-tab="trip" onclick="switchBdayTab('trip')">
+        <i class="fa-solid fa-route"></i> 生日排行程
+      </button>
+    </div>
+  </div>
+
+  <!-- 個人生日設定條 -->
+  <div class="bday-profile-bar">
+    <div class="bday-profile-inner">
+      <div class="bday-profile-left">
+        <span>🎂 <strong>我的生日：</strong></span>
+        <select id="myBirthMonth" aria-label="生日月份" onchange="saveMyBirthday()">
+          <option value="">設定月份</option>
+          <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
+          <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
+          <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option>
+          <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option>
+        </select>
+        <select id="myBirthDay" aria-label="生日日期" onchange="saveMyBirthday()">
+          <option value="">日期</option>
+        </select>
+        <span class="countdown-pill" id="bdayCountdown">設定生日後自動計算倒數＆提前註冊提醒</span>
+      </div>
+      <div style="font-size: 0.76rem; color: var(--text-muted);">
+        <i class="fa-solid fa-shield-halved"></i> 資料僅存於本機瀏覽器，隱私不外流
       </div>
     </div>
   </div>
 
-  <!-- 分類快捷目錄 -->
-  <div class="toc">
-    <div class="toc-inner" id="tocBar">
-      <span class="toc-label"><i class="fa-solid fa-list"></i> 快速跳轉：</span>
-      <!-- JS 動態生成 -->
-    </div>
-  </div>
+  <!-- ==================== 分頁 1：優惠篩選瀏覽 ==================== -->
+  <section id="panel-browse">
+    <div class="controls-panel">
+      <div class="controls-box">
+        <div class="search-sort-row">
+          <div class="search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="bdaySearch" placeholder="搜尋品牌、品項或優惠（如：免費入園、蛋糕、燒肉、電影）" oninput="applyFilters()">
+          </div>
+          <select id="bdaySort" class="sort-select" onchange="applyFilters()" aria-label="排序方式">
+            <option value="category">依分類分組（預設）</option>
+            <option value="savings">依預估省最多（高 → 低）</option>
+            <option value="verified">依網友親測可用最多</option>
+            <option value="deadline">依到期日由近到遠</option>
+            <option value="brand">依品牌名稱</option>
+          </select>
+          <button class="filter-toggle-btn" id="btnToggleFilters" onclick="toggleFilterRows()">
+            <i class="fa-solid fa-sliders"></i> 進階篩選 <span id="activeFilterCount"></span>
+          </button>
+        </div>
 
-  <!-- 主內容 -->
-  <main class="content" id="mainContent">
-    <!-- JS 動態生成各分類區塊 -->
-  </main>
+        <div class="filter-rows" id="filterRows">
+          <div class="filt-row">
+            <span class="filt-label">地區範圍</span>
+            <div class="chip-grp" id="chipsRegion"></div>
+          </div>
+          <div class="filt-row">
+            <span class="filt-label">優惠層級</span>
+            <div class="chip-grp" id="chipsTier"></div>
+          </div>
+          <div class="filt-row">
+            <span class="filt-label">適用期間</span>
+            <div class="chip-grp" id="chipsTiming"></div>
+          </div>
+          <div class="filt-row">
+            <span class="filt-label">會員條件</span>
+            <div class="chip-grp" id="chipsMember"></div>
+          </div>
+          <div class="filt-row">
+            <span class="filt-label">其他條件</span>
+            <div class="toggle-checks">
+              <label class="toggle-chk"><input type="checkbox" id="chkSolo" onchange="applyFilters()"> 一人也能用（免同行）</label>
+              <label class="toggle-chk"><input type="checkbox" id="chkNoAdvance" onchange="applyFilters()"> 不需提前預約</label>
+              <label class="toggle-chk"><input type="checkbox" id="chkHideUsed" onchange="applyFilters()"> 隱藏我已用過的</label>
+              <label class="toggle-chk"><input type="checkbox" id="chkOnlyWished" onchange="applyFilters()"> 只看我收藏的</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <span id="filterSummary">載入中...</span>
+          <button class="reset-btn hidden" id="btnResetFilters" onclick="resetAllFilters()">清除全部篩選</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分類快捷目錄 -->
+    <div class="toc" id="tocWrap">
+      <div class="toc-inner" id="tocBar">
+        <span class="toc-label"><i class="fa-solid fa-list"></i> 分類跳轉：</span>
+      </div>
+    </div>
+
+    <!-- 主列表內容 -->
+    <main class="content" id="mainContent"></main>
+  </section>
+
+  <!-- ==================== 分頁 2：我的待辦清單 & 省錢試算 ==================== -->
+  <section id="panel-mine" class="content hidden">
+    <div class="panel-box">
+      <h2><i class="fa-solid fa-piggy-bank" style="color: var(--accent);"></i> 我的生日省錢戰績＆待辦清單</h2>
+      <p class="panel-sub">點擊任何優惠卡片的「☆ 收藏」加入待辦清單；實際兌換後點「✓ 用過了」並可手動修改省下金額，系統會自動為你累計！</p>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-val" id="mineWishCount">0</div>
+          <div class="summary-lbl">待辦清單總數</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-val" id="mineUsedCount">0</div>
+          <div class="summary-lbl">已兌換使用</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-val gold" id="mineTotalSaved">NT$ 0</div>
+          <div class="summary-lbl">實際累積省下金額</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-val" style="color: var(--bday-rose);" id="minePotentialSaved">NT$ 0</div>
+          <div class="summary-lbl">收藏清單預計可再省</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:1rem;">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="switchBdayTab('trip')"><i class="fa-solid fa-route"></i> 用收藏清單排慶生行程 →</button>
+          <button class="btn-outline" onclick="copyWishlistText()"><i class="fa-regular fa-copy"></i> 複製清單傳給朋友</button>
+        </div>
+        <label class="toggle-chk">
+          <input type="checkbox" id="chkSinkDone" checked onchange="renderMinePanel()"> 已用過的排到最下面
+        </label>
+      </div>
+
+      <div id="mineListContainer"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 分頁 3：註冊死線與行前準備 ==================== -->
+  <section id="panel-deadlines" class="content hidden">
+    <div class="panel-box">
+      <h2><i class="fa-solid fa-clock-rotate-left" style="color: var(--danger);"></i> 壽星優惠行前準備＆註冊死線</h2>
+      <p class="panel-sub">很多餐廳壽星券（如王品、饗賓、築間、乾杯、馬辣、金色三麥）需要在<strong>生日前提前加入 APP／LINE 會員或提前訂位</strong>才領得到。依準備急迫程度幫你分類整理好了：</p>
+      <div id="deadlineBanner" style="margin-bottom:1rem;"></div>
+      <div id="deadlinesContainer"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 分頁 4：生日排行程 ==================== -->
+  <section id="panel-trip" class="content hidden">
+    <div class="panel-box">
+      <h2><i class="fa-solid fa-route" style="color: var(--primary);"></i> 生日一日省錢攻略排行程</h2>
+      <p class="panel-sub">從你的收藏清單自動依照「☀️ 白天樂園娛樂 → 🍲 午晚餐大餐 → ☕ 下午茶甜點 → 🎬 晚上看電影」排列路線並計算總價值，還可直接複製約朋友！</p>
+
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; margin-bottom:1.15rem;">
+        <button class="btn-primary" onclick="autoRecommendTrip()"><i class="fa-solid fa-wand-magic-sparkles"></i> 一鍵推薦高 CP 值一日行程</button>
+        <button class="btn-outline" onclick="copyTripPlan()"><i class="fa-regular fa-copy"></i> 複製 LINE 慶生行程表</button>
+        <button class="btn-outline" style="border-color:var(--border); color:var(--text-muted);" onclick="clearTripSelection()">清空行程重選</button>
+      </div>
+
+      <div id="tripSummaryBar" style="background:#EEF7F1; border:1px solid #C5DFCD; border-radius:9px; padding:0.75rem 1rem; margin-bottom:1.15rem; font-size:0.86rem; color:#2D5A3C; font-weight:600;"></div>
+
+      <div id="tripTimeline"></div>
+
+      <div style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border-subtle);">
+        <h3 style="font-size:0.98rem; margin-bottom:0.6rem; color:var(--text);">
+          <i class="fa-solid fa-circle-plus" style="color:var(--accent);"></i> 自由勾選要排進行程的優惠（優先顯示你已收藏的店家）：
+        </h3>
+        <div id="tripPickerGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:0.55rem;"></div>
+      </div>
+    </div>
+  </section>
 
   <!-- SEO 長文 -->
   <section class="seo-text">
     <h2>🎂 當月壽星優惠怎麼領？完整攻略一次看！</h2>
-    <p>生日月份是最好的省錢時機！全台各大品牌每月推出壽星專屬優惠，從「免費加菜」、「壽星半價」到「入場免費」，只要出示身分證明就能享受。LuckyGo 為你整理了最完整的壽星優惠懶人包，讓你一頁掌握所有好康。</p>
+    <p>生日月份是最好的省錢時機！全台各大品牌每月推出壽星專屬優惠，從「免費加菜」、「壽星半價」到「入場免費」，只要出示身分證明就能享受。LuckyGo 為你整理了最完整的壽星優惠懶人包，還能設定生日倒數、過濾不用提前加入會員的店家、記錄累積省下的金額！</p>
 
     <h3>🍲 火鍋壽星優惠</h3>
     <p>築間幸福鍋物、馬辣頂級麻辣鍋、石二鍋、肉多多火鍋、千葉火鍋、海底撈等知名火鍋品牌，幾乎都有壽星免費加菜、送肉品或甜點的優惠。部分品牌如馬辣還有「身分證對對碰」活動，號碼對中越多折扣越大！</p>
@@ -256,19 +519,8 @@
     <h3>🥩 燒肉壽星優惠</h3>
     <p>乾杯燒肉、老乾杯、牛角日本燒肉、屋馬燒肉、茶六燒肉堂、碳佐麻里、燒肉Like 等燒肉店，提供壽星免費招待精緻肉品或甜點。乾杯集團更有入會禮與八點乾杯活動，搭配壽星優惠超划算！</p>
 
-    <h3>🍣 日料壽司壽星優惠</h3>
-    <p>爭鮮迴轉壽司 APP 壽星贈禮、藏壽司消費滿額送扭蛋、一風堂免費加麵加蛋等，日式料理品牌的壽星優惠種類多元。多數品牌只要加入 LINE 好友或 APP 會員即可自動領取。</p>
-
-    <h3>🍽️ Buffet / 吃到飽壽星優惠</h3>
-    <p>饗食天堂、漢來海港自助餐廳等 Buffet 品牌，推出壽星同行一人半價或壽星免費等大方優惠。建議生日當週提前預約，假日場次容易客滿！</p>
-
-    <h3>🎢 遊樂園壽星優惠</h3>
-    <p>六福村、義大遊樂世界、劍湖山世界、麗寶樂園、遠雄海洋公園等主題樂園，提供壽星當月免費入園或門票特惠。帶著身分證和親友一起同樂，CP 值超高！</p>
-
-    <h3>🍰 甜點飲品壽星優惠</h3>
-    <p>85度C 壽星免費蛋糕、春水堂生日招待、各大連鎖手搖飲品牌壽星買一送一等。甜點控和飲料控別錯過，許多品牌只要在 APP 上驗證生日就能領券！</p>
-
-    <p>LuckyGo 台灣生活抽獎誌每日自動爬取全網最新資訊，幫你整理出當月所有壽星專屬優惠。建議將本頁加入書籤，每到生日月份就來查看最新好康！</p>
+    <h3>🍽️ Buffet / 吃到飽＆遊樂園壽星優惠</h3>
+    <p>饗食天堂、漢來海港自助餐廳等 Buffet 品牌，推出壽星同行優惠或專屬生乳捲禮遇；六福村、義大遊樂世界、劍湖山世界、麗寶樂園、遠雄海洋公園則提供當日免費入園或當月超殺門票折扣。建議生日前先在本頁「註冊死線」確認是否需提前加入 APP 或訂位！</p>
   </section>
 
   <!-- 頁腳 -->
@@ -296,213 +548,891 @@
     </p>
   </footer>
 
-  <!-- 回到頂部按鈕 -->
+  <!-- Toast & 回到頂部按鈕 -->
+  <div class="toast" id="toast"></div>
   <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-  <script src="./data.js?v=202611300000"></script>
+  <script src="./data.js?v=202612010000"></script>
   <script>
   (function() {
     'use strict';
 
-    // ===== Birthday Category definitions =====
+    // ===== Constants & Storage Keys =====
+    const KEY_WISH = 'luckygo_bday_wishlist_v1';
+    const KEY_USED = 'luckygo_bday_used_v1';         // { [id]: { used: true, saved: 300, ts: ... } }
+    const KEY_PREP = 'luckygo_bday_prep_v1';         // { [id]: { reg: true, coupon: true } }
+    const KEY_TRIP = 'luckygo_bday_trip_v1';         // array of event IDs
+    const KEY_BIRTH = 'luckygo_bday_profile_v1';     // { month: 12, day: 15 }
+    const KEY_VOTER = 'luckygo_feedback_voter_key';
+    const KEY_MY_VOTES = 'luckygo_my_feedback_votes';
+
+    const SUPABASE_URL = 'https://vqlsxubuluoedjcfapqr.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZxbHN4dWJ1bHVvZWRqY2ZhcHFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NDQ0ODUsImV4cCI6MjExMTMyMDQ4NX0.1hZX7EV64NK40A-iJ-TTjBwUQCOoj5jcTzG3sRlQPXM';
+    const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
     const CATEGORIES = [
-      {
-        id: 'hotpot',
-        name: '🍲 火鍋',
-        icon: '🍲',
-        color: '#E67E22',
-        keywords: ['火鍋','鍋物','石二鍋','聚','青花驕','和牛涮','千葉','海底撈','肉多多','築間','馬辣','問鼎','涮乃葉','湯底','麻辣鍋','壽喜燒']
-      },
-      {
-        id: 'yakiniku',
-        name: '🥩 燒肉',
-        icon: '🥩',
-        color: '#C0392B',
-        keywords: ['燒肉','乾杯','老乾杯','牛角','屋馬','茶六','碳佐麻里','原燒','燒烤','BBQ']
-      },
-      {
-        id: 'japanese',
-        name: '🍣 壽司/日料',
-        icon: '🍣',
-        color: '#8E44AD',
-        keywords: ['壽司','爭鮮','藏壽司','一風堂','花月嵐','拉麵','麵屋','吉野家','松屋','牛舌','利久','丸亀','山頭火','屯京','日式','丼飯']
-      },
-      {
-        id: 'chain',
-        name: '🍽️ 連鎖餐飲',
-        icon: '🍽️',
-        color: '#2980B9',
-        keywords: ['王品','瓦城','饗賓','漢來','TGI','Fridays','西堤','陶板屋','品田','夏慕尼','金色三麥','薄多義','慕里諾','義大利麵','炸豬排','餐飲集團']
-      },
-      {
-        id: 'buffet',
-        name: '🫕 Buffet / 吃到飽',
-        icon: '🫕',
-        color: '#00897B',
-        keywords: ['Buffet','吃到飽','自助餐','饗食天堂','漢來海港','欣葉','喜來登','晶華','老爺','飯店','海港']
-      },
-      {
-        id: 'dessert',
-        name: '🍰 甜點/飲品',
-        icon: '🍰',
-        color: '#E91E63',
-        keywords: ['甜點','蛋糕','冰品','冰淇淋','Mister Donut','霜淇淋','85度C','烘焙','咖啡','星巴克','路易莎','手搖','CoCo','春水堂','樺達','大茗','日出茶太','茶','飲品','奶茶']
-      },
-      {
-        id: 'theme-park',
-        name: '🎢 遊樂園/娛樂',
-        icon: '🎢',
-        color: '#FF6F00',
-        keywords: ['六福村','義大','劍湖山','麗寶','遠雄','海洋公園','樂園','遊樂','影城','國賓','威秀','電影','KTV','SPA','溫泉']
-      },
-      {
-        id: 'fastfood',
-        name: '🍔 速食/超商',
-        icon: '🍔',
-        color: '#6F4E37',
-        keywords: ['麥當勞','肯德基','漢堡王','摩斯','必勝客','7-ELEVEN','全家','萊爾富','超商','速食']
-      },
-      {
-        id: 'other',
-        name: '🎁 其他壽星好康',
-        icon: '🎁',
-        color: '#607D8B',
-        keywords: []  // catch-all
-      }
+      { id: 'hotpot', name: '🍲 火鍋', icon: '🍲', color: '#E67E22', slot: 'meal', keywords: ['火鍋','鍋物','石二鍋','聚','青花驕','和牛涮','千葉','海底撈','肉多多','築間','馬辣','問鼎','涮乃葉','湯底','麻辣鍋','壽喜燒'] },
+      { id: 'yakiniku', name: '🥩 燒肉', icon: '🥩', color: '#C0392B', slot: 'meal', keywords: ['燒肉','乾杯','老乾杯','牛角','屋馬','茶六','碳佐麻里','原燒','燒烤','BBQ'] },
+      { id: 'japanese', name: '🍣 壽司/日料', icon: '🍣', color: '#8E44AD', slot: 'meal', keywords: ['壽司','爭鮮','藏壽司','一風堂','花月嵐','拉麵','麵屋','吉野家','松屋','牛舌','利久','丸亀','山頭火','屯京','日式','丼飯'] },
+      { id: 'chain', name: '🍽️ 連鎖餐飲', icon: '🍽️', color: '#2980B9', slot: 'meal', keywords: ['王品','瓦城','饗賓','漢來','TGI','Fridays','西堤','陶板屋','品田','夏慕尼','金色三麥','薄多義','慕里諾','義大利麵','炸豬排','餐飲集團','豆府','豆腐'] },
+      { id: 'buffet', name: '🫕 Buffet / 吃到飽', icon: '🫕', color: '#00897B', slot: 'meal', keywords: ['Buffet','吃到飽','自助餐','饗食天堂','漢來海港','欣葉','喜來登','晶華','老爺','飯店','海港','饗饗','島語'] },
+      { id: 'dessert', name: '🍰 甜點/飲品', icon: '🍰', color: '#E91E63', slot: 'tea', keywords: ['甜點','蛋糕','冰品','冰淇淋','Mister Donut','霜淇淋','85度C','烘焙','咖啡','星巴克','路易莎','手搖','CoCo','春水堂','樺達','大茗','日出茶太','茶','飲品','奶茶'] },
+      { id: 'theme-park', name: '🎢 遊樂園/影城娛樂', icon: '🎢', color: '#FF6F00', slot: 'day', keywords: ['六福村','義大','劍湖山','麗寶','遠雄','海洋公園','樂園','遊樂','影城','國賓','威秀','電影','KTV','SPA','溫泉'] },
+      { id: 'fastfood', name: '🍔 速食/超商', icon: '🍔', color: '#6F4E37', slot: 'tea', keywords: ['麥當勞','肯德基','漢堡王','摩斯','必勝客','7-ELEVEN','全家','萊爾富','超商','速食'] },
+      { id: 'other', name: '🎁 其他壽星好康', icon: '🎁', color: '#607D8B', slot: 'day', keywords: [] }
     ];
 
-    // ===== Classify =====
-    function classifyEvent(event) {
-      const searchText = `${event.title || ''} ${event.brand || ''} ${(event.prizes || []).join(' ')} ${event.qualification || ''}`;
+    const REGIONS = ['全部地區', '全台連鎖', '北北基桃竹', '中彰投', '南高屏', '花東'];
+    const TIERS = ['全部類型', '0元/免費招待', '半價/買一送一', '免費加菜/贈品'];
+    const TIMINGS = ['全部期間', '有當日限定', '當月皆可用'];
+    const MEMBERS = ['全部條件', '免辦會員(證件即用)', '需APP/LINE會員'];
+
+    // ===== Safe LocalStorage Helpers =====
+    function readJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function writeJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    // ===== Pure Local Metadata Inference (Strictly from our own INITIAL_EVENTS) =====
+    function classifyEvent(e) {
+      const text = `${e.title || ''} ${e.brand || ''} ${(e.prizes || []).join(' ')} ${e.qualification || ''}`;
       for (const cat of CATEGORIES) {
         if (cat.id === 'other') continue;
         for (const kw of cat.keywords) {
-          if (searchText.includes(kw)) return cat.id;
+          if (text.includes(kw)) return cat.id;
         }
       }
       return 'other';
     }
 
-    // ===== Detect deal type badge =====
-    function getDealType(event) {
-      const text = `${event.title || ''} ${(event.prizes || []).join(' ')} ${event.qualification || ''}`;
-      if (/免費|招待|贈送|送你|免費入園|免費吃/.test(text)) return { label: '免費招待', cls: 'type-free' };
-      if (/半價|折扣|折抵|打折|5\s*折|五折|優惠價/.test(text)) return { label: '折扣優惠', cls: 'type-discount' };
-      if (/贈|送|加菜|升級|集點/.test(text)) return { label: '贈品加菜', cls: 'type-gift' };
-      return null;
+    function inferMetadata(e) {
+      const text = `${e.brand || ''} ${e.title || ''} ${(e.prizes || []).join(' ')} ${e.qualification || ''}`;
+      const catId = classifyEvent(e);
+
+      // Region inference
+      let region = '全台連鎖';
+      if (/六福村/.test(text)) region = '北北基桃竹';
+      else if (/麗寶|劍湖山|屋馬|茶六/.test(text)) region = '中彰投';
+      else if (/義大|碳佐麻里/.test(text)) region = '南高屏';
+      else if (/遠雄|花蓮/.test(text)) region = '花東';
+
+      // Deal tier
+      let tier = '免費加菜/贈品';
+      let tierCls = 'type-gift';
+      if (/0\s*元|免費入園|免費電影票|整顆|6吋|免費招待|免費吃/.test(text)) {
+        tier = '0元/免費招待';
+        tierCls = 'type-free';
+      } else if (/半價|5\s*折|五折|買一送一|7\s*折|75\s*折|88\s*折|85\s*折/.test(text)) {
+        tier = '半價/買一送一';
+        tierCls = 'type-discount';
+      } else if (/免費|招待|贈送/.test(text)) {
+        tier = '免費加菜/贈品';
+        tierCls = 'type-free';
+      }
+
+      // Timing
+      const hasDay = /當日壽星|生日當天/.test(text);
+      const hasMonth = /當月壽星|生日當月/.test(text);
+      let timing = hasDay && !hasMonth ? '當日限定' : (hasDay ? '當日+當月' : '當月皆可');
+
+      // Member & advance requirement
+      const needMember = /APP|App|app|LINE|會員|註冊|入會|享味卡|金鑽/.test(text);
+      const needAdvance = /提前|預訂|訂位|預約|前一天/.test(text);
+      const needCompanion = /同行|全桌|四人|兩人|搭配\s*1\s*名/.test(text);
+
+      // Estimated savings (NT$)
+      let estSavings = 200;
+      const saveMatch = text.match(/現省\s*(\d{2,4})\s*元/);
+      if (saveMatch) {
+        estSavings = parseInt(saveMatch[1], 10);
+      } else if (/六福村/.test(text)) {
+        estSavings = 1199;
+      } else if (/義大/.test(text)) {
+        estSavings = 899;
+      } else if (/麗寶/.test(text)) {
+        estSavings = 449;
+      } else if (/遠雄/.test(text)) {
+        estSavings = 400;
+      } else if (/金色三麥|6吋/.test(text)) {
+        estSavings = 680;
+      } else if (/國賓影城|免費電影票/.test(text)) {
+        estSavings = 380;
+      } else if (/5\s*折|半價/.test(text)) {
+        estSavings = 350;
+      } else if (/炸雞翅/.test(text)) {
+        estSavings = 400;
+      } else if (/燒肉蛋糕|和牛|鮑魚/.test(text)) {
+        estSavings = 360;
+      } else if (/肉蛋糕|肉盤|主餐/.test(text)) {
+        estSavings = 220;
+      } else if (/100\s*元/.test(text)) {
+        estSavings = 100;
+      }
+
+      // Deadline urgency group
+      let prepLevel = 'walkin'; // 'urgent' (advance book/reg), 'member' (app/line), 'walkin' (show ID)
+      if (needAdvance) prepLevel = 'urgent';
+      else if (needMember) prepLevel = 'member';
+
+      // Trip time slot
+      let tripSlot = CATEGORIES.find(c => c.id === catId)?.slot || 'meal';
+      if (/國賓|影城|電影|KTV/.test(text)) tripSlot = 'night';
+
+      return {
+        catId,
+        region,
+        tier,
+        tierCls,
+        timing,
+        hasDay,
+        needMember,
+        needAdvance,
+        needCompanion,
+        estSavings,
+        prepLevel,
+        tripSlot
+      };
     }
 
-    // ===== Filter birthday events =====
-    const allEvents = window.INITIAL_EVENTS || [];
-    const bdayEvents = allEvents.filter(e => {
-      if (e.is_expired) return false;
-      const tags = e.tags || [];
-      return tags.includes('壽星好康');
-    });
+    // ===== Load Data =====
+    const rawEvents = (window.INITIAL_EVENTS || []).filter(e => !e.is_expired && (e.tags || []).includes('壽星好康'));
+    const bdayEvents = rawEvents.map(e => ({ ...e, _meta: inferMetadata(e) }));
+    const eventById = Object.fromEntries(bdayEvents.map(e => [e.id, e]));
 
-    // ===== Group by category =====
-    const grouped = {};
-    CATEGORIES.forEach(c => grouped[c.id] = []);
-    bdayEvents.forEach(e => {
-      const catId = classifyEvent(e);
-      grouped[catId].push(e);
-    });
+    // ===== State =====
+    let state = {
+      tab: 'browse',
+      search: '',
+      sort: 'category',
+      region: '全部地區',
+      tier: '全部類型',
+      timing: '全部期間',
+      member: '全部條件',
+      soloOnly: false,
+      noAdvanceOnly: false,
+      hideUsed: false,
+      onlyWished: false,
+      filtersExpanded: true
+    };
+    let feedbackMap = {};
 
-    // ===== Dynamic month =====
+    // ===== Init Hero & Date =====
     const now = new Date();
     const curMonth = now.getMonth() + 1;
     const curYear = now.getFullYear();
     document.getElementById('heroMonth').textContent = curMonth;
-    document.title = `${curYear}年${curMonth}月壽星優惠懶人包｜全台生日免費、壽星招待、折扣整理｜LuckyGo`;
-    document.querySelector('meta[name="description"]').content = `${curYear}年${curMonth}月全台壽星優惠懶人包！火鍋壽星免費加菜、燒肉生日招待、Buffet壽星折扣、遊樂園免費入園⋯每日自動更新，當月壽星必看！`;
-    document.querySelector('meta[property="og:title"]').content = `${curYear}年${curMonth}月壽星優惠懶人包｜LuckyGo 台灣生活抽獎誌`;
-
-    // ===== Stats =====
-    const uniqueBrands = new Set(bdayEvents.map(e => e.brand));
-    const activeCategories = CATEGORIES.filter(c => grouped[c.id].length > 0);
-    document.getElementById('statTotal').textContent = bdayEvents.length;
-    document.getElementById('statBrands').textContent = uniqueBrands.size;
-    document.getElementById('statCategories').textContent = activeCategories.length;
+    document.title = `${curYear}年${curMonth}月壽星優惠懶人包｜全台生日免費、省錢試算、排行程攻略｜LuckyGo`;
     document.getElementById('lastUpdate').textContent = `${curYear}/${String(curMonth).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
 
-    // ===== Render TOC =====
-    const tocBar = document.getElementById('tocBar');
-    activeCategories.forEach(cat => {
-      const btn = document.createElement('button');
-      btn.className = 'toc-btn';
-      btn.innerHTML = `${cat.icon} ${cat.name.replace(/^.+\s/, '')} <span class="toc-count">(${grouped[cat.id].length})</span>`;
-      btn.onclick = function() {
-        document.getElementById(`cat-${cat.id}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
-      tocBar.appendChild(btn);
-    });
-
-    // ===== Render categories =====
-    const main = document.getElementById('mainContent');
-
-    activeCategories.forEach(cat => {
-      const section = document.createElement('section');
-      section.className = 'cat-section';
-      section.id = `cat-${cat.id}`;
-
-      const deals = grouped[cat.id];
-      deals.sort((a, b) => {
-        const da = a.deadline || '9999/99/99';
-        const db = b.deadline || '9999/99/99';
-        return da.localeCompare(db);
-      });
-
-      let html = `
-        <div class="cat-header">
-          <div class="cat-icon" style="background: ${cat.color};">${cat.icon}</div>
-          <h2>${cat.name}<span class="cat-count">${deals.length} 筆優惠</span></h2>
-        </div>
-        <div class="deal-list">
-      `;
-
-      deals.forEach(e => {
-        const deadlineStr = e.deadline ? `<span class="deal-deadline"><i class="fa-regular fa-clock"></i> 至 ${e.deadline}</span>` : '<span style="color:var(--success);font-weight:500;"><i class="fa-solid fa-infinity"></i> 常態優惠</span>';
-        const prizeStr = (e.prizes && e.prizes.length > 0) ? `<div class="deal-prizes"><i class="fa-solid fa-gift"></i>${e.prizes.slice(0, 2).join('、')}</div>` : '';
-        const link = e.activityUrl || e.officialUrl || '#';
-        const dealType = getDealType(e);
-        const typeHtml = dealType ? `<span class="deal-type ${dealType.cls}"><i class="fa-solid fa-tag"></i> ${dealType.label}</span>` : '';
-
-        html += `
-          <article class="deal-card">
-            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-              <div class="deal-brand"><i class="fa-solid fa-cake-candles"></i> ${e.brand || '品牌'}</div>
-              ${typeHtml}
-            </div>
-            <div class="deal-title">${e.title || ''}</div>
-            <div class="deal-meta">
-              ${deadlineStr}
-            </div>
-            ${prizeStr}
-            <a href="${link}" target="_blank" rel="noopener noreferrer" class="deal-link" onclick="if(window.gtag)gtag('event','birthday_click',{brand:'${(e.brand||'').replace(/'/g,"\\'")}',event_id:'${e.id}'})">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> 查看優惠詳情
-            </a>
-          </article>
-        `;
-      });
-
-      html += '</div>';
-      section.innerHTML = html;
-      main.appendChild(section);
-    });
-
-    // If no events at all
-    if (bdayEvents.length === 0) {
-      main.innerHTML = '<div class="empty-cat"><i class="fa-solid fa-box-open" style="font-size:2rem;margin-bottom:0.5rem;display:block;"></i>目前暫無進行中的壽星優惠，請稍後再來查看！</div>';
+    // Populate birthday day selector
+    const daySelect = document.getElementById('myBirthDay');
+    for (let d = 1; d <= 31; d++) {
+      const opt = document.createElement('option');
+      opt.value = String(d);
+      opt.textContent = `${d} 日`;
+      daySelect.appendChild(opt);
     }
 
-    // ===== Back to top button =====
+    function loadMyBirthday() {
+      const prof = readJson(KEY_BIRTH, {});
+      if (prof.month) document.getElementById('myBirthMonth').value = String(prof.month);
+      if (prof.day) document.getElementById('myBirthDay').value = String(prof.day);
+      updateBirthdayCountdown();
+    }
+
+    window.saveMyBirthday = function() {
+      const m = parseInt(document.getElementById('myBirthMonth').value, 10) || null;
+      const d = parseInt(document.getElementById('myBirthDay').value, 10) || null;
+      writeJson(KEY_BIRTH, { month: m, day: d });
+      updateBirthdayCountdown();
+      if (state.tab === 'deadlines') renderDeadlinesPanel();
+    };
+
+    function getDaysUntilBirthday() {
+      const prof = readJson(KEY_BIRTH, {});
+      if (!prof.month) return null;
+      const targetDay = prof.day || 1;
+      const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let nextBday = new Date(now.getFullYear(), prof.month - 1, targetDay);
+      if (nextBday < today0 && !(prof.month === curMonth && !prof.day)) {
+        nextBday = new Date(now.getFullYear() + 1, prof.month - 1, targetDay);
+      }
+      const diff = Math.round((nextBday - today0) / (1000 * 60 * 60 * 24));
+      return { diff, month: prof.month, day: prof.day };
+    }
+
+    function updateBirthdayCountdown() {
+      const pill = document.getElementById('bdayCountdown');
+      const info = getDaysUntilBirthday();
+      if (!info) {
+        pill.className = 'countdown-pill';
+        pill.textContent = '設定生日後自動計算倒數＆提前註冊提醒';
+        return;
+      }
+      if (info.day && info.diff === 0) {
+        pill.className = 'countdown-pill is-now';
+        pill.textContent = '🎉 祝你今天生日快樂！當日 0 元免費優惠今天就能衝！';
+      } else if (info.month === curMonth) {
+        pill.className = 'countdown-pill is-now';
+        pill.textContent = info.day
+          ? `🎂 本月是你的生日月！（距生日還有 ${info.diff} 天）`
+          : '🎂 本月就是你的壽星月！所有當月優惠都能用！';
+      } else {
+        pill.className = 'countdown-pill';
+        pill.textContent = `⏳ 距離生日還有 ${info.diff} 天（建議提前 7 天先註冊會員）`;
+      }
+    }
+
+    // ===== Stats Header Update =====
+    function updateHeroStats() {
+      const wishList = readJson(KEY_WISH, []);
+      const usedMap = readJson(KEY_USED, {});
+      const uniqueBrands = new Set(bdayEvents.map(e => e.brand));
+      const usedEntries = Object.values(usedMap).filter(v => v && v.used);
+      const totalSaved = usedEntries.reduce((sum, v) => sum + (Number(v.saved) || 0), 0);
+
+      document.getElementById('statTotal').textContent = bdayEvents.length;
+      document.getElementById('statBrands').textContent = uniqueBrands.size;
+      document.getElementById('statSaved').textContent = 'NT$ ' + totalSaved.toLocaleString('zh-TW');
+      document.getElementById('statWished').textContent = wishList.length;
+      document.getElementById('tabBadgeBrowse').textContent = bdayEvents.length;
+      document.getElementById('tabBadgeMine').textContent = wishList.length;
+    }
+
+    // ===== Filter Chips Builder =====
+    function renderChipGroup(containerId, options, currentVal, onSelect) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = options.map(opt =>
+        `<button type="button" class="chip ${opt === currentVal ? 'active' : ''}" data-val="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`
+      ).join('');
+      el.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => onSelect(btn.dataset.val));
+      });
+    }
+
+    function renderAllChips() {
+      renderChipGroup('chipsRegion', REGIONS, state.region, val => { state.region = val; renderAllChips(); applyFilters(); });
+      renderChipGroup('chipsTier', TIERS, state.tier, val => { state.tier = val; renderAllChips(); applyFilters(); });
+      renderChipGroup('chipsTiming', TIMINGS, state.timing, val => { state.timing = val; renderAllChips(); applyFilters(); });
+      renderChipGroup('chipsMember', MEMBERS, state.member, val => { state.member = val; renderAllChips(); applyFilters(); });
+    }
+
+    window.toggleFilterRows = function() {
+      state.filtersExpanded = !state.filtersExpanded;
+      document.getElementById('filterRows').classList.toggle('hidden', !state.filtersExpanded);
+    };
+
+    window.resetAllFilters = function() {
+      state.search = '';
+      state.sort = 'category';
+      state.region = '全部地區';
+      state.tier = '全部類型';
+      state.timing = '全部期間';
+      state.member = '全部條件';
+      state.soloOnly = false;
+      state.noAdvanceOnly = false;
+      state.hideUsed = false;
+      state.onlyWished = false;
+      document.getElementById('bdaySearch').value = '';
+      document.getElementById('bdaySort').value = 'category';
+      document.getElementById('chkSolo').checked = false;
+      document.getElementById('chkNoAdvance').checked = false;
+      document.getElementById('chkHideUsed').checked = false;
+      document.getElementById('chkOnlyWished').checked = false;
+      renderAllChips();
+      applyFilters();
+    };
+
+    // ===== Wishlist / Used / Feedback Actions =====
+    window.toggleWish = function(eventId) {
+      let list = readJson(KEY_WISH, []);
+      const idx = list.indexOf(eventId);
+      if (idx === -1) {
+        list.unshift(eventId);
+        showToast('⭐ 已加入「我的生日待辦清單」');
+      } else {
+        list.splice(idx, 1);
+        showToast('已從待辦清單移除');
+      }
+      writeJson(KEY_WISH, list);
+      updateHeroStats();
+      refreshCurrentView();
+    };
+
+    window.toggleUsed = function(eventId) {
+      const usedMap = readJson(KEY_USED, {});
+      const ev = eventById[eventId];
+      const defSave = ev ? ev._meta.estSavings : 200;
+      if (usedMap[eventId] && usedMap[eventId].used) {
+        delete usedMap[eventId];
+        showToast('已取消「已使用」標記');
+      } else {
+        usedMap[eventId] = { used: true, saved: defSave, ts: Date.now() };
+        // 若不在收藏清單也自動收入待辦以便追蹤
+        let wishList = readJson(KEY_WISH, []);
+        if (!wishList.includes(eventId)) {
+          wishList.unshift(eventId);
+          writeJson(KEY_WISH, wishList);
+        }
+        showToast(`✅ 已記錄使用！累積省下 +NT$ ${defSave}`);
+      }
+      writeJson(KEY_USED, usedMap);
+      updateHeroStats();
+      refreshCurrentView();
+    };
+
+    window.updateSavedAmount = function(eventId, val) {
+      const num = Math.max(0, parseInt(val, 10) || 0);
+      const usedMap = readJson(KEY_USED, {});
+      usedMap[eventId] = { used: true, saved: num, ts: Date.now() };
+      writeJson(KEY_USED, usedMap);
+      updateHeroStats();
+      renderMinePanel();
+      showToast(`💰 已更新實際省下金額：NT$ ${num}`);
+    };
+
+    window.togglePrep = function(eventId, field) {
+      const prep = readJson(KEY_PREP, {});
+      if (!prep[eventId]) prep[eventId] = {};
+      prep[eventId][field] = !prep[eventId][field];
+      writeJson(KEY_PREP, prep);
+      if (state.tab === 'mine') renderMinePanel();
+      if (state.tab === 'deadlines') renderDeadlinesPanel();
+    };
+
+    function getVoterKey() {
+      let k = localStorage.getItem(KEY_VOTER);
+      if (!k) {
+        k = 'lg_' + Math.random().toString(36).slice(2) + '_' + Date.now().toString(36);
+        localStorage.setItem(KEY_VOTER, k);
+      }
+      return k;
+    }
+
+    async function loadFeedbackCounts() {
+      if (!sbClient) return;
+      try {
+        const { data, error } = await sbClient.rpc('get_event_feedback_counts');
+        if (!error && Array.isArray(data)) {
+          feedbackMap = {};
+          data.forEach(r => {
+            feedbackMap[r.event_id] = {
+              good_count: Number(r.good_count || 0),
+              invalid_count: Number(r.invalid_count || 0),
+              verified_count: Number(r.verified_count || 0)
+            };
+          });
+          refreshCurrentView();
+        }
+      } catch (e) {}
+    }
+
+    window.toggleCardFeedback = async function(eventId, voteType) {
+      const myAll = readJson(KEY_MY_VOTES, {});
+      const wasActive = !!(myAll[eventId] && myAll[eventId][voteType]);
+      const nextActive = !wasActive;
+      const field = voteType === 'verified' ? 'verified_count' : (voteType === 'invalid' ? 'invalid_count' : 'good_count');
+
+      if (!feedbackMap[eventId]) feedbackMap[eventId] = { good_count: 0, invalid_count: 0, verified_count: 0 };
+      feedbackMap[eventId][field] = Math.max(0, (feedbackMap[eventId][field] || 0) + (nextActive ? 1 : -1));
+      if (!myAll[eventId]) myAll[eventId] = {};
+      if (nextActive) myAll[eventId][voteType] = true; else delete myAll[eventId][voteType];
+      writeJson(KEY_MY_VOTES, myAll);
+      refreshCurrentView();
+
+      if (!sbClient) return;
+      try {
+        const { data, error } = await sbClient.rpc('toggle_event_feedback', {
+          p_event_id: eventId,
+          p_vote_type: voteType,
+          p_voter_key: getVoterKey()
+        });
+        if (!error && Array.isArray(data) && data.length > 0) {
+          const row = data[0];
+          feedbackMap[eventId] = {
+            good_count: Number(row.good_count || 0),
+            invalid_count: Number(row.invalid_count || 0),
+            verified_count: Number(row.verified_count || 0)
+          };
+          myAll[eventId][voteType] = !!row.active;
+          writeJson(KEY_MY_VOTES, myAll);
+          refreshCurrentView();
+        }
+      } catch (e) {}
+    };
+
+    window.shareSingleDeal = function(eventId) {
+      const ev = eventById[eventId];
+      if (!ev) return;
+      const pageUrl = `${location.origin}/event/${encodeURIComponent(eventId)}.html`;
+      const shareText = `🎂【${ev.brand} 壽星優惠】${ev.title}\n👉 ${pageUrl}`;
+      if (navigator.share) {
+        navigator.share({ title: `${ev.brand} 壽星優惠`, text: shareText, url: pageUrl }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(shareText).then(() => showToast('📋 已複製壽星優惠分享連結！'));
+      }
+    };
+
+    // ===== Card Renderer =====
+    function buildDealCardHtml(e) {
+      const m = e._meta;
+      const wishList = readJson(KEY_WISH, []);
+      const usedMap = readJson(KEY_USED, {});
+      const myVotes = (readJson(KEY_MY_VOTES, {})[e.id]) || {};
+      const fb = feedbackMap[e.id] || { good_count: 0, invalid_count: 0, verified_count: 0 };
+
+      const isWished = wishList.includes(e.id);
+      const usedInfo = usedMap[e.id];
+      const isUsed = !!(usedInfo && usedInfo.used);
+      const savedAmt = isUsed ? (Number(usedInfo.saved) || m.estSavings) : m.estSavings;
+
+      const deadlineStr = e.deadline
+        ? `<span class="deal-deadline"><i class="fa-regular fa-clock"></i> 至 ${escapeHtml(e.deadline)}</span>`
+        : `<span style="color:var(--success);font-weight:500;"><i class="fa-solid fa-infinity"></i> 常態優惠</span>`;
+      const prizeStr = (e.prizes && e.prizes.length > 0)
+        ? `<div class="deal-prizes"><i class="fa-solid fa-gift"></i>${escapeHtml(e.prizes.slice(0, 2).join('、'))}</div>`
+        : '';
+      const qualStr = e.qualification
+        ? `<div class="deal-qual">${escapeHtml(e.qualification)}</div>`
+        : '';
+      const warnHtml = fb.invalid_count >= 3
+        ? `<div class="card-warning"><i class="fa-solid fa-triangle-exclamation"></i> 已有 ${fb.invalid_count} 位網友回報可能異動或無效，出發前建議先致電確認</div>`
+        : '';
+      const link = e.activityUrl || e.officialUrl || '#';
+
+      return `
+        <article class="deal-card ${isUsed ? 'is-used' : ''} ${isWished ? 'is-wished' : ''}">
+          <div class="deal-badges">
+            <div class="deal-brand"><i class="fa-solid fa-cake-candles"></i> ${escapeHtml(e.brand || '品牌')}</div>
+            <span class="deal-type ${m.tierCls}">${escapeHtml(m.tier)}</span>
+            <span class="deal-save-badge">預估省 ~NT$${m.estSavings}</span>
+          </div>
+          <div class="deal-title">${escapeHtml(e.title || '')}</div>
+          ${qualStr}
+          ${prizeStr}
+          <div class="deal-meta-pills">
+            <span class="meta-pill">${escapeHtml(m.region)}</span>
+            <span class="meta-pill ${m.hasDay ? 'warn' : 'ok'}">${escapeHtml(m.timing)}</span>
+            <span class="meta-pill ${m.needMember ? 'warn' : 'ok'}">${m.needMember ? '需APP/LINE會員' : '免會員·證件即用'}</span>
+            ${m.needAdvance ? '<span class="meta-pill warn">需提前預約/註冊</span>' : ''}
+            ${!m.needCompanion ? '<span class="meta-pill ok">一人可用</span>' : '<span class="meta-pill">需親友同行</span>'}
+          </div>
+          <div class="deal-meta">${deadlineStr}</div>
+          ${warnHtml}
+          <div class="deal-actions">
+            <button type="button" class="act-btn ${isWished ? 'wished' : ''}" onclick="toggleWish('${escapeHtml(e.id)}')">
+              <i class="${isWished ? 'fa-solid' : 'fa-regular'} fa-star"></i> ${isWished ? '已收藏' : '收藏'}
+            </button>
+            <button type="button" class="act-btn ${isUsed ? 'used' : ''}" onclick="toggleUsed('${escapeHtml(e.id)}')">
+              <i class="fa-solid fa-check"></i> ${isUsed ? `已用(省$${savedAmt})` : '用過了'}
+            </button>
+            <button type="button" class="act-btn ${myVotes.verified ? 'fb-active' : ''}" onclick="toggleCardFeedback('${escapeHtml(e.id)}','verified')" title="親測成功兌換">
+              🔥 ${fb.verified_count || 0}
+            </button>
+            <button type="button" class="act-btn ${myVotes.invalid ? 'fb-warn-active' : ''}" onclick="toggleCardFeedback('${escapeHtml(e.id)}','invalid')" title="回報失效或異動">
+              ⚠️ ${fb.invalid_count || 0}
+            </button>
+            <button type="button" class="act-btn" onclick="shareSingleDeal('${escapeHtml(e.id)}')" title="分享給朋友">
+              <i class="fa-solid fa-share-nodes"></i>
+            </button>
+            <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="act-btn primary-link" onclick="if(window.gtag)gtag('event','birthday_click',{brand:'${escapeHtml(e.brand||'')}',event_id:'${escapeHtml(e.id)}'})">
+              詳情 ↗
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    // ===== Filter & Render Browse Panel =====
+    window.applyFilters = function() {
+      state.search = (document.getElementById('bdaySearch').value || '').trim().toLowerCase();
+      state.sort = document.getElementById('bdaySort').value;
+      state.soloOnly = document.getElementById('chkSolo').checked;
+      state.noAdvanceOnly = document.getElementById('chkNoAdvance').checked;
+      state.hideUsed = document.getElementById('chkHideUsed').checked;
+      state.onlyWished = document.getElementById('chkOnlyWished').checked;
+
+      const wishList = readJson(KEY_WISH, []);
+      const usedMap = readJson(KEY_USED, {});
+
+      const filtered = bdayEvents.filter(e => {
+        const m = e._meta;
+        if (state.search) {
+          const hay = `${e.brand || ''} ${e.title || ''} ${e.qualification || ''} ${(e.prizes || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(state.search)) return false;
+        }
+        if (state.region !== '全部地區' && m.region !== state.region && m.region !== '全台連鎖') return false;
+        if (state.tier !== '全部類型' && m.tier !== state.tier) return false;
+        if (state.timing === '有當日限定' && !m.hasDay) return false;
+        if (state.timing === '當月皆可用' && m.timing === '當日限定') return false;
+        if (state.member === '免辦會員(證件即用)' && m.needMember) return false;
+        if (state.member === '需APP/LINE會員' && !m.needMember) return false;
+        if (state.soloOnly && m.needCompanion) return false;
+        if (state.noAdvanceOnly && m.needAdvance) return false;
+        if (state.hideUsed && usedMap[e.id] && usedMap[e.id].used) return false;
+        if (state.onlyWished && !wishList.includes(e.id)) return false;
+        return true;
+      });
+
+      const activeCount = [
+        state.search !== '',
+        state.region !== '全部地區',
+        state.tier !== '全部類型',
+        state.timing !== '全部期間',
+        state.member !== '全部條件',
+        state.soloOnly, state.noAdvanceOnly, state.hideUsed, state.onlyWished
+      ].filter(Boolean).length;
+
+      document.getElementById('activeFilterCount').textContent = activeCount > 0 ? `(${activeCount})` : '';
+      document.getElementById('btnToggleFilters').classList.toggle('has-active', activeCount > 0);
+      document.getElementById('btnResetFilters').classList.toggle('hidden', activeCount === 0 && state.sort === 'category');
+      document.getElementById('filterSummary').textContent = `顯示 ${filtered.length} / ${bdayEvents.length} 筆壽星優惠`;
+
+      const main = document.getElementById('mainContent');
+      const tocWrap = document.getElementById('tocWrap');
+      const tocBar = document.getElementById('tocBar');
+
+      if (filtered.length === 0) {
+        tocWrap.classList.add('hidden');
+        main.innerHTML = `<div class="empty-cat"><i class="fa-solid fa-filter-circle-xmark" style="font-size:2rem;margin-bottom:0.5rem;display:block;"></i>找不到符合條件的壽星優惠，試試放寬篩選或點「清除全部篩選」！</div>`;
+        return;
+      }
+
+      if (state.sort === 'category') {
+        tocWrap.classList.remove('hidden');
+        const grouped = {};
+        CATEGORIES.forEach(c => grouped[c.id] = []);
+        filtered.forEach(e => grouped[e._meta.catId].push(e));
+
+        const activeCats = CATEGORIES.filter(c => grouped[c.id].length > 0);
+        tocBar.innerHTML = '<span class="toc-label"><i class="fa-solid fa-list"></i> 分類跳轉：</span>';
+        activeCats.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.className = 'toc-btn';
+          btn.innerHTML = `${cat.icon} ${cat.name.replace(/^.+\s/, '')} <span class="toc-count">(${grouped[cat.id].length})</span>`;
+          btn.onclick = () => document.getElementById(`cat-${cat.id}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+          tocBar.appendChild(btn);
+        });
+
+        main.innerHTML = activeCats.map(cat => {
+          const deals = grouped[cat.id].sort((a, b) => (b._meta.estSavings - a._meta.estSavings));
+          return `
+            <section class="cat-section" id="cat-${cat.id}">
+              <div class="cat-header">
+                <div class="cat-icon" style="background: ${cat.color};">${cat.icon}</div>
+                <h2>${cat.name}<span class="cat-count">${deals.length} 筆優惠</span></h2>
+              </div>
+              <div class="deal-list">${deals.map(buildDealCardHtml).join('')}</div>
+            </section>
+          `;
+        }).join('');
+      } else {
+        tocWrap.classList.add('hidden');
+        const sorted = [...filtered].sort((a, b) => {
+          if (state.sort === 'savings') return b._meta.estSavings - a._meta.estSavings;
+          if (state.sort === 'verified') {
+            const vb = (feedbackMap[b.id]?.verified_count || 0) + (feedbackMap[b.id]?.good_count || 0);
+            const va = (feedbackMap[a.id]?.verified_count || 0) + (feedbackMap[a.id]?.good_count || 0);
+            return vb - va || b._meta.estSavings - a._meta.estSavings;
+          }
+          if (state.sort === 'deadline') return (a.deadline || '9999/99/99').localeCompare(b.deadline || '9999/99/99');
+          return (a.brand || '').localeCompare(b.brand || '', 'zh-Hant');
+        });
+        main.innerHTML = `<div class="deal-list">${sorted.map(buildDealCardHtml).join('')}</div>`;
+      }
+    };
+
+    // ===== Render Panel 2: 我的待辦清單 & 省錢試算 =====
+    window.renderMinePanel = function() {
+      const wishList = readJson(KEY_WISH, []);
+      const usedMap = readJson(KEY_USED, {});
+      const prepMap = readJson(KEY_PREP, {});
+      const sinkDone = document.getElementById('chkSinkDone').checked;
+
+      const items = wishList.map(id => eventById[id]).filter(Boolean);
+      const usedItems = items.filter(e => usedMap[e.id]?.used);
+      const allUsedEntries = Object.values(usedMap).filter(v => v && v.used);
+      const actualSaved = allUsedEntries.reduce((s, v) => s + (Number(v.saved) || 0), 0);
+      const potentialSaved = items.filter(e => !usedMap[e.id]?.used).reduce((s, e) => s + e._meta.estSavings, 0);
+
+      document.getElementById('mineWishCount').textContent = items.length;
+      document.getElementById('mineUsedCount').textContent = allUsedEntries.length;
+      document.getElementById('mineTotalSaved').textContent = 'NT$ ' + actualSaved.toLocaleString('zh-TW');
+      document.getElementById('minePotentialSaved').textContent = 'NT$ ' + potentialSaved.toLocaleString('zh-TW');
+
+      const container = document.getElementById('mineListContainer');
+      if (items.length === 0) {
+        container.innerHTML = `<div class="empty-cat">你還沒收藏任何壽星優惠！先去「🎁 優惠篩選」點擊喜歡的店家「☆ 收藏」，就會自動出現在這裡。</div>`;
+        return;
+      }
+
+      const ordered = sinkDone
+        ? [...items].sort((a, b) => Number(!!usedMap[a.id]?.used) - Number(!!usedMap[b.id]?.used))
+        : items;
+
+      container.innerHTML = ordered.map(e => {
+        const isUsed = !!(usedMap[e.id]?.used);
+        const saved = isUsed ? (Number(usedMap[e.id].saved) || e._meta.estSavings) : e._meta.estSavings;
+        const prep = prepMap[e.id] || {};
+        const link = e.activityUrl || e.officialUrl || '#';
+        return `
+          <div class="wl-item ${isUsed ? 'done' : ''}">
+            <div class="wl-top">
+              <div>
+                <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.25rem;">
+                  <span class="deal-brand">${escapeHtml(e.brand)}</span>
+                  <span class="deal-type ${e._meta.tierCls}">${escapeHtml(e._meta.tier)}</span>
+                  ${e._meta.needAdvance ? '<span class="meta-pill warn">需提前預約/註冊</span>' : ''}
+                </div>
+                <div style="font-weight:700;font-size:0.95rem;">${escapeHtml(e.title)}</div>
+              </div>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                <button class="act-btn ${isUsed ? 'used' : ''}" onclick="toggleUsed('${escapeHtml(e.id)}')">
+                  <i class="fa-solid fa-check"></i> ${isUsed ? '已使用' : '標記已用'}
+                </button>
+                <button class="act-btn" onclick="toggleWish('${escapeHtml(e.id)}')" title="移出清單">
+                  <i class="fa-regular fa-trash-can"></i>
+                </button>
+                <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="act-btn primary-link">詳情 ↗</a>
+              </div>
+            </div>
+            <div class="wl-controls">
+              ${e._meta.needMember ? `
+                <label class="toggle-chk"><input type="checkbox" ${prep.reg ? 'checked' : ''} onchange="togglePrep('${escapeHtml(e.id)}','reg')"> 已註冊會員</label>
+                <label class="toggle-chk"><input type="checkbox" ${prep.coupon ? 'checked' : ''} onchange="togglePrep('${escapeHtml(e.id)}','coupon')"> 已領到生日券</label>
+              ` : '<span class="meta-pill ok">免會員，帶身分證即可</span>'}
+              <span style="margin-left:auto;color:var(--text-muted);">
+                ${isUsed ? '實際省下 NT$' : '預估可省 NT$'}
+                <input type="number" min="0" step="10" class="wl-save-input" value="${saved}"
+                  onchange="updateSavedAmount('${escapeHtml(e.id)}', this.value)" title="可自訂實際省下金額">
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.copyWishlistText = function() {
+      const wishList = readJson(KEY_WISH, []);
+      const items = wishList.map(id => eventById[id]).filter(Boolean);
+      if (items.length === 0) return showToast('清單是空的，先收藏幾家店吧！');
+      const total = items.reduce((s, e) => s + e._meta.estSavings, 0);
+      const lines = items.map((e, i) => `${i + 1}. 【${e.brand}】${e.title}（約省 $${e._meta.estSavings}）`).join('\n');
+      const text = `🎂 我的 ${curMonth} 月壽星優惠清單（預估共省 NT$${total}）：\n\n${lines}\n\n👉 完整壽星攻略：${location.href}`;
+      navigator.clipboard.writeText(text).then(() => showToast('📋 已複製生日待辦清單！'));
+    };
+
+    // ===== Render Panel 3: 註冊死線提醒 =====
+    window.renderDeadlinesPanel = function() {
+      const bdayInfo = getDaysUntilBirthday();
+      const bannerEl = document.getElementById('deadlineBanner');
+      if (bdayInfo) {
+        const msg = bdayInfo.diff <= 7 && bdayInfo.diff >= 0
+          ? `⚠️ 距離你的生日只剩 <strong>${bdayInfo.diff} 天</strong>！下面「紅色區塊」需提前訂位或註冊的店家請今天就處理！`
+          : `📅 距離你設定的生日還有 <strong>${bdayInfo.diff} 天</strong>，現在剛好可以先把 APP 會員辦好等發券！`;
+        bannerEl.innerHTML = `<div style="background:#FFF8F0;border:1px solid #F0D9C0;border-radius:9px;padding:0.75rem 1rem;font-size:0.86rem;">${msg}</div>`;
+      } else {
+        bannerEl.innerHTML = `<div style="background:#F7F5F0;border:1px solid var(--border);border-radius:9px;padding:0.75rem 1rem;font-size:0.84rem;color:var(--text-muted);">💡 在上方選擇你的生日月份，這裡會自動幫你計算黃金準備倒數！</div>`;
+      }
+
+      const prepMap = readJson(KEY_PREP, {});
+      const urgent = bdayEvents.filter(e => e._meta.prepLevel === 'urgent');
+      const member = bdayEvents.filter(e => e._meta.prepLevel === 'member');
+      const walkin = bdayEvents.filter(e => e._meta.prepLevel === 'walkin');
+
+      function renderGroup(title, cls, list, hint) {
+        return `
+          <div class="deadline-group">
+            <div class="deadline-group-title ${cls}">${title}（${list.length} 家）</div>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.65rem;">${hint}</p>
+            <div class="dl-list">
+              ${list.map(e => {
+                const prep = prepMap[e.id] || {};
+                const link = e.activityUrl || e.officialUrl || '#';
+                return `
+                  <div class="dl-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+                      <span class="deal-brand">${escapeHtml(e.brand)}</span>
+                      <span style="font-size:0.74rem;font-weight:700;color:#A66A1F;">約省 $${e._meta.estSavings}</span>
+                    </div>
+                    <div style="font-size:0.84rem;font-weight:600;line-height:1.4;">${escapeHtml(e.title)}</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml((e.qualification || '').slice(0, 68))}...</div>
+                    <div style="display:flex;gap:0.5rem;align-items:center;margin-top:0.25rem;flex-wrap:wrap;">
+                      <label class="toggle-chk" style="font-size:0.75rem;">
+                        <input type="checkbox" ${prep.reg ? 'checked' : ''} onchange="togglePrep('${escapeHtml(e.id)}','reg')"> 我已辦好/已訂位
+                      </label>
+                      <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="margin-left:auto;font-size:0.75rem;font-weight:600;color:var(--primary);text-decoration:none;">官網確認 ↗</a>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('deadlinesContainer').innerHTML =
+        renderGroup('🔴 生日前務必提前完成（需提前訂位／預約／註冊）', 'dg-red', urgent, '這些店家常要求提前 1 天訂位、或需提前成為 VIP 會員才給壽星優惠，千萬別當天臨時去！') +
+        renderGroup('🟡 當月先下載 APP / 加 LINE 領券', 'dg-amber', member, '多數連鎖餐飲只要壽星當月（或前月底）註冊官方 APP / LINE 就會自動派送生日禮券！') +
+        renderGroup('🟢 現場出示身分證即可用（免提前註冊）', 'dg-green', walkin, '臨時起意過生日也能立刻用！帶好身分證／健保卡直接臨櫃享受優惠。');
+    };
+
+    // ===== Render Panel 4: 生日排行程 =====
+    window.renderTripPanel = function() {
+      let tripIds = readJson(KEY_TRIP, []);
+      const wishList = readJson(KEY_WISH, []);
+      if (tripIds.length === 0 && wishList.length > 0) {
+        tripIds = wishList.slice(0, 4);
+        writeJson(KEY_TRIP, tripIds);
+      }
+
+      const selected = tripIds.map(id => eventById[id]).filter(Boolean);
+      const totalSave = selected.reduce((s, e) => s + e._meta.estSavings, 0);
+      document.getElementById('tripSummaryBar').innerHTML = selected.length > 0
+        ? `🎯 目前行程共安排 <strong>${selected.length} 站</strong>，預估一日合計可省下 <strong style="font-size:1.05rem;">NT$ ${totalSave.toLocaleString('zh-TW')}</strong>！`
+        : '尚未安排任何站點，可點上方「✨ 一鍵推薦高 CP 值一日行程」，或從下方自由勾選店家！';
+
+      const slots = [
+        { id: 'day', title: '☀️ 上午・遊樂園 / 日間特惠（0元或半價衝第一波）' },
+        { id: 'meal', title: '🍲 午 / 晚餐・火鍋 / 燒肉 / Buffet 壽星大餐' },
+        { id: 'tea', title: '☕ 下午茶・甜點 / 咖啡 / 飲料買一送一' },
+        { id: 'night', title: '🎬 晚上・免費看電影 / 慶生娛樂' }
+      ];
+
+      document.getElementById('tripTimeline').innerHTML = slots.map(sl => {
+        const list = selected.filter(e => e._meta.tripSlot === sl.id);
+        return `
+          <div class="trip-slot">
+            <div class="trip-slot-title">${sl.title}</div>
+            ${list.length > 0 ? list.map(e => `
+              <div class="trip-row">
+                <div>
+                  <span class="deal-brand" style="margin-right:0.35rem;">${escapeHtml(e.brand)}</span>
+                  <strong style="font-size:0.86rem;">${escapeHtml(e.title)}</strong>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                  <span style="font-size:0.78rem;font-weight:700;color:#A66A1F;">約省 $${e._meta.estSavings}</span>
+                  <button class="act-btn" onclick="toggleTripItem('${escapeHtml(e.id)}')">移除</button>
+                </div>
+              </div>
+            `).join('') : '<div style="font-size:0.8rem;color:var(--text-muted);padding:0.25rem 0;">（此時段尚未安排店家）</div>'}
+          </div>
+        `;
+      }).join('');
+
+      // Picker grid: wished first, then highest savings
+      const sortedPool = [...bdayEvents].sort((a, b) => {
+        const aw = wishList.includes(a.id) ? 1 : 0;
+        const bw = wishList.includes(b.id) ? 1 : 0;
+        return bw - aw || b._meta.estSavings - a._meta.estSavings;
+      });
+
+      document.getElementById('tripPickerGrid').innerHTML = sortedPool.map(e => {
+        const checked = tripIds.includes(e.id);
+        const isWished = wishList.includes(e.id);
+        return `
+          <label class="toggle-chk" style="background:${checked ? '#EEF7F1' : '#FAF9F6'};border:1px solid ${checked ? '#81C784' : 'var(--border-subtle)'};padding:0.55rem 0.7rem;border-radius:8px;align-items:flex-start;">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTripItem('${escapeHtml(e.id)}')" style="margin-top:0.2rem;">
+            <span style="font-size:0.78rem;line-height:1.4;">
+              <strong>${isWished ? '⭐ ' : ''}${escapeHtml(e.brand)}</strong> · 約省 $${e._meta.estSavings}<br>
+              <span style="color:var(--text-muted);">${escapeHtml((e.title || '').slice(0, 28))}...</span>
+            </span>
+          </label>
+        `;
+      }).join('');
+    };
+
+    window.toggleTripItem = function(eventId) {
+      let list = readJson(KEY_TRIP, []);
+      const idx = list.indexOf(eventId);
+      if (idx === -1) list.push(eventId); else list.splice(idx, 1);
+      writeJson(KEY_TRIP, list);
+      renderTripPanel();
+    };
+
+    window.autoRecommendTrip = function() {
+      const picks = [];
+      ['day', 'meal', 'tea', 'night'].forEach(slot => {
+        const best = bdayEvents
+          .filter(e => e._meta.tripSlot === slot)
+          .sort((a, b) => b._meta.estSavings - a._meta.estSavings)[0];
+        if (best) picks.push(best.id);
+      });
+      writeJson(KEY_TRIP, picks);
+      renderTripPanel();
+      showToast('✨ 已為你挑選各時段最省組合！');
+    };
+
+    window.clearTripSelection = function() {
+      writeJson(KEY_TRIP, []);
+      renderTripPanel();
+    };
+
+    window.copyTripPlan = function() {
+      const tripIds = readJson(KEY_TRIP, []);
+      const selected = tripIds.map(id => eventById[id]).filter(Boolean);
+      if (selected.length === 0) return showToast('請先選幾家店或點「一鍵推薦」喔！');
+      const totalSave = selected.reduce((s, e) => s + e._meta.estSavings, 0);
+      const slotMap = { day: '☀️ 上午玩樂', meal: '🍲 午晚餐', tea: '☕ 下午茶', night: '🎬 晚上行程' };
+      const lines = selected.map(e => `${slotMap[e._meta.tripSlot] || '🎁'}｜【${e.brand}】${e.title}（約省 $${e._meta.estSavings}）`).join('\n');
+      const text = `🎂 我的生日一日省錢行程（預計共省 NT$${totalSave}）：\n\n${lines}\n\n👉 壽星攻略原文：${location.href}`;
+      navigator.clipboard.writeText(text).then(() => showToast('📋 已複製慶生行程表，快貼給朋友吧！'));
+    };
+
+    // ===== Tab Switcher =====
+    window.switchBdayTab = function(tabName) {
+      state.tab = tabName;
+      document.querySelectorAll('.bday-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      ['browse', 'mine', 'deadlines', 'trip'].forEach(name => {
+        document.getElementById(`panel-${name}`).classList.toggle('hidden', name !== tabName);
+      });
+      refreshCurrentView();
+    };
+
+    function refreshCurrentView() {
+      if (state.tab === 'browse') applyFilters();
+      else if (state.tab === 'mine') renderMinePanel();
+      else if (state.tab === 'deadlines') renderDeadlinesPanel();
+      else if (state.tab === 'trip') renderTripPanel();
+    }
+
+    // ===== Back to Top =====
     const backBtn = document.getElementById('backTop');
     window.addEventListener('scroll', () => {
       backBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
     });
 
+    // ===== Boot =====
+    loadMyBirthday();
+    updateHeroStats();
+    renderAllChips();
+    applyFilters();
+    loadFeedbackCounts();
   })();
   </script>
 </body>
