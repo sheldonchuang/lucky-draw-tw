@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2D4B3E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <title>附近找好康｜買一送一・折價券・連鎖餐飲・樂園影城即時地圖｜LuckyGo</title>
+  <meta name="description" content="點選地圖或輸入地址，即時查詢你附近的買一送一、連鎖餐飲、咖啡手搖、超商量販、壽星優惠、遊樂園與電影院實體好康！">
+  <meta name="keywords" content="附近找好康,附近優惠,附近買一送一,附近餐廳優惠,附近飲料買一送一,地圖找優惠,折價券地圖,連鎖餐飲優惠,LuckyGo">
+  <link rel="canonical" href="https://luckygo-b74.pages.dev/nearby-deals.html">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="📍 附近找好康｜台灣連鎖餐飲・買一送一・折價券即時地圖｜LuckyGo">
+  <meta property="og:description" content="輸入地址、GPS 定位或直接點一下地圖，立刻看到附近有什麼買一送一、餐飲折扣、壽星優惠與免費抽獎！">
+  <meta property="og:url" content="https://luckygo-b74.pages.dev/nearby-deals.html">
+  <meta property="og:site_name" content="LuckyGo 台灣生活抽獎誌">
+  <meta property="og:locale" content="zh_TW">
+  <!-- Google Analytics 4 -->
+  <script>
+    window.LUCKYGO_GA4_ID = 'G-2ZKHDTYL1Z';
+    if (window.LUCKYGO_GA4_ID && !window.LUCKYGO_GA4_ID.includes('XXXX')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.LUCKYGO_GA4_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', window.LUCKYGO_GA4_ID);
+    }
+  </script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1EFEA;
+      --primary: #2D4B3E;
+      --primary-hover: #1F362C;
+      --primary-light: #EBF1ED;
+      --accent: #B8834F;
+      --accent-light: #F9F3EC;
+      --success: #2D5A3C;
+      --danger: #9E4540;
+      --text: #272B28;
+      --text-muted: #736F68;
+      --border: #E5E0D8;
+      --border-subtle: #ECE8E0;
+      --card-shadow: 0 2px 8px rgba(45, 40, 30, 0.04), 0 1px 2px rgba(45, 40, 30, 0.02);
+      --radius: 12px;
+      --font-serif: 'Noto Serif TC', serif;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-sans); }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+    .hidden { display: none !important; }
+
+    /* Nav */
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.85rem 1.5rem; position: sticky; top: 0; z-index: 120; }
+    .nav-container { max-width: 1260px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .brand-logo { text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+    .brand-icon { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1rem; }
+    .brand-logo span:first-of-type { font-family: var(--font-serif); font-weight: 900; font-size: 1.25rem; color: var(--primary); }
+    .nav-links { display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; font-size: 0.82rem; font-weight: 500; color: var(--text-muted); padding: 0.38rem 0.7rem; border-radius: 8px; transition: all 0.2s; }
+    .nav-links a:hover { color: var(--primary); background: var(--primary-light); }
+    .nav-links a.active { color: var(--primary); background: var(--primary-light); font-weight: 700; }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, #2D4B3E 0%, #345F66 55%, #466B55 100%); color: #FFFFFF; padding: 2rem 1.5rem 2.2rem; text-align: center; }
+    .hero h1 { font-family: var(--font-serif); font-size: 1.85rem; font-weight: 900; margin-bottom: 0.45rem; }
+    .hero p { font-size: 0.94rem; opacity: 0.92; max-width: 720px; margin: 0 auto 1rem; line-height: 1.6; }
+    .hero-badges { display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap; font-size: 0.78rem; }
+    .hero-badge { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); padding: 0.35rem 0.78rem; border-radius: 999px; }
+
+    /* Main Container */
+    .main-wrap { max-width: 1260px; width: 100%; margin: -1.15rem auto 2rem; padding: 0 1.5rem; flex: 1; }
+
+    /* Control & Map Card */
+    .map-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.25rem; box-shadow: var(--card-shadow); margin-bottom: 1.25rem; }
+    .loc-bar { display: flex; gap: 0.55rem; flex-wrap: wrap; align-items: center; }
+    .loc-input-wrap { flex: 1; min-width: 220px; position: relative; }
+    .loc-input-wrap i { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.85rem; }
+    .loc-input { width: 100%; padding: 0.58rem 0.85rem 0.58rem 2.2rem; border: 1px solid var(--border); border-radius: 9px; background: #FAF9F6; font-size: 0.88rem; outline: none; }
+    .loc-input:focus { border-color: var(--primary); background: #FFFFFF; }
+    .btn { border: 1px solid var(--border); background: #FFFFFF; color: var(--text); padding: 0.54rem 0.9rem; border-radius: 9px; font-size: 0.83rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.38rem; transition: all 0.15s; text-decoration: none; }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); color: #FFFFFF; }
+    .select-box { padding: 0.52rem 0.75rem; border: 1px solid var(--border); border-radius: 9px; background: #FAF9F6; font-size: 0.83rem; font-weight: 600; color: var(--text); cursor: pointer; }
+
+    .quick-row { display: flex; flex-wrap: wrap; gap: 0.38rem; align-items: center; margin-top: 0.65rem; }
+    .quick-lbl { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-right: 0.2rem; }
+    .pill-btn { border: 1px solid var(--border); background: #FAF9F6; color: var(--text-muted); padding: 0.22rem 0.62rem; border-radius: 999px; font-size: 0.75rem; cursor: pointer; transition: all 0.15s; }
+    .pill-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+    .map-hint-bar { margin-top: 0.75rem; padding: 0.6rem 0.85rem; background: #EEF7F1; border: 1px solid #C8DDD0; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--primary); font-weight: 600; }
+    .nearby-map-box { margin-top: 0.75rem; height: 420px; width: 100%; border-radius: 10px; border: 1px solid var(--border); z-index: 1; background: #EAE6DF; cursor: crosshair; }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.6rem; font-size: 0.74rem; color: var(--text-muted); align-items: center; justify-content: space-between; }
+    .legend-dots { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+    .dot-item { display: inline-flex; align-items: center; gap: 0.28rem; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    /* Filters */
+    .filter-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: var(--card-shadow); margin-bottom: 1.25rem; }
+    .cat-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.75rem; }
+    .chip { border: 1px solid var(--border); background: #FAF9F6; color: var(--text-muted); padding: 0.34rem 0.82rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .filter-subrow { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .toggle-chk { display: inline-flex; align-items: center; gap: 0.38rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; user-select: none; }
+    .toggle-chk input { accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; }
+
+    /* Cards Grid */
+    .deals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem; }
+    .deal-card { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.52rem; transition: all 0.2s; }
+    .deal-card:hover { box-shadow: 0 10px 22px -2px rgba(45,40,30,0.08); transform: translateY(-2px); border-color: var(--border); }
+    .deal-card.has-nearby { border-color: #B4CEBF; }
+    .card-top-badges { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .brand-tag { font-size: 0.74rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 6px; background: var(--primary-light); color: var(--primary); }
+    .cat-tag { font-size: 0.72rem; font-weight: 600; padding: 0.18rem 0.5rem; border-radius: 6px; background: var(--accent-light); color: #8C5B2C; }
+    .dist-pill { font-size: 0.73rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 6px; background: #E3F2FD; color: #1565C0; border: 1px solid #BBDEFB; margin-left: auto; }
+    .deal-title { font-weight: 700; font-size: 0.94rem; line-height: 1.48; color: var(--text); }
+    .deal-qual { font-size: 0.79rem; color: var(--text-muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .deal-prizes { font-size: 0.79rem; color: var(--success); line-height: 1.45; }
+    .store-box { font-size: 0.76rem; padding: 0.38rem 0.6rem; border-radius: 7px; background: #F4F9F6; border: 1px solid #D3E3D8; color: var(--primary); display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
+    .card-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem; border-top: 1px solid var(--border-subtle); }
+    .act-btn { font-size: 0.76rem; font-weight: 600; padding: 0.35rem 0.68rem; border-radius: 7px; border: 1px solid var(--border); background: #FFFFFF; color: var(--text); text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; }
+    .act-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .act-btn.primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; margin-left: auto; }
+    .act-btn.primary:hover { background: var(--primary-hover); }
+
+    .empty-box { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 2.2rem 1rem; text-align: center; color: var(--text-muted); }
+    .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(20px); background: #272B28; color: #FFFFFF; padding: 0.65rem 1.2rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 300; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer { background: #F1EFEA; border-top: 1px solid var(--border); padding: 2rem 1.5rem; text-align: center; font-size: 0.82rem; color: var(--text-muted); margin-top: auto; }
+
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 1.45rem; }
+      .main-wrap { padding: 0 0.85rem; }
+      .nearby-map-box { height: 320px; }
+      .deals-grid { grid-template-columns: 1fr; }
+      .nav-links a { font-size: 0.74rem; padding: 0.3rem 0.48rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-gift"></i></div>
+        <div>
+          <span>LuckyGo</span>
+          <span style="font-size: 0.82rem; font-weight: 500; color: var(--text-muted); margin-left: 0.35rem;">生活抽獎誌</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">🏠 抽獎總覽</a>
+        <a href="nearby-deals.html" class="active">📍 附近找好康</a>
+        <a href="bogo-monthly.html">🏷️ 買一送一</a>
+        <a href="birthday-monthly.html">🎂 壽星攻略</a>
+        <a href="coupons.html">🎟️ 折扣碼庫</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1><i class="fa-solid fa-map-location-dot" style="margin-right: 0.4rem;"></i>附近找好康</h1>
+    <p>輸入地址、GPS 定位，或<strong>直接在地圖上點一下任何位置</strong>，立刻探索附近連鎖餐飲、咖啡手搖、買一送一、超商量販、壽星優惠、樂園與電影院實體好康！</p>
+    <div class="hero-badges">
+      <span class="hero-badge" id="badgeTotalDeals">收錄 -- 檔實體好康</span>
+      <span class="hero-badge">🗺️ 支援點擊地圖選點</span>
+      <span class="hero-badge">☕ 飲料・🍲 餐飲・🎢 樂園・🎬 影城全包</span>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <!-- 定位與互動地圖面板 -->
+    <section class="map-panel">
+      <div class="loc-bar">
+        <div class="loc-input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="addrInput" class="loc-input" placeholder="輸入地址、地標或捷運站（例：忠孝敦化、逢甲夜市、高雄巨蛋）" onkeydown="if(event.key==='Enter')searchAddress()">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="searchAddress()"><i class="fa-solid fa-location-arrow"></i> 搜尋此處</button>
+        <button type="button" class="btn" onclick="locateGPS()"><i class="fa-solid fa-crosshairs"></i> GPS 定位</button>
+        <select id="radiusSelect" class="select-box" onchange="onRadiusChange()" aria-label="搜尋半徑">
+          <option value="1">半徑 1 公里</option>
+          <option value="2">半徑 2 公里</option>
+          <option value="3" selected>半徑 3 公里</option>
+          <option value="5">半徑 5 公里</option>
+          <option value="10">半徑 10 公里</option>
+          <option value="30">半徑 30 公里</option>
+        </select>
+        <button type="button" class="btn hidden" id="btnSavePlace" onclick="saveCurrentPlace()"><i class="fa-regular fa-bookmark"></i> 存常用地點</button>
+      </div>
+
+      <div class="quick-row" id="quickRow"></div>
+      <div class="quick-row hidden" id="savedRow"></div>
+
+      <div class="map-hint-bar">
+        <span id="nearStatus">📍 正在載入預設地標...</span>
+        <span style="font-size:0.76rem;font-weight:500;">👆 提示：直接在下方地圖<strong>點擊任意位置</strong>即可切換查詢中心點！</span>
+      </div>
+
+      <div id="nearbyMap" class="nearby-map-box"></div>
+
+      <div class="legend-row">
+        <div class="legend-dots">
+          <span class="dot-item"><span class="dot" style="background:#1877F2;"></span> 查詢中心</span>
+          <span class="dot-item"><span class="dot" style="background:#00897B;"></span> 咖啡／手搖飲</span>
+          <span class="dot-item"><span class="dot" style="background:#E65100;"></span> 速食／超商／超市</span>
+          <span class="dot-item"><span class="dot" style="background:#C62828;"></span> 連鎖餐廳／火鍋燒肉</span>
+          <span class="dot-item"><span class="dot" style="background:#6A1B9A;"></span> 樂園／影城／KTV</span>
+          <span class="dot-item"><span class="dot" style="background:#1565C0;"></span> 美妝／生活／百貨</span>
+        </div>
+        <span id="poiCounter">地圖掃描中...</span>
+      </div>
+    </section>
+
+    <!-- 篩選與列表控制列 -->
+    <section class="filter-panel">
+      <div class="cat-chips" id="catChips"></div>
+      <div class="filter-subrow">
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;flex:1;">
+          <input type="search" id="kwFilter" class="loc-input" style="max-width:290px;padding-left:0.85rem;" placeholder="過濾關鍵字或品牌（如：星巴克、火鍋）" oninput="renderDeals()">
+          <select id="sortMode" class="select-box" onchange="renderDeals()" aria-label="排序方式">
+            <option value="distance">📍 依離我最近（有找到門市優先）</option>
+            <option value="bogo">🏷️ 買一送一優先</option>
+            <option value="deadline">⏰ 依截止日由近到遠</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:0.85rem;flex-wrap:wrap;align-items:center;">
+          <label class="toggle-chk">
+            <input type="checkbox" id="chkOnlyMatched" onchange="renderDeals()"> 只看地圖上有找到附近門市的品牌
+          </label>
+          <span id="listCounter" style="font-size:0.82rem;color:var(--text-muted);font-weight:600;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 優惠卡片網格 -->
+    <section id="dealsContainer" class="deals-grid"></section>
+  </main>
+
+  <footer>
+    © 2026 LuckyGo 台灣生活抽獎誌 · 免費即時地圖圖資由 OpenStreetMap 提供 · 實際優惠以各品牌官方門市公告為準<br>
+    <a href="index.html" style="color:var(--accent);text-decoration:none;">抽獎總覽</a> ·
+    <a href="bogo-monthly.html" style="color:var(--accent);text-decoration:none;">買一送一</a> ·
+    <a href="birthday-monthly.html" style="color:var(--accent);text-decoration:none;">壽星攻略</a> ·
+    <a href="coupons.html" style="color:var(--accent);text-decoration:none;">折扣碼庫</a> ·
+    <a href="brand.html" style="color:var(--accent);text-decoration:none;">品牌專區</a>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./data.js?v=202612010000"></script>
+  <script>
+  (function() {
+    'use strict';
+
+    const KEY_SAVED_PLACES = 'luckygo_nearby_saved_places_v1';
+    const QUICK_PLACES = [
+      { name: '台北車站', lat: 25.0478, lon: 121.5170 },
+      { name: '台北信義101', lat: 25.0339, lon: 121.5645 },
+      { name: '新北板橋', lat: 25.0143, lon: 121.4638 },
+      { name: '桃園車站', lat: 24.9892, lon: 121.3135 },
+      { name: '新竹巨城', lat: 24.8095, lon: 120.9752 },
+      { name: '台中逢甲', lat: 24.1788, lon: 120.6468 },
+      { name: '台中車站', lat: 24.1372, lon: 120.6869 },
+      { name: '台南車站', lat: 22.9971, lon: 120.2126 },
+      { name: '高雄巨蛋', lat: 22.6665, lon: 120.3025 },
+      { name: '花蓮車站', lat: 23.9933, lon: 121.6011 }
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', label: '全部實體好康', color: '#2D4B3E' },
+      { id: 'bogo', label: '🏷️ 買一送一', color: '#A85432' },
+      { id: 'drinks', label: '☕ 咖啡／手搖飲', color: '#00897B' },
+      { id: 'fastfood', label: '🍔 速食／超商／超市', color: '#E65100' },
+      { id: 'restaurant', label: '🍲 連鎖餐廳／火鍋燒肉', color: '#C62828' },
+      { id: 'birthday', label: '🎂 壽星優惠', color: '#9E4570' },
+      { id: 'fun', label: '🎢 樂園／影城／KTV', color: '#6A1B9A' },
+      { id: 'retail', label: '🛍️ 美妝／生活／特賣', color: '#1565C0' }
+    ];
+
+    // 站內固定座標地標（樂園／大型單點場館／飯店）
+    const KNOWN_LANDMARKS = [
+      { kw: /六福村/, name: '六福村主題遊樂園（新竹關西）', lat: 24.8203, lon: 121.1815, cat: 'fun' },
+      { kw: /義大遊樂|義大世界/, name: '義大遊樂世界（高雄大樹）', lat: 22.7305, lon: 120.4088, cat: 'fun' },
+      { kw: /劍湖山/, name: '劍湖山世界（雲林古坑）', lat: 23.6195, lon: 120.5778, cat: 'fun' },
+      { kw: /麗寶/, name: '麗寶樂園渡假區（台中后里）', lat: 24.3247, lon: 120.6997, cat: 'fun' },
+      { kw: /遠雄|海洋公園/, name: '遠雄海洋公園（花蓮壽豐）', lat: 23.9001, lon: 121.6033, cat: 'fun' },
+      { kw: /小人國/, name: '小人國主題樂園（桃園龍潭）', lat: 24.8351, lon: 121.1873, cat: 'fun' },
+      { kw: /九族/, name: '九族文化村（南投魚池）', lat: 23.8686, lon: 120.9482, cat: 'fun' },
+      { kw: /頑皮世界/, name: '頑皮世界野生動物園（台南學甲）', lat: 23.2662, lon: 120.2145, cat: 'fun' },
+      { kw: /凱菲屋|君悅/, name: '台北君悅酒店 凱菲屋', lat: 25.0352, lon: 121.5629, cat: 'restaurant' },
+      { kw: /豐FOOD|典華/, name: '大直典華 豐FOOD海陸百匯', lat: 25.0837, lon: 121.5553, cat: 'restaurant' },
+      { kw: /MUCROWN|松仁威秀/, name: '台北松仁威秀 MUVIE CINEMAS', lat: 25.0358, lon: 121.5681, cat: 'fun' }
+    ];
+
+    // OSM 公開門市名稱與品牌關鍵字比對規則（覆蓋全台餐飲/手搖/速食/超商/超市/影城/美妝/生活）
+    const OSM_BRAND_RULES = [
+      { kw: /starbucks|星巴克/i, match: /星巴克/, cat: 'drinks' },
+      { kw: /louisa|路易莎/i, match: /路易莎/, cat: 'drinks' },
+      { kw: /mr\.?\s*brown|伯朗咖啡/i, match: /伯朗/, cat: 'drinks' },
+      { kw: /cama/i, match: /cama/i, cat: 'drinks' },
+      { kw: /coco都可|coco\s|都可/i, match: /CoCo/, cat: 'drinks' },
+      { kw: /迷客夏|milksha/i, match: /迷客夏/, cat: 'drinks' },
+      { kw: /麻古|macu/i, match: /麻古/, cat: 'drinks' },
+      { kw: /珍煮丹/i, match: /珍煮丹/, cat: 'drinks' },
+      { kw: /春水堂/i, match: /春水堂/, cat: 'drinks' },
+      { kw: /天仁茗茶|喫茶趣|chaffee/i, match: /天仁茗茶/, cat: 'drinks' },
+      { kw: /日出茶太|chatime|樺達|大茗/i, match: /日出茶太|樺達|大茗/, cat: 'drinks' },
+      { kw: /85度c|85°c/i, match: /85度C/, cat: 'drinks' },
+      { kw: /mister donut|波堤/i, match: /Mister Donut/, cat: 'drinks' },
+      { kw: /cold stone|31冰淇淋|häagen-dazs|haagen-dazs|亞尼克|莫凡彼/i, match: /COLD STONE|31冰淇淋|Häagen-Dazs|亞尼克|莫凡彼/, cat: 'drinks' },
+
+      { kw: /7-eleven|7-11|統一超商/i, match: /7-ELEVEN|7-11/, cat: 'fastfood' },
+      { kw: /全家|familymart/i, match: /全家/, cat: 'fastfood' },
+      { kw: /萊爾富|hi-life|ok超商|ok mart/i, match: /萊爾富|OK超商/, cat: 'fastfood' },
+      { kw: /全聯|px mart/i, match: /全聯/, cat: 'fastfood' },
+      { kw: /家樂福|carrefour/i, match: /家樂福/, cat: 'fastfood' },
+      { kw: /愛買|a\.mart/i, match: /愛買/, cat: 'fastfood' },
+      { kw: /好市多|costco/i, match: /好市多|Costco/, cat: 'fastfood' },
+      { kw: /麥當勞|mcdonald/i, match: /麥當勞/, cat: 'fastfood' },
+      { kw: /肯德基|kfc/i, match: /肯德基/, cat: 'fastfood' },
+      { kw: /摩斯|mos burger/i, match: /摩斯/, cat: 'fastfood' },
+      { kw: /必勝客|pizza hut/i, match: /必勝客/, cat: 'fastfood' },
+      { kw: /漢堡王|burger king/i, match: /漢堡王/, cat: 'fastfood' },
+      { kw: /21世紀|21plus|拿坡里|頂呱呱|繼光香香雞|三商巧福/i, match: /21世紀|拿坡里|頂呱呱|繼光香香雞|三商巧福/, cat: 'fastfood' },
+
+      { kw: /王品|石二鍋|聚日式|青花驕|和牛涮|西堤|陶板屋|夏慕尼|品田|原燒|享鴨|肉次方|12mini/i, match: /王品|石二鍋|原燒|12MINI/, cat: 'restaurant' },
+      { kw: /築間/i, match: /築間/, cat: 'restaurant' },
+      { kw: /肉多多|狂一鍋/i, match: /肉多多|狂一鍋/, cat: 'restaurant' },
+      { kw: /馬辣|新馬辣|問鼎/i, match: /馬辣|問鼎/, cat: 'restaurant' },
+      { kw: /海底撈/i, match: /海底撈/, cat: 'restaurant' },
+      { kw: /千葉火鍋|享千葉/i, match: /千葉/, cat: 'restaurant' },
+      { kw: /乾杯|老乾杯|黑毛屋/i, match: /乾杯/, cat: 'restaurant' },
+      { kw: /燒肉like/i, match: /燒肉Like/, cat: 'restaurant' },
+      { kw: /牛角|屋馬|茶六|碳佐麻里/i, match: /牛角|屋馬|茶六|碳佐麻里/, cat: 'restaurant' },
+      { kw: /爭鮮|定食8|magic touch/i, match: /爭鮮|定食8/, cat: 'restaurant' },
+      { kw: /壽司郎|sushiro/i, match: /壽司郎/, cat: 'restaurant' },
+      { kw: /藏壽司|kura sushi/i, match: /藏壽司/, cat: 'restaurant' },
+      { kw: /丸亀|一風堂|花月嵐|屯京|麵屋武藏|大戶屋|彌生軒|開丼|吉豚屋|松屋/i, match: /丸亀|一風堂|花月嵐|屯京|大戶屋|彌生軒|開丼|吉豚屋|松屋/, cat: 'restaurant' },
+      { kw: /饗食天堂|饗饗|旭集|開飯|饗泰多|真珠|果然匯/i, match: /饗賓|饗食天堂/, cat: 'restaurant' },
+      { kw: /漢來海港|漢來|島語|上菜|溜溜/i, match: /漢來/, cat: 'restaurant' },
+      { kw: /欣葉/i, match: /欣葉/, cat: 'restaurant' },
+      { kw: /瓦城|非常泰|時時香|1010湘|大心/i, match: /瓦城/, cat: 'restaurant' },
+      { kw: /涓豆腐|北村豆腐家|姜滿堂|帕泰家/i, match: /豆府|北村豆腐家/, cat: 'restaurant' },
+      { kw: /勝博殿|杏子|勝政|福勝亭|添好運|點點心|檀島/i, match: /勝博殿|勝政|添好運|點點心|檀島/, cat: 'restaurant' },
+      { kw: /mo-mo-paradise|古拉爵|薄多義|貝里尼|金色三麥|貳樓|tgi fridays/i, match: /Mo-Mo|古拉爵|薄多義|金色三麥|貳樓|TGI FRIDAYS/, cat: 'restaurant' },
+
+      { kw: /國賓影城|威秀|秀泰影城/i, match: /國賓|威秀|秀泰/, cat: 'fun' },
+      { kw: /錢櫃|好樂迪/i, match: /錢櫃|好樂迪/, cat: 'fun' },
+
+      { kw: /ikea|宜家/i, match: /IKEA/, cat: 'retail' },
+      { kw: /無印良品|muji/i, match: /MUJI|無印/, cat: 'retail' },
+      { kw: /寶雅|poya/i, match: /寶雅/, cat: 'retail' },
+      { kw: /康是美|cosmed/i, match: /康是美/, cat: 'retail' },
+      { kw: /屈臣氏|watsons/i, match: /屈臣氏/, cat: 'retail' },
+      { kw: /誠品|eslite/i, match: /誠品/, cat: 'retail' }
+    ];
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+    function readJson(key, fb) {
+      try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fb; } catch (e) { return fb; }
+    }
+    function writeJson(key, v) {
+      try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {}
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    // ===== Filter & Classify Physical-Store Active Deals =====
+    function classifyPhysicalDeal(e) {
+      const id = e.id || '';
+      const tags = e.tags || [];
+      const text = `${e.brand || ''} ${e.title || ''} ${e.qualification || ''}`;
+      // 排除純數位遊戲與純線上點數（非實體門市消費活動）
+      if (id.startsWith('ext-game-') || id.startsWith('epic-live-') || tags.includes('限免遊戲')) return null;
+      if (id.startsWith('ext-pts-') && !tags.includes('超商專區')) return null;
+
+      let cat = 'retail';
+      if (e.promo_group === 'drinks' || /星巴克|路易莎|伯朗|CoCo|迷客夏|麻古|珍煮丹|春水堂|天仁茗茶|85度C|日出茶太|莫凡彼|亞尼克|Mister Donut|COLD STONE|31冰淇淋|手搖|咖啡/.test(text)) {
+        cat = 'drinks';
+      } else if (/六福村|義大|劍湖山|麗寶|遠雄|小人國|九族|頑皮世界|樂園|影城|國賓|威秀|秀泰|錢櫃|好樂迪|KTV/.test(text)) {
+        cat = 'fun';
+      } else if (e.promo_group === 'fastfood' || e.promo_group === 'supermarket' || /7-ELEVEN|7-11|全家|萊爾富|全聯|家樂福|愛買|好市多|Costco|麥當勞|肯德基|摩斯|必勝客|漢堡王|21世紀|頂呱呱|繼光香香雞/.test(text)) {
+        cat = 'fastfood';
+      } else if (e.promo_group === 'restaurant' || /王品|石二鍋|築間|肉多多|馬辣|海底撈|千葉|乾杯|燒肉|牛角|屋馬|茶六|碳佐麻里|爭鮮|壽司郎|藏壽司|丸亀|一風堂|花月嵐|饗食天堂|饗賓|漢來|欣葉|瓦城|豆府|勝博殿|薄多義|古拉爵|金色三麥|貳樓|TGI|凱菲屋|豐FOOD|火鍋|餐廳|Buffet/.test(text)) {
+        cat = 'restaurant';
+      } else if (/IKEA|MUJI|無印|寶雅|康是美|屈臣氏|誠品|特賣會|百貨/.test(text)) {
+        cat = 'retail';
+      } else if (tags.includes('壽星好康')) {
+        cat = 'birthday';
+      } else if (tags.includes('買一送一') || tags.includes('超商專區') || tags.includes('每週特價') || tags.includes('特賣會/廠拍')) {
+        cat = 'fastfood';
+      } else {
+        // 其他抽獎活動若無對應實體門市通路，仍檢查是否為知名實體品牌抽獎（如全聯/統一/可口可樂等）
+        if (!/全聯|7-11|全家|麥當勞|星巴克|屈臣氏|康是美|寶雅|家樂福|愛買|好市多|摩斯|肯德基/.test(text)) {
+          return null;
+        }
+        cat = 'retail';
+      }
+
+      let landmark = null;
+      for (const lm of KNOWN_LANDMARKS) {
+        if (lm.kw.test(text)) { landmark = lm; break; }
+      }
+      return { cat, landmark };
+    }
+
+    const physicalDeals = (window.INITIAL_EVENTS || [])
+      .filter(e => !e.is_expired)
+      .map(e => {
+        const meta = classifyPhysicalDeal(e);
+        return meta ? { ...e, _cat: meta.cat, _landmark: meta.landmark } : null;
+      })
+      .filter(Boolean);
+
+    document.getElementById('badgeTotalDeals').textContent = `收錄 ${physicalDeals.length} 檔實體好康`;
+
+    let state = {
+      cat: 'all',
+      loc: null,              // { name, lat, lon }
+      poiList: [],            // 個別實體門市 POI [{ storeName, lat, lon, distKm, cat, matchedDeals: [...] }]
+      dealNearest: {}         // { [dealId]: { distKm, storeName, lat, lon, cat } }
+    };
+    let map = null;
+    let mapLayer = null;
+
+    // ===== Quick Places & Saved Places =====
+    function renderPlacesBar() {
+      const qEl = document.getElementById('quickRow');
+      qEl.innerHTML = '<span class="quick-lbl">熱門站點：</span>' +
+        QUICK_PLACES.map(p => `<button type="button" class="pill-btn" onclick="setCenter('${escapeHtml(p.name)}', ${p.lat}, ${p.lon})">${escapeHtml(p.name)}</button>`).join('');
+
+      const saved = readJson(KEY_SAVED_PLACES, []);
+      const sEl = document.getElementById('savedRow');
+      if (saved.length > 0) {
+        sEl.classList.remove('hidden');
+        sEl.innerHTML = '<span class="quick-lbl" style="color:var(--primary);">⭐ 常用地點：</span>' +
+          saved.map((p, idx) =>
+            `<button type="button" class="pill-btn" onclick="setCenter('${escapeHtml(p.name)}', ${p.lat}, ${p.lon})">${escapeHtml(p.name)}</button>` +
+            `<button type="button" style="border:none;background:none;color:var(--text-muted);font-size:0.72rem;cursor:pointer;margin-right:0.35rem;" onclick="removeSaved(${idx})">✕</button>`
+          ).join('');
+      } else {
+        sEl.classList.add('hidden');
+      }
+    }
+
+    window.saveCurrentPlace = function() {
+      if (!state.loc) return;
+      const saved = readJson(KEY_SAVED_PLACES, []);
+      if (!saved.some(p => p.name === state.loc.name)) {
+        saved.unshift({ name: state.loc.name, lat: state.loc.lat, lon: state.loc.lon });
+        writeJson(KEY_SAVED_PLACES, saved.slice(0, 8));
+        renderPlacesBar();
+        showToast(`⭐ 已儲存常用地點「${state.loc.name}」`);
+      }
+    };
+    window.removeSaved = function(idx) {
+      const saved = readJson(KEY_SAVED_PLACES, []);
+      saved.splice(idx, 1);
+      writeJson(KEY_SAVED_PLACES, saved);
+      renderPlacesBar();
+    };
+
+    // ===== Category Chips =====
+    function renderCatChips() {
+      const el = document.getElementById('catChips');
+      el.innerHTML = CATEGORIES.map(c => {
+        let cnt = 0;
+        if (c.id === 'all') cnt = physicalDeals.length;
+        else if (c.id === 'bogo') cnt = physicalDeals.filter(d => (d.tags || []).includes('買一送一')).length;
+        else if (c.id === 'birthday') cnt = physicalDeals.filter(d => (d.tags || []).includes('壽星好康')).length;
+        else cnt = physicalDeals.filter(d => d._cat === c.id).length;
+        return `<button type="button" class="chip ${c.id === state.cat ? 'active' : ''}" onclick="selectCat('${c.id}')">${escapeHtml(c.label)} (${cnt})</button>`;
+      }).join('');
+    }
+
+    window.selectCat = function(catId) {
+      state.cat = catId;
+      renderCatChips();
+      renderMapMarkers();
+      renderDeals();
+    };
+
+    // ===== Geolocation & Address Search =====
+    window.locateGPS = function() {
+      if (!navigator.geolocation) return showToast('瀏覽器不支援 GPS 定位');
+      document.getElementById('nearStatus').textContent = '📡 正在取得你的 GPS 位置...';
+      navigator.geolocation.getCurrentPosition(
+        pos => setCenter('我的目前位置', pos.coords.latitude, pos.coords.longitude),
+        () => { document.getElementById('nearStatus').textContent = '⚠️ 無法取得定位權限，請直接輸入地址或點一下地圖！'; },
+        { enableHighAccuracy: false, timeout: 8000 }
+      );
+    };
+
+    window.searchAddress = async function() {
+      const q = (document.getElementById('addrInput').value || '').trim();
+      if (!q) return showToast('請輸入地址、地標或捷運站名稱');
+      document.getElementById('nearStatus').textContent = `🔍 正在搜尋「${q}」...`;
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=tw&limit=1&q=${encodeURIComponent(q)}`, {
+          headers: { 'Accept-Language': 'zh-TW' }
+        });
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          const hit = data[0];
+          const shortName = (hit.display_name || q).split(',')[0];
+          setCenter(shortName, parseFloat(hit.lat), parseFloat(hit.lon));
+        } else {
+          document.getElementById('nearStatus').textContent = `找不到「${q}」，建議加上縣市名稱或直接點一下地圖選位置！`;
+        }
+      } catch (e) {
+        document.getElementById('nearStatus').textContent = '⚠️ 地址查詢暫時忙碌，請直接點擊地圖任意位置選點！';
+      }
+    };
+
+    window.onRadiusChange = function() {
+      if (state.loc) setCenter(state.loc.name, state.loc.lat, state.loc.lon);
+    };
+
+    // ===== Core: Set Center & Fetch Nearby Physical Stores via OSM Overpass =====
+    window.setCenter = async function(name, lat, lon) {
+      state.loc = { name, lat, lon };
+      document.getElementById('btnSavePlace').classList.remove('hidden');
+      const radiusKm = parseFloat(document.getElementById('radiusSelect').value || '3');
+      document.getElementById('nearStatus').innerHTML = `📍 目前查詢點：<strong>${escapeHtml(name)}</strong>（搜尋半徑 ${radiusKm} 公里內實體門市...）`;
+
+      // 先建構已知固定地標 POI
+      const pois = [];
+      const nearestMap = {};
+
+      physicalDeals.forEach(d => {
+        if (d._landmark) {
+          const lm = d._landmark;
+          const dist = haversineKm(lat, lon, lm.lat, lm.lon);
+          if (dist <= Math.max(radiusKm, 30)) {
+            pois.push({
+              storeName: lm.name,
+              lat: lm.lat,
+              lon: lm.lon,
+              distKm: dist,
+              cat: lm.cat,
+              matchedDeals: [d]
+            });
+          }
+          nearestMap[d.id] = { distKm: dist, storeName: lm.name, lat: lm.lat, lon: lm.lon, cat: lm.cat };
+        }
+      });
+
+      state.poiList = pois;
+      state.dealNearest = nearestMap;
+      initOrUpdateMapView();
+      renderMapMarkers();
+      renderDeals();
+
+      // 向免費 OpenStreetMap Overpass API 查詢方圓內實體門市（上限 10km 以保持即時反應）
+      const osmRadiusM = Math.min(radiusKm, 10) * 1000;
+      const q = `[out:json][timeout:15];(
+        node["amenity"~"restaurant|cafe|fast_food|cinema|ice_cream"](around:${osmRadiusM},${lat},${lon});
+        node["shop"~"convenience|supermarket|department_store|cosmetics|chemist|books|furniture|bakery|beverages|tea"](around:${osmRadiusM},${lat},${lon});
+        way["amenity"~"restaurant|cafe|fast_food|cinema"](around:${osmRadiusM},${lat},${lon});
+        way["shop"~"supermarket|department_store|furniture"](around:${osmRadiusM},${lat},${lon});
+      );out center 250;`;
+
+      try {
+        const res = await fetch('https://overpass-api.de/api/interpreter', {
+          method: 'POST',
+          body: 'data=' + encodeURIComponent(q)
+        });
+        if (res.ok) {
+          const json = await res.json();
+          const els = json.elements || [];
+          const seenStoreKey = new Set();
+
+          els.forEach(el => {
+            const pLat = el.lat ?? el.center?.lat;
+            const pLon = el.lon ?? el.center?.lon;
+            const tags = el.tags || {};
+            const poiName = tags['name:zh'] || tags.name || tags.brand || '';
+            if (!pLat || !pLon || !poiName) return;
+
+            for (const rule of OSM_BRAND_RULES) {
+              if (rule.kw.test(poiName)) {
+                const dist = haversineKm(lat, lon, pLat, pLon);
+                const matchedDeals = physicalDeals.filter(d => rule.match.test(`${d.brand || ''} ${d.title || ''}`));
+                if (matchedDeals.length === 0) break;
+
+                const sKey = `${poiName}_${pLat.toFixed(4)}_${pLon.toFixed(4)}`;
+                if (!seenStoreKey.has(sKey)) {
+                  seenStoreKey.add(sKey);
+                  pois.push({
+                    storeName: poiName,
+                    lat: pLat,
+                    lon: pLon,
+                    distKm: dist,
+                    cat: rule.cat,
+                    matchedDeals
+                  });
+                }
+
+                matchedDeals.forEach(d => {
+                  if (!nearestMap[d.id] || dist < nearestMap[d.id].distKm) {
+                    nearestMap[d.id] = { distKm: dist, storeName: poiName, lat: pLat, lon: pLon, cat: rule.cat };
+                  }
+                });
+                break;
+              }
+            }
+          });
+
+          state.poiList = pois;
+          state.dealNearest = nearestMap;
+          const inRadiusDeals = Object.values(nearestMap).filter(v => v.distKm <= radiusKm).length;
+          document.getElementById('nearStatus').innerHTML = `📍 查詢點：<strong>${escapeHtml(name)}</strong> · 半徑 ${radiusKm} km 內已匹配 <strong>${inRadiusDeals}</strong> 檔可現場使用之好康！`;
+          renderMapMarkers();
+          renderDeals();
+        }
+      } catch (err) {
+        document.getElementById('nearStatus').innerHTML = `📍 查詢點：<strong>${escapeHtml(name)}</strong>（OSM 門市即時查詢忙碌中，各優惠卡片仍附 Google 地圖搜門市）`;
+      }
+    };
+
+    function initOrUpdateMapView() {
+      if (typeof L === 'undefined' || !state.loc) return;
+      if (!map) {
+        map = L.map('nearbyMap').setView([state.loc.lat, state.loc.lon], 14);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 18
+        }).addTo(map);
+        mapLayer = L.layerGroup().addTo(map);
+
+        // 支援使用者直接在地圖上點選任何位置！
+        map.on('click', ev => {
+          const lat = ev.latlng.lat;
+          const lon = ev.latlng.lng;
+          setCenter(`地圖自選點 (${lat.toFixed(4)}, ${lon.toFixed(4)})`, lat, lon);
+        });
+      }
+      const radiusKm = parseFloat(document.getElementById('radiusSelect').value || '3');
+      const zoom = radiusKm <= 1 ? 15 : radiusKm <= 2 ? 14 : radiusKm <= 3 ? 13.5 : radiusKm <= 5 ? 13 : radiusKm <= 10 ? 12 : 10;
+      map.setView([state.loc.lat, state.loc.lon], zoom);
+    }
+
+    function dealMatchesCurrentFilters(d) {
+      const kw = (document.getElementById('kwFilter').value || '').trim().toLowerCase();
+      if (state.cat === 'bogo' && !(d.tags || []).includes('買一送一')) return false;
+      else if (state.cat === 'birthday' && !(d.tags || []).includes('壽星好康')) return false;
+      else if (state.cat !== 'all' && state.cat !== 'bogo' && state.cat !== 'birthday' && d._cat !== state.cat) return false;
+      if (kw) {
+        const hay = `${d.brand || ''} ${d.title || ''} ${d.qualification || ''}`.toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    }
+
+    function renderMapMarkers() {
+      if (!map || !mapLayer || !state.loc) return;
+      const radiusKm = parseFloat(document.getElementById('radiusSelect').value || '3');
+      mapLayer.clearLayers();
+
+      L.circle([state.loc.lat, state.loc.lon], {
+        radius: radiusKm * 1000,
+        color: '#2D4B3E',
+        fillColor: '#3F6E56',
+        fillOpacity: 0.08,
+        weight: 1.5
+      }).addTo(mapLayer);
+
+      L.circleMarker([state.loc.lat, state.loc.lon], {
+        radius: 9,
+        color: '#FFFFFF',
+        weight: 2.5,
+        fillColor: '#1877F2',
+        fillOpacity: 1
+      }).bindPopup(`<strong>📍 ${escapeHtml(state.loc.name)}</strong><br><span style="font-size:0.75rem;">點擊地圖其他處即可移動位置</span>`).addTo(mapLayer);
+
+      const catColorMap = {
+        drinks: '#00897B',
+        fastfood: '#E65100',
+        restaurant: '#C62828',
+        fun: '#6A1B9A',
+        retail: '#1565C0',
+        birthday: '#9E4570'
+      };
+
+      let shownPins = 0;
+      state.poiList.forEach(poi => {
+        if (poi.distKm > radiusKm) return;
+        const visibleDeals = poi.matchedDeals.filter(dealMatchesCurrentFilters);
+        if (visibleDeals.length === 0) return;
+
+        shownPins++;
+        const color = catColorMap[poi.cat] || '#2D4B3E';
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${poi.lat},${poi.lon}`;
+        const listHtml = visibleDeals.slice(0, 3).map(d =>
+          `<div style="margin:3px 0;font-size:0.75rem;line-height:1.35;">• <a href="./event/${encodeURIComponent(d.id)}.html" style="color:#2D4B3E;font-weight:600;text-decoration:none;">${escapeHtml((d.title || '').slice(0, 38))}...</a></div>`
+        ).join('') + (visibleDeals.length > 3 ? `<div style="font-size:0.72rem;color:#736F68;">…還有 ${visibleDeals.length - 3} 檔優惠</div>` : '');
+
+        L.circleMarker([poi.lat, poi.lon], {
+          radius: 7,
+          color: '#FFFFFF',
+          weight: 2,
+          fillColor: color,
+          fillOpacity: 0.92
+        }).bindPopup(`
+          <div style="min-width:210px;font-family:var(--font-sans);">
+            <div style="font-weight:700;font-size:0.86rem;color:${color};">📍 ${escapeHtml(poi.storeName)}（${poi.distKm.toFixed(2)} km）</div>
+            <div style="margin:4px 0 6px;">${listHtml}</div>
+            <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.76rem;font-weight:700;color:#1877F2;">🗺️ Google 地圖導航 ↗</a>
+          </div>
+        `).addTo(mapLayer);
+      });
+
+      document.getElementById('poiCounter').textContent = `地圖上共標記 ${shownPins} 間符合條件之附近實體門市`;
+    }
+
+    // ===== Render Deals Grid =====
+    window.renderDeals = function() {
+      const onlyMatched = document.getElementById('chkOnlyMatched').checked;
+      const sortMode = document.getElementById('sortMode').value;
+      const radiusKm = parseFloat(document.getElementById('radiusSelect').value || '3');
+
+      let list = physicalDeals.filter(dealMatchesCurrentFilters);
+      if (onlyMatched) {
+        list = list.filter(d => {
+          const nm = state.dealNearest[d.id];
+          return nm && nm.distKm <= radiusKm;
+        });
+      }
+
+      list.sort((a, b) => {
+        const na = state.dealNearest[a.id];
+        const nb = state.dealNearest[b.id];
+        if (sortMode === 'distance') {
+          const da = (na && na.distKm <= radiusKm) ? na.distKm : (na ? 1000 + na.distKm : 9999);
+          const db = (nb && nb.distKm <= radiusKm) ? nb.distKm : (nb ? 1000 + nb.distKm : 9999);
+          if (da !== db) return da - db;
+        } else if (sortMode === 'bogo') {
+          const ba = (a.tags || []).includes('買一送一') ? 1 : 0;
+          const bb = (b.tags || []).includes('買一送一') ? 1 : 0;
+          if (ba !== bb) return bb - ba;
+        } else if (sortMode === 'deadline') {
+          return (a.deadline || '9999/99/99').localeCompare(b.deadline || '9999/99/99');
+        }
+        return (a.brand || '').localeCompare(b.brand || '', 'zh-Hant');
+      });
+
+      document.getElementById('listCounter').textContent = `共 ${list.length} 檔好康`;
+      renderMapMarkers();
+
+      const container = document.getElementById('dealsContainer');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">找不到符合條件的門市優惠！試試放大搜尋半徑、取消勾選「只看地圖上有找到附近門市的品牌」或點擊地圖其他鬧區。</div>`;
+        return;
+      }
+
+      const catLabelMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c.label]));
+      container.innerHTML = list.map(d => {
+        const nm = state.dealNearest[d.id];
+        const inRadius = nm && nm.distKm <= radiusKm;
+        const gmapSearchUrl = state.loc
+          ? `https://www.google.com/maps/search/${encodeURIComponent((d.brand || '') + ' 門市')}/@${state.loc.lat},${state.loc.lon},14z`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.brand || '') + ' 台灣')}`;
+        const navUrl = nm ? `https://www.google.com/maps/search/?api=1&query=${nm.lat},${nm.lon}` : gmapSearchUrl;
+        const eventUrl = `./event/${encodeURIComponent(d.id)}.html`;
+        const officialUrl = d.activityUrl || d.officialUrl || eventUrl;
+
+        return `
+          <article class="deal-card ${inRadius ? 'has-nearby' : ''}">
+            <div class="card-top-badges">
+              <span class="brand-tag">${escapeHtml(d.brand || '品牌')}</span>
+              <span class="cat-tag">${escapeHtml(catLabelMap[d._cat] || '實體好康')}</span>
+              ${(d.tags || []).includes('買一送一') ? '<span class="cat-tag" style="background:#FDECEA;color:#9E4540;">買一送一</span>' : ''}
+              ${(d.tags || []).includes('壽星好康') ? '<span class="cat-tag" style="background:#FDF2F7;color:#9E4570;">壽星</span>' : ''}
+              ${nm ? `<span class="dist-pill">${inRadius ? '📍' : '🗺️'} ${nm.distKm.toFixed(1)} km</span>` : ''}
+            </div>
+            <div class="deal-title">${escapeHtml(d.title || '')}</div>
+            ${d.qualification ? `<div class="deal-qual">${escapeHtml(d.qualification)}</div>` : ''}
+            ${(d.prizes && d.prizes.length) ? `<div class="deal-prizes"><i class="fa-solid fa-gift"></i> ${escapeHtml(d.prizes.slice(0, 2).join('、'))}</div>` : ''}
+            ${nm ? `
+              <div class="store-box">
+                <span><strong>最近據點：</strong>${escapeHtml(nm.storeName)}</span>
+                <a href="${navUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;text-decoration:none;">導航 ↗</a>
+              </div>
+            ` : ''}
+            <div class="card-actions">
+              <a href="${gmapSearchUrl}" target="_blank" rel="noopener noreferrer" class="act-btn"><i class="fa-solid fa-map-pin"></i> 搜附近門市</a>
+              <a href="${eventUrl}" class="act-btn">活動整理</a>
+              <a href="${escapeHtml(officialUrl)}" target="_blank" rel="noopener noreferrer" class="act-btn primary">官方活動 ↗</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    };
+
+    // ===== Boot =====
+    renderPlacesBar();
+    renderCatChips();
+    setCenter('台北車站', 25.0478, 121.5170);
+  })();
+  </script>
+</body>
+</html>

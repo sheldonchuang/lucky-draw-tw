@@ -776,6 +776,7 @@
     .icon-shortcut-badge.is-new { background: #6C63FF; }
 
     /* 各捷徑專屬圓形色彩 */
+    .sc-nearby .icon-shortcut-circle { background: #E3F3EE; color: #1E6B52; }
     .sc-community .icon-shortcut-circle { background: #EBF1ED; color: #2D4B3E; }
     .sc-bogo .icon-shortcut-circle { background: #F9EFE8; color: #A85432; }
     .sc-birthday .icon-shortcut-circle { background: #FDF2F7; color: #9E4570; }
@@ -4420,6 +4421,13 @@
 
       <!-- 橫向圓形圖示捷徑列（類似蝦皮／超商 App，取代原本 8 張大書籤卡） -->
       <nav class="icon-shortcut-strip" aria-label="好康專區捷徑">
+        <a href="./nearby-deals.html" class="icon-shortcut-item sc-nearby" title="依地址或點擊地圖找附近買一送一／餐飲／樂園影城好康">
+          <div class="icon-shortcut-circle">
+            <i class="fa-solid fa-location-dot"></i>
+            <span class="icon-shortcut-badge is-new">NEW</span>
+          </div>
+          <span class="icon-shortcut-label">附近找好康</span>
+        </a>
         <a href="./community.html" class="icon-shortcut-item sc-community" title="LuckyGo 社群贈券牆">
           <div class="icon-shortcut-circle">
             <i class="fa-solid fa-hand-holding-heart"></i>
@@ -5085,6 +5093,8 @@
       </a>
     </div>
     <div style="margin-bottom: 1rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+      <a href="nearby-deals.html" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500;">📍 附近找好康地圖</a>
+      <span style="margin: 0 0.5rem; color: var(--border);">·</span>
       <a href="calendar.html" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500;">📅 活動行事曆</a>
       <span style="margin: 0 0.5rem; color: var(--border);">·</span>
       <a href="invoice-deals.html" style="color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500;">🧾 發票開獎＆登錄抽獎</a>

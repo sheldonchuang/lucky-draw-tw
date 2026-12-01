@@ -227,6 +227,7 @@ def build_sitemap(site_url, active_events, today_str):
     static_pages = [
         ("", "daily", "1.0"),
         ("calendar.html", "daily", "0.9"),
+        ("nearby-deals.html", "daily", "0.9"),
         ("invoice-deals.html", "daily", "0.9"),
         ("bogo-monthly.html", "daily", "0.9"),
         ("birthday-monthly.html", "daily", "0.9"),
