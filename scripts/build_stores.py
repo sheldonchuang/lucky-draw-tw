@@ -231,9 +231,62 @@ def load_osm_geojsonl(path, seen, stores):
     print(f"Matched {matched} POIs from OSM GeoJSONSeq")
 
 
+def load_overpass_taiwan(seen, stores):
+    """在 GitHub Actions 環境直接透過 Overpass QL 分批查詢台灣連鎖品牌門市（免下載 329MB PBF）"""
+    batches = [
+        ("速食與超市量販", r"全聯|家樂福|愛買|好市多|Costco|麥當勞|肯德基|摩斯|必勝客|漢堡王|21世紀|頂呱呱|繼光香香雞|三商巧福|拿坡里"),
+        ("咖啡手搖與甜點", r"星巴克|Starbucks|路易莎|Louisa|伯朗|cama|85度C|CoCo|都可|迷客夏|麻古|珍煮丹|春水堂|天仁|日出茶太|Mister Donut|COLD STONE|亞尼克|莫凡彼"),
+        ("連鎖餐廳與火鍋燒肉", r"王品|石二鍋|西堤|陶板屋|聚日式|和牛涮|青花驕|夏慕尼|品田|原燒|築間|肉多多|狂一鍋|馬辣|問鼎|海底撈|千葉|乾杯|燒肉Like|牛角|屋馬|茶六|碳佐麻里|爭鮮|定食8|壽司郎|藏壽司|丸亀|丸龜|一風堂|花月嵐|大戶屋|彌生軒|開丼|吉豚屋|松屋|饗食天堂|饗饗|旭集|開飯|饗泰多|漢來|欣葉|瓦城|時時香|大心|涓豆腐|北村豆腐家|勝博殿|杏子|福勝亭|添好運|點點心|檀島|薄多義|古拉爵|金色三麥|貳樓|FRIDAYS"),
+        ("影城KTV與美妝生活", r"國賓影城|威秀|秀泰|錢櫃|好樂迪|IKEA|宜家|無印良品|MUJI|寶雅|康是美|屈臣氏|誠品"),
+    ]
+    endpoints = [
+        "https://overpass-api.de/api/interpreter",
+        "https://lz4.overpass-api.de/api/interpreter",
+        "https://z.overpass-api.de/api/interpreter",
+    ]
+    total_matched = 0
+    for label, pat in batches:
+        ql = f'[out:json][timeout:45];area["ISO3166-1"="TW"]->.tw;(nwr["name"~"{pat}",i](area.tw););out center;'
+        els = None
+        for ep in endpoints:
+            try:
+                req = urllib.request.Request(
+                    ep,
+                    data=("data=" + urllib.parse.quote(ql)).encode("utf-8"),
+                    headers={"User-Agent": "LuckyGo-StoreBuilder/1.0"},
+                )
+                with urllib.request.urlopen(req, timeout=55) as r:
+                    res_json = json.loads(r.read().decode("utf-8"))
+                    els = res_json.get("elements", [])
+                    print(f"Overpass [{label}] via {ep}: {len(els)} raw elements")
+                    break
+            except Exception as ex:
+                print(f"Overpass [{label}] failed on {ep}: {ex}")
+        if not els:
+            continue
+        for el in els:
+            tags = el.get("tags") or {}
+            name = (tags.get("name:zh") or tags.get("name") or tags.get("brand") or "").strip()
+            if not name:
+                continue
+            lat = el.get("lat") or (el.get("center") or {}).get("lat")
+            lon = el.get("lon") or (el.get("center") or {}).get("lon")
+            if lat is None or lon is None:
+                continue
+            brand_str = f"{name} {tags.get('brand', '')}"
+            for bkey, cat, rx in OSM_BRAND_PATTERNS:
+                if rx.search(brand_str):
+                    add_store(seen, stores, bkey, name, lat, lon, cat)
+                    total_matched += 1
+                    break
+        time.sleep(1.5)
+    print(f"Total Overpass matched stores added/checked: {total_matched}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--geojsonl", default="", help="Optional OSM GeoJSONSeq exported from taiwan-latest.osm.pbf")
+    parser.add_argument("--overpass", action="store_true", help="Query Overpass API in batched Taiwan queries")
     args = parser.parse_args()
 
     seen = set()
@@ -243,6 +296,9 @@ def main():
         add_store(seen, stores, lm[0], lm[1], lm[2], lm[3], lm[4])
 
     load_cvs_github(seen, stores)
+
+    if args.overpass:
+        load_overpass_taiwan(seen, stores)
 
     if args.geojsonl and os.path.exists(args.geojsonl):
         load_osm_geojsonl(args.geojsonl, seen, stores)

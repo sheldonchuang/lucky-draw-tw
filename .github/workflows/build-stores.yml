@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: "build-stores"
+  cancel-in-progress: true
+
 jobs:
   build-stores:
     runs-on: ubuntu-latest
@@ -24,27 +28,14 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install osmium-tool & Python
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y osmium-tool
-        continue-on-error: false
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Download Taiwan OpenStreetMap & Export POIs
+      - name: Build assets/stores-tw.json (CVS + Overpass Taiwan Chains)
         run: |
-          curl -sL -o /tmp/tw.osm.pbf https://download.geofabrik.de/asia/taiwan-latest.osm.pbf
-          osmium tags-filter /tmp/tw.osm.pbf nwr/amenity nwr/shop nwr/tourism nwr/leisure -o /tmp/tw-poi.osm.pbf
-          osmium export /tmp/tw-poi.osm.pbf -f geojsonseq -o /tmp/tw-poi.geojsonl
-          ls -lh /tmp/tw-poi.geojsonl
-
-      - name: Build assets/stores-tw.json
-        run: |
-          python3 scripts/build_stores.py --geojsonl /tmp/tw-poi.geojsonl
+          python3 scripts/build_stores.py --overpass
 
       - name: Commit and Push stores-tw.json
         run: |
@@ -54,7 +45,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "stores-tw.json 無變更"
           else
-            git commit -m "chore(data): update Taiwan chain stores GeoJSON index"
+            git commit -m "chore(data): update Taiwan chain stores index"
             git pull --rebase origin main
             git push origin main
           fi
