@@ -649,18 +649,21 @@ def publish_thread_sequence(user_id, access_token, chunks):
     return published_ids
 
 
-def resolve_pillar(arg_pillar, now_tw):
+def resolve_pillars(arg_pillar, now_tw):
+    """回傳本次應發佈的欄目清單；若 28 號晚間撞期週四或週日，兩者皆會保留發佈。"""
     if arg_pillar != "auto":
-        return arg_pillar
+        return [arg_pillar]
+
+    pillars = []
     if now_tw.day == 28 and now_tw.hour >= 16:
-        return "m28"
-    if now_tw.weekday() in (1, 2):  # Tuesday (1) or Wednesday (2) 11:30
-        return "daily"
+        pillars.append("m28")
+    if now_tw.weekday() in (1, 2) and not (now_tw.day == 28 and now_tw.hour >= 16):  # Tuesday (1) or Wednesday (2) 11:30
+        pillars.append("daily")
     if now_tw.weekday() == 6:  # Sunday
-        return "sun"
+        pillars.append("sun")
     if now_tw.weekday() == 3:  # Thursday
-        return "thu"
-    return None
+        pillars.append("thu")
+    return pillars
 
 
 def main():
@@ -671,25 +674,17 @@ def main():
     args = parser.parse_args()
 
     now_tw = datetime.now(TW_TZ)
-    pillar = resolve_pillar(args.pillar, now_tw)
-    print(f"=== LuckyGo Threads Ritual Runner | 台灣時間: {now_tw.strftime('%Y-%m-%d %H:%M (%a)')} | pillar={pillar} ===")
+    pillars = resolve_pillars(args.pillar, now_tw)
+    pillar_label = "+".join(pillars) if pillars else "none"
+    print(f"=== LuckyGo Threads Ritual Runner | 台灣時間: {now_tw.strftime('%Y-%m-%d %H:%M (%a)')} | pillar={pillar_label} ===")
 
-    if pillar is None:
+    if not pillars:
         print("今日非排程發文時段（週二三 11:30、週四 20:00、週日 20:30、每月 28 號 20:00），略過發佈。")
         return
 
     site_url = load_site_url()
     active = load_active_events(now_tw)
     history = load_history()
-
-    if pillar == "m28":
-        threads_to_post, used_ids = build_m28_posts(active, history, now_tw, site_url)
-    elif pillar == "sun":
-        threads_to_post, used_ids = build_sun_post(active, history, now_tw, site_url)
-    elif pillar == "thu":
-        threads_to_post, used_ids = build_thu_post(active, history, now_tw, site_url)
-    else:
-        threads_to_post, used_ids = build_daily_template_post(active, history, now_tw, site_url, force_template=args.template)
 
     user_id = (os.environ.get("THREADS_USER_ID") or "").strip()
     access_token = (os.environ.get("THREADS_ACCESS_TOKEN") or "").strip()
@@ -698,33 +693,45 @@ def main():
     if is_dry and not args.dry_run:
         print("⚠️ 未偵測到 THREADS_USER_ID / THREADS_ACCESS_TOKEN，自動切換為 --dry-run 預覽模式。")
 
-    for thread_item in threads_to_post:
-        print(f"\n--- [{thread_item['name']}] (共 {len(thread_item['chunks'])} 則串文) ---")
-        for idx, c in enumerate(thread_item["chunks"]):
-            print(f"[串文 #{idx + 1} | {len(c)} 字]\n{c}\n")
+    builders = {
+        "m28": lambda: build_m28_posts(active, history, now_tw, site_url),
+        "sun": lambda: build_sun_post(active, history, now_tw, site_url),
+        "thu": lambda: build_thu_post(active, history, now_tw, site_url),
+        "daily": lambda: build_daily_template_post(active, history, now_tw, site_url, force_template=args.template),
+    }
+
+    for p_idx, pillar in enumerate(pillars):
+        threads_to_post, used_ids = builders[pillar]()
+
+        for thread_item in threads_to_post:
+            print(f"\n--- [{thread_item['name']}] (共 {len(thread_item['chunks'])} 則串文) ---")
+            for idx, c in enumerate(thread_item["chunks"]):
+                print(f"[串文 #{idx + 1} | {len(c)} 字]\n{c}\n")
+
+            if not is_dry:
+                try:
+                    ids = publish_thread_sequence(user_id, access_token, thread_item["chunks"])
+                    print(f"✅ 已成功發佈至 Threads！Media IDs: {ids}")
+                except urllib.error.HTTPError as e:
+                    err_body = e.read().decode("utf-8", errors="replace")
+                    print(f"❌ Threads API HTTP {e.code} 錯誤: {err_body}")
+                    raise SystemExit(1)
 
         if not is_dry:
-            try:
-                ids = publish_thread_sequence(user_id, access_token, thread_item["chunks"])
-                print(f"✅ 已成功發佈至 Threads！Media IDs: {ids}")
-            except urllib.error.HTTPError as e:
-                err_body = e.read().decode("utf-8", errors="replace")
-                print(f"❌ Threads API HTTP {e.code} 錯誤: {err_body}")
-                raise SystemExit(1)
-
-    if not is_dry:
-        history["recent_ids"].extend(used_ids)
-        history["post_count"] += 1
-        if pillar == "daily" and threads_to_post:
-            tpl_used = threads_to_post[0].get("template_num", 1)
-            history["daily_idx"] = tpl_used % 11
-        history["runs"].append({
-            "at": now_tw.strftime("%Y-%m-%d %H:%M"),
-            "pillar": pillar,
-            "threads": [t["name"] for t in threads_to_post],
-        })
-        save_history(history)
-        print("📝 已更新 assets/threads_history.json 防重複輪換紀錄。")
+            history["recent_ids"].extend(used_ids)
+            history["post_count"] += 1
+            if pillar == "daily" and threads_to_post:
+                tpl_used = threads_to_post[0].get("template_num", 1)
+                history["daily_idx"] = tpl_used % 11
+            history["runs"].append({
+                "at": now_tw.strftime("%Y-%m-%d %H:%M"),
+                "pillar": pillar,
+                "threads": [t["name"] for t in threads_to_post],
+            })
+            save_history(history)
+            print(f"📝 已更新 assets/threads_history.json 防重複輪換紀錄（{pillar}）。")
+            if p_idx < len(pillars) - 1:
+                time.sleep(5)
 
 
 if __name__ == "__main__":
