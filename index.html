@@ -560,6 +560,35 @@
       align-items: center;
       flex-shrink: 0;
     }
+    .mobile-top-cta-group {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+    .btn-auth-mobile {
+      display: none;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #1C352A;
+      background: linear-gradient(135deg, #2D4B3E 0%, #1C352A 100%);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(45, 75, 62, 0.24);
+    }
+    .btn-auth-mobile.logged-in {
+      background: #FFFFFF;
+      border-color: var(--border);
+      color: var(--text);
+      padding: 0.22rem 0.55rem 0.22rem 0.28rem;
+      box-shadow: none;
+    }
     .btn-coffee-mobile {
       display: none;
       align-items: center;
@@ -661,6 +690,12 @@
       background: #332717 !important;
       border-color: #7A5C32 !important;
       color: #F6D8A8 !important;
+    }
+    :root.dark .btn-auth-header:not(.logged-in),
+    :root.dark .btn-auth-mobile:not(.logged-in) {
+      background: linear-gradient(135deg, #2E6F56 0%, #1F513E 100%) !important;
+      border-color: #4A9E7D !important;
+      color: #FFFFFF !important;
     }
 
     .badge-live {
@@ -2562,26 +2597,29 @@
       background: rgba(255, 255, 255, 0.24);
     }
 
-    /* ===== 首頁會員登入 / Google 一鍵登入 ===== */
+    /* ===== 首頁會員登入 / Google 一鍵登入（置於請喝咖啡左側、高對比顯眼入口） ===== */
     .btn-auth-header {
       display: inline-flex;
       align-items: center;
       gap: 0.42rem;
-      padding: 0.45rem 0.9rem;
+      padding: 0.44rem 0.95rem;
       border-radius: 999px;
-      border: 1px solid #C8DDD0;
-      background: #EBF1ED;
-      color: var(--primary);
+      border: 1px solid #1C352A;
+      background: linear-gradient(135deg, #2D4B3E 0%, #1C352A 100%);
+      color: #FFFFFF;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
       white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(45, 75, 62, 0.24);
     }
     .btn-auth-header:hover {
-      background: var(--primary);
+      background: linear-gradient(135deg, #375C4C 0%, #234234 100%);
       color: #FFFFFF;
-      border-color: var(--primary);
+      border-color: #2D4B3E;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(45, 75, 62, 0.34);
     }
     .btn-auth-header.logged-in {
       background: #FFFFFF;
@@ -4278,11 +4316,26 @@
     gap: 0.5rem;
     width: 100%;
   }
+  .mobile-top-cta-group {
+    display: inline-flex !important;
+  }
+  .btn-auth-mobile,
   .btn-coffee-mobile {
     display: inline-flex !important;
   }
+  .btn-auth-header,
   .btn-coffee-header {
     display: none !important;
+  }
+  @media (max-width: 480px) {
+    .brand-subtitle {
+      display: none !important;
+    }
+    .btn-auth-mobile,
+    .btn-coffee-mobile {
+      padding: 0.28rem 0.56rem !important;
+      font-size: 0.72rem !important;
+    }
   }
   .coffee-strip {
     flex-direction: column;
@@ -4423,12 +4476,18 @@
           </div>
           <div>
             <span>LuckyGo</span>
-            <span style="font-size: 0.85rem; font-family: var(--font-sans); font-weight: 500; color: var(--text-muted); margin-left: 0.5rem; letter-spacing: 0.05em;">生活抽獎誌</span>
+            <span class="brand-subtitle" style="font-size: 0.85rem; font-family: var(--font-sans); font-weight: 500; color: var(--text-muted); margin-left: 0.5rem; letter-spacing: 0.05em;">生活抽獎誌</span>
           </div>
         </a>
-        <button type="button" class="btn-coffee-mobile" onclick="openCoffeeModal()" aria-label="請站長喝咖啡">
-          ☕ 請喝咖啡
-        </button>
+        <div class="mobile-top-cta-group">
+          <button type="button" class="btn-auth-mobile" id="mobileAuthBtn" onclick="openAuthModal()" aria-label="會員登入/註冊">
+            <i class="fa-solid fa-user"></i>
+            <span>會員登入/註冊</span>
+          </button>
+          <button type="button" class="btn-coffee-mobile" onclick="openCoffeeModal()" aria-label="請站長喝咖啡">
+            ☕ 請喝咖啡
+          </button>
+        </div>
       </div>
       <div class="header-actions-wrap" style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-end;">
         <div class="badge-live">
@@ -4466,12 +4525,12 @@
           <i class="fa-regular fa-paper-plane"></i>
           <span class="track-label-text">週報訂閱</span>
         </button>
-        <button type="button" class="btn-auth-header" id="headerAuthBtn" onclick="openAuthModal()" title="會員登入／Google 一鍵登入">
-          <i class="fa-brands fa-google"></i>
-          <span>會員登入 / 註冊</span>
-        </button>
         <button type="button" class="btn-darkmode-toggle" id="darkModeToggleBtn" onclick="toggleDarkMode()" title="切換深色模式 / 淺色模式" aria-label="切換深色模式">
           <i class="fa-solid fa-moon" id="darkModeIcon"></i>
+        </button>
+        <button type="button" class="btn-auth-header" id="headerAuthBtn" onclick="openAuthModal()" title="會員登入／免費註冊／Google 一鍵登入">
+          <i class="fa-solid fa-user-check"></i>
+          <span>會員登入 / 註冊</span>
         </button>
         <button type="button" class="btn-coffee-header" onclick="openCoffeeModal()" title="請站長喝杯 60 元咖啡支持網站換正式網域">
           ☕ 請站長喝咖啡
@@ -6528,22 +6587,29 @@
     }
 
     function renderHeaderAuthBtn() {
-      const btn = document.getElementById('headerAuthBtn');
-      if (!btn) return;
-      if (currentIndexUser) {
-        const displayName = currentIndexUser.user_metadata?.full_name || currentIndexUser.user_metadata?.name || (currentIndexUser.email || '').split('@')[0] || '會員';
-        const avatarUrl = currentIndexUser.user_metadata?.avatar_url;
-        const avatarHtml = avatarUrl
-          ? `<img src="${avatarUrl}" alt="會員頭像" class="auth-header-avatar">`
-          : `<span class="auth-header-avatar">${escapeHtml(displayName.charAt(0).toUpperCase())}</span>`;
-        btn.classList.add('logged-in');
-        btn.innerHTML = `${avatarHtml}<span>${escapeHtml(displayName)}</span>`;
-        btn.title = '查看會員中心／登出';
-      } else {
-        btn.classList.remove('logged-in');
-        btn.innerHTML = `<i class="fa-brands fa-google"></i><span>會員登入 / 註冊</span>`;
-        btn.title = '會員登入／Google 一鍵登入';
-      }
+      const deskBtn = document.getElementById('headerAuthBtn');
+      const mobBtn = document.getElementById('mobileAuthBtn');
+      const buttons = [
+        { el: deskBtn, loggedOutHtml: '<i class="fa-solid fa-user-check"></i><span>會員登入 / 註冊</span>' },
+        { el: mobBtn, loggedOutHtml: '<i class="fa-solid fa-user"></i><span>會員登入/註冊</span>' }
+      ];
+      buttons.forEach(({ el, loggedOutHtml }) => {
+        if (!el) return;
+        if (currentIndexUser) {
+          const displayName = currentIndexUser.user_metadata?.full_name || currentIndexUser.user_metadata?.name || (currentIndexUser.email || '').split('@')[0] || '會員';
+          const avatarUrl = currentIndexUser.user_metadata?.avatar_url;
+          const avatarHtml = avatarUrl
+            ? `<img src="${avatarUrl}" alt="會員頭像" class="auth-header-avatar">`
+            : `<span class="auth-header-avatar">${escapeHtml(displayName.charAt(0).toUpperCase())}</span>`;
+          el.classList.add('logged-in');
+          el.innerHTML = `${avatarHtml}<span style="max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(displayName)}</span>`;
+          el.title = '查看會員中心／登出';
+        } else {
+          el.classList.remove('logged-in');
+          el.innerHTML = loggedOutHtml;
+          el.title = '會員登入／免費註冊／Google 一鍵登入';
+        }
+      });
     }
 
     function openAuthModal() {
