@@ -1876,34 +1876,57 @@
       } catch (e) {}
     }
 
-    async function fetchCloudValue(key, retries = 1) {
-      for (let attempt = 0; attempt <= retries; attempt++) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 5000);
-        try {
-          const res = await fetch(`https://abacus.jasoncameron.dev/get/${CLOUD_NS}/${key}`, {
-            mode: 'cors',
-            signal: controller.signal
+    // 全站共用 Abacus 併發限制佇列，避免同時大量請求觸發 429 限流
+    const MAX_CLOUD_CONCURRENCY = 4;
+    let cloudInFlight = 0;
+    const cloudWaitQueue = [];
+    function runWithCloudSlot(fn) {
+      return new Promise((resolve, reject) => {
+        const exec = () => {
+          cloudInFlight++;
+          Promise.resolve().then(fn).then(resolve, reject).finally(() => {
+            cloudInFlight--;
+            if (cloudWaitQueue.length > 0) {
+              const next = cloudWaitQueue.shift();
+              next();
+            }
           });
-          clearTimeout(timer);
-          if (res.status === 404) return 0;
-          if (res.status === 429 && attempt < retries) {
-            await new Promise(r => setTimeout(r, 800));
-            continue;
+        };
+        if (cloudInFlight < MAX_CLOUD_CONCURRENCY) exec();
+        else cloudWaitQueue.push(exec);
+      });
+    }
+
+    async function fetchCloudValue(key, retries = 2) {
+      return runWithCloudSlot(async () => {
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 6000);
+          try {
+            const res = await fetch(`https://abacus.jasoncameron.dev/get/${CLOUD_NS}/${key}`, {
+              mode: 'cors',
+              signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (res.status === 404) return 0;
+            if (res.status === 429 && attempt < retries) {
+              await new Promise(r => setTimeout(r, 900 * (attempt + 1)));
+              continue;
+            }
+            if (!res.ok) return null;
+            const json = await res.json();
+            return typeof json.value === 'number' ? json.value : 0;
+          } catch (e) {
+            clearTimeout(timer);
+            if (attempt < retries) {
+              await new Promise(r => setTimeout(r, 500 * (attempt + 1)));
+              continue;
+            }
+            return null;
           }
-          if (!res.ok) return null;
-          const json = await res.json();
-          return typeof json.value === 'number' ? json.value : 0;
-        } catch (e) {
-          clearTimeout(timer);
-          if (attempt < retries) {
-            await new Promise(r => setTimeout(r, 400));
-            continue;
-          }
-          return null;
         }
-      }
-      return null;
+        return null;
+      });
     }
 
     // 組合基礎日期陣列（優先使用雲端快取快照，0ms 立即顯示不閃爍）
@@ -1956,8 +1979,10 @@
         };
         results.push(item);
 
-        // 只抓「今天」或「還沒在該日結束後快取過的過去日期」，大幅減少請求數
-        const cachedAfterDayEnded = snapshot[key] && snapshot[key].fetchedOn && snapshot[key].fetchedOn > key;
+        // 只抓「今天」、尚未完整快取、或曾因限流導致有 PV 卻 UV=0 的過去日期
+        const snap = snapshot[key];
+        const hasMissingUv = snap && (snap.pv || 0) > 0 && (snap.uv || 0) === 0;
+        const cachedAfterDayEnded = snap && !snap.partial && !hasMissingUv && snap.fetchedOn && snap.fetchedOn > key;
         if (key >= SITE_LAUNCH_DATE && key <= todayKey && (key === todayKey || !cachedAfterDayEnded)) {
           needFetchItems.push(item);
         }
@@ -1990,30 +2015,31 @@
         badge.innerHTML = '<i class="fa-solid fa-cloud"></i> 雲端最新數據同步中...';
       }
 
-      // 2. 背景同步需要更新的日期（每次最多 4 天，避免觸發 API 頻率限制）
+      // 2. 背景同步需要更新的日期（每次 2 天＋全域併發上限 4，避免觸發 API 頻率限制）
       let anySuccess = false;
-      const BATCH_DAYS = 4;
+      const BATCH_DAYS = 2;
       for (let i = 0; i < needFetchItems.length; i += BATCH_DAYS) {
         const batch = needFetchItems.slice(i, i + BATCH_DAYS);
         await Promise.all(batch.map(async (item) => {
           const k = item.date;
           const [cPv, cUv, cThreads, dMob, dDesk, dTab, oIos, oAnd, oWin, oMac, oOth] = await Promise.all([
-            fetchCloudValue(`pv-${k}`),
-            fetchCloudValue(`uv-${k}`),
-            fetchCloudValue(`threads-${k}`),
-            fetchCloudValue(`dev-mobile-${k}`, 0),
-            fetchCloudValue(`dev-desktop-${k}`, 0),
-            fetchCloudValue(`dev-tablet-${k}`, 0),
-            fetchCloudValue(`os-ios-${k}`, 0),
-            fetchCloudValue(`os-android-${k}`, 0),
-            fetchCloudValue(`os-windows-${k}`, 0),
-            fetchCloudValue(`os-macos-${k}`, 0),
-            fetchCloudValue(`os-other-${k}`, 0)
+            fetchCloudValue(`pv-${k}`, 3),
+            fetchCloudValue(`uv-${k}`, 3),
+            fetchCloudValue(`threads-${k}`, 3),
+            fetchCloudValue(`dev-mobile-${k}`, 1),
+            fetchCloudValue(`dev-desktop-${k}`, 1),
+            fetchCloudValue(`dev-tablet-${k}`, 1),
+            fetchCloudValue(`os-ios-${k}`, 1),
+            fetchCloudValue(`os-android-${k}`, 1),
+            fetchCloudValue(`os-windows-${k}`, 1),
+            fetchCloudValue(`os-macos-${k}`, 1),
+            fetchCloudValue(`os-other-${k}`, 1)
           ]);
 
           const prev = snapshot[k] || { pv: 0, uv: 0, threads: 0, devices: {}, os: {} };
           if (cPv !== null || cUv !== null || cThreads !== null) {
             anySuccess = true;
+            const coreComplete = cPv !== null && cUv !== null && cThreads !== null;
             // 單調遞增保護：數字只增不減，不會因單次請求失敗而突然變少
             const nextPv = cPv !== null ? Math.max(prev.pv || 0, cPv) : (prev.pv || item.pv);
             const nextUv = cUv !== null ? Math.max(prev.uv || 0, cUv) : (prev.uv || item.uv);
@@ -2044,7 +2070,8 @@
               threads: nextThreads,
               devices: nextDevices,
               os: nextOs,
-              fetchedOn: todayKey
+              partial: !coreComplete,
+              fetchedOn: coreComplete ? todayKey : (prev.fetchedOn || k)
             };
           }
         }));
