@@ -1876,32 +1876,62 @@
       } catch (e) {}
     }
 
-    // 全站共用 Abacus 併發限制佇列，避免同時大量請求觸發 429 限流
-    const MAX_CLOUD_CONCURRENCY = 4;
+    // 全站共用 Abacus 節流佇列（對齊 Abacus 30次/10秒 限流：固定間隔 >=360ms、支援高優先插隊與 429 全域冷卻）
+    const MAX_CLOUD_CONCURRENCY = 2;
+    const MIN_CLOUD_GAP_MS = 360;
     let cloudInFlight = 0;
+    let cloudNextStartAt = 0;
+    let cloudCoolDownUntil = 0;
+    let cloudTimerId = null;
     const cloudWaitQueue = [];
-    function runWithCloudSlot(fn) {
+
+    function pumpCloudQueue() {
+      if (cloudTimerId) {
+        clearTimeout(cloudTimerId);
+        cloudTimerId = null;
+      }
+      while (cloudInFlight < MAX_CLOUD_CONCURRENCY && cloudWaitQueue.length > 0) {
+        const now = Date.now();
+        const earliest = Math.max(cloudNextStartAt, cloudCoolDownUntil);
+        if (now < earliest) {
+          cloudTimerId = setTimeout(pumpCloudQueue, earliest - now);
+          return;
+        }
+        const job = cloudWaitQueue.shift();
+        cloudNextStartAt = now + MIN_CLOUD_GAP_MS;
+        cloudInFlight++;
+        Promise.resolve().then(job.fn).then(job.resolve, job.reject).finally(() => {
+          cloudInFlight--;
+          pumpCloudQueue();
+        });
+      }
+    }
+
+    function runWithCloudSlot(fn, highPriority = false) {
       return new Promise((resolve, reject) => {
-        const exec = () => {
-          cloudInFlight++;
-          Promise.resolve().then(fn).then(resolve, reject).finally(() => {
-            cloudInFlight--;
-            if (cloudWaitQueue.length > 0) {
-              const next = cloudWaitQueue.shift();
-              next();
-            }
-          });
-        };
-        if (cloudInFlight < MAX_CLOUD_CONCURRENCY) exec();
-        else cloudWaitQueue.push(exec);
+        const job = { fn, resolve, reject };
+        if (highPriority) {
+          const insertIdx = cloudWaitQueue.findIndex(j => !j.highPriority);
+          job.highPriority = true;
+          if (insertIdx === -1) cloudWaitQueue.push(job);
+          else cloudWaitQueue.splice(insertIdx, 0, job);
+        } else {
+          job.highPriority = false;
+          cloudWaitQueue.push(job);
+        }
+        pumpCloudQueue();
       });
     }
 
-    async function fetchCloudValue(key, retries = 2) {
+    async function fetchCloudValue(key, retries = 3, highPriority = false) {
       return runWithCloudSlot(async () => {
         for (let attempt = 0; attempt <= retries; attempt++) {
+          const now = Date.now();
+          if (now < cloudCoolDownUntil) {
+            await new Promise(r => setTimeout(r, cloudCoolDownUntil - now));
+          }
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 6000);
+          const timer = setTimeout(() => controller.abort(), 7000);
           try {
             const res = await fetch(`https://abacus.jasoncameron.dev/get/${CLOUD_NS}/${key}`, {
               mode: 'cors',
@@ -1910,7 +1940,10 @@
             clearTimeout(timer);
             if (res.status === 404) return 0;
             if (res.status === 429 && attempt < retries) {
-              await new Promise(r => setTimeout(r, 900 * (attempt + 1)));
+              const retrySec = Number(res.headers.get('retry-after')) || 0;
+              const waitMs = Math.max(retrySec * 1000, 3500 * (attempt + 1));
+              cloudCoolDownUntil = Math.max(cloudCoolDownUntil, Date.now() + waitMs);
+              await new Promise(r => setTimeout(r, waitMs));
               continue;
             }
             if (!res.ok) return null;
@@ -1919,14 +1952,14 @@
           } catch (e) {
             clearTimeout(timer);
             if (attempt < retries) {
-              await new Promise(r => setTimeout(r, 500 * (attempt + 1)));
+              await new Promise(r => setTimeout(r, 700 * (attempt + 1)));
               continue;
             }
             return null;
           }
         }
         return null;
-      });
+      }, highPriority);
     }
 
     // 組合基礎日期陣列（優先使用雲端快取快照，0ms 立即顯示不閃爍）
@@ -2015,69 +2048,94 @@
         badge.innerHTML = '<i class="fa-solid fa-cloud"></i> 雲端最新數據同步中...';
       }
 
-      // 2. 背景同步需要更新的日期（每次 2 天＋全域併發上限 4，避免觸發 API 頻率限制）
+      // 2. 第一階段：由最新日期往回優先同步核心指標（PV / UV / Threads），確保最近日期與 UV 在 30次/10秒 額度內秒出
       let anySuccess = false;
-      const BATCH_DAYS = 2;
-      for (let i = 0; i < needFetchItems.length; i += BATCH_DAYS) {
-        const batch = needFetchItems.slice(i, i + BATCH_DAYS);
-        await Promise.all(batch.map(async (item) => {
-          const k = item.date;
-          const [cPv, cUv, cThreads, dMob, dDesk, dTab, oIos, oAnd, oWin, oMac, oOth] = await Promise.all([
-            fetchCloudValue(`pv-${k}`, 3),
-            fetchCloudValue(`uv-${k}`, 3),
-            fetchCloudValue(`threads-${k}`, 3),
-            fetchCloudValue(`dev-mobile-${k}`, 1),
-            fetchCloudValue(`dev-desktop-${k}`, 1),
-            fetchCloudValue(`dev-tablet-${k}`, 1),
-            fetchCloudValue(`os-ios-${k}`, 1),
-            fetchCloudValue(`os-android-${k}`, 1),
-            fetchCloudValue(`os-windows-${k}`, 1),
-            fetchCloudValue(`os-macos-${k}`, 1),
-            fetchCloudValue(`os-other-${k}`, 1)
-          ]);
+      const orderedItems = [...needFetchItems].sort((a, b) => b.date.localeCompare(a.date));
 
-          const prev = snapshot[k] || { pv: 0, uv: 0, threads: 0, devices: {}, os: {} };
-          if (cPv !== null || cUv !== null || cThreads !== null) {
-            anySuccess = true;
-            const coreComplete = cPv !== null && cUv !== null && cThreads !== null;
-            // 單調遞增保護：數字只增不減，不會因單次請求失敗而突然變少
-            const nextPv = cPv !== null ? Math.max(prev.pv || 0, cPv) : (prev.pv || item.pv);
-            const nextUv = cUv !== null ? Math.max(prev.uv || 0, cUv) : (prev.uv || item.uv);
-            const nextThreads = cThreads !== null ? Math.max(prev.threads || 0, cThreads) : (prev.threads || item.threads);
-            const nextDevices = {
-              mobile: Math.max(prev.devices?.mobile || 0, dMob || 0),
-              desktop: Math.max(prev.devices?.desktop || 0, dDesk || 0),
-              tablet: Math.max(prev.devices?.tablet || 0, dTab || 0)
-            };
-            const nextOs = {
-              ios: Math.max(prev.os?.ios || 0, oIos || 0),
-              android: Math.max(prev.os?.android || 0, oAnd || 0),
-              windows: Math.max(prev.os?.windows || 0, oWin || 0),
-              macos: Math.max(prev.os?.macos || 0, oMac || 0),
-              other: Math.max(prev.os?.other || 0, oOth || 0)
-            };
+      for (const item of orderedItems) {
+        if (renderSeq !== activeRenderSeq) return;
+        const k = item.date;
+        const [cPv, cUv, cThreads] = await Promise.all([
+          fetchCloudValue(`pv-${k}`, 3, true),
+          fetchCloudValue(`uv-${k}`, 3, true),
+          fetchCloudValue(`threads-${k}`, 3, true)
+        ]);
 
-            item.pv = nextPv;
-            item.uv = nextUv;
-            item.threads = nextThreads;
-            item.devices = nextDevices;
-            item.os = nextOs;
-            item.direct = Math.max(0, nextPv - nextThreads);
+        const prev = snapshot[k] || { pv: 0, uv: 0, threads: 0, devices: {}, os: {} };
+        if (cPv !== null || cUv !== null || cThreads !== null) {
+          anySuccess = true;
+          const coreComplete = cPv !== null && cUv !== null && cThreads !== null;
+          const nextPv = cPv !== null ? Math.max(prev.pv || 0, cPv) : (prev.pv || item.pv);
+          const nextUv = cUv !== null ? Math.max(prev.uv || 0, cUv) : (prev.uv || item.uv);
+          const nextThreads = cThreads !== null ? Math.max(prev.threads || 0, cThreads) : (prev.threads || item.threads);
 
-            snapshot[k] = {
-              pv: nextPv,
-              uv: nextUv,
-              threads: nextThreads,
-              devices: nextDevices,
-              os: nextOs,
-              partial: !coreComplete,
-              fetchedOn: coreComplete ? todayKey : (prev.fetchedOn || k)
-            };
-          }
-        }));
-        if (i + BATCH_DAYS < needFetchItems.length) {
-          await new Promise(r => setTimeout(r, 250));
+          item.pv = nextPv;
+          item.uv = nextUv;
+          item.threads = nextThreads;
+          item.direct = Math.max(0, nextPv - nextThreads);
+
+          snapshot[k] = {
+            pv: nextPv,
+            uv: nextUv,
+            threads: nextThreads,
+            devices: prev.devices || item.devices,
+            os: prev.os || item.os,
+            partial: !coreComplete,
+            fetchedOn: coreComplete ? todayKey : (prev.fetchedOn || k)
+          };
+          saveCloudSnapshot(snapshot);
+          if (renderSeq === activeRenderSeq) renderDashboard(results);
         }
+      }
+
+      if (renderSeq !== activeRenderSeq) return;
+
+      if (badge) {
+        if (anySuccess) {
+          badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> 雲端全站即時同步（裝置明細背景補齊中...）';
+          badge.style.background = '#EAF2EC';
+          badge.style.color = '#2D5A3C';
+        } else {
+          badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> 雲端忙碌中，目前顯示最新快取數據';
+          badge.style.background = '#FDF4E7';
+          badge.style.color = '#8A5A1B';
+        }
+      }
+
+      // 3. 第二階段：背景補齊裝置與作業系統分佈明細
+      for (const item of orderedItems) {
+        if (renderSeq !== activeRenderSeq) return;
+        const k = item.date;
+        const [dMob, dDesk, dTab, oIos, oAnd, oWin, oMac, oOth] = await Promise.all([
+          fetchCloudValue(`dev-mobile-${k}`, 2, false),
+          fetchCloudValue(`dev-desktop-${k}`, 2, false),
+          fetchCloudValue(`dev-tablet-${k}`, 2, false),
+          fetchCloudValue(`os-ios-${k}`, 2, false),
+          fetchCloudValue(`os-android-${k}`, 2, false),
+          fetchCloudValue(`os-windows-${k}`, 2, false),
+          fetchCloudValue(`os-macos-${k}`, 2, false),
+          fetchCloudValue(`os-other-${k}`, 2, false)
+        ]);
+        const prev = snapshot[k] || { pv: item.pv, uv: item.uv, threads: item.threads, devices: {}, os: {} };
+        const nextDevices = {
+          mobile: Math.max(prev.devices?.mobile || 0, dMob || 0),
+          desktop: Math.max(prev.devices?.desktop || 0, dDesk || 0),
+          tablet: Math.max(prev.devices?.tablet || 0, dTab || 0)
+        };
+        const nextOs = {
+          ios: Math.max(prev.os?.ios || 0, oIos || 0),
+          android: Math.max(prev.os?.android || 0, oAnd || 0),
+          windows: Math.max(prev.os?.windows || 0, oWin || 0),
+          macos: Math.max(prev.os?.macos || 0, oMac || 0),
+          other: Math.max(prev.os?.other || 0, oOth || 0)
+        };
+        item.devices = nextDevices;
+        item.os = nextOs;
+        snapshot[k] = {
+          ...prev,
+          devices: nextDevices,
+          os: nextOs
+        };
       }
 
       saveCloudSnapshot(snapshot);
@@ -2397,7 +2455,7 @@
       document.getElementById('startDate').value = startKey;
       document.getElementById('endDate').value = endKey;
 
-      renderAnalytics(startKey, endKey);
+      return renderAnalytics(startKey, endKey);
     }
 
     // 快捷日期設定 (今日 / 近 7 天 / 近 30 天)
@@ -2417,7 +2475,7 @@
       document.getElementById('startDate').value = startKey;
       document.getElementById('endDate').value = endKey;
 
-      renderAnalytics(startKey, endKey);
+      return renderAnalytics(startKey, endKey);
     }
 
     // 自選日期送出查詢
@@ -4025,9 +4083,10 @@ ${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部�
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      setLaunchRange();
       renderHotClicksFromData();
-      syncCloudHotAnalytics();
+      Promise.resolve(setLaunchRange()).finally(() => {
+        syncCloudHotAnalytics();
+      });
       regenerateDailyPosts();
       regenerateFbPosts();
       checkAdminSession().then(() => {
