@@ -1407,7 +1407,7 @@
         <!-- 🤖 GitHub Actions × Threads Graph API 自動發文狀態條 -->
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; background: #EAF4EE; border: 1px solid #C5DFCF; border-radius: 10px; padding: 0.55rem 0.85rem; margin-bottom: 0.85rem; font-size: 0.78rem; color: #1F362C;">
           <div style="line-height: 1.5;">
-            <strong>🤖 雲端定時自動發文已就緒：</strong>每月 28 號 20:00、每週日 20:30、每週四 20:00 自動由 GitHub Actions 呼叫 Threads Graph API 發佈；每次自動輪換開頭與結尾口吻並避開近期主打活動（<code>assets/threads_history.json</code>）。
+            <strong>🤖 雲端定時自動發文已就緒：</strong>每週二、三 11:30 輪流單篇發佈當日 Threads 範本 1～11（帶入當天最新資料），以及每月 28 號 20:00、每週日 20:30、每週四 20:00 自動由 GitHub Actions 呼叫 Threads Graph API 發佈；每次自動輪換開頭與結尾口吻並避開近期主打活動（<code>assets/threads_history.json</code>）。
             <span style="display: inline-block; color: #4A6859;">需於 GitHub Secrets 設定 <code>THREADS_USER_ID</code> 與 <code>THREADS_ACCESS_TOKEN</code>。</span>
           </div>
           <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">

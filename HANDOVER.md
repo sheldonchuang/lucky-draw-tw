@@ -72,7 +72,7 @@
 | 工作流檔案 | 觸發時間（台灣時間） | 腳本與功能 |
 | :--- | :--- | :--- |
 | [daily-update.yml](./.github/workflows/daily-update.yml) | 每日 `00:00` 及 `08:00`（支援手動觸發） | 執行 `scripts/crawler.py` 與 `scripts/build_ssg.py`，產出 `events.json`、`data.js`、`sitemap.xml`、`feed.xml`、`event/*.html` 並自動 commit/push |
-| [threads-ritual.yml](./.github/workflows/threads-ritual.yml) | 每月 28 號 `20:00`、每週日 `20:30`、每週四 `20:00`（支援手動觸發與 `dry_run`） | 執行 `scripts/post_threads.py` 呼叫 Meta Threads Graph API 自動發佈串文（每次隨機輪換口吻並寫入 `assets/threads_history.json` 避開近期重複活動，完成後自動 `[skip ci]` commit） |
+| [threads-ritual.yml](./.github/workflows/threads-ritual.yml) | 每週二、三 `11:30`、每月 28 號 `20:00`、每週日 `20:30`、每週四 `20:00`（支援手動觸發與 `dry_run`） | 執行 `scripts/post_threads.py` 呼叫 Meta Threads Graph API 自動發佈：**週二三 11:30** 依序輪流發佈當日最新資料 Threads 範本 1～11（每次嚴格 1 篇）；**週四／週日／28 號** 發佈固定儀式感串文，每次隨機輪換口吻並寫入 `assets/threads_history.json`（完成後自動 `[skip ci]` commit） |
 | [build-stores.yml](./.github/workflows/build-stores.yml) | 每月 1 號 `11:00` 及程式異動時 | 執行 `scripts/build_stores.py --overpass` 更新 `assets/stores-tw.json`（內建合併保護：若 Overpass 遇限流未達完整筆數，自動保留既有門市避免掉店數） |
 | [weekly-digest.yml](./.github/workflows/weekly-digest.yml) | 每週一 `08:30` | 執行 `scripts/send_weekly_digest.py` 寄送週報 |
 | [deploy-pages.yml](./.github/workflows/deploy-pages.yml) | 每次推送至 `main` | 同步部署至 GitHub Pages（Cloudflare Pages 亦監聽 `main` 自動部署） |
@@ -102,7 +102,8 @@ cd /Users/sheldonair/.gemini/antigravity/scratch/lucky-draw-tw
 # 1. 手動跑每日爬蟲與靜態頁面重建
 python3 scripts/crawler.py && python3 scripts/build_ssg.py
 
-# 2. 本機模擬 Threads 固定欄目自動發文內容（不實際發佈）
+# 2. 本機模擬 Threads 自動發文內容（不實際發佈）
+python3 scripts/post_threads.py --pillar daily --dry-run
 python3 scripts/post_threads.py --pillar m28 --dry-run
 python3 scripts/post_threads.py --pillar sun --dry-run
 python3 scripts/post_threads.py --pillar thu --dry-run
@@ -115,7 +116,8 @@ python3 -m http.server 8080
 ```
 
 ### 日常營運建議節奏
-1. **雲端全自動定時發佈（設定完成 GitHub Secrets 後免人工操作）**：
+1. **雲端全自動定時發佈（已完成 Secrets 設定與 Dry-Run 驗證）**：
+   - **每週二、三 11:30**：輪流單篇發佈「Threads 範本 1～11」（帶入當日 `events.json` 最新更新資料，每次一篇）。
    - **每週四 20:00**：自動發「週末五六日全聯／好市多／超商康康五必買清單」。
    - **每週日 20:30**：自動發「下週一～週五上班族生存日曆」。
    - **每月 28 號 20:00**：自動發「下個月壽星免費吃喝清單」與「下個月免消費抽 iPhone／機票 Top 10」。

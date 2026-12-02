@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""LuckyGo Threads 固定儀式感欄目自動發文腳本（Meta Threads Graph API）。
+"""LuckyGo Threads 自動發文腳本（Meta Threads Graph API）。
 
-支援 3 大固定欄目（對標 @dayscount 高收藏節奏）：
+支援 4 種自動排程欄目：
   - m28（每月 28 號 20:00）：《下個月壽星免費吃喝清單》＋《下個月免消費抽 iPhone／機票 Top 10》
   - sun（每週日 20:30）：《下週一～週五上班族咖啡／速食買一送一生存日曆》
   - thu（每週四 20:00）：《週末五六日全聯／好市多／超商康康五必買清單》
+  - daily（每週二、三 11:30）：輪流發佈當日 Threads 範本 1～11（每次嚴格限 1 篇、帶入當天最新資料）
 
 防重複＆每次都不同機制：
-  1. 讀取每日更新後的 events.json，依 deadline、新活動、類別挑選最新資料。
+  1. 讀取每日更新後的 events.json，過濾已過期項目並依 deadline、新活動、類別挑選最新資料。
   2. 多組輪替開場 Hook、節奏句型與結尾互動提問（依日期／週次／累計次數切換，不重複）。
-  3. 記錄近期主打過之活動 ID 於 assets/threads_history.json，下波優先輪替其他活動。
-  4. 自動依行分割成 <= 450 字（低於 Threads 500 字上限）之「主貼文＋回覆接力串」。
+  3. 記錄近期主打過之活動 ID 與 daily 範本序號於 assets/threads_history.json，確保每週二三依序輪換不撞篇。
+  4. 固定儀式感長文自動拆分 <= 450 字串文；週二／週三 daily 範本則嚴格壓在單篇 450 字內一次發完。
 """
 
 import argparse
@@ -44,10 +45,13 @@ def load_site_url():
     return "https://luckygo-b74.pages.dev"
 
 
-def load_active_events():
+def load_active_events(now_tw):
     with open(EVENTS_PATH, "r", encoding="utf-8") as f:
         events = json.load(f)
-    return [e for e in events if not e.get("is_expired")]
+    return [
+        e for e in events
+        if not e.get("is_expired") and parse_remaining_days(e.get("deadline"), now_tw) >= 0
+    ]
 
 
 def load_history():
@@ -58,11 +62,12 @@ def load_history():
                 return {
                     "recent_ids": list(data.get("recent_ids") or []),
                     "post_count": int(data.get("post_count") or 0),
+                    "daily_idx": int(data.get("daily_idx") or 0),
                     "runs": list(data.get("runs") or []),
                 }
     except Exception:
         pass
-    return {"recent_ids": [], "post_count": 0, "runs": []}
+    return {"recent_ids": [], "post_count": 0, "daily_idx": 0, "runs": []}
 
 
 def save_history(history):
@@ -380,6 +385,226 @@ def build_thu_post(active, history, now_tw, site_url):
     return [{"name": f"每週四｜{fri}~{sun} 週末採買清單", "chunks": split_for_threads(main_txt) + split_for_threads(reply_txt)}], used_ids
 
 
+TW_WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"]
+
+
+def fmt_event_line(ev, max_len=30):
+    brand = (ev.get("brand") or "").strip()
+    t = clean_title(ev.get("title"))
+    first_word = re.split(r"[\s/／(（]+", brand)[0] if brand else ""
+    if brand and (t.startswith(brand) or (len(first_word) >= 2 and t.startswith(first_word))):
+        return t[:max_len]
+    return f"【{brand}】{t}"[:max_len] if brand else t[:max_len]
+
+
+def fit_single_post(header, body_lines, footer, max_chars=450):
+    """將每日單篇 Threads 貼文嚴格控制在單則貼文上限內（不拆串），優先保留 header 與 footer 導流連結"""
+    kept = []
+    for ln in body_lines:
+        candidate = f"{header}\n\n" + "\n".join(kept + [ln]) + f"\n\n{footer}"
+        if len(candidate) <= max_chars:
+            kept.append(ln)
+    if not kept and body_lines:
+        budget = max(40, max_chars - len(header) - len(footer) - 6)
+        kept = [body_lines[0][: budget - 1] + "…"]
+    text = f"{header}\n\n" + "\n".join(kept) + f"\n\n{footer}" if kept else f"{header}\n\n{footer}"
+    if len(text) > max_chars:
+        text = text[: max_chars - 1] + "…"
+    return text
+
+
+def build_daily_template_post(active, history, now_tw, site_url, force_template=None):
+    """每週二、三 11:30：輪流發佈當日 Threads 範本 1～11（每次嚴格 1 篇、帶入當天最新更新內容）"""
+    tpl_num = int(force_template) if force_template else ((history.get("daily_idx", 0) % 11) + 1)
+    tpl_num = max(1, min(11, tpl_num))
+    today_str = f"{now_tw.month}/{now_tw.day}（週{TW_WEEKDAYS[now_tw.weekday()]}）"
+    seed = now_tw.year * 10000 + now_tw.month * 100 + now_tw.day + history.get("post_count", 0)
+    recent = history.get("recent_ids") or []
+
+    def has_tag(ev, kw):
+        return any(kw in str(t) for t in (ev.get("tags") or []))
+
+    if tpl_num == 1:
+        name = "範本一：超商族發票共鳴＆今日倒數快報"
+        pool = [e for e in active if not has_tag(e, "限免遊戲") and not has_tag(e, "免費領點") and parse_remaining_days(e.get("deadline"), now_tw) <= 14]
+        pool.sort(key=lambda e: parse_remaining_days(e.get("deadline"), now_tw))
+        picks = pick_varied(pool[:15] or active[:15], 3, recent, seed + 101)
+        hook = pick_phrase([
+            "先別急著把發票丟掉！！你手邊那張可能剛好能抽大獎…",
+            "滑到這篇的人快翻一下載具 👀 這幾檔抽獎快截止了：",
+            "拜託超商發票千萬別順手揉掉，今天這幾檔獎品超好 👇",
+        ], seed, 1)
+        header = f"{hook}\n\n【{today_str} 倒數快報】"
+        lines = []
+        for idx, e in enumerate(picks, 1):
+            d = parse_remaining_days(e.get("deadline"), now_tw)
+            d_str = "今日截止！" if d == 0 else (f"剩 {d} 天" if d < 900 else "進行中")
+            lines.append(f"{idx}. {fmt_event_line(e, 30)}（{d_str}）")
+        footer = f"越快截止排越前面，30 秒對獎去 👉 {site_url}/"
+
+    elif tpl_num == 2:
+        name = "範本二：0元免消費官方抽獎速報"
+        pool = [e for e in active if has_tag(e, "免消費") and not has_tag(e, "限免遊戲")]
+        picks = pick_varied(pool or active, 3, recent, seed + 102)
+        hook = pick_phrase([
+            "不用買東西、不用登錄發票，動手點就能免費抽大獎 ✈️",
+            "月底省錢救星！完全「0 元免消費」官方抽獎整理好了 👇",
+            "睡前順手點一點，不用花錢有抽有機會 🎁",
+        ], seed, 2)
+        header = f"{hook}\n\n【{today_str} 最新｜共 {len(pool)} 檔免消費活動】"
+        lines = [f"• {fmt_event_line(e, 26)}｜獎品：{(e.get('prizes') or ['好禮'])[0][:14]}" for e in picks]
+        footer = f"過期的都自動濾掉了，直接開官方頁抽 👉 {site_url}/"
+
+    elif tpl_num == 3:
+        name = "範本三：抽 iPhone／家電大獎盤點"
+        pool = [e for e in active if has_tag(e, "抽iPhone") or has_tag(e, "抽家電") or has_tag(e, "抽3C")]
+        pool.sort(key=lambda e: parse_remaining_days(e.get("deadline"), now_tw))
+        picks = pick_varied(pool[:15] or active, 3, recent, seed + 103)
+        hook = pick_phrase([
+            "想換新 iPhone 還是缺實用家電的先看過來 📱✨",
+            "有抽有機會！最近各大品牌送 iPhone 跟家電的活動超多 👇",
+            "別急著花冤枉錢買新機，今天先來試試官方抽獎手氣 🍀",
+        ], seed, 3)
+        header = f"{hook}\n\n【{today_str} 大獎盤點】"
+        lines = []
+        for e in picks:
+            d = parse_remaining_days(e.get("deadline"), now_tw)
+            d_str = f"剩 {d} 天" if d < 900 else "進行中"
+            lines.append(f"- {fmt_event_line(e, 30)}（{d_str}）")
+        footer = f"完整 {len(pool)} 檔 3C 家電大獎總覽 👉 {site_url}/"
+
+    elif tpl_num == 4:
+        name = "範本四：LuckyGo 今日即時更新總覽"
+        picks = pick_varied([e for e in active if not has_tag(e, "限免遊戲")], 2, recent, seed + 104)
+        hook = pick_phrase([
+            "受夠了一堆過期抽獎連結，乾脆把全台灣省錢＋抽獎集中在一頁 🔍",
+            "每天早上自動更新的台灣省錢秘密武器，過期自動下架超清爽 ✨",
+            "把官方抽獎、速食隱藏碼跟買一送一都收進手機桌面有多爽？",
+        ], seed, 4)
+        header = f"{hook}\n\n【{today_str} 站內即時收錄 {len(active)} 檔有效好康】\n今日焦點同步更新："
+        lines = [f"🔥 {fmt_event_line(e, 34)}" for e in picks] + [
+            "✅ 速食買一送一＆隱藏優惠碼一鍵複製",
+            "✅ 0元免消費抽獎＆壽星免費吃喝地圖",
+        ]
+        footer = f"完全免費零彈窗廣告，存起來天天看 🔗 {site_url}/"
+
+    elif tpl_num == 5:
+        name = "範本五：發票換禮券＆買一送一神券"
+        v_pool = [e for e in active if has_tag(e, "發票換禮券")]
+        b_pool = [e for e in active if has_tag(e, "買一送一") and not has_tag(e, "限免遊戲")]
+        v_picks = pick_varied(v_pool, 2, recent, seed + 105)
+        b_picks = pick_varied(b_pool, 2, recent, seed + 106)
+        picks = v_picks + b_picks
+        hook = pick_phrase([
+            "冷知識：載具裡的雲端發票不用拼人品，也能直接換現金禮券 🎫",
+            "保證有獎！發票沒中獎沒關係，這樣換直接變購物金 💰",
+        ], seed, 5)
+        header = f"{hook}\n\n【{today_str} 必領整理】"
+        lines = (
+            [f"📍 {fmt_event_line(e, 32)}" for e in v_picks]
+            + [f"☕ {fmt_event_line(e, 32)}" for e in b_picks]
+        )
+        footer = f"兌換入口與詳細步驟都整理好了 👉 {site_url}/invoice-deals"
+
+    elif tpl_num == 6:
+        name = "範本六：PC／雙平台手遊限免喜加一"
+        pool = [e for e in active if has_tag(e, "限免遊戲")]
+        picks = pick_varied(pool or active, 3, recent, seed + 107)
+        hook = pick_phrase([
+            "今天這幾款正版遊戲「限時 0 元」直接永久入庫，先領再說 🎮",
+            "原價百元以上手遊／PC 正版大作現在通通免費領 🔥",
+        ], seed, 6)
+        header = f"{hook}\n\n【{today_str} 最新限免情報】"
+        lines = [f"🎮 {fmt_event_line(e, 34)}" for e in picks]
+        footer = f"Steam / Epic / iOS / Android 一鍵領取 👉 {site_url}/"
+
+    elif tpl_num == 7:
+        name = "範本七：點餐前必看！速食隱藏優惠碼"
+        pool = [
+            e for e in active
+            if not has_tag(e, "限免遊戲")
+            and (e.get("promo_group") == "fastfood" or re.search(r"肯德基|必勝客|漢堡王|麥當勞|摩斯", f"{e.get('brand','')} {e.get('title','')}"))
+        ]
+        picks = pick_varied(pool or active, 3, recent, seed + 108)
+        hook = pick_phrase([
+            "點肯德基、必勝客、漢堡王、麥當勞之前，先看這篇再結帳 🍔",
+            "點餐前 10 秒查一下！最新速食隱藏代碼一鍵複製現省百元 🔥",
+        ], seed, 7)
+        header = f"{hook}\n\n【{today_str} 速食省錢整理】"
+        lines = []
+        for e in picks:
+            codes = [str(c.get("code")) for c in (e.get("coupon_codes") or []) if c.get("code")][:2]
+            code_tip = f"（碼:{'/'.join(codes)}）" if codes else ""
+            lines.append(f"🍔 {fmt_event_line(e, 26)}{code_tip}")
+        footer = f"站櫃台前打開直接複製代碼 👉 {site_url}/bogo-monthly"
+
+    elif tpl_num == 8:
+        name = "範本八：樂園 0 元門票＆壽星免費吃喝"
+        pool = [e for e in active if has_tag(e, "壽星好康")]
+        picks = pick_varied(pool or active, 3, recent, seed + 109)
+        hook = pick_phrase([
+            f"{now_tw.month} 月壽星先別花原價慶生！你有一堆 0 元門票與免費吃喝還沒領 🎂",
+            f"快 @ 你身邊 {now_tw.month} 月生日的朋友！遊樂園跟餐廳壽星優惠整理好了 🎡",
+        ], seed, 8)
+        header = f"{hook}\n\n【{today_str} 壽星免費好康速報（共 {len(pool)} 家）】"
+        lines = [f"🎂 {fmt_event_line(e, 34)}" for e in picks]
+        footer = f"22縣市排行程地圖＋省錢試算 👉 {site_url}/birthday-monthly"
+
+    elif tpl_num == 9:
+        name = "範本九：每日免費賺點（1點抵1元）"
+        pool = [e for e in active if has_tag(e, "免費領點")]
+        picks = pick_varied(pool or active, 3, recent, seed + 110)
+        hook = pick_phrase([
+            "每天通勤花 1 分鐘點一點，月底買超商咖啡都不用自己出錢 🪙",
+            "小資無痛加薪術：1 點直接折 1 元現金的免費入口全在這 👇",
+        ], seed, 9)
+        header = f"{hook}\n\n【{today_str} 每日免消費賺點】"
+        lines = [f"💰 {fmt_event_line(e, 34)}" for e in picks]
+        footer = f"LINE POINTS／蝦幣／街口幣快速入口 👉 {site_url}/"
+
+    elif tpl_num == 10:
+        name = "範本十：咖啡手搖買一送一專區"
+        exclude_re = re.compile(r"丼飯|豬排|拉麵|火鍋|燒肉|限免遊戲|手遊|預付卡|集點GO抽|全聯福利中心|日用品")
+        pool = [
+            e for e in active
+            if not has_tag(e, "百貨公告")
+            and not exclude_re.search(f"{e.get('brand','')} {e.get('title','')}")
+            and (e.get("promo_group") == "drinks" or re.search(r"星巴克|路易莎|伯朗|CoCo|迷客夏|珍煮丹|麻古|咖啡|手搖|現萃茶|第[2二]杯", f"{e.get('brand','')} {e.get('title','')}"))
+        ]
+        picks = pick_varied(pool or active, 3, recent, seed + 111)
+        hook = pick_phrase([
+            "今天同事揪喝飲料嗎？咖啡跟手搖買一送一先領起來再點 ☕️🧋",
+            "別再默默買原價了！這幾家咖啡＆手搖飲今天有買一送一 👇",
+        ], seed, 10)
+        header = f"{hook}\n\n【{today_str} 咖啡手搖整理】"
+        lines = [f"☕️ {fmt_event_line(e, 34)}" for e in picks]
+        footer = f"每日更新全部飲品買一送一 👉 {site_url}/bogo-monthly"
+
+    else:  # tpl_num == 11
+        name = "範本十一：百貨最新公告速報"
+        pool = [
+            e for e in active
+            if has_tag(e, "百貨公告") or re.search(r"SOGO|新光三越|誠品|京站|遠東百貨", f"{e.get('brand','')} {e.get('title','')}")
+        ]
+        picks = pick_varied(pool[:18] or active, 3, recent, seed + 112)
+        hook = pick_phrase([
+            "這兩天要去逛百貨先看這篇！幫大家自動抓好 SOGO、新光三越、誠品、京站最新會員禮 🛍️",
+            "逛街前 10 秒滑一下！今日最新百貨來店禮＆滿額優惠同步更新 👇",
+        ], seed, 11)
+        header = f"{hook}\n\n【{today_str} 百貨即時速報】"
+        lines = []
+        for e in picks:
+            branch = (e.get("dept_branch") or e.get("brand") or "百貨").strip()
+            t = clean_title(e.get("title"))[:26]
+            dl = e.get("deadline") or "官網公告"
+            lines.append(f"🏬 {branch}｜{t}（至{dl}）")
+        footer = f"查離你最近的百貨據點與全部好康 👉 {site_url}/nearby-deals"
+
+    single_post = fit_single_post(header, lines, footer, max_chars=MAX_CHUNK_CHARS)
+    used_ids = [e.get("id") for e in picks if e.get("id")]
+    return [{"name": f"每週二三輪流範本｜{name}", "chunks": [single_post], "template_num": tpl_num}], used_ids
+
+
 def threads_api_post(user_id, access_token, text, reply_to_id=None):
     """呼叫 Meta 官方 Threads Graph API 建立並發佈貼文"""
     params = {
@@ -427,8 +652,10 @@ def publish_thread_sequence(user_id, access_token, chunks):
 def resolve_pillar(arg_pillar, now_tw):
     if arg_pillar != "auto":
         return arg_pillar
-    if now_tw.day == 28:
+    if now_tw.day == 28 and now_tw.hour >= 16:
         return "m28"
+    if now_tw.weekday() in (1, 2):  # Tuesday (1) or Wednesday (2) 11:30
+        return "daily"
     if now_tw.weekday() == 6:  # Sunday
         return "sun"
     if now_tw.weekday() == 3:  # Thursday
@@ -437,8 +664,9 @@ def resolve_pillar(arg_pillar, now_tw):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="LuckyGo Threads 固定儀式感欄目自動發文")
-    parser.add_argument("--pillar", choices=["auto", "m28", "sun", "thu"], default="auto")
+    parser = argparse.ArgumentParser(description="LuckyGo Threads 固定欄目＆週二三當日範本自動發文")
+    parser.add_argument("--pillar", choices=["auto", "daily", "m28", "sun", "thu"], default="auto")
+    parser.add_argument("--template", type=int, choices=range(1, 12), default=None, help="測試 daily 模式指定範本 1～11")
     parser.add_argument("--dry-run", action="store_true", help="僅產出並印出貼文，不實際發送到 Threads")
     args = parser.parse_args()
 
@@ -447,19 +675,21 @@ def main():
     print(f"=== LuckyGo Threads Ritual Runner | 台灣時間: {now_tw.strftime('%Y-%m-%d %H:%M (%a)')} | pillar={pillar} ===")
 
     if pillar is None:
-        print("今日非每月 28 號、週四或週日排程時段，略過發佈。")
+        print("今日非排程發文時段（週二三 11:30、週四 20:00、週日 20:30、每月 28 號 20:00），略過發佈。")
         return
 
     site_url = load_site_url()
-    active = load_active_events()
+    active = load_active_events(now_tw)
     history = load_history()
 
     if pillar == "m28":
         threads_to_post, used_ids = build_m28_posts(active, history, now_tw, site_url)
     elif pillar == "sun":
         threads_to_post, used_ids = build_sun_post(active, history, now_tw, site_url)
-    else:
+    elif pillar == "thu":
         threads_to_post, used_ids = build_thu_post(active, history, now_tw, site_url)
+    else:
+        threads_to_post, used_ids = build_daily_template_post(active, history, now_tw, site_url, force_template=args.template)
 
     user_id = (os.environ.get("THREADS_USER_ID") or "").strip()
     access_token = (os.environ.get("THREADS_ACCESS_TOKEN") or "").strip()
@@ -485,6 +715,9 @@ def main():
     if not is_dry:
         history["recent_ids"].extend(used_ids)
         history["post_count"] += 1
+        if pillar == "daily" and threads_to_post:
+            tpl_used = threads_to_post[0].get("template_num", 1)
+            history["daily_idx"] = tpl_used % 11
         history["runs"].append({
             "at": now_tw.strftime("%Y-%m-%d %H:%M"),
             "pillar": pillar,

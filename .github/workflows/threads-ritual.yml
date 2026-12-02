@@ -2,6 +2,8 @@ name: LuckyGo Threads Ritual Auto-Post
 
 on:
   schedule:
+    # 每週二、三 台灣時間 11:30 (UTC 03:30) -> 輪流發佈當日 Threads 範本 1～11（每次一篇）
+    - cron: '30 3 * * 2,3'
     # 每週四 台灣時間 20:00 (UTC 12:00) -> 週末五六日全聯／好市多／超商康康五必買清單
     - cron: '0 12 * * 4'
     # 每週日 台灣時間 20:30 (UTC 12:30) -> 下週一～週五上班族咖啡／速食買一送一生存日曆
@@ -11,12 +13,13 @@ on:
   workflow_dispatch:
     inputs:
       pillar:
-        description: '選擇發文欄目（auto=依當日自動判斷、m28=每月28號、sun=週日生存日曆、thu=週四週末清單）'
+        description: '選擇發文欄目（auto=依當日自動判斷、daily=週二三單篇範本、m28=每月28號、sun=週日生存日曆、thu=週四週末清單）'
         required: true
-        default: 'm28'
+        default: 'daily'
         type: choice
         options:
           - auto
+          - daily
           - m28
           - sun
           - thu
