@@ -1,6 +1,6 @@
 # LuckyGo 台灣生活抽獎誌 — 完整技術與營運交接文件 (Handover)
 
-> **最後更新**：2026-12-01
+> **最後更新**：2026-12-02
 > **正式上線網址**：https://luckygo-b74.pages.dev/
 > **GitHub 倉庫**：`sheldonchuang/lucky-draw-tw`（分支 `main`，自動部署至 Cloudflare Pages 與 GitHub Pages）
 > **商務／贊助聯繫信箱**：`luckygotwoneandonly@gmail.com`
@@ -56,10 +56,11 @@
 
 網址：`https://luckygo-b74.pages.dev/share`
 
-1. **Threads 固定儀式感欄目（對標 @dayscount 節奏）**：
-   - **每月 28 號 20:00**：`《下個月壽星免費吃喝清單》`（導流 `/birthday-monthly`）＋`《下個月免消費抽 iPhone／機票 Top 10》`（導流首頁 `/`），支援切換「下個月預告版／本月份整理版」。
-   - **每週日 20:30**：`《下週一～週五上班族咖啡／速食買一送一生存日曆》`（自動算下週一～五精準日期，導流 `/bogo-monthly` 與 `/nearby-deals`）。
-   - **每週四 20:00**：`《週末五六日全聯／好市多／超商康康五必買清單》`（自動算五六日精準日期，導流 `/?promo=supermarket`）。
+1. **Threads 固定儀式感欄目（對標 @dayscount 節奏・支援雲端自動發文與一鍵換文案）**：
+   - **每月 28 號 20:00**：`《下個月壽星免費吃喝清單》`（導流 `/birthday-monthly`）＋`《下個月免消費抽 iPhone／機票 Top 10》`（導流首頁 `/` 與 `?list=` 一鍵打包清單），支援切換「下個月預告版／本月份整理版」。
+   - **每週日 20:30**：`《下週一～週五上班族咖啡／速食買一送一生存日曆》`（自動算下週一～五精準日期，導流 `?list=`、`/bogo-monthly` 與 `/nearby-deals`）。
+   - **每週四 20:00**：`《週末五六日全聯／好市多／超商康康五必買清單》`（自動算五六日精準日期，導流 `/?promo=supermarket` 與 `/nearby-deals`）。
+   - 後台內建 **「🎲 換個口吻＆活動」** 按鈕與 **GitHub Actions 自動發文狀態條**（附快速跳轉 `threads-ritual.yml` 與 GitHub Secrets 設定連結）。
 2. **Threads 每日自動輪換範本 1～11**：含發票共鳴、免消費、iPhone家電、壽星、咖啡早鳥與 **範本十一「🏬 百貨最新公告速報」**。
 3. **FB／Dcard 社團一鍵發文中心（文案 1～10）**：含防刪文禁外連留言 `+1` 版、壽星攻略 FB／Dcard 版，以及 **FB 文案 10「百貨精華產生器」**（支援一鍵切換 全部／遠東 SOGO／新光三越／誠品生活／京站）。
 4. **站務數據與週報／截圖工具**：Supabase 會員分享統計、週報文案複製、手機宣傳截圖一鍵複製。
@@ -71,6 +72,7 @@
 | 工作流檔案 | 觸發時間（台灣時間） | 腳本與功能 |
 | :--- | :--- | :--- |
 | [daily-update.yml](./.github/workflows/daily-update.yml) | 每日 `00:00` 及 `08:00`（支援手動觸發） | 執行 `scripts/crawler.py` 與 `scripts/build_ssg.py`，產出 `events.json`、`data.js`、`sitemap.xml`、`feed.xml`、`event/*.html` 並自動 commit/push |
+| [threads-ritual.yml](./.github/workflows/threads-ritual.yml) | 每月 28 號 `20:00`、每週日 `20:30`、每週四 `20:00`（支援手動觸發與 `dry_run`） | 執行 `scripts/post_threads.py` 呼叫 Meta Threads Graph API 自動發佈串文（每次隨機輪換口吻並寫入 `assets/threads_history.json` 避開近期重複活動，完成後自動 `[skip ci]` commit） |
 | [build-stores.yml](./.github/workflows/build-stores.yml) | 每月 1 號 `11:00` 及程式異動時 | 執行 `scripts/build_stores.py --overpass` 更新 `assets/stores-tw.json`（內建合併保護：若 Overpass 遇限流未達完整筆數，自動保留既有門市避免掉店數） |
 | [weekly-digest.yml](./.github/workflows/weekly-digest.yml) | 每週一 `08:30` | 執行 `scripts/send_weekly_digest.py` 寄送週報 |
 | [deploy-pages.yml](./.github/workflows/deploy-pages.yml) | 每次推送至 `main` | 同步部署至 GitHub Pages（Cloudflare Pages 亦監聽 `main` 自動部署） |
@@ -86,6 +88,7 @@
 ## 五、外部服務與環境密鑰
 
 - **Supabase**：專案 URL `vqlsxubuluoedjcfapqr.supabase.co`（前台使用 anon key，週報腳本於 GitHub Secrets 讀取 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`、`RESEND_API_KEY`、`SMTP_USER`、`SMTP_PASS`）。
+- **Meta Threads Graph API（定時自動發文）**：GitHub Secrets 需設定 `THREADS_USER_ID`、`THREADS_ACCESS_TOKEN`（需具備 `threads_basic` 與 `threads_content_publish` 權限；Token 為 60 天長效期或可透過 Graph API renew）。
 - **Google Analytics 4**：`G-2ZKHDTYL1Z`
 - **PWA**：[manifest.json](./manifest.json) 與 [sw.js](./sw.js)（HTML / `data.js` / `events.json` 採 Network-First，避免使用者看到舊版資料）。
 
@@ -99,15 +102,21 @@ cd /Users/sheldonair/.gemini/antigravity/scratch/lucky-draw-tw
 # 1. 手動跑每日爬蟲與靜態頁面重建
 python3 scripts/crawler.py && python3 scripts/build_ssg.py
 
-# 2. 檢查前端 JS 語法（macOS 內建 JavaScriptCore）
+# 2. 本機模擬 Threads 固定欄目自動發文內容（不實際發佈）
+python3 scripts/post_threads.py --pillar m28 --dry-run
+python3 scripts/post_threads.py --pillar sun --dry-run
+python3 scripts/post_threads.py --pillar thu --dry-run
+
+# 3. 檢查前端 JS 語法（macOS 內建 JavaScriptCore）
 /System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc -e "print('ok')"
 
-# 3. 本機預覽網站
+# 4. 本機預覽網站
 python3 -m http.server 8080
 ```
 
 ### 日常營運建議節奏
-1. **每週四晚間 20:00**：進 `/share` 複製「週末五六日全聯／好市多／超商康康五必買清單」發 Threads（導流 `/?promo=supermarket`）。
-2. **每週日晚間 20:30**：進 `/share` 複製「下週一～週五上班族生存日曆」發 Threads（導流 `/bogo-monthly`）。
-3. **每月 28 號 20:00**：進 `/share` 發「下個月壽星免費吃喝清單」與「下個月免消費抽 iPhone／機票 Top 10」。
-4. **日常社群突發推坑**：在首頁勾選 3～5 檔活動點下方「打包」，直接甩 `?list=...` 專屬連結給 Threads / LINE 好友。
+1. **雲端全自動定時發佈（設定完成 GitHub Secrets 後免人工操作）**：
+   - **每週四 20:00**：自動發「週末五六日全聯／好市多／超商康康五必買清單」。
+   - **每週日 20:30**：自動發「下週一～週五上班族生存日曆」。
+   - **每月 28 號 20:00**：自動發「下個月壽星免費吃喝清單」與「下個月免消費抽 iPhone／機票 Top 10」。
+2. **站長加碼手動操作（[/share](https://luckygo-b74.pages.dev/share)）**：若臨時想多發一篇或調整口吻，可點 **「🎲 換個口吻＆活動」** 直接跳轉 Threads 發佈；日常突發推坑亦可在首頁勾選 3～5 檔活動點下方「打包」，甩 `?list=...` 專屬連結給 Threads / LINE 好友。

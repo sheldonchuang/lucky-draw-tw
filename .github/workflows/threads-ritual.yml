@@ -1,0 +1,66 @@
+name: LuckyGo Threads Ritual Auto-Post
+
+on:
+  schedule:
+    # 每週四 台灣時間 20:00 (UTC 12:00) -> 週末五六日全聯／好市多／超商康康五必買清單
+    - cron: '0 12 * * 4'
+    # 每週日 台灣時間 20:30 (UTC 12:30) -> 下週一～週五上班族咖啡／速食買一送一生存日曆
+    - cron: '30 12 * * 0'
+    # 每月 28 號 台灣時間 20:00 (UTC 12:00) -> 下個月壽星清單 ＋ 免消費抽獎 Top 10
+    - cron: '0 12 28 * *'
+  workflow_dispatch:
+    inputs:
+      pillar:
+        description: '選擇發文欄目（auto=依當日自動判斷、m28=每月28號、sun=週日生存日曆、thu=週四週末清單）'
+        required: true
+        default: 'm28'
+        type: choice
+        options:
+          - auto
+          - m28
+          - sun
+          - thu
+      dry_run:
+        description: '僅測試產文預覽，不實際發送到 Threads'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  post-threads:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate & Publish Threads Ritual Post
+        env:
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          PILLAR="${{ inputs.pillar || 'auto' }}"
+          python3 scripts/post_threads.py --pillar "$PILLAR" $DRY_FLAG
+
+      - name: Commit Threads History Update
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add assets/threads_history.json 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(threads): record published ritual post history [skip ci]"
+            git push origin main
+          fi
