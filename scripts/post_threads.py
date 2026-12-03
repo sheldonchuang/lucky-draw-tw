@@ -45,6 +45,14 @@ def load_site_url():
     return "https://luckygo-b74.pages.dev"
 
 
+def threads_url(site_url, path="/"):
+    """附加 ?utm_source=threads 讓 Threads App 內建瀏覽器清除 Referer 時仍可 100% 追蹤導流"""
+    base = site_url.rstrip("/")
+    p = path if path.startswith("/") else "/" + path
+    sep = "&" if "?" in p else "?"
+    return f"{base}{p}{sep}utm_source=threads"
+
+
 def load_active_events(now_tw):
     with open(EVENTS_PATH, "r", encoding="utf-8") as f:
         events = json.load(f)
@@ -185,8 +193,8 @@ def build_m28_posts(active, history, now_tw, site_url):
         f"⏰ 提醒 {next_month} 月壽星！有幾家免費送蛋糕／折價金「要生日前先辦會員」，28 號先看這篇 👇",
     ]
     bday_ctas = [
-        f"📍 22 縣市篩選＋哪個百貨商圈順路吃最多：\n👉 {site_url}/birthday-monthly\n（Tag 下個月壽星出來請客 👇）",
-        f"🗺️ 一鍵排你的 {next_month} 月慶生路線＆試算省多少錢：\n👉 {site_url}/birthday-monthly\n（你最想先吃哪一間？留言告訴我！）",
+        f"📍 22 縣市篩選＋哪個百貨商圈順路吃最多：\n👉 {threads_url(site_url, '/birthday-monthly')}\n（Tag 下個月壽星出來請客 👇）",
+        f"🗺️ 一鍵排你的 {next_month} 月慶生路線＆試算省多少錢：\n👉 {threads_url(site_url, '/birthday-monthly')}\n（你最想先吃哪一間？留言告訴我！）",
     ]
 
     def fmt_b(e):
@@ -238,7 +246,7 @@ def build_m28_posts(active, history, now_tw, site_url):
         top_lines.append(f"{num_emoji[i]}【{e.get('brand', '官方')}】{clean_title(e.get('title'))[:26]}\n   🎁 {prize}（至 {dl}）")
 
     pack5_ids = ",".join(urllib.parse.quote(e["id"]) for e in ranked_free[:5])
-    pack_url = f"{site_url}/?list={pack5_ids}" if pack5_ids else f"{site_url}/"
+    pack_url = threads_url(site_url, f"/?list={pack5_ids}") if pack5_ids else threads_url(site_url, "/")
 
     free_hooks = [
         f"✈️ 0 元免發票！{next_month} 月【免消費抽 iPhone／機票／大獎 Top 10】幫大家排好了 👇",
@@ -253,7 +261,7 @@ def build_m28_posts(active, history, now_tw, site_url):
     free_reply = (
         "👇 繼續補上 6～10 名（過期活動已全數自動過濾）：\n\n"
         + ("\n".join(top_lines[5:]) if len(top_lines) > 5 else "• 全站還有更多即時更新官方免費抽獎！")
-        + f"\n\n📦 懶人專用・前 5 名大獎一鍵打包清單：\n👉 {pack_url}\n🏠 全部免費抽獎總覽：{site_url}/"
+        + f"\n\n📦 懶人專用・前 5 名大獎一鍵打包清單：\n👉 {pack_url}\n🏠 全部免費抽獎總覽：{threads_url(site_url, '/')}"
     )
     thread_free = split_for_threads(free_main) + split_for_threads(free_reply)
 
@@ -305,7 +313,7 @@ def build_sun_post(active, history, now_tw, site_url):
         f"💼 上班族省飲料錢必存！幫你排好下週五天 {mon}～{fri} 優惠攻略 👇",
     ]
     pack_ids = ",".join(urllib.parse.quote(eid) for eid in used_ids[:5])
-    pack_url = f"{site_url}/?list={pack_ids}" if pack_ids else f"{site_url}/bogo-monthly"
+    pack_url = threads_url(site_url, f"/?list={pack_ids}") if pack_ids else threads_url(site_url, "/bogo-monthly")
 
     main_txt = (
         f"{pick_phrase(sun_hooks, seed)}\n\n"
@@ -317,8 +325,8 @@ def build_sun_post(active, history, now_tw, site_url):
         f"📅 週四 {thu}（速食隱藏優惠碼）\n🍕 {fmt_one(f_picks, 1, '肯德基／必勝客／漢堡王 5 碼優惠代碼 55折起')}\n\n"
         f"📅 週五 {fri}（撐過一週慶功）\n🎉 {fmt_one(d_picks, 2, fmt_one(f_picks, 2, '超商／手搖買一送一＋週末康康五開跑'))}\n\n"
         f"📦 本週 5 檔生存優惠一鍵打包：\n👉 {pack_url}\n"
-        f"🔥 買一送一＆速食代碼總整理：{site_url}/bogo-monthly\n"
-        f"📍 點地圖找公司附近門市：{site_url}/nearby-deals"
+        f"🔥 買一送一＆速食代碼總整理：{threads_url(site_url, '/bogo-monthly')}\n"
+        f"📍 點地圖找公司附近門市：{threads_url(site_url, '/nearby-deals')}"
     )
     return [{"name": f"每週日｜{mon}~{fri} 上班族生存日曆", "chunks": split_for_threads(main_txt) + split_for_threads(reply_txt)}], used_ids
 
@@ -379,8 +387,8 @@ def build_thu_post(active, history, now_tw, site_url):
     reply_txt = (
         f"🏪【7-11／全家康康五／量販藥妝】\n{fmt_li(p_cv, '• 全家康康五買一送一、7-11 週末特惠')}\n\n"
         f"🏬【百貨週末滿額禮順便看】\n{fmt_li(p_dp, '• SOGO／新光三越／誠品週末卡友禮')}\n\n"
-        f"💡 直接點這裡進「超市賣場特價區」看完整清單：\n👉 {site_url}/?promo=supermarket\n"
-        f"📍 查離你最近的門市好康：{site_url}/nearby-deals"
+        f"💡 直接點這裡進「超市賣場特價區」看完整清單：\n👉 {threads_url(site_url, '/?promo=supermarket')}\n"
+        f"📍 查離你最近的門市好康：{threads_url(site_url, '/nearby-deals')}"
     )
     return [{"name": f"每週四｜{fri}~{sun} 週末採買清單", "chunks": split_for_threads(main_txt) + split_for_threads(reply_txt)}], used_ids
 
@@ -440,7 +448,7 @@ def build_daily_template_post(active, history, now_tw, site_url, force_template=
             d = parse_remaining_days(e.get("deadline"), now_tw)
             d_str = "今日截止！" if d == 0 else (f"剩 {d} 天" if d < 900 else "進行中")
             lines.append(f"{idx}. {fmt_event_line(e, 30)}（{d_str}）")
-        footer = f"越快截止排越前面，30 秒對獎去 👉 {site_url}/"
+        footer = f"越快截止排越前面，30 秒對獎去 👉 {threads_url(site_url, '/')}"
 
     elif tpl_num == 2:
         name = "範本二：0元免消費官方抽獎速報"
@@ -453,7 +461,7 @@ def build_daily_template_post(active, history, now_tw, site_url, force_template=
         ], seed, 2)
         header = f"{hook}\n\n【{today_str} 最新｜共 {len(pool)} 檔免消費活動】"
         lines = [f"• {fmt_event_line(e, 26)}｜獎品：{(e.get('prizes') or ['好禮'])[0][:14]}" for e in picks]
-        footer = f"過期的都自動濾掉了，直接開官方頁抽 👉 {site_url}/"
+        footer = f"過期的都自動濾掉了，直接開官方頁抽 👉 {threads_url(site_url, '/')}"
 
     elif tpl_num == 3:
         name = "範本三：抽 iPhone／家電大獎盤點"
@@ -471,7 +479,7 @@ def build_daily_template_post(active, history, now_tw, site_url, force_template=
             d = parse_remaining_days(e.get("deadline"), now_tw)
             d_str = f"剩 {d} 天" if d < 900 else "進行中"
             lines.append(f"- {fmt_event_line(e, 30)}（{d_str}）")
-        footer = f"完整 {len(pool)} 檔 3C 家電大獎總覽 👉 {site_url}/"
+        footer = f"完整 {len(pool)} 檔 3C 家電大獎總覽 👉 {threads_url(site_url, '/')}"
 
     elif tpl_num == 4:
         name = "範本四：LuckyGo 今日即時更新總覽"
@@ -486,7 +494,7 @@ def build_daily_template_post(active, history, now_tw, site_url, force_template=
             "✅ 速食買一送一＆隱藏優惠碼一鍵複製",
             "✅ 0元免消費抽獎＆壽星免費吃喝地圖",
         ]
-        footer = f"完全免費零彈窗廣告，存起來天天看 🔗 {site_url}/"
+        footer = f"完全免費零彈窗廣告，存起來天天看 🔗 {threads_url(site_url, '/')}"
 
     elif tpl_num == 5:
         name = "範本五：發票換禮券＆買一送一神券"
@@ -504,7 +512,7 @@ def build_daily_template_post(active, history, now_tw, site_url, force_template=
             [f"📍 {fmt_event_line(e, 32)}" for e in v_picks]
             + [f"☕ {fmt_event_line(e, 32)}" for e in b_picks]
         )
-        footer = f"兌換入口與詳細步驟都整理好了 👉 {site_url}/invoice-deals"
+        footer = f"兌換入口與詳細步驟都整理好了 👉 {threads_url(site_url, '/invoice-deals')}"
 
     elif tpl_num == 6:
         name = "範本六：PC／雙平台手遊限免喜加一"
@@ -516,7 +524,7 @@ def build_daily_template_post(active, history, now_tw, site_url, force_template=
         ], seed, 6)
         header = f"{hook}\n\n【{today_str} 最新限免情報】"
         lines = [f"🎮 {fmt_event_line(e, 34)}" for e in picks]
-        footer = f"Steam / Epic / iOS / Android 一鍵領取 👉 {site_url}/"
+        footer = f"Steam / Epic / iOS / Android 一鍵領取 👉 {threads_url(site_url, '/')}"
 
     elif tpl_num == 7:
         name = "範本七：點餐前必看！速食隱藏優惠碼"
@@ -536,7 +544,7 @@ def build_daily_template_post(active, history, now_tw, site_url, force_template=
             codes = [str(c.get("code")) for c in (e.get("coupon_codes") or []) if c.get("code")][:2]
             code_tip = f"（碼:{'/'.join(codes)}）" if codes else ""
             lines.append(f"🍔 {fmt_event_line(e, 26)}{code_tip}")
-        footer = f"站櫃台前打開直接複製代碼 👉 {site_url}/bogo-monthly"
+        footer = f"站櫃台前打開直接複製代碼 👉 {threads_url(site_url, '/bogo-monthly')}"
 
     elif tpl_num == 8:
         name = "範本八：樂園 0 元門票＆壽星免費吃喝"
@@ -548,7 +556,7 @@ def build_daily_template_post(active, history, now_tw, site_url, force_template=
         ], seed, 8)
         header = f"{hook}\n\n【{today_str} 壽星免費好康速報（共 {len(pool)} 家）】"
         lines = [f"🎂 {fmt_event_line(e, 34)}" for e in picks]
-        footer = f"22縣市排行程地圖＋省錢試算 👉 {site_url}/birthday-monthly"
+        footer = f"22縣市排行程地圖＋省錢試算 👉 {threads_url(site_url, '/birthday-monthly')}"
 
     elif tpl_num == 9:
         name = "範本九：每日免費賺點（1點抵1元）"
@@ -560,7 +568,7 @@ def build_daily_template_post(active, history, now_tw, site_url, force_template=
         ], seed, 9)
         header = f"{hook}\n\n【{today_str} 每日免消費賺點】"
         lines = [f"💰 {fmt_event_line(e, 34)}" for e in picks]
-        footer = f"LINE POINTS／蝦幣／街口幣快速入口 👉 {site_url}/"
+        footer = f"LINE POINTS／蝦幣／街口幣快速入口 👉 {threads_url(site_url, '/')}"
 
     elif tpl_num == 10:
         name = "範本十：咖啡手搖買一送一專區"
@@ -578,7 +586,7 @@ def build_daily_template_post(active, history, now_tw, site_url, force_template=
         ], seed, 10)
         header = f"{hook}\n\n【{today_str} 咖啡手搖整理】"
         lines = [f"☕️ {fmt_event_line(e, 34)}" for e in picks]
-        footer = f"每日更新全部飲品買一送一 👉 {site_url}/bogo-monthly"
+        footer = f"每日更新全部飲品買一送一 👉 {threads_url(site_url, '/bogo-monthly')}"
 
     else:  # tpl_num == 11
         name = "範本十一：百貨最新公告速報"
@@ -598,7 +606,7 @@ def build_daily_template_post(active, history, now_tw, site_url, force_template=
             t = clean_title(e.get("title"))[:26]
             dl = e.get("deadline") or "官網公告"
             lines.append(f"🏬 {branch}｜{t}（至{dl}）")
-        footer = f"查離你最近的百貨據點與全部好康 👉 {site_url}/nearby-deals"
+        footer = f"查離你最近的百貨據點與全部好康 👉 {threads_url(site_url, '/nearby-deals')}"
 
     single_post = fit_single_post(header, lines, footer, max_chars=MAX_CHUNK_CHARS)
     used_ids = [e.get("id") for e in picks if e.get("id")]

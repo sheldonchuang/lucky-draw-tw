@@ -1,0 +1,90 @@
+name: LuckyGo Instagram Auto-Post (Screenshot Carousel)
+
+on:
+  schedule:
+    # 每週二、三 台灣時間 11:42 (UTC 03:42) -> 輪流截圖發佈當日主題（避開整點／半點塞車）
+    - cron: '42 3 * * 2,3'
+    # 每週四 台灣時間 20:12 (UTC 12:12) -> 週末超市採買截圖輪播
+    - cron: '12 12 * * 4'
+    # 每週日 台灣時間 20:42 (UTC 12:42) -> 上班族買一送一生存日曆截圖輪播
+    - cron: '42 12 * * 0'
+    # 每月 28 號 台灣時間 20:12 (UTC 12:12) -> 下個月壽星＋免消費大獎截圖輪播
+    - cron: '12 12 28 * *'
+  workflow_dispatch:
+    inputs:
+      pillar:
+        description: '選擇 IG 發文欄目（auto=依當日自動判斷、daily=週二三單篇、m28=每月28號、sun=週日、thu=週四）'
+        required: true
+        default: 'daily'
+        type: choice
+        options:
+          - auto
+          - daily
+          - m28
+          - sun
+          - thu
+      dry_run:
+        description: '僅測試截圖與文案預覽，不實際發送到 Instagram'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  post-ig:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright & Pillow
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow playwright
+          playwright install chromium --with-deps
+
+      - name: Capture Latest Webpage Screenshots (4:5 IG Carousel)
+        run: |
+          PILLAR="${{ inputs.pillar || 'auto' }}"
+          python3 scripts/post_ig.py --pillar "$PILLAR" --capture-only
+
+      - name: Commit & Push Screenshots for Public HTTPS Access
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add assets/ig-auto/*.jpg 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(ig): update latest automated webpage screenshots [skip ci]"
+            git push origin main
+          fi
+
+      - name: Publish Carousel to Instagram Graph API
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          PILLAR="${{ inputs.pillar || 'auto' }}"
+          python3 scripts/post_ig.py --pillar "$PILLAR" --publish-only $DRY_FLAG
+
+      - name: Commit IG History Update
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add assets/ig_history.json 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(ig): record published IG post history [skip ci]"
+            git push origin main
+          fi

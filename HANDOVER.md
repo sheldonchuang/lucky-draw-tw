@@ -72,7 +72,8 @@
 | 工作流檔案 | 觸發時間（台灣時間） | 腳本與功能 |
 | :--- | :--- | :--- |
 | [daily-update.yml](./.github/workflows/daily-update.yml) | 每日 `00:00` 及 `08:00`（支援手動觸發） | 執行 `scripts/crawler.py` 與 `scripts/build_ssg.py`，產出 `events.json`、`data.js`、`sitemap.xml`、`feed.xml`、`event/*.html` 並自動 commit/push |
-| [threads-ritual.yml](./.github/workflows/threads-ritual.yml) | 每週二、三 `11:30`、每月 28 號 `20:00`、每週日 `20:30`、每週四 `20:00`（支援手動觸發與 `dry_run`） | 執行 `scripts/post_threads.py` 呼叫 Meta Threads Graph API 自動發佈：**週二三 11:30** 依序輪流發佈當日最新資料 Threads 範本 1～11（每次嚴格 1 篇）；**週四／週日／28 號** 發佈固定儀式感串文，每次隨機輪換口吻並寫入 `assets/threads_history.json`（完成後自動 `[skip ci]` commit） |
+| [threads-ritual.yml](./.github/workflows/threads-ritual.yml) | 每週二、三 `11:30`、每月 28 號 `20:00`、每週日 `20:30`、每週四 `20:00`（支援手動觸發與 `dry_run`） | 執行 `scripts/post_threads.py` 呼叫 Meta Threads Graph API 自動發佈：**週二三 11:30** 依序輪流發佈當日最新資料 Threads 範本 1～11（每次嚴格 1 篇）；**週四／週日／28 號** 發佈固定儀式感串文，全部連結自動附加 `?utm_source=threads` 並寫入 `assets/threads_history.json`（完成後自動 `[skip ci]` commit） |
+| [ig-ritual.yml](./.github/workflows/ig-ritual.yml) | 每週二、三 `11:42`、每月 28 號 `20:12`、每週日 `20:42`、每週四 `20:12`（支援手動觸發與 `dry_run`） | 執行 `scripts/post_ig.py`（Playwright + Pillow 截取最新 `1080×1350` 4:5 網頁雙圖輪播存至 `assets/ig-auto/` 並透過 Instagram Graph API 自動發佈 Carousel，記錄 `assets/ig_history.json`） |
 | [build-stores.yml](./.github/workflows/build-stores.yml) | 每月 1 號 `11:00` 及程式異動時 | 執行 `scripts/build_stores.py --overpass` 更新 `assets/stores-tw.json`（內建合併保護：若 Overpass 遇限流未達完整筆數，自動保留既有門市避免掉店數） |
 | [weekly-digest.yml](./.github/workflows/weekly-digest.yml) | 每週一 `08:30` | 執行 `scripts/send_weekly_digest.py` 寄送週報 |
 | [deploy-pages.yml](./.github/workflows/deploy-pages.yml) | 每次推送至 `main` | 同步部署至 GitHub Pages（Cloudflare Pages 亦監聽 `main` 自動部署） |
@@ -89,6 +90,7 @@
 
 - **Supabase**：專案 URL `vqlsxubuluoedjcfapqr.supabase.co`（前台使用 anon key，含第 14 節 `daily_traffic` 與 `event_click_stats` 全站零限流流量統計；週報腳本於 GitHub Secrets 讀取 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`、`RESEND_API_KEY`、`SMTP_USER`、`SMTP_PASS`）。
 - **Meta Threads Graph API（定時自動發文）**：GitHub Secrets 需設定 `THREADS_USER_ID`、`THREADS_ACCESS_TOKEN`（需具備 `threads_basic` 與 `threads_content_publish` 權限；Token 為 60 天長效期或可透過 Graph API renew）。
+- **Meta Instagram Graph API（定時截圖輪播發文）**：IG 須為創作者／商業帳號並綁定 Facebook 粉絲專頁；GitHub Secrets 需設定 `IG_USER_ID`、`IG_ACCESS_TOKEN`（權限需含 `instagram_basic`、`instagram_content_publish`、`pages_show_list`）。
 - **Google Analytics 4**：`G-2ZKHDTYL1Z`
 - **PWA**：[manifest.json](./manifest.json) 與 [sw.js](./sw.js)（HTML / `data.js` / `events.json` 採 Network-First，避免使用者看到舊版資料）。
 

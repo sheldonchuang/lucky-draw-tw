@@ -4327,16 +4327,6 @@
   .btn-coffee-header {
     display: none !important;
   }
-  @media (max-width: 480px) {
-    .brand-subtitle {
-      display: none !important;
-    }
-    .btn-auth-mobile,
-    .btn-coffee-mobile {
-      padding: 0.28rem 0.56rem !important;
-      font-size: 0.72rem !important;
-    }
-  }
   .coffee-strip {
     flex-direction: column;
     align-items: flex-start !important;
@@ -4459,6 +4449,16 @@
     bottom: 14px !important;
     max-width: none !important;
     padding: 0.65rem 0.8rem !important;
+  }
+}
+@media (max-width: 480px) {
+  .brand-subtitle {
+    display: none !important;
+  }
+  .btn-auth-mobile,
+  .btn-coffee-mobile {
+    padding: 0.28rem 0.56rem !important;
+    font-size: 0.72rem !important;
   }
 }
 
@@ -9498,6 +9498,11 @@
       let deferredPrompt = null;
 
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (window.location.search.includes('ig_shot=1')) {
+        const cb = document.getElementById('chatBubbleBtn');
+        if (cb) cb.style.display = 'none';
+        return;
+      }
       if (isStandalone || localStorage.getItem(INSTALLED_KEY)) return;
 
       const dismissedAt = Number(localStorage.getItem(DISMISS_KEY) || 0);
