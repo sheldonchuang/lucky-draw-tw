@@ -131,6 +131,13 @@ def main():
     active = post_threads.load_active_events(now_tw)
     history = load_history()
 
+    if args.pillar == "auto":
+        pending = [p for p in pillars if not post_threads.already_posted_today(history, p, now_tw)]
+        if not pending:
+            print(f"今日已完成 {pillar_label} FB 粉專發佈，略過重複發文。")
+            return
+        pillars = pending
+
     for pillar in pillars:
         if pillar == "m28":
             threads_items, used_ids = post_threads.build_m28_posts(active, history, now_tw, site_url)

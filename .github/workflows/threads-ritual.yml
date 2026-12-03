@@ -2,20 +2,19 @@ name: LuckyGo Threads Ritual Auto-Post
 
 on:
   schedule:
-    # 每週二、三 台灣時間 11:30 (UTC 03:30) -> 輪流發佈當日 Threads 範本 1～11（每次一篇）
-    - cron: '30 3 * * 2,3'
-    # 每週四 台灣時間 20:00 (UTC 12:00) -> 週末五六日全聯／好市多／超商康康五必買清單
-    - cron: '0 12 * * 4'
-    # 每週日 台灣時間 20:30 (UTC 12:30) -> 下週一～週五上班族咖啡／速食買一送一生存日曆
-    - cron: '30 12 * * 0'
-    # 每月 28 號 台灣時間 20:00 (UTC 12:00) -> 下個月壽星清單 ＋ 免消費抽獎 Top 10
-    - cron: '0 12 28 * *'
+    # 採錯峰多時段防護排程＋腳本內建當日防重複：即使 GitHub Actions 尖峰延遲或漏跑仍會在下一小時自動補發，絕不重發
+    # 每週二、三 台灣時間 11:17 / 12:17 / 13:17 (UTC 03:17,04:17,05:17) -> 輪流單篇發佈當日 Threads 範本 1～11
+    - cron: '17 3,4,5 * * 2,3'
+    # 每週四、每週日 台灣時間 20:17 / 21:17 / 22:17 (UTC 12:17,13:17,14:17) -> 週四超市必買 / 週日生存日曆
+    - cron: '17 12,13,14 * * 0,4'
+    # 每月 28 號 台灣時間 20:17 / 21:17 / 22:17 (UTC 12:17,13:17,14:17) -> 下個月壽星清單 ＋ 免消費抽獎 Top 10
+    - cron: '17 12,13,14 28 * *'
   workflow_dispatch:
     inputs:
       pillar:
         description: '選擇發文欄目（auto=依當日自動判斷、daily=週二三單篇範本、m28=每月28號、sun=週日生存日曆、thu=週四週末清單）'
         required: true
-        default: 'daily'
+        default: 'auto'
         type: choice
         options:
           - auto
@@ -24,9 +23,9 @@ on:
           - sun
           - thu
       dry_run:
-        description: '僅測試產文預覽，不實際發送到 Threads'
+        description: '僅測試產文預覽，不實際發送到 Threads（預設直接正式發佈）'
         required: true
-        default: true
+        default: false
         type: boolean
 
 permissions:

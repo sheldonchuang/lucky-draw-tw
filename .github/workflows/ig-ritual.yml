@@ -2,20 +2,16 @@ name: LuckyGo Instagram Auto-Post (Screenshot Carousel)
 
 on:
   schedule:
-    # 每週二、三 台灣時間 11:42 (UTC 03:42) -> 輪流截圖發佈當日主題（避開整點／半點塞車）
-    - cron: '42 3 * * 2,3'
-    # 每週四 台灣時間 20:12 (UTC 12:12) -> 週末超市採買截圖輪播
-    - cron: '12 12 * * 4'
-    # 每週日 台灣時間 20:42 (UTC 12:42) -> 上班族買一送一生存日曆截圖輪播
-    - cron: '42 12 * * 0'
-    # 每月 28 號 台灣時間 20:12 (UTC 12:12) -> 下個月壽星＋免消費大獎截圖輪播
-    - cron: '12 12 28 * *'
+    # 採錯峰多時段防護排程＋腳本內建當日防重複（台灣時間）
+    - cron: '29 3,4,5 * * 2,3'
+    - cron: '29 12,13,14 * * 0,4'
+    - cron: '29 12,13,14 28 * *'
   workflow_dispatch:
     inputs:
       pillar:
         description: '選擇 IG 發文欄目（auto=依當日自動判斷、daily=週二三單篇、m28=每月28號、sun=週日、thu=週四）'
         required: true
-        default: 'daily'
+        default: 'auto'
         type: choice
         options:
           - auto
@@ -24,9 +20,9 @@ on:
           - sun
           - thu
       dry_run:
-        description: '僅測試截圖與文案預覽，不實際發送到 Instagram'
+        description: '僅測試截圖與文案預覽，不實際發送到 Instagram（預設直接正式發佈）'
         required: true
-        default: true
+        default: false
         type: boolean
 
 permissions:

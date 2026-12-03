@@ -32,6 +32,12 @@ from datetime import datetime, timedelta, timezone
 
 from PIL import Image
 
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
+
+import post_threads  # noqa: E402
+
 TW_TZ = timezone(timedelta(hours=8))
 TW_WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"]
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -103,20 +109,6 @@ def fmt_ev(ev, limit=30):
     if brand and (t.startswith(brand) or (len(fw) >= 2 and t.startswith(fw))):
         return t[:limit]
     return f"【{brand}】{t}"[:limit] if brand else t[:limit]
-
-
-def resolve_pillar(arg_pillar, now_tw):
-    if arg_pillar != "auto":
-        return arg_pillar
-    if now_tw.day == 28 and now_tw.hour >= 16:
-        return "m28"
-    if now_tw.weekday() in (1, 2):
-        return "daily"
-    if now_tw.weekday() == 6:
-        return "sun"
-    if now_tw.weekday() == 3:
-        return "thu"
-    return None
 
 
 def get_capture_targets(pillar, tpl_num):
@@ -413,51 +405,61 @@ def main():
     args = parser.parse_args()
 
     now_tw = datetime.now(TW_TZ)
-    pillar = resolve_pillar(args.pillar, now_tw)
-    print(f"=== LuckyGo IG Auto-Poster | 台灣時間: {now_tw.strftime('%Y-%m-%d %H:%M (%a)')} | pillar={pillar} ===")
-    if pillar is None:
+    pillars = post_threads.resolve_pillars(args.pillar, now_tw)
+    pillar_label = "+".join(pillars) if pillars else "none"
+    print(f"=== LuckyGo IG Auto-Poster | 台灣時間: {now_tw.strftime('%Y-%m-%d %H:%M (%a)')} | pillar={pillar_label} ===")
+    if not pillars:
         print("今日非排程發佈時段，略過執行。")
         return
 
     active = load_active_events(now_tw)
     history = load_history()
-    caption, tpl_num = build_ig_caption(pillar, active, history, now_tw, force_template=args.template)
 
-    if not args.publish_only:
-        files = capture_screenshots(pillar, tpl_num)
-        print("📸 已產生 IG 4:5 截圖:")
-        for f in files:
-            print(f"   - {f} ({os.path.getsize(f)} bytes)")
+    if args.pillar == "auto":
+        pending = [p for p in pillars if not post_threads.already_posted_today(history, p, now_tw)]
+        if not pending:
+            print(f"今日已完成 {pillar_label} IG 發佈，略過重複發文。")
+            return
+        pillars = pending
 
-    print(f"\n--- [IG Caption | {len(caption)} 字] ---\n{caption}\n")
-    if args.capture_only or args.dry_run:
-        return
+    for pillar in pillars:
+        caption, tpl_num = build_ig_caption(pillar, active, history, now_tw, force_template=args.template)
 
-    ig_user_id = (os.environ.get("IG_USER_ID") or "").strip()
-    ig_token = (os.environ.get("IG_ACCESS_TOKEN") or "").strip()
-    if not (ig_user_id and ig_token):
-        print("⚠️ 未偵測到 IG_USER_ID / IG_ACCESS_TOKEN，自動結束（僅完成截圖與文案預覽）。")
-        return
+        if not args.publish_only:
+            files = capture_screenshots(pillar, tpl_num)
+            print(f"📸 已產生 IG 4:5 截圖（{pillar}）:")
+            for f in files:
+                print(f"   - {f} ({os.path.getsize(f)} bytes)")
 
-    ts = int(time.time())
-    image_urls = [
-        f"{RAW_IMAGE_BASE}/{pillar}-1.jpg?t={ts}",
-        f"{RAW_IMAGE_BASE}/{pillar}-2.jpg?t={ts}",
-    ]
-    try:
-        media_id = publish_ig_carousel(ig_user_id, ig_token, image_urls, caption)
-        print(f"✅ 已成功發佈至 Instagram！Media ID: {media_id}")
-    except urllib.error.HTTPError as e:
-        err = e.read().decode("utf-8", errors="replace")
-        print(f"❌ Instagram API HTTP {e.code} 錯誤: {err}")
-        raise SystemExit(1)
+        print(f"\n--- [IG Caption | {pillar} | {len(caption)} 字] ---\n{caption}\n")
+        if args.capture_only or args.dry_run:
+            continue
 
-    history["post_count"] += 1
-    if pillar == "daily":
-        history["daily_idx"] = tpl_num % 11
-    history["runs"].append({"at": now_tw.strftime("%Y-%m-%d %H:%M"), "pillar": pillar, "tpl": tpl_num, "id": media_id})
-    save_history(history)
-    print("📝 已更新 assets/ig_history.json")
+        ig_user_id = (os.environ.get("IG_USER_ID") or "").strip()
+        ig_token = (os.environ.get("IG_ACCESS_TOKEN") or "").strip()
+        if not (ig_user_id and ig_token):
+            print("⚠️ 未偵測到 IG_USER_ID / IG_ACCESS_TOKEN，自動結束（僅完成截圖與文案預覽）。")
+            return
+
+        ts = int(time.time())
+        image_urls = [
+            f"{RAW_IMAGE_BASE}/{pillar}-1.jpg?t={ts}",
+            f"{RAW_IMAGE_BASE}/{pillar}-2.jpg?t={ts}",
+        ]
+        try:
+            media_id = publish_ig_carousel(ig_user_id, ig_token, image_urls, caption)
+            print(f"✅ 已成功發佈至 Instagram！Media ID: {media_id}")
+        except urllib.error.HTTPError as e:
+            err = e.read().decode("utf-8", errors="replace")
+            print(f"❌ Instagram API HTTP {e.code} 錯誤: {err}")
+            raise SystemExit(1)
+
+        history["post_count"] += 1
+        if pillar == "daily":
+            history["daily_idx"] = tpl_num % 11
+        history["runs"].append({"at": now_tw.strftime("%Y-%m-%d %H:%M"), "pillar": pillar, "tpl": tpl_num, "id": media_id})
+        save_history(history)
+        print(f"📝 已更新 assets/ig_history.json（{pillar}）")
 
 
 if __name__ == "__main__":

@@ -657,19 +657,27 @@ def publish_thread_sequence(user_id, access_token, chunks):
     return published_ids
 
 
+def already_posted_today(history, pillar, now_tw):
+    today_prefix = now_tw.strftime("%Y-%m-%d")
+    for r in history.get("runs") or []:
+        if str(r.get("at") or "").startswith(today_prefix) and r.get("pillar") == pillar:
+            return True
+    return False
+
+
 def resolve_pillars(arg_pillar, now_tw):
     """回傳本次應發佈的欄目清單；若 28 號晚間撞期週四或週日，兩者皆會保留發佈。"""
     if arg_pillar != "auto":
         return [arg_pillar]
 
     pillars = []
-    if now_tw.day == 28 and now_tw.hour >= 16:
+    if now_tw.day == 28 and now_tw.hour >= 20:
         pillars.append("m28")
-    if now_tw.weekday() in (1, 2) and not (now_tw.day == 28 and now_tw.hour >= 16):  # Tuesday (1) or Wednesday (2) 11:30
+    if now_tw.weekday() in (1, 2) and 11 <= now_tw.hour < 20:  # Tuesday (1) or Wednesday (2) 11:00+
         pillars.append("daily")
-    if now_tw.weekday() == 6:  # Sunday
+    if now_tw.weekday() == 6 and now_tw.hour >= 20:  # Sunday 20:00+
         pillars.append("sun")
-    if now_tw.weekday() == 3:  # Thursday
+    if now_tw.weekday() == 3 and now_tw.hour >= 20:  # Thursday 20:00+
         pillars.append("thu")
     return pillars
 
@@ -693,6 +701,13 @@ def main():
     site_url = load_site_url()
     active = load_active_events(now_tw)
     history = load_history()
+
+    if args.pillar == "auto":
+        pending = [p for p in pillars if not already_posted_today(history, p, now_tw)]
+        if not pending:
+            print(f"今日已完成 {pillar_label} 發佈（assets/threads_history.json 已有紀錄），略過重複發文。")
+            return
+        pillars = pending
 
     user_id = (os.environ.get("THREADS_USER_ID") or "").strip()
     access_token = (os.environ.get("THREADS_ACCESS_TOKEN") or "").strip()
