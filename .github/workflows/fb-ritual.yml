@@ -1,0 +1,90 @@
+name: LuckyGo Facebook Page Auto-Post (Screenshot + Threads Schedule)
+
+on:
+  schedule:
+    # 每週二、三 台灣時間 11:35 (UTC 03:35) -> 輪流發佈當日主題（1～11）最新網頁截圖與活動精選
+    - cron: '35 3 * * 2,3'
+    # 每週四 台灣時間 20:05 (UTC 12:05) -> 週末五六日全聯／好市多／超商康康五必買清單截圖發文
+    - cron: '5 12 * * 4'
+    # 每週日 台灣時間 20:35 (UTC 12:35) -> 下週一～週五上班族咖啡／速食買一送一生存日曆截圖發文
+    - cron: '35 12 * * 0'
+    # 每月 28 號 台灣時間 20:05 (UTC 12:05) -> 下個月壽星免費清單＋免消費抽獎 Top 10 截圖發文
+    - cron: '5 12 28 * *'
+  workflow_dispatch:
+    inputs:
+      pillar:
+        description: '選擇 FB 粉專發文欄目（auto=依當日自動判斷、daily=週二三單篇、m28=每月28號、sun=週日、thu=週四）'
+        required: true
+        default: 'daily'
+        type: choice
+        options:
+          - auto
+          - daily
+          - m28
+          - sun
+          - thu
+      dry_run:
+        description: '僅測試截圖與文案預覽，不實際發送到 Facebook 粉絲專頁'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  post-fb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright & Pillow
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow playwright
+          playwright install chromium --with-deps
+
+      - name: Capture Latest Webpage Screenshots for FB Page
+        run: |
+          PILLAR="${{ inputs.pillar || 'auto' }}"
+          python3 scripts/post_fb.py --pillar "$PILLAR" --capture-only
+
+      - name: Commit & Push Screenshots for Public HTTPS Access
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add assets/fb-auto/*.jpg 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(fb): update latest automated webpage screenshots [skip ci]"
+            git push origin main
+          fi
+
+      - name: Publish Post to Facebook Page Graph API
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          PILLAR="${{ inputs.pillar || 'auto' }}"
+          python3 scripts/post_fb.py --pillar "$PILLAR" --publish-only $DRY_FLAG
+
+      - name: Commit FB History Update
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add assets/fb_history.json 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(fb): record published FB Page post history [skip ci]"
+            git push origin main
+          fi

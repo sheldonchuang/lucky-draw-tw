@@ -1410,12 +1410,15 @@
         <!-- 🤖 GitHub Actions × Threads Graph API 自動發文狀態條 -->
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; background: #EAF4EE; border: 1px solid #C5DFCF; border-radius: 10px; padding: 0.55rem 0.85rem; margin-bottom: 0.85rem; font-size: 0.78rem; color: #1F362C;">
           <div style="line-height: 1.5;">
-            <strong>🤖 雲端定時自動發文已就緒：</strong>Threads（週二三 11:30 輪播單篇／週四 20:00／週日 20:30／28 號 20:00）＆ Instagram 截圖輪播（週二三 11:42／週四 20:12／週日 20:42／28 號 20:12）皆自動帶入最新資料、輪換口吻並附 UTM 追蹤來源。
-            <span style="display: inline-block; color: #4A6859;">Threads Secrets：<code>THREADS_USER_ID</code>、<code>THREADS_ACCESS_TOKEN</code>｜IG Secrets：<code>IG_USER_ID</code>、<code>IG_ACCESS_TOKEN</code></span>
+            <strong>🤖 雲端定時自動發文已就緒：</strong>Threads（週二三 11:30／週四 20:00／週日 20:30／28 號 20:00）、FB 粉專截圖發文（週二三 11:35／週四 20:05／週日 20:35／28 號 20:05）與 IG 截圖輪播（週二三 11:42／週四 20:12／週日 20:42／28 號 20:12）皆自動帶入最新資料與頁面截圖。
+            <span style="display: inline-block; color: #4A6859;">Threads：<code>THREADS_USER_ID</code> / <code>THREADS_ACCESS_TOKEN</code>｜FB：<code>FB_PAGE_ID</code> / <code>FB_PAGE_ACCESS_TOKEN</code>｜IG：<code>IG_USER_ID</code> / <code>IG_ACCESS_TOKEN</code></span>
           </div>
           <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
             <a href="https://github.com/sheldonchuang/lucky-draw-tw/actions/workflows/threads-ritual.yml" target="_blank" rel="noopener" class="btn btn-copy" style="padding: 0.3rem 0.7rem; font-size: 0.76rem; background: #2D4B3E; color: #fff; border-color: #2D4B3E; text-decoration: none;">
               <i class="fa-solid fa-play"></i> Threads 排程 ↗
+            </a>
+            <a href="https://github.com/sheldonchuang/lucky-draw-tw/actions/workflows/fb-ritual.yml" target="_blank" rel="noopener" class="btn btn-copy" style="padding: 0.3rem 0.7rem; font-size: 0.76rem; background: #1877F2; color: #fff; border-color: #1877F2; text-decoration: none;">
+              <i class="fa-brands fa-facebook"></i> FB 粉專排程 ↗
             </a>
             <a href="https://github.com/sheldonchuang/lucky-draw-tw/actions/workflows/ig-ritual.yml" target="_blank" rel="noopener" class="btn btn-copy" style="padding: 0.3rem 0.7rem; font-size: 0.76rem; background: #9E4570; color: #fff; border-color: #9E4570; text-decoration: none;">
               <i class="fa-brands fa-instagram"></i> IG 截圖排程 ↗

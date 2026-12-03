@@ -181,9 +181,9 @@ def to_ig_jpeg(png_path, jpg_path):
         rgb.save(jpg_path, format="JPEG", quality=90, optimize=True)
 
 
-def capture_screenshots(pillar, tpl_num):
-    """使用 Playwright（或本機 Chrome headless 備援）截取 2 張 IG 4:5 圖卡"""
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+def capture_screenshots(pillar, tpl_num, output_dir=OUTPUT_DIR):
+    """使用 Playwright（或本機 Chrome headless 備援）截取 2 張 4:5 圖卡"""
+    os.makedirs(output_dir, exist_ok=True)
     targets = get_capture_targets(pillar, tpl_num)
     httpd, port = start_local_server()
     base_url = f"http://127.0.0.1:{port}"
@@ -217,8 +217,8 @@ def capture_screenshots(pillar, tpl_num):
                     if cfg["scroll_y"] > 0:
                         page.evaluate(f"window.scrollTo(0, {cfg['scroll_y']})")
                         page.wait_for_timeout(450)
-                    tmp_png = os.path.join(OUTPUT_DIR, f"_tmp_{pillar}_{idx}.png")
-                    out_jpg = os.path.join(OUTPUT_DIR, f"{pillar}-{idx}.jpg")
+                    tmp_png = os.path.join(output_dir, f"_tmp_{pillar}_{idx}.png")
+                    out_jpg = os.path.join(output_dir, f"{pillar}-{idx}.jpg")
                     page.screenshot(path=tmp_png, full_page=False)
                     to_ig_jpeg(tmp_png, out_jpg)
                     if os.path.exists(tmp_png):
@@ -233,8 +233,8 @@ def capture_screenshots(pillar, tpl_num):
             for idx, cfg in enumerate(targets, 1):
                 sep = "&" if "?" in cfg["path"] else "?"
                 url = base_url + cfg["path"] + f"{sep}ig_shot=1"
-                tmp_png = os.path.join(OUTPUT_DIR, f"_tmp_{pillar}_{idx}.png")
-                out_jpg = os.path.join(OUTPUT_DIR, f"{pillar}-{idx}.jpg")
+                tmp_png = os.path.join(output_dir, f"_tmp_{pillar}_{idx}.png")
+                out_jpg = os.path.join(output_dir, f"{pillar}-{idx}.jpg")
                 subprocess.run(
                     [
                         chrome_bin,
