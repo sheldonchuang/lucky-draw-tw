@@ -1001,11 +1001,14 @@
     <!-- ==================== 1. 每日進站人數統計看板 ==================== -->
     <div id="analyticsSection" class="dashboard-panel">
       <div class="panel-header">
-        <div class="panel-title" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <div class="panel-title" style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
           <span><i class="fa-solid fa-chart-column" style="color: var(--primary);"></i> 每日進站人次分析</span>
           <span id="cloudSyncBadge" style="font-size: 0.75rem; background: #EAF2EC; color: #2D5A3C; padding: 0.2rem 0.55rem; border-radius: 4px; font-weight: 500; font-family: var(--font-sans);">
-            <i class="fa-solid fa-cloud"></i> 雲端全站即時同步中...
+            <i class="fa-solid fa-cloud"></i> 全站即時數據同步中...
           </span>
+          <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer" style="font-size: 0.75rem; background: #FFF8EC; color: #8A5316; border: 1px solid #E8C794; padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: 700; text-decoration: none; font-family: var(--font-sans);">
+            <i class="fa-solid fa-chart-line"></i> GA4 即時後台 ↗
+          </a>
         </div>
 
         <!-- 自選日期選擇器 (哪一天 到 哪一天) -->
@@ -2024,7 +2027,7 @@
       return { results, needFetchItems, snapshot, todayKey };
     }
 
-    // 渲染統計圖表與數據（先秒開快取畫面，再背景同步今日最新雲端數字）
+    // 渲染統計圖表與數據（優先 1 次 Supabase 查詢全站精準流量；若未建表則降級節流查詢 Abacus 並優先抓今日）
     let activeRenderSeq = 0;
     async function renderAnalytics(startDateStr, endDateStr) {
       const renderSeq = ++activeRenderSeq;
@@ -2035,9 +2038,84 @@
       renderDashboard(results);
 
       const badge = document.getElementById('cloudSyncBadge');
+      if (badge) {
+        badge.innerHTML = '<i class="fa-solid fa-cloud"></i> 全站即時數據同步中...';
+      }
+
+      // 2. 優先使用 Supabase daily_traffic（單次查詢涵蓋全區間、零限流、含子頁與活動單頁）
+      if (sbClient) {
+        try {
+          const { data: sbRows, error: sbErr } = await sbClient
+            .from('daily_traffic')
+            .select('stat_date, pv, uv, threads, dev_mobile, dev_desktop, dev_tablet, os_ios, os_android, os_windows, os_macos, os_other')
+            .gte('stat_date', startDateStr)
+            .lte('stat_date', endDateStr);
+
+          if (!sbErr && Array.isArray(sbRows)) {
+            const rowMap = new Map(sbRows.map(r => [r.stat_date, r]));
+            results.forEach(item => {
+              const r = rowMap.get(item.date);
+              if (r) {
+                item.pv = Number(r.pv || 0);
+                item.uv = Number(r.uv || 0);
+                item.threads = Number(r.threads || 0);
+                item.devices = {
+                  mobile: Number(r.dev_mobile || 0),
+                  desktop: Number(r.dev_desktop || 0),
+                  tablet: Number(r.dev_tablet || 0)
+                };
+                item.os = {
+                  ios: Number(r.os_ios || 0),
+                  android: Number(r.os_android || 0),
+                  windows: Number(r.os_windows || 0),
+                  macos: Number(r.os_macos || 0),
+                  other: Number(r.os_other || 0)
+                };
+                item.direct = Math.max(0, item.pv - item.threads);
+                snapshot[item.date] = {
+                  pv: item.pv,
+                  uv: item.uv,
+                  threads: item.threads,
+                  devices: item.devices,
+                  os: item.os,
+                  fetchedOn: todayKey
+                };
+              }
+            });
+
+            // 若今日 Supabase 暫無紀錄（例如剛部署還原期），輕量查一次今日 Abacus PV/UV 保底
+            const todayItem = results.find(it => it.date === todayKey);
+            if (todayItem && todayItem.pv === 0) {
+              const [abPv, abUv, abTh] = await Promise.all([
+                fetchCloudValue(`pv-${todayKey}`, 0),
+                fetchCloudValue(`uv-${todayKey}`, 0),
+                fetchCloudValue(`threads-${todayKey}`, 0)
+              ]);
+              if (abPv) {
+                todayItem.pv = Math.max(todayItem.pv, abPv);
+                todayItem.uv = Math.max(todayItem.uv, abUv || 0);
+                todayItem.threads = Math.max(todayItem.threads, abTh || 0);
+                todayItem.direct = Math.max(0, todayItem.pv - todayItem.threads);
+              }
+            }
+
+            saveCloudSnapshot(snapshot);
+            if (renderSeq !== activeRenderSeq) return;
+            renderDashboard(results);
+            if (badge) {
+              badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Supabase 全站即時精準統計（含首頁／子頁／活動單頁）';
+              badge.style.background = '#EAF2EC';
+              badge.style.color = '#2D5A3C';
+            }
+            return;
+          }
+        } catch (e) {}
+      }
+
+      // 3. 降級備援（若 Supabase daily_traffic 尚未建表）：優先抓今日且節流查詢 Abacus 避免 429
       if (needFetchItems.length === 0) {
         if (badge) {
-          badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> 雲端全站即時同步（跨裝置・跨瀏覽器一致）';
+          badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> 雲端快取已同步';
           badge.style.background = '#EAF2EC';
           badge.style.color = '#2D5A3C';
         }
@@ -2139,19 +2217,16 @@
       }
 
       saveCloudSnapshot(snapshot);
-
-      // 若使用者在等待期間切換了別的日期區間，放棄舊的畫面覆寫
       if (renderSeq !== activeRenderSeq) return;
-
       renderDashboard(results);
 
       if (badge) {
         if (anySuccess) {
-          badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> 雲端全站即時同步（跨裝置・跨瀏覽器一致）';
-          badge.style.background = '#EAF2EC';
-          badge.style.color = '#2D5A3C';
+          badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> 舊計數備援同步（建議部署 Supabase 14 節徹底免限流）';
+          badge.style.background = '#FDF4E7';
+          badge.style.color = '#8A5A1B';
         } else {
-          badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> 雲端忙碌中，目前顯示最新快取數據';
+          badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> 舊計數 API 忙碌中，目前顯示最新快取數據';
           badge.style.background = '#FDF4E7';
           badge.style.color = '#8A5A1B';
         }
@@ -2633,27 +2708,43 @@
       }
       if (statusEl) statusEl.innerText = '同步雲端中...';
 
-      // 1. 查詢 10 個分類熱度
-      await Promise.all(TAG_HEAT_DEFS.map(async t => {
-        const val = await fetchCloudValue(`tag-${t.key}`);
-        if (val !== null) cache.tags[t.key] = Math.max(cache.tags[t.key] || 0, val);
-      }));
+      let syncedViaSupabase = false;
+      if (sbClient) {
+        try {
+          const { data: rows, error } = await sbClient
+            .from('event_click_stats')
+            .select('stat_key, clicks')
+            .order('clicks', { ascending: false })
+            .limit(100);
+          if (!error && Array.isArray(rows)) {
+            syncedViaSupabase = true;
+            const sanMap = new Map((allEvents || []).map(ev => [sanitizeCloudId(ev.id), ev.id]));
+            rows.forEach(r => {
+              const k = String(r.stat_key || '');
+              const val = Number(r.clicks || 0);
+              if (k.startsWith('tag-')) {
+                const tk = k.slice(4);
+                cache.tags[tk] = Math.max(cache.tags[tk] || 0, val);
+              } else if (k.startsWith('ev-')) {
+                const rawSanId = k.slice(3);
+                const realId = sanMap.get(rawSanId) || rawSanId;
+                cache.events[realId] = Math.max(cache.events[realId] || 0, val);
+              }
+            });
+          }
+        } catch (e) {}
+      }
+
+      if (!syncedViaSupabase) {
+        // 降級備援：僅在未建立 Supabase 表時查詢舊 Abacus（限少量以免 429）
+        await Promise.all(TAG_HEAT_DEFS.map(async t => {
+          const val = await fetchCloudValue(`tag-${t.key}`, 0);
+          if (val !== null) cache.tags[t.key] = Math.max(cache.tags[t.key] || 0, val);
+        }));
+      }
 
       saveHotCache(cache);
       renderHotClicksFromData();
-
-      // 2. 分批查詢進行中活動前 35 檔 + 本機有紀錄活動（每批 5 個並發避免 429）
-      const activeList = (allEvents || []).filter(e => !isExpired(e)).slice(0, forceFull ? 45 : 25);
-      const batchSize = 5;
-      for (let i = 0; i < activeList.length; i += batchSize) {
-        const chunk = activeList.slice(i, i + batchSize);
-        await Promise.all(chunk.map(async ev => {
-          const val = await fetchCloudValue(`ev-${sanitizeCloudId(ev.id)}`, 0);
-          if (val !== null && val > 0) {
-            cache.events[ev.id] = Math.max(cache.events[ev.id] || 0, val);
-          }
-        }));
-      }
 
       cache.updatedAt = Date.now();
       saveHotCache(cache);

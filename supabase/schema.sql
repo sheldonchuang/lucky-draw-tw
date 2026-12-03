@@ -549,3 +549,158 @@ $$;
 
 grant select, insert on public.lucky_wins to anon, authenticated;
 grant execute on function public.increment_lucky_win_luck(uuid) to anon, authenticated;
+
+-- ============================================================================
+-- 14. 全站每日進站流量與熱門點擊統計（取代限流 30/10s 的 Abacus 計數器）
+-- ============================================================================
+create table if not exists public.daily_traffic (
+  stat_date date primary key,
+  pv bigint not null default 0,
+  uv bigint not null default 0,
+  threads bigint not null default 0,
+  dev_mobile bigint not null default 0,
+  dev_desktop bigint not null default 0,
+  dev_tablet bigint not null default 0,
+  os_ios bigint not null default 0,
+  os_android bigint not null default 0,
+  os_windows bigint not null default 0,
+  os_macos bigint not null default 0,
+  os_other bigint not null default 0,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.daily_traffic enable row level security;
+
+drop policy if exists "允許公開讀取每日流量統計" on public.daily_traffic;
+create policy "允許公開讀取每日流量統計"
+  on public.daily_traffic for select
+  using (true);
+
+create table if not exists public.event_click_stats (
+  stat_key text primary key,
+  clicks bigint not null default 0,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.event_click_stats enable row level security;
+
+drop policy if exists "允許公開讀取活動點擊熱度" on public.event_click_stats;
+create policy "允許公開讀取活動點擊熱度"
+  on public.event_click_stats for select
+  using (true);
+
+create or replace function public.record_site_visit(
+  p_stat_date date,
+  p_is_uv boolean default false,
+  p_is_threads boolean default false,
+  p_device text default 'desktop',
+  p_os text default 'other'
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uv integer := case when coalesce(p_is_uv, false) then 1 else 0 end;
+  v_th integer := case when coalesce(p_is_threads, false) then 1 else 0 end;
+  v_mob integer := case when p_device = 'mobile' then 1 else 0 end;
+  v_desk integer := case when p_device = 'desktop' then 1 else 0 end;
+  v_tab integer := case when p_device = 'tablet' then 1 else 0 end;
+  v_ios integer := case when p_os = 'ios' then 1 else 0 end;
+  v_and integer := case when p_os = 'android' then 1 else 0 end;
+  v_win integer := case when p_os = 'windows' then 1 else 0 end;
+  v_mac integer := case when p_os = 'macos' then 1 else 0 end;
+  v_oth integer := case when p_os not in ('ios', 'android', 'windows', 'macos') then 1 else 0 end;
+begin
+  if p_stat_date is null or p_stat_date < date '2026-11-01' or p_stat_date > (current_date + 2) then
+    return;
+  end if;
+
+  insert into public.daily_traffic (
+    stat_date, pv, uv, threads,
+    dev_mobile, dev_desktop, dev_tablet,
+    os_ios, os_android, os_windows, os_macos, os_other, updated_at
+  )
+  values (
+    p_stat_date, 1, v_uv, v_th,
+    v_mob, v_desk, v_tab,
+    v_ios, v_and, v_win, v_mac, v_oth, now()
+  )
+  on conflict (stat_date) do update set
+    pv = public.daily_traffic.pv + 1,
+    uv = public.daily_traffic.uv + v_uv,
+    threads = public.daily_traffic.threads + v_th,
+    dev_mobile = public.daily_traffic.dev_mobile + v_mob,
+    dev_desktop = public.daily_traffic.dev_desktop + v_desk,
+    dev_tablet = public.daily_traffic.dev_tablet + v_tab,
+    os_ios = public.daily_traffic.os_ios + v_ios,
+    os_android = public.daily_traffic.os_android + v_and,
+    os_windows = public.daily_traffic.os_windows + v_win,
+    os_macos = public.daily_traffic.os_macos + v_mac,
+    os_other = public.daily_traffic.os_other + v_oth,
+    updated_at = now();
+end;
+$$;
+
+create or replace function public.record_click_stat(p_keys text[])
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_key text;
+  v_cnt integer := 0;
+begin
+  if p_keys is null then
+    return;
+  end if;
+  foreach v_key in array p_keys loop
+    v_key := left(trim(coalesce(v_key, '')), 64);
+    if v_key <> '' then
+      insert into public.event_click_stats (stat_key, clicks, updated_at)
+      values (v_key, 1, now())
+      on conflict (stat_key) do update set
+        clicks = public.event_click_stats.clicks + 1,
+        updated_at = now();
+      v_cnt := v_cnt + 1;
+      exit when v_cnt >= 10;
+    end if;
+  end loop;
+end;
+$$;
+
+grant select on public.daily_traffic to anon, authenticated;
+grant select on public.event_click_stats to anon, authenticated;
+grant execute on function public.record_site_visit(date, boolean, boolean, text, text) to anon, authenticated;
+grant execute on function public.record_click_stat(text[]) to anon, authenticated;
+
+-- 匯入 2026-11-25 至 2026-12-03 既有 Abacus 歷史數據（使用 GREATEST 保護既有累加值）
+insert into public.daily_traffic (
+  stat_date, pv, uv, threads,
+  dev_mobile, dev_desktop, dev_tablet,
+  os_ios, os_android, os_windows, os_macos, os_other
+) values
+  ('2026-11-25', 28, 18, 10, 0, 0, 0, 0, 0, 0, 0, 0),
+  ('2026-11-26', 11, 11, 4, 0, 0, 0, 0, 0, 0, 0, 0),
+  ('2026-11-27', 103, 38, 10, 0, 0, 0, 0, 0, 0, 0, 0),
+  ('2026-11-28', 100, 72, 60, 1, 0, 0, 0, 1, 0, 0, 0),
+  ('2026-11-29', 95, 60, 59, 26, 2, 0, 18, 8, 1, 1, 0),
+  ('2026-11-30', 47, 32, 23, 28, 18, 0, 18, 8, 3, 16, 1),
+  ('2026-12-01', 93, 56, 26, 53, 40, 1, 43, 11, 4, 34, 2),
+  ('2026-12-02', 50, 38, 17, 20, 30, 0, 12, 8, 13, 17, 0),
+  ('2026-12-03', 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0)
+on conflict (stat_date) do update set
+  pv = greatest(public.daily_traffic.pv, excluded.pv),
+  uv = greatest(public.daily_traffic.uv, excluded.uv),
+  threads = greatest(public.daily_traffic.threads, excluded.threads),
+  dev_mobile = greatest(public.daily_traffic.dev_mobile, excluded.dev_mobile),
+  dev_desktop = greatest(public.daily_traffic.dev_desktop, excluded.dev_desktop),
+  dev_tablet = greatest(public.daily_traffic.dev_tablet, excluded.dev_tablet),
+  os_ios = greatest(public.daily_traffic.os_ios, excluded.os_ios),
+  os_android = greatest(public.daily_traffic.os_android, excluded.os_android),
+  os_windows = greatest(public.daily_traffic.os_windows, excluded.os_windows),
+  os_macos = greatest(public.daily_traffic.os_macos, excluded.os_macos),
+  os_other = greatest(public.daily_traffic.os_other, excluded.os_other),
+  updated_at = now();

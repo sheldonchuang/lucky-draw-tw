@@ -63,7 +63,7 @@
    - 後台內建 **「🎲 換個口吻＆活動」** 按鈕與 **GitHub Actions 自動發文狀態條**（附快速跳轉 `threads-ritual.yml` 與 GitHub Secrets 設定連結）。
 2. **Threads 每日自動輪換範本 1～11**：含發票共鳴、免消費、iPhone家電、壽星、咖啡早鳥與 **範本十一「🏬 百貨最新公告速報」**。
 3. **FB／Dcard 社團一鍵發文中心（文案 1～10）**：含防刪文禁外連留言 `+1` 版、壽星攻略 FB／Dcard 版，以及 **FB 文案 10「百貨精華產生器」**（支援一鍵切換 全部／遠東 SOGO／新光三越／誠品生活／京站）。
-4. **站務數據與週報／截圖工具**：Supabase 會員分享統計、週報文案複製、手機宣傳截圖一鍵複製。
+4. **站務數據與週報／截圖工具**：全站流量追蹤已由 [assets/tracker.js](./assets/tracker.js) 透過單次 Supabase RPC（`record_site_visit`、`record_click_stat`）統一收錄首頁、全部子頁與 670 頁 `event/*.html` 靜態單頁，看板以 1 次查詢讀取 `daily_traffic`／`event_click_stats`（附 GA4 即時後台快速連結）；另含 Supabase 會員分享統計、週報文案複製、手機宣傳截圖一鍵複製。
 
 ---
 
@@ -87,7 +87,7 @@
 
 ## 五、外部服務與環境密鑰
 
-- **Supabase**：專案 URL `vqlsxubuluoedjcfapqr.supabase.co`（前台使用 anon key，週報腳本於 GitHub Secrets 讀取 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`、`RESEND_API_KEY`、`SMTP_USER`、`SMTP_PASS`）。
+- **Supabase**：專案 URL `vqlsxubuluoedjcfapqr.supabase.co`（前台使用 anon key，含第 14 節 `daily_traffic` 與 `event_click_stats` 全站零限流流量統計；週報腳本於 GitHub Secrets 讀取 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`、`RESEND_API_KEY`、`SMTP_USER`、`SMTP_PASS`）。
 - **Meta Threads Graph API（定時自動發文）**：GitHub Secrets 需設定 `THREADS_USER_ID`、`THREADS_ACCESS_TOKEN`（需具備 `threads_basic` 與 `threads_content_publish` 權限；Token 為 60 天長效期或可透過 Graph API renew）。
 - **Google Analytics 4**：`G-2ZKHDTYL1Z`
 - **PWA**：[manifest.json](./manifest.json) 與 [sw.js](./sw.js)（HTML / `data.js` / `events.json` 採 Network-First，避免使用者看到舊版資料）。

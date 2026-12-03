@@ -218,6 +218,7 @@ footer {{ text-align: center; padding: 24px 16px; font-size: 13px; color: var(--
 <footer>
   © 2024-2026 {html.escape(site_name)} ・ 本站彙整公開活動資訊，實際內容以官方公告為準
 </footer>
+<script src="../assets/tracker.js" defer></script>
 </body>
 </html>
 """
