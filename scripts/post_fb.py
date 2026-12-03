@@ -173,6 +173,9 @@ def main():
         page_id = (os.environ.get("FB_PAGE_ID") or "").strip()
         page_token = (os.environ.get("FB_PAGE_ACCESS_TOKEN") or "").strip()
         if not (page_id and page_token):
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                print("❌ GitHub Secrets 缺少 FB_PAGE_ID 或 FB_PAGE_ACCESS_TOKEN，無法正式發文！")
+                raise SystemExit(1)
             print("⚠️ 未偵測到 FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN，自動結束（僅完成截圖與文案預覽）。")
             return
 

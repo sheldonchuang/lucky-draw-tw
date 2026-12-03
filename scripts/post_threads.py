@@ -713,7 +713,10 @@ def main():
     access_token = (os.environ.get("THREADS_ACCESS_TOKEN") or "").strip()
     is_dry = args.dry_run or not (user_id and access_token)
 
-    if is_dry and not args.dry_run:
+    if not args.dry_run and not (user_id and access_token):
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print("❌ GitHub Secrets 缺少 THREADS_USER_ID 或 THREADS_ACCESS_TOKEN，無法正式發文！（若只想預覽請勾選 dry_run）")
+            raise SystemExit(1)
         print("⚠️ 未偵測到 THREADS_USER_ID / THREADS_ACCESS_TOKEN，自動切換為 --dry-run 預覽模式。")
 
     builders = {

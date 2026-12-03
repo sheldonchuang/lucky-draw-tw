@@ -438,6 +438,9 @@ def main():
         ig_user_id = (os.environ.get("IG_USER_ID") or "").strip()
         ig_token = (os.environ.get("IG_ACCESS_TOKEN") or "").strip()
         if not (ig_user_id and ig_token):
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                print("❌ GitHub Secrets 缺少 IG_USER_ID 或 IG_ACCESS_TOKEN，無法正式發文！")
+                raise SystemExit(1)
             print("⚠️ 未偵測到 IG_USER_ID / IG_ACCESS_TOKEN，自動結束（僅完成截圖與文案預覽）。")
             return
 
