@@ -85,12 +85,6 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/dept-rss-8d155ddf.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://luckygo-b74.pages.dev/event/ext-game-101.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
@@ -247,19 +241,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-0cd771c1.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-7a08f673.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-e043d9a6.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://luckygo-b74.pages.dev/event/news-6bd9a083.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luckygo-b74.pages.dev/event/news-7a08f673.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -277,12 +271,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-d1231127.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://luckygo-b74.pages.dev/event/news-4f6e4385.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
@@ -295,13 +283,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-a0be7f01.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-291b4065.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://luckygo-b74.pages.dev/event/news-94f3e4d2.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luckygo-b74.pages.dev/event/news-a0be7f01.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -499,7 +493,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/epic-up-5563.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/epic-up-7188.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -512,6 +506,12 @@
   </url>
   <url>
     <loc>https://luckygo-b74.pages.dev/event/dept-rss-2b34d5d0.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luckygo-b74.pages.dev/event/dept-rss-049b7b6c.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
