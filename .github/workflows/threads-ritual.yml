@@ -61,11 +61,10 @@ jobs:
           fi
           if [ "${{ github.event_name }}" = "schedule" ]; then
             case "${{ github.event.schedule }}" in
-              '30 3 * * 2,3') PILLAR="daily" ;;
-              '0 12 * * 4')   PILLAR="thu" ;;
-              '30 12 * * 0')  PILLAR="sun" ;;
-              '0 12 28 * *')  PILLAR="m28" ;;
-              *)              PILLAR="auto" ;;
+              '17 3,4,5 * * 2,3')    PILLAR="daily" ;;
+              '17 12,13,14 * * 0,4') PILLAR="auto" ;;
+              '17 12,13,14 28 * *')  PILLAR="auto" ;;
+              *)                     PILLAR="auto" ;;
             esac
           else
             PILLAR="${{ inputs.pillar || 'auto' }}"

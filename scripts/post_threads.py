@@ -288,7 +288,7 @@ def build_sun_post(active, history, now_tw, site_url):
     drinks_pool = [
         e for e in active
         if (e.get("promo_group") == "drinks" or re.search(r"星巴克|路易莎|7-ELEVEN|7-11|全家|CoCo|迷客夏|麻古|春水堂|咖啡", f"{e.get('brand','')} {e.get('title','')}"))
-        and not re.search(r"丼飯|豬排|拉麵|火鍋|燒肉|限免遊戲", f"{e.get('brand','')} {e.get('title','')}")
+        and not re.search(r"丼飯|豬排|拉麵|火鍋|燒肉|限免遊戲|集點GO|預付卡|抽iPhone|系統維護|暫停使用", f"{e.get('brand','')} {e.get('title','')}")
     ]
     fast_pool = [
         e for e in active
@@ -359,8 +359,13 @@ def build_thu_post(active, history, now_tw, site_url):
         e for e in active
         if re.search(r"7-ELEVEN|7-11|全家|康康五|萊爾富|家樂福|愛買|寶雅|屈臣氏", f"{e.get('brand','')} {e.get('title','')}")
         and re.search(r"買一送一|特價|康康五|第二件|會員|DM|折|點|咖啡", f"{e.get('title','')} {' '.join(e.get('tags') or [])}")
+        and not re.search(r"集點GO|預付卡|系統維護|暫停使用", f"{e.get('brand','')} {e.get('title','')}")
     ]
-    dept_pool = [e for e in active if "百貨公告" in (e.get("tags") or [])]
+    dept_pool = [
+        e for e in active
+        if "百貨公告" in (e.get("tags") or [])
+        and not re.search(r"系統維護|暫停使用|服務調整|異常公告", f"{e.get('brand','')} {e.get('title','')}")
+    ]
 
     p_px = pick_varied(px_pool, 2, recent, seed + 31)
     p_co = pick_varied(costco_pool, 2, recent, seed + 32)

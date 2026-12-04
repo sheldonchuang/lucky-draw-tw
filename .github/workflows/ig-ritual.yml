@@ -28,6 +28,11 @@ on:
 permissions:
   contents: write
 
+# 同一時間若有多個排程撞期（例如 28 號遇到週四），依序排隊執行不互相取消
+concurrency:
+  group: ig-ritual
+  cancel-in-progress: false
+
 jobs:
   post-ig:
     runs-on: ubuntu-latest
@@ -60,6 +65,7 @@ jobs:
           git add assets/ig-auto/*.jpg 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "chore(ig): update latest automated webpage screenshots [skip ci]"
+            git pull --rebase origin main || true
             git push origin main
           fi
 
@@ -82,5 +88,6 @@ jobs:
           git add assets/ig_history.json 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "chore(ig): record published IG post history [skip ci]"
+            git pull --rebase origin main || true
             git push origin main
           fi
