@@ -1,0 +1,25 @@
+{
+  "daily_idx": 0,
+  "post_count": 1,
+  "recent_ids": [
+    "news-e043d9a6",
+    "ext-tax-101",
+    "ext-supermarket-costco",
+    "news-03d3fbf4",
+    "ext-supermarket-carrefour",
+    "news-e043d9a6",
+    "news-7a08f673",
+    "dept-rss-5c193394",
+    "dept-rss-bd45506e"
+  ],
+  "runs": [
+    {
+      "at": "2026-12-04 14:00",
+      "pillar": "thu",
+      "tpl": 4,
+      "post_ids": [
+        "1525736747285954_122099275107570853"
+      ]
+    }
+  ]
+}
