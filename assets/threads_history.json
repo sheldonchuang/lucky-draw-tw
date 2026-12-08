@@ -8,16 +8,26 @@
     "news-e043d9a6",
     "news-7a08f673",
     "dept-rss-5c193394",
-    "dept-rss-bd45506e"
+    "dept-rss-bd45506e",
+    "22502",
+    "news-7e42d331",
+    "22499"
   ],
-  "post_count": 1,
-  "daily_idx": 0,
+  "post_count": 2,
+  "daily_idx": 1,
   "runs": [
     {
       "at": "2026-12-04 10:04",
       "pillar": "thu",
       "threads": [
         "每週四｜12/4~12/6 週末採買清單"
+      ]
+    },
+    {
+      "at": "2026-12-08 22:27",
+      "pillar": "daily",
+      "threads": [
+        "每週二三輪流範本｜範本一：超商族發票共鳴＆今日倒數快報"
       ]
     }
   ]
