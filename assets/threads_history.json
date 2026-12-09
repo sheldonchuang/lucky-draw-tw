@@ -11,10 +11,13 @@
     "dept-rss-bd45506e",
     "22502",
     "news-7e42d331",
-    "22499"
+    "22499",
+    "ext-hotpot-02",
+    "ext-grp-tofu",
+    "ext-pts-101"
   ],
-  "post_count": 2,
-  "daily_idx": 1,
+  "post_count": 3,
+  "daily_idx": 2,
   "runs": [
     {
       "at": "2026-12-04 10:04",
@@ -28,6 +31,13 @@
       "pillar": "daily",
       "threads": [
         "每週二三輪流範本｜範本一：超商族發票共鳴＆今日倒數快報"
+      ]
+    },
+    {
+      "at": "2026-12-10 00:45",
+      "pillar": "daily",
+      "threads": [
+        "每週二三輪流範本｜範本二：0元免消費官方抽獎速報"
       ]
     }
   ]
