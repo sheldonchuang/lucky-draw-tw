@@ -4554,36 +4554,7 @@
       <div class="sponsor-slider-viewport" id="sponsorViewport">
         <div class="sponsor-slider-track" id="sponsorSliderTrack">
           
-          <!-- 免費友情曝光 1: Nutrition Selections 國際品質大賞 -->
-          <div class="sponsor-slide">
-            <div class="sponsor-brand">
-              <a href="https://www.nutrition-selection.org/" target="_blank" rel="noopener noreferrer" title="Nutrition Selections 2027 國際品質大賞">
-                <img src="assets/award-gold-2027.webp" alt="Nutrition Selections 2027 金賞獎章" class="sponsor-medal-img" onerror="this.onerror=null;this.src='https://www.nutrition-selection.org/assets/award-gold-2027.webp';">
-              </a>
-              <div>
-                <div class="sponsor-title-row">
-                  <span class="sponsor-badge sponsor-badge-gold"><i class="fa-solid fa-handshake-angle"></i> 免費友情曝光</span>
-                  <a href="https://www.nutrition-selection.org/" target="_blank" rel="noopener noreferrer" class="sponsor-title-link">
-                    Nutrition Selections ｜ FUNCTIONAL VALUE AWARD 2027 國際品質大賞
-                    <i class="fa-solid fa-arrow-up-right-from-square title-ext-icon"></i>
-                  </a>
-                </div>
-                <div class="sponsor-desc">食品・健康食品・化粧品機能價值認證評鑑官方平台</div>
-              </div>
-            </div>
-
-            <div class="sponsor-actions">
-              <div class="sponsor-contact-text">
-                贊助商申請：
-                <a href="mailto:luckygotwoneandonly@gmail.com?subject=LuckyGo%20贊助商申請" class="sponsor-contact-email">luckygotwoneandonly@gmail.com</a>
-              </div>
-              <a href="https://www.nutrition-selection.org/" target="_blank" rel="noopener noreferrer" class="btn-sponsor-visit">
-                前往評鑑官網 ↗
-              </a>
-            </div>
-          </div>
-
-          <!-- 免費友情曝光 2: 大江戶健康物語 -->
+          <!-- 免費友情曝光 1: 大江戶健康物語 -->
           <div class="sponsor-slide">
             <div class="sponsor-brand">
               <a href="https://oedo.yasueki.com/" target="_blank" rel="noopener noreferrer" title="大江戶健康物語 日本生活選品">
@@ -4612,7 +4583,7 @@
             </div>
           </div>
 
-          <!-- 免費友情曝光 3: 壹品藥局 EEPI RX -->
+          <!-- 免費友情曝光 2: 壹品藥局 EEPI RX -->
           <div class="sponsor-slide">
             <div class="sponsor-brand">
               <a href="https://eepirx.com.tw/" target="_blank" rel="noopener noreferrer" title="壹品藥局 EEPI RX">
@@ -4641,7 +4612,7 @@
             </div>
           </div>
 
-          <!-- 免費友情曝光 4: 芸蘭國際 Crown Orchid -->
+          <!-- 免費友情曝光 3: 芸蘭國際 Crown Orchid -->
           <div class="sponsor-slide">
             <div class="sponsor-brand">
               <a href="https://crown-orchid.com/" target="_blank" rel="noopener noreferrer" title="芸蘭國際 Crown Orchid">
@@ -4681,10 +4652,9 @@
 
     <!-- 輪播指示點 (Dots) -->
     <div class="sponsor-dots">
-      <button class="sponsor-dot active" onclick="goToSponsor(0)" aria-label="切換至 Nutrition Selections"></button>
-      <button class="sponsor-dot" onclick="goToSponsor(1)" aria-label="切換至 大江戶健康物語"></button>
-      <button class="sponsor-dot" onclick="goToSponsor(2)" aria-label="切換至 壹品藥局"></button>
-      <button class="sponsor-dot" onclick="goToSponsor(3)" aria-label="切換至 芸蘭國際"></button>
+      <button class="sponsor-dot active" onclick="goToSponsor(0)" aria-label="切換至 大江戶健康物語"></button>
+      <button class="sponsor-dot" onclick="goToSponsor(1)" aria-label="切換至 壹品藥局"></button>
+      <button class="sponsor-dot" onclick="goToSponsor(2)" aria-label="切換至 芸蘭國際"></button>
     </div>
   </div>
 
@@ -6200,7 +6170,7 @@
 
     // 頂部贊助商 3 秒自動平滑輪播機制
     let currentSponsorIndex = 0;
-    const totalSponsors = 4;
+    const totalSponsors = document.querySelectorAll('#sponsorSliderTrack .sponsor-slide').length || 3;
     let sponsorAutoTimer = null;
 
     function updateSponsorSlide() {
