@@ -5,8 +5,10 @@ on:
     # 採錯峰多時段防護排程＋腳本內建當日防重複：即使 GitHub Actions 尖峰延遲或漏跑仍會在下一小時自動補發，絕不重發
     # 每週二、三 台灣時間 11:17 / 12:17 / 13:17 (UTC 03:17,04:17,05:17) -> 輪流單篇發佈當日 Threads 範本 1～11
     - cron: '17 3,4,5 * * 2,3'
-    # 每週四、每週日 台灣時間 20:17 / 21:17 / 22:17 (UTC 12:17,13:17,14:17) -> 週四超市必買 / 週日生存日曆
-    - cron: '17 12,13,14 * * 0,4'
+    # 每週四 台灣時間 20:17 / 21:17 / 22:17 (UTC 12:17,13:17,14:17) -> 週四週末超市必買清單
+    - cron: '17 12,13,14 * * 4'
+    # 每週日 台灣時間 20:17 / 21:17 / 22:17 (UTC 12:17,13:17,14:17) -> 週日下週上班族生存日曆
+    - cron: '17 12,13,14 * * 0'
     # 每月 28 號 台灣時間 20:17 / 21:17 / 22:17 (UTC 12:17,13:17,14:17) -> 下個月壽星清單 ＋ 免消費抽獎 Top 10
     - cron: '17 12,13,14 28 * *'
   workflow_dispatch:
@@ -25,6 +27,11 @@ on:
       dry_run:
         description: '僅測試產文預覽，不實際發送到 Threads（預設直接正式發佈）'
         required: true
+        default: false
+        type: boolean
+      dedup:
+        description: '近期防重複檢查（排程與 Cloudflare Worker 觸發時啟用，手動測試保持 false）'
+        required: false
         default: false
         type: boolean
 
@@ -56,20 +63,25 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
         run: |
           DRY_FLAG=""
+          DEDUP_FLAG=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
             DRY_FLAG="--dry-run"
           fi
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.dedup }}" = "true" ]; then
+            DEDUP_FLAG="--dedup"
+          fi
           if [ "${{ github.event_name }}" = "schedule" ]; then
             case "${{ github.event.schedule }}" in
-              '17 3,4,5 * * 2,3')    PILLAR="daily" ;;
-              '17 12,13,14 * * 0,4') PILLAR="auto" ;;
-              '17 12,13,14 28 * *')  PILLAR="auto" ;;
-              *)                     PILLAR="auto" ;;
+              '17 3,4,5 * * 2,3')   PILLAR="daily" ;;
+              '17 12,13,14 * * 4')  PILLAR="thu" ;;
+              '17 12,13,14 * * 0')  PILLAR="sun" ;;
+              '17 12,13,14 28 * *') PILLAR="m28" ;;
+              *)                    PILLAR="auto" ;;
             esac
           else
             PILLAR="${{ inputs.pillar || 'auto' }}"
           fi
-          python3 scripts/post_threads.py --pillar "$PILLAR" $DRY_FLAG
+          python3 scripts/post_threads.py --pillar "$PILLAR" $DEDUP_FLAG $DRY_FLAG
 
       - name: Commit Threads History Update
         run: |

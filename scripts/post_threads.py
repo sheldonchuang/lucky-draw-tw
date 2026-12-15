@@ -662,12 +662,30 @@ def publish_thread_sequence(user_id, access_token, chunks):
     return published_ids
 
 
-def already_posted_today(history, pillar, now_tw):
+def already_posted_recently(history, pillar, now_tw, hours=None):
+    """判斷同一欄目是否在最近一段時間內已正式發過，避免多時段／備援排程重複發文。"""
+    if hours is None:
+        hours = 16 if pillar == "daily" else 20
     today_prefix = now_tw.strftime("%Y-%m-%d")
     for r in history.get("runs") or []:
-        if str(r.get("at") or "").startswith(today_prefix) and r.get("pillar") == pillar:
-            return True
+        if r.get("pillar") != pillar:
+            continue
+        at_str = str(r.get("at") or "").strip()
+        if not at_str:
+            continue
+        try:
+            run_dt = datetime.strptime(at_str[:16], "%Y-%m-%d %H:%M").replace(tzinfo=TW_TZ)
+            delta_sec = (now_tw - run_dt).total_seconds()
+            if 0 <= delta_sec < hours * 3600:
+                return True
+        except Exception:
+            if at_str.startswith(today_prefix):
+                return True
     return False
+
+
+def already_posted_today(history, pillar, now_tw):
+    return already_posted_recently(history, pillar, now_tw)
 
 
 def resolve_pillars(arg_pillar, now_tw):
@@ -691,6 +709,7 @@ def main():
     parser = argparse.ArgumentParser(description="LuckyGo Threads 固定欄目＆週二三當日範本自動發文")
     parser.add_argument("--pillar", choices=["auto", "daily", "m28", "sun", "thu"], default="auto")
     parser.add_argument("--template", type=int, choices=range(1, 12), default=None, help="測試 daily 模式指定範本 1～11")
+    parser.add_argument("--dedup", action="store_true", help="啟用近期防重複檢查（排程與自動補發專用）")
     parser.add_argument("--dry-run", action="store_true", help="僅產出並印出貼文，不實際發送到 Threads")
     args = parser.parse_args()
 
@@ -707,10 +726,10 @@ def main():
     active = load_active_events(now_tw)
     history = load_history()
 
-    if args.pillar == "auto":
-        pending = [p for p in pillars if not already_posted_today(history, p, now_tw)]
+    if args.pillar == "auto" or args.dedup:
+        pending = [p for p in pillars if not already_posted_recently(history, p, now_tw)]
         if not pending:
-            print(f"今日已完成 {pillar_label} 發佈（assets/threads_history.json 已有紀錄），略過重複發文。")
+            print(f"近期已完成 {pillar_label} 發佈（assets/threads_history.json 已有紀錄），略過重複發文。")
             return
         pillars = pending
 

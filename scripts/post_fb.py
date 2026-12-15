@@ -116,6 +116,7 @@ def main():
     parser.add_argument("--template", type=int, choices=range(1, 12), default=None)
     parser.add_argument("--capture-only", action="store_true", help="僅產生並儲存截圖，不發送 API")
     parser.add_argument("--publish-only", action="store_true", help="直接讀取既有截圖並發送 FB Page Graph API")
+    parser.add_argument("--dedup", action="store_true", help="啟用近期防重複檢查（排程與自動補發專用）")
     parser.add_argument("--dry-run", action="store_true", help="產出截圖與文案預覽，不實際發佈到 FB")
     args = parser.parse_args()
 
@@ -131,10 +132,10 @@ def main():
     active = post_threads.load_active_events(now_tw)
     history = load_history()
 
-    if args.pillar == "auto":
-        pending = [p for p in pillars if not post_threads.already_posted_today(history, p, now_tw)]
+    if args.pillar == "auto" or args.dedup:
+        pending = [p for p in pillars if not post_threads.already_posted_recently(history, p, now_tw)]
         if not pending:
-            print(f"今日已完成 {pillar_label} FB 粉專發佈，略過重複發文。")
+            print(f"近期已完成 {pillar_label} FB 粉專發佈，略過重複發文。")
             return
         pillars = pending
 
