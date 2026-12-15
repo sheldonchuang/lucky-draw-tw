@@ -1,6 +1,6 @@
 {
-  "daily_idx": 0,
-  "post_count": 1,
+  "daily_idx": 1,
+  "post_count": 2,
   "recent_ids": [
     "news-e043d9a6",
     "ext-tax-101",
@@ -10,7 +10,10 @@
     "news-e043d9a6",
     "news-7a08f673",
     "dept-rss-5c193394",
-    "dept-rss-bd45506e"
+    "dept-rss-bd45506e",
+    "news-34c714ff",
+    "news-882134af",
+    "news-b22374e0"
   ],
   "runs": [
     {
@@ -19,6 +22,14 @@
       "tpl": 4,
       "post_ids": [
         "1525736747285954_122099275107570853"
+      ]
+    },
+    {
+      "at": "2026-12-16 07:29",
+      "pillar": "daily",
+      "tpl": 1,
+      "post_ids": [
+        "1525736747285954_122108853165570853"
       ]
     }
   ]
