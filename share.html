@@ -1030,6 +1030,9 @@
         </div>
       </div>
 
+      <!-- Token 提前 3 天到期警告橫幅（無即將到期時自動隱藏） -->
+      <div id="tokenExpiryAlertBanner" style="display:none; margin-bottom: 1rem; padding: 0.75rem 1rem; border-radius: 10px; background: #FDF0EE; border: 1.5px solid #D97E75; color: #7C231B; font-size: 0.84rem; line-height: 1.55;"></div>
+
       <!-- 核心 KPI 卡片 -->
       <div class="kpi-grid">
         <div class="kpi-card">
@@ -1156,6 +1159,39 @@
           <div id="osChartContainer">
             <div style="color:var(--text-muted); font-size:0.82rem; text-align:center; padding:1.5rem 0;">載入系統統計中...</div>
           </div>
+        </div>
+      </div>
+
+      <!-- 🔑 自動發文 Token 到期日與倒數監控 -->
+      <div class="hot-panel-card" style="margin-top: 1.5rem;">
+        <div class="hot-panel-header" style="flex-wrap: wrap; gap: 0.5rem;">
+          <div class="hot-panel-title">
+            <i class="fa-solid fa-key" style="color: var(--primary);"></i> 自動發文 Token 到期日與剩餘天數監控
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <span id="tokenMonitorSummary" style="font-size: 0.75rem; color: var(--text-muted);">計算中...</span>
+            <button type="button" onclick="resetTokenMonitorDefaults()" style="padding:0.28rem 0.65rem; border-radius:7px; border:1px solid var(--border); background:#FAF8F5; color:var(--text-muted); font-size:0.74rem; cursor:pointer;">
+              <i class="fa-solid fa-rotate-left"></i> 重設預設日期
+            </button>
+          </div>
+        </div>
+        <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.85rem; line-height: 1.55;">
+          剩餘 <strong>≤ 3 天</strong> 會於上方自動跳出紅色警示條；若你在 GitHub／Meta 換發新 Token，可按右側「已續期」或直接點擊到期日修改（紀錄會保存在本瀏覽器 <code>localStorage</code>）。
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="traffic-table" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th>Token 名稱</th>
+                <th>類型與效期</th>
+                <th>預估到期日</th>
+                <th>剩餘天數</th>
+                <th>提前 3 天提醒日</th>
+                <th>操作與更新入口</th>
+              </tr>
+            </thead>
+            <tbody id="tokenMonitorTableBody"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -4179,7 +4215,233 @@ ${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部�
       }
     }
 
+    // ==================== 🔑 自動發文 Token 效期與倒數監控 ====================
+    const TOKEN_MONITOR_KEY = 'luckygo_token_expiry_v1';
+    const DEFAULT_TOKENS_META = [
+      {
+        id: 'gh_token',
+        name: 'GH_TOKEN',
+        usage: 'Cloudflare Worker 準點觸發用',
+        typeLabel: 'GitHub PAT（2026-12-02 建立，預設 30 天）',
+        expiresAt: '2027-01-01',
+        renewDays: 30,
+        renewUrl: 'https://github.com/settings/tokens',
+        renewHint: 'GitHub Tokens',
+        targetUrl: 'https://dash.cloudflare.com/',
+        targetHint: 'Cloudflare Worker'
+      },
+      {
+        id: 'threads_token',
+        name: 'THREADS_ACCESS_TOKEN',
+        usage: 'Threads 自動發文',
+        typeLabel: 'Meta 60 天長效（2026-12-02 設定）',
+        expiresAt: '2027-01-31',
+        renewDays: 60,
+        renewUrl: 'https://developers.facebook.com/tools/explorer/',
+        renewHint: 'Meta Graph Explorer',
+        targetUrl: 'https://github.com/sheldonchuang/lucky-draw-tw/settings/secrets/actions',
+        targetHint: 'GitHub Secrets'
+      },
+      {
+        id: 'ig_token',
+        name: 'IG_ACCESS_TOKEN',
+        usage: 'Instagram 輪播自動發文',
+        typeLabel: 'Meta 60 天長效（2026-12-04 延長）',
+        expiresAt: '2027-02-02',
+        renewDays: 60,
+        renewUrl: 'https://developers.facebook.com/tools/debug/accesstoken/',
+        renewHint: 'Access Token Tool',
+        targetUrl: 'https://github.com/sheldonchuang/lucky-draw-tw/settings/secrets/actions',
+        targetHint: 'GitHub Secrets'
+      },
+      {
+        id: 'fb_token',
+        name: 'FB_PAGE_ACCESS_TOKEN',
+        usage: 'Facebook 粉專圖文發文',
+        typeLabel: 'Meta 粉專永久權杖（2026-12-04 驗證 Never）',
+        expiresAt: null,
+        renewDays: 0,
+        renewUrl: 'https://developers.facebook.com/tools/debug/accesstoken/',
+        renewHint: 'Access Token Tool',
+        targetUrl: 'https://github.com/sheldonchuang/lucky-draw-tw/settings/secrets/actions',
+        targetHint: 'GitHub Secrets'
+      }
+    ];
+
+    function loadTokenMonitorState() {
+      try {
+        const raw = localStorage.getItem(TOKEN_MONITOR_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (_) {}
+      return {};
+    }
+
+    function saveTokenMonitorState(state) {
+      try {
+        localStorage.setItem(TOKEN_MONITOR_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function parseLocalDateOnly(yyyyMmDd) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(yyyyMmDd || '').trim());
+      if (!m) return null;
+      return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 0, 0, 0, 0);
+    }
+
+    function formatYmd(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function renderTokenMonitor() {
+      const tbody = document.getElementById('tokenMonitorTableBody');
+      const banner = document.getElementById('tokenExpiryAlertBanner');
+      const summaryEl = document.getElementById('tokenMonitorSummary');
+      if (!tbody) return;
+
+      const overrides = loadTokenMonitorState();
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const urgentItems = [];
+      let minRemaining = Infinity;
+
+      const rowsHtml = DEFAULT_TOKENS_META.map(meta => {
+        const hasOverride = Object.prototype.hasOwnProperty.call(overrides, meta.id);
+        const expiresAt = hasOverride ? overrides[meta.id].expiresAt : meta.expiresAt;
+        const expDate = expiresAt ? parseLocalDateOnly(expiresAt) : null;
+
+        let expCell = '<span style="color:#2D5A3C; font-weight:700;">永不過期</span>';
+        let remBadge = '<span style="display:inline-block; padding:0.18rem 0.55rem; border-radius:999px; background:#EAF2EC; color:#2D5A3C; font-size:0.76rem; font-weight:700;">∞ 永久</span>';
+        let remindCell = '<span style="color:var(--text-muted); font-size:0.8rem;">不需更新</span>';
+
+        if (expDate) {
+          const daysLeft = Math.round((expDate.getTime() - today.getTime()) / 86400000);
+          if (daysLeft < minRemaining) minRemaining = daysLeft;
+
+          const remindDt = new Date(expDate);
+          remindDt.setDate(remindDt.getDate() - 3);
+          const remindStr = formatYmd(remindDt);
+
+          let bg = '#EAF2EC';
+          let fg = '#2D5A3C';
+          let label = `剩 ${daysLeft} 天`;
+          if (daysLeft < 0) {
+            bg = '#FBE9E7';
+            fg = '#A6281E';
+            label = `已過期 ${Math.abs(daysLeft)} 天`;
+            urgentItems.push({ name: meta.name, daysLeft, expiresAt, renewUrl: meta.renewUrl, targetUrl: meta.targetUrl });
+          } else if (daysLeft <= 3) {
+            bg = '#FBE9E7';
+            fg = '#A6281E';
+            label = daysLeft === 0 ? '今天到期！' : `剩 ${daysLeft} 天 ⚠️`;
+            urgentItems.push({ name: meta.name, daysLeft, expiresAt, renewUrl: meta.renewUrl, targetUrl: meta.targetUrl });
+          } else if (daysLeft <= 7) {
+            bg = '#FDF4E7';
+            fg = '#9A5B13';
+            label = `剩 ${daysLeft} 天`;
+          }
+
+          expCell = `<button type="button" onclick="editTokenExpiry('${meta.id}')" title="點擊調整到期日" style="background:transparent; border:none; border-bottom:1px dashed #B5AEA2; cursor:pointer; font-weight:700; color:var(--text); padding:0; font-size:0.85rem;">${escapeHtml(expiresAt)} ✏️</button>`;
+          remBadge = `<span style="display:inline-block; padding:0.18rem 0.6rem; border-radius:999px; background:${bg}; color:${fg}; font-size:0.78rem; font-weight:700;">${label}</span>`;
+          remindCell = `<span style="font-weight:600; color:${daysLeft <= 3 ? '#A6281E' : 'var(--text)'};">${remindStr}</span>`;
+        } else if (meta.id !== 'fb_token') {
+          expCell = `<button type="button" onclick="editTokenExpiry('${meta.id}')" title="點擊調整到期日" style="background:transparent; border:none; border-bottom:1px dashed #B5AEA2; cursor:pointer; font-weight:700; color:#2D5A3C; padding:0; font-size:0.85rem;">永不過期 ✏️</button>`;
+        }
+
+        const renewBtn = meta.renewDays > 0
+          ? `<button type="button" onclick="renewTokenRecord('${meta.id}')" style="padding:0.22rem 0.55rem; border-radius:6px; border:1px solid #B7D5C2; background:#EEF7F1; color:#215434; font-size:0.74rem; font-weight:600; cursor:pointer;">✅ 已續期 +${meta.renewDays}天</button>`
+          : '';
+
+        return `
+          <tr>
+            <td>
+              <strong style="font-family:monospace; font-size:0.84rem;">${escapeHtml(meta.name)}</strong>
+              <div style="font-size:0.73rem; color:var(--text-muted); margin-top:0.12rem;">${escapeHtml(meta.usage)}</div>
+            </td>
+            <td style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(meta.typeLabel)}</td>
+            <td>${expCell}</td>
+            <td>${remBadge}</td>
+            <td>${remindCell}</td>
+            <td>
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center;">
+                ${renewBtn}
+                <a href="${meta.renewUrl}" target="_blank" rel="noopener" style="font-size:0.74rem; color:var(--primary); text-decoration:none; border:1px solid var(--border); padding:0.2rem 0.5rem; border-radius:6px; background:#fff;">${escapeHtml(meta.renewHint)} ↗</a>
+                <a href="${meta.targetUrl}" target="_blank" rel="noopener" style="font-size:0.74rem; color:#7A5A32; text-decoration:none; border:1px solid #E5D6BF; padding:0.2rem 0.5rem; border-radius:6px; background:#FAF6EF;">${escapeHtml(meta.targetHint)} ↗</a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.innerHTML = rowsHtml;
+
+      if (summaryEl) {
+        summaryEl.innerText = Number.isFinite(minRemaining)
+          ? `最近到期倒數：${minRemaining >= 0 ? `剩 ${minRemaining} 天` : `已過期 ${Math.abs(minRemaining)} 天`}`
+          : '全部 Token 皆為永久效期';
+      }
+
+      if (banner) {
+        if (urgentItems.length > 0) {
+          const listStr = urgentItems.map(u => {
+            const dTxt = u.daysLeft < 0 ? `已過期 ${Math.abs(u.daysLeft)} 天` : (u.daysLeft === 0 ? '今天到期' : `剩 ${u.daysLeft} 天`);
+            return `<strong>${escapeHtml(u.name)}</strong>（${dTxt}，${escapeHtml(u.expiresAt)}）`;
+          }).join('、');
+          banner.style.display = 'block';
+          banner.innerHTML = `<strong>⚠️ Token 即將到期提醒（≤ 3 天）：</strong>${listStr}，請記得更新並同步填入對應後台，更新後可在下方表格點擊「✅ 已續期」。`;
+        } else {
+          banner.style.display = 'none';
+          banner.innerHTML = '';
+        }
+      }
+    }
+
+    function renewTokenRecord(tokenId) {
+      const meta = DEFAULT_TOKENS_META.find(m => m.id === tokenId);
+      if (!meta || !meta.renewDays) return;
+      const next = new Date();
+      next.setHours(0, 0, 0, 0);
+      next.setDate(next.getDate() + meta.renewDays);
+      const nextStr = formatYmd(next);
+      const state = loadTokenMonitorState();
+      state[tokenId] = { expiresAt: nextStr };
+      saveTokenMonitorState(state);
+      renderTokenMonitor();
+    }
+
+    function editTokenExpiry(tokenId) {
+      const meta = DEFAULT_TOKENS_META.find(m => m.id === tokenId);
+      if (!meta) return;
+      const state = loadTokenMonitorState();
+      const cur = Object.prototype.hasOwnProperty.call(state, tokenId) ? (state[tokenId].expiresAt || 'never') : (meta.expiresAt || 'never');
+      const input = prompt(`設定 ${meta.name} 到期日（格式 YYYY-MM-DD，或輸入 never 表示永不過期）：`, cur);
+      if (input === null) return;
+      const trimmed = input.trim().toLowerCase();
+      if (trimmed === 'never' || trimmed === '永不過期' || trimmed === '') {
+        state[tokenId] = { expiresAt: null };
+      } else if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+        state[tokenId] = { expiresAt: trimmed };
+      } else {
+        alert('格式錯誤，請輸入 YYYY-MM-DD（例如 2027-03-01）或 never。');
+        return;
+      }
+      saveTokenMonitorState(state);
+      renderTokenMonitor();
+    }
+
+    function resetTokenMonitorDefaults() {
+      localStorage.removeItem(TOKEN_MONITOR_KEY);
+      renderTokenMonitor();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      renderTokenMonitor();
       renderHotClicksFromData();
       Promise.resolve(setLaunchRange()).finally(() => {
         syncCloudHotAnalytics();
