@@ -14,10 +14,13 @@
     "22499",
     "ext-hotpot-02",
     "ext-grp-tofu",
-    "ext-pts-101"
+    "ext-pts-101",
+    "22477",
+    "22508",
+    "22369"
   ],
-  "post_count": 3,
-  "daily_idx": 2,
+  "post_count": 4,
+  "daily_idx": 3,
   "runs": [
     {
       "at": "2026-12-04 10:04",
@@ -38,6 +41,13 @@
       "pillar": "daily",
       "threads": [
         "每週二三輪流範本｜範本二：0元免消費官方抽獎速報"
+      ]
+    },
+    {
+      "at": "2026-12-16 07:07",
+      "pillar": "daily",
+      "threads": [
+        "每週二三輪流範本｜範本三：抽 iPhone／家電大獎盤點"
       ]
     }
   ]
