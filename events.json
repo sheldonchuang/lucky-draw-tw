@@ -25,7 +25,7 @@
     "is_expired": false
   },
   {
-    "id": "epic-live-6001",
+    "id": "epic-live-5468",
     "title": "Epic Games 本週限時免費正版遊戲・《Skull and Bones Deluxe Edition》0元永久入庫收藏",
     "brand": "Epic Games",
     "tags": [
@@ -45,6 +45,30 @@
     "officialUrl": "https://store.epicgames.com/",
     "entry_types": [
       "小遊戲",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-rss-305ba5ea",
+    "title": "【誠品線上】【誠品線上🔥精明選物日】12/14-12/17快閃限定！質感品牌享誠品點3倍送(最高加贈300點)",
+    "brand": "誠品生活",
+    "dept_branch": "誠品線上",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/14 ~ 2026/12/17",
+    "deadline": "2026/12/17",
+    "qualification": "[誠品線上] 【誠品線上🔥精明選物日】12/14-12/17快閃限定！質感品牌享誠品點3倍送(最高加贈300點)（發布日 2026/12/14，點擊連結查看完整憑券／會員／門市適用細則）",
+    "prizes": [
+      "送(最高加贈300點)"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XNUZmdmE4U05ZanMtSVRXYkpCVzYtZFBzajlqbGRrYzhCdHIzcEtfNjZaby1tZW5NSWN1RjM3TElNMWxTdGQ0X2JPXzhiV1lVVUNLYUtKYnA0Zmc?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XNUZmdmE4U05ZanMtSVRXYkpCVzYtZFBzajlqbGRrYzhCdHIzcEtfNjZaby1tZW5NSWN1RjM3TElNMWxTdGQ0X2JPXzhiV1lVVUNLYUtKYnA0Zmc?oc=5",
+    "entry_types": [
       "免消費"
     ],
     "is_expired": false
@@ -200,7 +224,7 @@
     "is_expired": false
   },
   {
-    "id": "epic-up-7732",
+    "id": "epic-up-4229",
     "title": "Epic Games 下週預告限時免費大作・《Mystery Game 2 - Holiday Sale 2026》即將登場 0元領取",
     "brand": "Epic Games",
     "tags": [
@@ -224,8 +248,8 @@
     "is_expired": false
   },
   {
-    "id": "news-db119681",
-    "title": "【即時情報】星巴克優惠來了！連3天買1送1、指定飲品第2杯半價　限時開喝",
+    "id": "news-08a1fd18",
+    "title": "【即時情報】星巴克買一送一今起喝3天！第二杯半價咖啡優惠 購物全品項85折 | 美食旅遊 | 生活",
     "brand": "星巴克",
     "tags": [
       "買一送一",
@@ -234,62 +258,14 @@
     ],
     "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/19)",
     "deadline": "2026/12/19",
-    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 5 篇同檔期媒體報導，避免重複洗版）",
+    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 6 篇同檔期媒體報導，避免重複洗版）",
     "prizes": [
       "每日即時優惠情報"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9TZmxaVHlPSmVoMmZVOE83V1lWYlY3SEVubVhXWTUwd01CRVRkWnc5RV9tSDM1YlhtLU84ZzNsLTJXYmpYNmgtNtIBTEFVX3lxTE1KN0RST19tZzlYMW9Ua2VzLTF1eU01ZXFjdVhxc2JPNUpMSW5yLXJXRFlGV2pENEUxZ1VDR2VWQlNYQWlsQU15MlM4RW0?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9TZmxaVHlPSmVoMmZVOE83V1lWYlY3SEVubVhXWTUwd01CRVRkWnc5RV9tSDM1YlhtLU84ZzNsLTJXYmpYNmgtNtIBTEFVX3lxTE1KN0RST19tZzlYMW9Ua2VzLTF1eU01ZXFjdVhxc2JPNUpMSW5yLXJXRFlGV2pENEUxZ1VDR2VWQlNYQWlsQU15MlM4RW0?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE0tRDk0VnNmZUYxdXJxYjNQaC1KN3piaWlYanVmRHl6dTM1V0VMclpPcGlWVTlCU0tzNFlZSmM2LWFVZ0NPZ0M5SlJ3M2o?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE0tRDk0VnNmZUYxdXJxYjNQaC1KN3piaWlYanVmRHl6dTM1V0VMclpPcGlWVTlCU0tzNFlZSmM2LWFVZ0NPZ0M5SlJ3M2o?oc=5",
     "promo_group": "drinks",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-90ecca41",
-    "title": "【即時情報】CoCo、珍煮丹奶茶買一送一！「奶茶三兄弟」第２杯０元，免費送紅茶拿鐵",
-    "brand": "CoCo",
-    "tags": [
-      "買一送一",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/19)",
-    "deadline": "2026/12/19",
-    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE02RHFWM0hnUkx6bXFBSnExMTI4T2hYZ0dTaGdVb19iaXk0YnN2WGxoY0ZWZXRXWDZ1X191cllsRzBIVTlaMzNRdHB4S3h4TjhJSXlsZA?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE02RHFWM0hnUkx6bXFBSnExMTI4T2hYZ0dTaGdVb19iaXk0YnN2WGxoY0ZWZXRXWDZ1X191cllsRzBIVTlaMzNRdHB4S3h4TjhJSXlsZA?oc=5",
-    "promo_group": "drinks",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-6fb7e598",
-    "title": "【即時情報】肯德基「紙包雞、蛋撻、炸雞」買1送1 拿坡里也折扣",
-    "brand": "肯德基",
-    "tags": [
-      "買一送一",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/19)",
-    "deadline": "2026/12/19",
-    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 4 篇同檔期媒體報導，避免重複洗版）",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5uMlV1Z3Y3blIwRlJpUmYxSTlKX3dTVG9RdDJXYUdjQ1lKajhWSUx1UDVvUzI0T3E0a291V013ZjNPUjR4cUpiWDRQR2F2dw?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5uMlV1Z3Y3blIwRlJpUmYxSTlKX3dTVG9RdDJXYUdjQ1lKajhWSUx1UDVvUzI0T3E0a291V013ZjNPUjR4cUpiWDRQR2F2dw?oc=5",
-    "promo_group": "fastfood",
     "entry_types": [
       "追蹤帳號",
       "免消費"
@@ -321,10 +297,80 @@
     "is_expired": false
   },
   {
-    "id": "news-9f676e88",
-    "title": "【即時情報】台北大巨蛋跨年夜優惠！王品7品牌延長營業 最晚開到凌晨3點",
+    "id": "news-1c456352",
+    "title": "【即時情報】紙包雞太夯！肯德基宣布買一送一 櫃台及自助點餐機不開放了",
+    "brand": "肯德基",
+    "tags": [
+      "買一送一",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/19)",
+    "deadline": "2026/12/19",
+    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 4 篇同檔期媒體報導，避免重複洗版）",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9BU0Y4S1BYZ0lRdEpNb0F6T1F4bHptREJiQy1WblJid0RNamJFM3VlZkp6MTIxanMyejRsNXladTBVdFlST2ZkQUZxWFM0QUdNS3FmRDJDRFdNNUtWZzR0UVk2d012NnhEZVY1OHUxRHBMLTU3UGVPcExwV3QxUQ?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9BU0Y4S1BYZ0lRdEpNb0F6T1F4bHptREJiQy1WblJid0RNamJFM3VlZkp6MTIxanMyejRsNXladTBVdFlST2ZkQUZxWFM0QUdNS3FmRDJDRFdNNUtWZzR0UVk2d012NnhEZVY1OHUxRHBMLTU3UGVPcExwV3QxUQ?oc=5",
+    "promo_group": "fastfood",
+    "entry_types": [
+      "追蹤帳號",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-8e449c9d",
+    "title": "【即時情報】爭鮮30元抽聖誕盲盒！加入LINE抽iPhone、鮭魚壽司免費吃",
+    "brand": "爭鮮",
+    "tags": [
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/19)",
+    "deadline": "2026/12/19",
+    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 2 篇同檔期媒體報導，避免重複洗版）",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBxNi1ncXUxXzZjSkl4cUMxdVpfT1paUmd1aXpnYjZvTUpwOXZWQWswUHY0ekd1NWhHWlNfZm1YdGpidzU1MS1PaVFNTTg0TlhaVGUtRWg3MUhzbHVq?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBxNi1ncXUxXzZjSkl4cUMxdVpfT1paUmd1aXpnYjZvTUpwOXZWQWswUHY0ekd1NWhHWlNfZm1YdGpidzU1MS1PaVFNTTg0TlhaVGUtRWg3MUhzbHVq?oc=5",
+    "promo_group": "restaurant",
+    "entry_types": [
+      "追蹤帳號",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-94144c2f",
+    "title": "【即時情報】台北跨年續攤不怕餓！王品旗下7品牌搶客 這家火鍋開到凌晨3點",
     "brand": "王品",
     "tags": [
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/19)",
+    "deadline": "2026/12/19",
+    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 2 篇同檔期媒體報導，避免重複洗版）",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oM2ZyOFEwWjlwcG9VcXBkR0phbjc1RDk0a3hiSlRqeEFJdEJvOVoyQk9RWGR3bmZQQWFnb3VyQ19uM3RUdXNkUkF3WnBSeWhPODNCQ0R6U3VXUdIBX0FVX3lxTE96SW5sU01WZ1RFajVLWVpMVFB5czdxMHhZMUJINFRCeXhqc3BBWEFzZHJTOXJrMnpGOTBVSDBJNk9wNFdsa193OWc3c1BkTU93QjdpQnZUQ1ZOZjlmZG00?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oM2ZyOFEwWjlwcG9VcXBkR0phbjc1RDk0a3hiSlRqeEFJdEJvOVoyQk9RWGR3bmZQQWFnb3VyQ19uM3RUdXNkUkF3WnBSeWhPODNCQ0R6U3VXUdIBX0FVX3lxTE96SW5sU01WZ1RFajVLWVpMVFB5czdxMHhZMUJINFRCeXhqc3BBWEFzZHJTOXJrMnpGOTBVSDBJNk9wNFdsa193OWc3c1BkTU93QjdpQnZUQ1ZOZjlmZG00?oc=5",
+    "promo_group": "restaurant",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-be956e1c",
+    "title": "【即時情報】王品牛排、石二鍋連14天買1送1！　王品19品牌優惠一次看",
+    "brand": "王品",
+    "tags": [
+      "買一送一",
       "熱門好康"
     ],
     "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/19)",
@@ -334,11 +380,12 @@
       "每日即時優惠情報"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxONXRiY2ViQUVRRDhtSDFteEgwTHVYVTlHZHA2Z3JBUW9pdENyTFJrakpNdHA4R3o4UU9fNXhQVEhKcUJBbTZZb19pSDVtZVhGUndvVTIyQ3p0ZXR3a3hlakNKUWhpYmZNOFN1T2syal9FQk0ycmJ6dDNvM2hwZGN4S29TVTRfWnhIT3AzQ0tFbjhIc29lby1ObEpfdnV3UHRENTluSUc2dWtBX1ZiZkNmVERWVkJuXzQ0a3pyeEZnVTFWNGx3cXBsdW5qU1NMQ0x4RkVkS3FaM3FNUHd6VWgzbC1CLUFCaWtyekxURXhJTTNpa3RPMlZ6bTc2TVFtQkFZYWxua3g0M2ZMN0NRQjNTWHVwVmthUERUWlZHSEl5bjRHUGxEM0dPV1QzblRoVTZMaVN0YVJnclE2dWhTYUFHdHlsWHFuLU91UWlPdUhweF9QNmJFQUVhZGoxWWlZSHFPajFrVnJfbDNyOURuTUtyQ24zbjRGczRa?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxONXRiY2ViQUVRRDhtSDFteEgwTHVYVTlHZHA2Z3JBUW9pdENyTFJrakpNdHA4R3o4UU9fNXhQVEhKcUJBbTZZb19pSDVtZVhGUndvVTIyQ3p0ZXR3a3hlakNKUWhpYmZNOFN1T2syal9FQk0ycmJ6dDNvM2hwZGN4S29TVTRfWnhIT3AzQ0tFbjhIc29lby1ObEpfdnV3UHRENTluSUc2dWtBX1ZiZkNmVERWVkJuXzQ0a3pyeEZnVTFWNGx3cXBsdW5qU1NMQ0x4RkVkS3FaM3FNUHd6VWgzbC1CLUFCaWtyekxURXhJTTNpa3RPMlZ6bTc2TVFtQkFZYWxua3g0M2ZMN0NRQjNTWHVwVmthUERUWlZHSEl5bjRHUGxEM0dPV1QzblRoVTZMaVN0YVJnclE2dWhTYUFHdHlsWHFuLU91UWlPdUhweF9QNmJFQUVhZGoxWWlZSHFPajFrVnJfbDNyOURuTUtyQ24zbjRGczRa?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9BS3JEeUE3WkJNOWpBNlcxbEdqaExNc3hBUURWMzBCdk52OHRvNVBLNGJrb2J0aEJiR2FyU1d5T1pVbVdldTBYbdIBTEFVX3lxTE1DaTBfaFZUNHo2VE10Y2NlSGhrN080ZGZFQ1pCUWNfekxKRm1rNFI1MWZuTU91d3QyZ1ZFTmlnZWpGeUhkbTRlNmRkX1Q?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9BS3JEeUE3WkJNOWpBNlcxbEdqaExNc3hBUURWMzBCdk52OHRvNVBLNGJrb2J0aEJiR2FyU1d5T1pVbVdldTBYbdIBTEFVX3lxTE1DaTBfaFZUNHo2VE10Y2NlSGhrN080ZGZFQ1pCUWNfekxKRm1rNFI1MWZuTU91d3QyZ1ZFTmlnZWpGeUhkbTRlNmRkX1Q?oc=5",
     "promo_group": "restaurant",
     "entry_types": [
-      "追蹤帳號"
+      "追蹤帳號",
+      "免消費"
     ],
     "is_expired": false
   },
@@ -367,101 +414,8 @@
     "is_expired": false
   },
   {
-    "id": "news-e548a735",
-    "title": "【即時情報】爭鮮30元聖誕盲盒回歸！綁定LINE好友週週抽iPhone、30盤鮭魚壽司免費吃",
-    "brand": "爭鮮",
-    "tags": [
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/19)",
-    "deadline": "2026/12/19",
-    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMixgJBVV95cUxNcVcwemtIcTdvVlozem05MHpTZzNOdDU0bzBWVUVncXBTUDhvQkE2VWcyTG1pbDhVTmN6blNwVXdFdG11MExaWWx3NHBMWVBBVHlLdGNyTGN6bVBZWk9mSG1lQXNRRzU0RUZQRWZDX3c3TDZBNHZuSzRZSll1bTVQQnFoa01td1ZLaHNHNnd1ZnVFTXRxUEp6MmlmWEpYWTlGR3NrQl9iZFZPWE5QRG9ySmo1Z3lkUVduOXZHb1J3V29DX0VGSFJzLXhBamhyTWxQek8zTGxwaFhIRm1uX3ZkZDNTakp0S1E4V1dqUTUzT3ZZZDVSUmlPM1NyNHV5NlItMElSVVdXSnZqaVZQYThGWEZwZENXOElmbF9OMVBPcGF3QTVWLU5yUjlOaEFIOWJpSEpGeW1STU80YjluZzdpX3lmbm5sUQ?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMixgJBVV95cUxNcVcwemtIcTdvVlozem05MHpTZzNOdDU0bzBWVUVncXBTUDhvQkE2VWcyTG1pbDhVTmN6blNwVXdFdG11MExaWWx3NHBMWVBBVHlLdGNyTGN6bVBZWk9mSG1lQXNRRzU0RUZQRWZDX3c3TDZBNHZuSzRZSll1bTVQQnFoa01td1ZLaHNHNnd1ZnVFTXRxUEp6MmlmWEpYWTlGR3NrQl9iZFZPWE5QRG9ySmo1Z3lkUVduOXZHb1J3V29DX0VGSFJzLXhBamhyTWxQek8zTGxwaFhIRm1uX3ZkZDNTakp0S1E4V1dqUTUzT3ZZZDVSUmlPM1NyNHV5NlItMElSVVdXSnZqaVZQYThGWEZwZENXOElmbF9OMVBPcGF3QTVWLU5yUjlOaEFIOWJpSEpGeW1STU80YjluZzdpX3lmbm5sUQ?oc=5",
-    "promo_group": "restaurant",
-    "entry_types": [
-      "追蹤帳號",
-      "註冊會員",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-e84a975b",
-    "title": "【即時情報】王品兩大品牌聖誕優惠來了！千元有找爽吃A5和牛、打卡再送海陸大餐",
-    "brand": "王品",
-    "tags": [
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/14 發布，追蹤至 2026/12/19)",
-    "deadline": "2026/12/19",
-    "qualification": "每日即時情報追蹤（2026/12/14 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1yUjc1cktzMTI0dXR0S3ZSTjVSbnlCZVA1VjNxUUxIXy1UZ2ZMaVVhTWhabGhZYlpWeVgwTGNDeXNwN2lPR3dlRFM3eGlNR09n0gFWQVVfeXFMTlU0VVI1bWs0Y3BxRTZkalZ4V25Dc1B0LWFPX1NmTktybkxsbmVzeFFnR2VuRGo2X09YRlp6c2x0WlFmOHctdF83YXZIc3YzY1N6dlpnQnc?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1yUjc1cktzMTI0dXR0S3ZSTjVSbnlCZVA1VjNxUUxIXy1UZ2ZMaVVhTWhabGhZYlpWeVgwTGNDeXNwN2lPR3dlRFM3eGlNR09n0gFWQVVfeXFMTlU0VVI1bWs0Y3BxRTZkalZ4V25Dc1B0LWFPX1NmTktybkxsbmVzeFFnR2VuRGo2X09YRlp6c2x0WlFmOHctdF83YXZIc3YzY1N6dlpnQnc?oc=5",
-    "promo_group": "restaurant",
-    "entry_types": [
-      "分享打卡",
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-3c123f23",
-    "title": "【即時情報】到「阪前」浪漫約會 姓名與「4字」同音享第2客75折",
-    "brand": "壽司火鍋燒肉拉麵豬排",
-    "tags": [
-      "買一送一",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/19)",
-    "deadline": "2026/12/19",
-    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE85YVlCVVk4eGNXMTNycjE5RnhQSzk1b3lNMV93M1dSVUdaUkhFaXp3XzdLV2ExY015VVhEZGc1NzIzWDBnR2g5bnYwOUJXMURfaE8zTVBwTm1GQQ?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE85YVlCVVk4eGNXMTNycjE5RnhQSzk1b3lNMV93M1dSVUdaUkhFaXp3XzdLV2ExY015VVhEZGc1NzIzWDBnR2g5bnYwOUJXMURfaE8zTVBwTm1GQQ?oc=5",
-    "promo_group": "restaurant",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-c90dafc2",
-    "title": "【即時情報】限定一日！12.15「壽司郎」免費送「生三文魚」及「三文魚壽司碟」",
-    "brand": "壽司郎",
-    "tags": [
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/14 發布，追蹤至 2026/12/19)",
-    "deadline": "2026/12/19",
-    "qualification": "每日即時情報追蹤（2026/12/14 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB0WWU3TUQyOU5RcmtaeHcxbURveGxlLXVRSXo5UHRRSzdmR0dnS1V4Q0g4dGVwNHZYaFhudmdvSWItaWRyR0lySUdUV3ZXNG4weGczeS1NYWpPVHZTY2ZISFU3SlJUSnFBUHhYMFRkUDRVUGZVU2Nr?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB0WWU3TUQyOU5RcmtaeHcxbURveGxlLXVRSXo5UHRRSzdmR0dnS1V4Q0g4dGVwNHZYaFhudmdvSWItaWRyR0lySUdUV3ZXNG4weGczeS1NYWpPVHZTY2ZISFU3SlJUSnFBUHhYMFRkUDRVUGZVU2Nr?oc=5",
-    "promo_group": "restaurant",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
     "id": "news-f2eabc42",
-    "title": "【即時情報】全聯、愛買連7天「冬至湯圓優惠」快買！ 開心果、奶油芋泥有創意",
+    "title": "【即時情報】全聯、愛買連7天「冬至湯圓優惠」快買！　開心果、奶油芋泥有創意",
     "brand": "全聯",
     "tags": [
       "每週特價",
@@ -474,8 +428,8 @@
       "每日即時優惠情報"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNSzZoTTNBXzhYUlViX0ZCQVd6MmdTS1MyanFRNzMxb0Y0VEpNMmtwMlA2dzMtbjNtanBjaHdiSWw1bWF1Ym5BSndsZi1vdTcxZzREU1gxSTRLXzVkSGJnZ2dyZzB6c0VRLW9BRHd6YzMteTFxS0xFSldSVWJSZWtaLU1LbmRKSk90Z09TcENYaG0wNUdOLVplX2c1RDZRMktILWhNS1JvTXlSWW52OGU5dzhpM1VQNHQ3YmtZVmJpNlFRTEQtZ1VOc0k3a3VJN0g0R0ROeEJyR08wVXMxT3JweDJGNWVWN2hMUTk5QlZQTVZnbUhGQWY5T01EdlpjbGlnTUdBWHFpRW8ta1hqbzUxemhXUWlnTjB1aDZvTG8tYWN0UktIbGc?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNSzZoTTNBXzhYUlViX0ZCQVd6MmdTS1MyanFRNzMxb0Y0VEpNMmtwMlA2dzMtbjNtanBjaHdiSWw1bWF1Ym5BSndsZi1vdTcxZzREU1gxSTRLXzVkSGJnZ2dyZzB6c0VRLW9BRHd6YzMteTFxS0xFSldSVWJSZWtaLU1LbmRKSk90Z09TcENYaG0wNUdOLVplX2c1RDZRMktILWhNS1JvTXlSWW52OGU5dzhpM1VQNHQ3YmtZVmJpNlFRTEQtZ1VOc0k3a3VJN0g0R0ROeEJyR08wVXMxT3JweDJGNWVWN2hMUTk5QlZQTVZnbUhGQWY5T01EdlpjbGlnTUdBWHFpRW8ta1hqbzUxemhXUWlnTjB1aDZvTG8tYWN0UktIbGc?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBjei0tOGVqeXNla19SaEhXSS04NzRqUHJzYUZIamZEYk9CYXRGYm4zVWUwbklZUzNDMGVoWkNQVVRRZEdfNlJaRtIBTEFVX3lxTFAwSUVOS0g3SmFORVd2bUgzVnliV3EyWTRkdUI2dHR3NFFvd3NkTzl2c1RxNkhjZzRPdmFhQ1pLZUJoVmpzX0l5eXJlbHY?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBjei0tOGVqeXNla19SaEhXSS04NzRqUHJzYUZIamZEYk9CYXRGYm4zVWUwbklZUzNDMGVoWkNQVVRRZEdfNlJaRtIBTEFVX3lxTFAwSUVOS0g3SmFORVd2bUgzVnliV3EyWTRkdUI2dHR3NFFvd3NkTzl2c1RxNkhjZzRPdmFhQ1pLZUJoVmpzX0l5eXJlbHY?oc=5",
     "promo_group": "supermarket",
     "entry_types": [
       "追蹤帳號"
@@ -670,7 +624,7 @@
   },
   {
     "id": "news-3c52dc84",
-    "title": "【即時情報】限5天！7-11買一送一　全家半價餅乾15元、美廉社大罐洗碗精34元",
+    "title": "【即時情報】限5天！7-11買一送一 全家半價餅乾15元、美廉社大罐洗碗精34元 | 生活消費 | 生活",
     "brand": "7-11",
     "tags": [
       "買一送一",
@@ -684,8 +638,33 @@
       "每日即時優惠情報"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5TS2NtV09VZGdjdjdrLUgzbFhuTXNRMkhyTFBNNWJtUEEzNlVtbV9TNUVQQ254OFdKcFpuUkZYeWp1ZktxeVlBSmVTTy3SAVJBVV95cUxOcUdiTUFpNmt4OXpPVGtMYlVNOE5ubDZuWnNRSUhSRW9WM0taWGU0VlJHMmd1NWhqTUZWYlUtdEdkZjJxZU5zTnFaYThLU2pmYXRn?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5TS2NtV09VZGdjdjdrLUgzbFhuTXNRMkhyTFBNNWJtUEEzNlVtbV9TNUVQQ254OFdKcFpuUkZYeWp1ZktxeVlBSmVTTy3SAVJBVV95cUxOcUdiTUFpNmt4OXpPVGtMYlVNOE5ubDZuWnNRSUhSRW9WM0taWGU0VlJHMmd1NWhqTUZWYlUtdEdkZjJxZU5zTnFaYThLU2pmYXRn?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5TS2NtV09VZGdjdjdrLUgzbFhuTXNRMkhyTFBNNWJtUEEzNlVtbV9TNUVQQ254OFdKcFpuUkZYeWp1ZktxeVlBSmVTTy0?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5TS2NtV09VZGdjdjdrLUgzbFhuTXNRMkhyTFBNNWJtUEEzNlVtbV9TNUVQQ254OFdKcFpuUkZYeWp1ZktxeVlBSmVTTy0?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-875a03f1",
+    "title": "【即時情報】泡麵、卡布奇諾「買1送1」　超商連5天優惠一次看",
+    "brand": "超商藥妝週末特價",
+    "tags": [
+      "買一送一",
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/19)",
+    "deadline": "2026/12/19",
+    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5xMDdxQndYUFZxSmhnenNjaDRTVTBjNzlCTjJwdUZmTENJRW5SaFo1NEk4UGZxZnBtenZUNkZaVDBHeW1DUDdBRmFwVjdDMUNTdV9LV01aZmw5NE1CZmfSAUtBVV95cUxPbmN1X1lVZzlneTctOWN3WDI0Z1hpOGl4a1JZN1dTbEpOaTZxb3N4emM0Q2pPTTJubXVBdF9ET3dEZkdHNktydzZQZEE?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5xMDdxQndYUFZxSmhnenNjaDRTVTBjNzlCTjJwdUZmTENJRW5SaFo1NEk4UGZxZnBtenZUNkZaVDBHeW1DUDdBRmFwVjdDMUNTdV9LV01aZmw5NE1CZmfSAUtBVV95cUxPbmN1X1lVZzlneTctOWN3WDI0Z1hpOGl4a1JZN1dTbEpOaTZxb3N4emM0Q2pPTTJubXVBdF9ET3dEZkdHNktydzZQZEE?oc=5",
     "promo_group": "supermarket",
     "entry_types": [
       "追蹤帳號",
@@ -704,7 +683,7 @@
     ],
     "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/19)",
     "deadline": "2026/12/19",
-    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 2 篇同檔期媒體報導，避免重複洗版）",
+    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
     "prizes": [
       "每日即時優惠情報"
     ],
@@ -987,6 +966,27 @@
     "is_expired": false
   },
   {
+    "id": "22483",
+    "title": "7-11穀萃蕎麥國寶茶嚴選在地獨家抽喬山多感舒眼摩",
+    "brand": "佳格",
+    "tags": [
+      "超商專區"
+    ],
+    "time": "2026/11/25(三) ~ 2026/12/22(二)",
+    "deadline": "2026/12/22",
+    "qualification": "",
+    "prizes": [
+      "官方大獎（詳見活動官網）"
+    ],
+    "imageUrl": "https://onelife.tw/img/a/22483b.jpg",
+    "activityUrl": "https://dr.sfworldwide.com/index.aspx?a=1200",
+    "officialUrl": "https://www.sfworldwide.com/",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "22446",
     "title": "果力水抽獎喝果力水抽東京雙人來回機票、Swtich2",
     "brand": "精選品牌",
@@ -1027,27 +1027,6 @@
     "officialUrl": "https://www.7-11.com.tw/",
     "entry_types": [
       "消費登錄"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "22483",
-    "title": "7-11穀萃蕎麥國寶茶嚴選在地獨家抽喬山多感舒眼摩",
-    "brand": "佳格",
-    "tags": [
-      "超商專區"
-    ],
-    "time": "2026/11/25(三) ~ 2026/12/22(二)",
-    "deadline": "2026/12/22",
-    "qualification": "",
-    "prizes": [
-      "官方大獎（詳見活動官網）"
-    ],
-    "imageUrl": "https://onelife.tw/img/a/22483b.jpg",
-    "activityUrl": "https://dr.sfworldwide.com/index.aspx?a=1200",
-    "officialUrl": "https://www.sfworldwide.com/",
-    "entry_types": [
-      "免消費"
     ],
     "is_expired": false
   },
@@ -1283,7 +1262,7 @@
   },
   {
     "id": "dept-rss-f918c908",
-    "title": "【誠品生活】逛誠品打翻水毀整排書！她砸1.4萬元全買下　還免費送人：超有品",
+    "title": "【誠品生活】逛誠品打翻水毀整排書！她砸1.4萬元全買下 還免費送人：超有品 | 新奇網搜 | 生活",
     "brand": "誠品生活",
     "dept_branch": "誠品生活",
     "tags": [
@@ -1293,13 +1272,13 @@
     "promo_group": "retail",
     "time": "2026/12/14 ~ 2026/12/28",
     "deadline": "2026/12/28",
-    "qualification": "[誠品生活] 逛誠品打翻水毀整排書！她砸1.4萬元全買下　還免費送人：超有品（發布日 2026/12/14，點擊連結查看完整憑券／會員／門市適用細則）",
+    "qualification": "[誠品生活] 逛誠品打翻水毀整排書！她砸1.4萬元全買下 還免費送人：超有品 | 新奇網搜 | 生活（發布日 2026/12/14，點擊連結查看完整憑券／會員／門市適用細則）",
     "prizes": [
-      "送人：超有品"
+      "送人：超有品 | 新奇網搜 | 生活"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5SdGYxdXdZYlBfcHU5eE1mYWRqZkM1c0tocklVX0sxRXZRdlpqMjBtWTlvNzU0S0pFQXU5SThmUC0ybmhUajdHNEFDNXXSAVJBVV95cUxQVVdRaEE0UlBWVFpteWQxS0VidlJkUWJlV0lwbGdfNXlfdWUtc1FTMjFCWkRCMnNVM1dyb0RHM3lGOGFyVFRYMDJaWm52TUhSd053?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5SdGYxdXdZYlBfcHU5eE1mYWRqZkM1c0tocklVX0sxRXZRdlpqMjBtWTlvNzU0S0pFQXU5SThmUC0ybmhUajdHNEFDNXXSAVJBVV95cUxQVVdRaEE0UlBWVFpteWQxS0VidlJkUWJlV0lwbGdfNXlfdWUtc1FTMjFCWkRCMnNVM1dyb0RHM3lGOGFyVFRYMDJaWm52TUhSd053?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5SdGYxdXdZYlBfcHU5eE1mYWRqZkM1c0tocklVX0sxRXZRdlpqMjBtWTlvNzU0S0pFQXU5SThmUC0ybmhUajdHNEFDNXU?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5SdGYxdXdZYlBfcHU5eE1mYWRqZkM1c0tocklVX0sxRXZRdlpqMjBtWTlvNzU0S0pFQXU5SThmUC0ybmhUajdHNEFDNXU?oc=5",
     "entry_types": [
       "免消費"
     ],
@@ -4227,12 +4206,12 @@
     "is_expired": false
   },
   {
-    "id": "22402",
-    "title": "旺旺抽獎好運祭米戀新生活抽3C家電好禮",
-    "brand": "旺旺",
+    "id": "22421",
+    "title": "Panasonic電池抽獎小北百貨限定年末滿額抽iPhone18",
+    "brand": "Panasonic",
     "tags": [
-      "抽家電",
-      "抽3C"
+      "抽iPhone",
+      "抽家電"
     ],
     "time": "2026/10/1(四) ~ 2026/12/31(四)",
     "deadline": "2026/12/31",
@@ -4240,54 +4219,138 @@
     "prizes": [
       "官方大獎（詳見活動官網）"
     ],
-    "imageUrl": "https://onelife.tw/img/a/22402b.jpg",
-    "activityUrl": "https://ad.wanthome.com.tw/2026RiceQ3/",
-    "officialUrl": "http://www.wanthome.com.tw/",
+    "imageUrl": "https://onelife.tw/img/a/22421b.jpg",
+    "activityUrl": "https://panasonicbattery.hengstyle.com/lottery-content/A56436c2181d",
+    "officialUrl": "https://www.panasonic.com/tw/",
     "entry_types": [
       "免消費"
     ],
     "is_expired": false
   },
   {
-    "id": "22494",
-    "title": "淡麗啤酒抽獎一起Chill到年底抽LINE POINTS",
-    "brand": "台灣麒麟",
+    "id": "22436",
+    "title": "新竹市購物節抽獎買購新竹好市發生抽特斯拉、30萬購物金",
+    "brand": "精選品牌",
     "tags": [
-      "免費領點"
+      "抽現金"
     ],
-    "time": "2026/11/25(三) ~ 2026/12/31(四)",
+    "time": "2026/10/1(四) ~ 2026/12/31(四)",
     "deadline": "2026/12/31",
     "qualification": "",
     "prizes": [
       "官方大獎（詳見活動官網）"
     ],
-    "imageUrl": "https://onelife.tw/img/a/22494b.jpg",
-    "activityUrl": "https://www.kirin.com.tw/news-detail.php?id=818",
-    "officialUrl": "https://www.kirin.com.tw/",
+    "imageUrl": "https://onelife.tw/img/a/22436b.jpg",
+    "activityUrl": "https://shopping.hccg.gov.tw/",
+    "officialUrl": "https://www.hccg.gov.tw/",
     "entry_types": [
       "免消費"
     ],
     "is_expired": false
   },
   {
-    "id": "22369",
-    "title": "桂冠飯麵抽獎學校限定開學飽胃戰抽Switch2",
-    "brand": "桂冠",
+    "id": "22470",
+    "title": "利口樂抽獎秋遊森呼吸與IU集盒出發抽IU周邊",
+    "brand": "利口樂",
     "tags": [
-      "抽家電",
-      "抽3C"
+      "熱門好康"
     ],
-    "time": "2026/9/11(五) ~ 2026/12/31(四)",
+    "time": "2026/10/28(三) ~ 2026/12/31(四)",
     "deadline": "2026/12/31",
     "qualification": "",
     "prizes": [
       "官方大獎（詳見活動官網）"
     ],
-    "imageUrl": "https://onelife.tw/img/a/22369b.jpg",
-    "activityUrl": "https://www.laurel.com.tw/index.php?action=activity&id=123",
-    "officialUrl": "https://www.laurel.com.tw/",
+    "imageUrl": "https://onelife.tw/img/a/22470b.jpg",
+    "activityUrl": "https://www.surveycake.com/s/3qQzM",
+    "officialUrl": "https://www.ricola.com/zh-tw",
     "entry_types": [
       "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "22456",
+    "title": "慶豐食品抽獎歡慶40週年抽飛利浦氣炸鍋",
+    "brand": "精選品牌",
+    "tags": [
+      "抽家電"
+    ],
+    "time": "2026/11/1(日) ~ 2026/12/31(四)",
+    "deadline": "2026/12/31",
+    "qualification": "",
+    "prizes": [
+      "官方大獎（詳見活動官網）"
+    ],
+    "imageUrl": "https://onelife.tw/img/a/22456b.jpg",
+    "activityUrl": "https://www.qingfengfood.com/zh-TW/pages/40th-anniversary",
+    "officialUrl": "https://www.qingfengfood.com/",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "22492",
+    "title": "花仙子抽獎雙12限定發票登錄抽泡泡瑪特超人氣好禮",
+    "brand": "花仙子",
+    "tags": [
+      "登錄發票即抽"
+    ],
+    "time": "2026/12/1(二) ~ 2026/12/31(四)",
+    "deadline": "2026/12/31",
+    "qualification": "",
+    "prizes": [
+      "官方大獎（詳見活動官網）"
+    ],
+    "imageUrl": "https://onelife.tw/img/a/22492b.jpg",
+    "activityUrl": "https://www.farcent.com.tw/news-in/C33zI4fhS7uz0JsA",
+    "officialUrl": "https://www.farcent.com.tw/",
+    "entry_types": [
+      "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "22464",
+    "title": "刷樂抽獎11-12月年末感謝祭抽LG第二代閨蜜機",
+    "brand": "刷樂",
+    "tags": [
+      "熱門好康"
+    ],
+    "time": "2026/10/25(日) ~ 2026/12/31(四)",
+    "deadline": "2026/12/31",
+    "qualification": "",
+    "prizes": [
+      "官方大獎（詳見活動官網）"
+    ],
+    "imageUrl": "https://onelife.tw/img/a/22464b.jpg",
+    "activityUrl": "https://www.shallop.com.tw/blogs/news/261112",
+    "officialUrl": "https://www.shallop.com.tw/",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "22093",
+    "title": "嬌聯抽獎發票登錄月月抽5千超商禮券好禮",
+    "brand": "精選品牌",
+    "tags": [
+      "超商專區",
+      "登錄發票即抽"
+    ],
+    "time": "2026/1/1(四) ~ 2026/12/31(四)",
+    "deadline": "2026/12/31",
+    "qualification": "",
+    "prizes": [
+      "官方大獎（詳見活動官網）"
+    ],
+    "imageUrl": "https://onelife.tw/img/a/22093b.jpg",
+    "activityUrl": "https://events.ucc.com.tw/21",
+    "officialUrl": "https://www.ucc.com.tw/",
+    "entry_types": [
+      "消費登錄"
     ],
     "is_expired": false
   },
@@ -4310,27 +4373,6 @@
     "officialUrl": "https://www.ctbcbank.com/",
     "entry_types": [
       "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "22503",
-    "title": "悅氏抽獎聖誕小悅幸邀請好友抽饗饗旭集島語餐券",
-    "brand": "悅氏",
-    "tags": [
-      "熱門好康"
-    ],
-    "time": "2026/12/3(四) ~ 2026/12/31(四)",
-    "deadline": "2026/12/31",
-    "qualification": "",
-    "prizes": [
-      "官方大獎（詳見活動官網）"
-    ],
-    "imageUrl": "https://onelife.tw/img/a/22503b.jpg",
-    "activityUrl": "https://www.yeswater.com.tw/",
-    "officialUrl": "http://www.yeswater.com.tw/",
-    "entry_types": [
-      "邀請好友"
     ],
     "is_expired": false
   },
@@ -4401,95 +4443,33 @@
     "is_expired": false
   },
   {
-    "id": "22456",
-    "title": "慶豐食品抽獎歡慶40週年抽飛利浦氣炸鍋",
-    "brand": "精選品牌",
-    "tags": [
-      "抽家電"
-    ],
-    "time": "2026/11/1(日) ~ 2026/12/31(四)",
-    "deadline": "2026/12/31",
-    "qualification": "",
-    "prizes": [
-      "官方大獎（詳見活動官網）"
-    ],
-    "imageUrl": "https://onelife.tw/img/a/22456b.jpg",
-    "activityUrl": "https://www.qingfengfood.com/zh-TW/pages/40th-anniversary",
-    "officialUrl": "https://www.qingfengfood.com/",
-    "entry_types": [
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "22492",
-    "title": "花仙子抽獎雙12限定發票登錄抽泡泡瑪特超人氣好禮",
-    "brand": "花仙子",
-    "tags": [
-      "登錄發票即抽"
-    ],
-    "time": "2026/12/1(二) ~ 2026/12/31(四)",
-    "deadline": "2026/12/31",
-    "qualification": "",
-    "prizes": [
-      "官方大獎（詳見活動官網）"
-    ],
-    "imageUrl": "https://onelife.tw/img/a/22492b.jpg",
-    "activityUrl": "https://www.farcent.com.tw/news-in/C33zI4fhS7uz0JsA",
-    "officialUrl": "https://www.farcent.com.tw/",
-    "entry_types": [
-      "消費登錄"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "22464",
-    "title": "刷樂抽獎11-12月年末感謝祭抽LG第二代閨蜜機",
-    "brand": "刷樂",
+    "id": "22503",
+    "title": "悅氏抽獎聖誕小悅幸邀請好友抽饗饗旭集島語餐券",
+    "brand": "悅氏",
     "tags": [
       "熱門好康"
     ],
-    "time": "2026/10/25(日) ~ 2026/12/31(四)",
+    "time": "2026/12/3(四) ~ 2026/12/31(四)",
     "deadline": "2026/12/31",
     "qualification": "",
     "prizes": [
       "官方大獎（詳見活動官網）"
     ],
-    "imageUrl": "https://onelife.tw/img/a/22464b.jpg",
-    "activityUrl": "https://www.shallop.com.tw/blogs/news/261112",
-    "officialUrl": "https://www.shallop.com.tw/",
+    "imageUrl": "https://onelife.tw/img/a/22503b.jpg",
+    "activityUrl": "https://www.yeswater.com.tw/",
+    "officialUrl": "http://www.yeswater.com.tw/",
     "entry_types": [
-      "免消費"
+      "邀請好友"
     ],
     "is_expired": false
   },
   {
-    "id": "22470",
-    "title": "利口樂抽獎秋遊森呼吸與IU集盒出發抽IU周邊",
-    "brand": "利口樂",
+    "id": "22402",
+    "title": "旺旺抽獎好運祭米戀新生活抽3C家電好禮",
+    "brand": "旺旺",
     "tags": [
-      "熱門好康"
-    ],
-    "time": "2026/10/28(三) ~ 2026/12/31(四)",
-    "deadline": "2026/12/31",
-    "qualification": "",
-    "prizes": [
-      "官方大獎（詳見活動官網）"
-    ],
-    "imageUrl": "https://onelife.tw/img/a/22470b.jpg",
-    "activityUrl": "https://www.surveycake.com/s/3qQzM",
-    "officialUrl": "https://www.ricola.com/zh-tw",
-    "entry_types": [
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "22436",
-    "title": "新竹市購物節抽獎買購新竹好市發生抽特斯拉、30萬購物金",
-    "brand": "精選品牌",
-    "tags": [
-      "抽現金"
+      "抽家電",
+      "抽3C"
     ],
     "time": "2026/10/1(四) ~ 2026/12/31(四)",
     "deadline": "2026/12/31",
@@ -4497,55 +4477,54 @@
     "prizes": [
       "官方大獎（詳見活動官網）"
     ],
-    "imageUrl": "https://onelife.tw/img/a/22436b.jpg",
-    "activityUrl": "https://shopping.hccg.gov.tw/",
-    "officialUrl": "https://www.hccg.gov.tw/",
+    "imageUrl": "https://onelife.tw/img/a/22402b.jpg",
+    "activityUrl": "https://ad.wanthome.com.tw/2026RiceQ3/",
+    "officialUrl": "http://www.wanthome.com.tw/",
     "entry_types": [
       "免消費"
     ],
     "is_expired": false
   },
   {
-    "id": "22421",
-    "title": "Panasonic電池抽獎小北百貨限定年末滿額抽iPhone18",
-    "brand": "Panasonic",
+    "id": "22494",
+    "title": "淡麗啤酒抽獎一起Chill到年底抽LINE POINTS",
+    "brand": "台灣麒麟",
     "tags": [
-      "抽iPhone",
-      "抽家電"
+      "免費領點"
     ],
-    "time": "2026/10/1(四) ~ 2026/12/31(四)",
+    "time": "2026/11/25(三) ~ 2026/12/31(四)",
     "deadline": "2026/12/31",
     "qualification": "",
     "prizes": [
       "官方大獎（詳見活動官網）"
     ],
-    "imageUrl": "https://onelife.tw/img/a/22421b.jpg",
-    "activityUrl": "https://panasonicbattery.hengstyle.com/lottery-content/A56436c2181d",
-    "officialUrl": "https://www.panasonic.com/tw/",
+    "imageUrl": "https://onelife.tw/img/a/22494b.jpg",
+    "activityUrl": "https://www.kirin.com.tw/news-detail.php?id=818",
+    "officialUrl": "https://www.kirin.com.tw/",
     "entry_types": [
       "免消費"
     ],
     "is_expired": false
   },
   {
-    "id": "22093",
-    "title": "嬌聯抽獎發票登錄月月抽5千超商禮券好禮",
-    "brand": "精選品牌",
+    "id": "22369",
+    "title": "桂冠飯麵抽獎學校限定開學飽胃戰抽Switch2",
+    "brand": "桂冠",
     "tags": [
-      "超商專區",
-      "登錄發票即抽"
+      "抽家電",
+      "抽3C"
     ],
-    "time": "2026/1/1(四) ~ 2026/12/31(四)",
+    "time": "2026/9/11(五) ~ 2026/12/31(四)",
     "deadline": "2026/12/31",
     "qualification": "",
     "prizes": [
       "官方大獎（詳見活動官網）"
     ],
-    "imageUrl": "https://onelife.tw/img/a/22093b.jpg",
-    "activityUrl": "https://events.ucc.com.tw/21",
-    "officialUrl": "https://www.ucc.com.tw/",
+    "imageUrl": "https://onelife.tw/img/a/22369b.jpg",
+    "activityUrl": "https://www.laurel.com.tw/index.php?action=activity&id=123",
+    "officialUrl": "https://www.laurel.com.tw/",
     "entry_types": [
-      "消費登錄"
+      "免消費"
     ],
     "is_expired": false
   },
@@ -14244,6 +14223,48 @@
     "imageUrl": "https://onelife.tw/img/a/11849b.jpg",
     "activityUrl": "https://events.gm99.com/e/cornsnack",
     "officialUrl": "http://www.serenafoods.com.tw/",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": true
+  },
+  {
+    "id": "22510",
+    "title": "優惠生活網 - 抽獎，便利商店，好康活動",
+    "brand": "精選品牌",
+    "tags": [
+      "熱門好康"
+    ],
+    "time": "",
+    "deadline": "",
+    "qualification": "",
+    "prizes": [
+      "官方大獎（詳見活動官網）"
+    ],
+    "imageUrl": "https://onelife.tw/image/logo-big.png",
+    "activityUrl": "",
+    "officialUrl": "",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": true
+  },
+  {
+    "id": "22509",
+    "title": "優惠生活網 - 抽獎，便利商店，好康活動",
+    "brand": "精選品牌",
+    "tags": [
+      "熱門好康"
+    ],
+    "time": "",
+    "deadline": "",
+    "qualification": "",
+    "prizes": [
+      "官方大獎（詳見活動官網）"
+    ],
+    "imageUrl": "https://onelife.tw/image/logo-big.png",
+    "activityUrl": "",
+    "officialUrl": "",
     "entry_types": [
       "免消費"
     ],
