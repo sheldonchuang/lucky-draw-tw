@@ -17,9 +17,18 @@
     "ext-pts-101",
     "22477",
     "22508",
-    "22369"
+    "22369",
+    "news-be2a57a2",
+    "news-621a2324",
+    "news-1157217c",
+    "news-0862aeb2",
+    "news-f2eabc42",
+    "ext-bday-life-05",
+    "ext-bday-life-03",
+    "dept-rss-dbfd5728",
+    "dept-qsquare-4be88cdf"
   ],
-  "post_count": 4,
+  "post_count": 5,
   "daily_idx": 3,
   "runs": [
     {
@@ -48,6 +57,13 @@
       "pillar": "daily",
       "threads": [
         "每週二三輪流範本｜範本三：抽 iPhone／家電大獎盤點"
+      ]
+    },
+    {
+      "at": "2026-12-18 01:54",
+      "pillar": "thu",
+      "threads": [
+        "每週四｜12/18~12/20 週末採買清單"
       ]
     }
   ]
