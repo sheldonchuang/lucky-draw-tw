@@ -1,6 +1,6 @@
 {
   "daily_idx": 1,
-  "post_count": 2,
+  "post_count": 3,
   "recent_ids": [
     "news-e043d9a6",
     "ext-tax-101",
@@ -13,7 +13,16 @@
     "dept-rss-bd45506e",
     "news-34c714ff",
     "news-882134af",
-    "news-b22374e0"
+    "news-b22374e0",
+    "ext-supermarket-pxmart",
+    "news-be2a57a2",
+    "news-1157217c",
+    "news-eb90dd3e",
+    "news-f900499c",
+    "ext-110",
+    "ext-bday-life-05",
+    "dept-rss-4205913e",
+    "dept-rss-e0e936d9"
   ],
   "runs": [
     {
@@ -30,6 +39,14 @@
       "tpl": 1,
       "post_ids": [
         "1525736747285954_122108853165570853"
+      ]
+    },
+    {
+      "at": "2026-12-18 01:58",
+      "pillar": "thu",
+      "tpl": 4,
+      "post_ids": [
+        "1525736747285954_122109569865570853"
       ]
     }
   ]
