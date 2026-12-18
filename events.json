@@ -1,78 +1,6 @@
 [
   {
-    "id": "dept-rss-305ba5ea",
-    "title": "【誠品線上】【誠品線上🔥精明選物日】12/14-12/17快閃限定！質感品牌享誠品點3倍送(最高加贈300點)",
-    "brand": "誠品生活",
-    "dept_branch": "誠品線上",
-    "tags": [
-      "百貨公告",
-      "熱門好康"
-    ],
-    "promo_group": "retail",
-    "time": "2026/12/14 ~ 2026/12/17",
-    "deadline": "2026/12/17",
-    "qualification": "[誠品線上] 【誠品線上🔥精明選物日】12/14-12/17快閃限定！質感品牌享誠品點3倍送(最高加贈300點)（發布日 2026/12/14，點擊連結查看完整憑券／會員／門市適用細則）",
-    "prizes": [
-      "送(最高加贈300點)"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XNUZmdmE4U05ZanMtSVRXYkpCVzYtZFBzajlqbGRrYzhCdHIzcEtfNjZaby1tZW5NSWN1RjM3TElNMWxTdGQ0X2JPXzhiV1lVVUNLYUtKYnA0Zmc?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XNUZmdmE4U05ZanMtSVRXYkpCVzYtZFBzajlqbGRrYzhCdHIzcEtfNjZaby1tZW5NSWN1RjM3TElNMWxTdGQ0X2JPXzhiV1lVVUNLYUtKYnA0Zmc?oc=5",
-    "entry_types": [
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "ext-game-101",
-    "title": "Epic Games Store 每週限時免費正版 PC 遊戲・本週精選大作 0 元永久入庫領取",
-    "brand": "Epic Games",
-    "tags": [
-      "限免遊戲",
-      "免消費即抽",
-      "熱門好康"
-    ],
-    "time": "每週四晚上 23:00 換檔更新 (本期至 2026/12/17)",
-    "deadline": "2026/12/17",
-    "qualification": "登入 Epic Games 官方網站或客戶端，進入本週免費遊戲專區，點擊『獲取』即可 0 元永久購買並納入個人遊戲收藏庫，永久免費下載遊玩！",
-    "prizes": [
-      "熱門正版 PC 遊戲大作 0 元永久領",
-      "典藏版 DLC 擴充包免費加贈"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://store.epicgames.com/zh-Hant/free-games",
-    "officialUrl": "https://store.epicgames.com/",
-    "entry_types": [
-      "小遊戲",
-      "消費登錄",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "22432",
-    "title": "蒲公英抽獎森之守護者抽5萬元芬蘭極光機票金",
-    "brand": "正隆",
-    "tags": [
-      "抽機票",
-      "抽現金"
-    ],
-    "time": "2026/10/20(二) ~ 2026/12/17(四)",
-    "deadline": "2026/12/17",
-    "qualification": "",
-    "prizes": [
-      "官方大獎（詳見活動官網）"
-    ],
-    "imageUrl": "https://onelife.tw/img/a/22432b.jpg",
-    "activityUrl": "https://promo.andante-event.com.tw/a25dandelion/",
-    "officialUrl": "https://www.clc.com.tw/",
-    "entry_types": [
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "epic-live-3881",
+    "id": "epic-live-2767",
     "title": "Epic Games 本週限時免費正版遊戲・《My Time at Sandrock》0元永久入庫收藏",
     "brand": "Epic Games",
     "tags": [
@@ -104,8 +32,8 @@
       "免費領點",
       "免消費即抽"
     ],
-    "time": "每日任務即時更新 (今日至 2026/12/18)",
-    "deadline": "2026/12/18",
+    "time": "每日任務即時更新 (今日至 2026/12/19)",
+    "deadline": "2026/12/19",
     "qualification": "打開手機 LINE App 點選『錢包』進入『LINE POINTS 賺點』專區，完成指定看短片、加入品牌官方帳號或瀏覽指定網頁任務，即可免消費直接入帳 1~5 點 LINE POINTS（1 點等同現金 1 元，超商結帳皆可折抵）！",
     "prizes": [
       "LINE POINTS 免費點數（1點折1元）",
@@ -130,8 +58,8 @@
       "免費領點",
       "免消費即抽"
     ],
-    "time": "每日 00:00 換日更新 (本期至 2026/12/18)",
-    "deadline": "2026/12/18",
+    "time": "每日 00:00 換日更新 (本期至 2026/12/19)",
+    "deadline": "2026/12/19",
     "qualification": "登入蝦皮購物 App 進入『蝦幣獎勵』天天打卡簽到，連續簽到獎勵加倍！搭配蝦皮消消樂與蝦皮果園種樹浇水，免花一毛錢就能天天累積蝦幣折抵全站購物！",
     "prizes": [
       "全站通用蝦幣現折金",
@@ -156,8 +84,8 @@
       "免費領點",
       "超商專區"
     ],
-    "time": "每日簽到更新 (今日至 2026/12/18)",
-    "deadline": "2026/12/18",
+    "time": "每日簽到更新 (今日至 2026/12/19)",
+    "deadline": "2026/12/19",
     "qualification": "打開街口支付 App 於首頁進入『每日簽到』專區，點擊簽到即可領取隨機街口幣，可用於繳納水電瓦斯公用事業費或於 7-11、全家超商消費直接 1:1 折抵現金！",
     "prizes": [
       "街口幣無門檻現金折抵",
@@ -181,8 +109,8 @@
       "免費領點",
       "免消費即抽"
     ],
-    "time": "每日即時更新 (本期至 2026/12/18)",
-    "deadline": "2026/12/18",
+    "time": "每日即時更新 (本期至 2026/12/19)",
+    "deadline": "2026/12/19",
     "qualification": "會員每日登入 momo 購物網 App 或網頁版，進入簽到賺好康活動頁，每日免費摸彩一次，保證獲得 1~100 momo幣或折價券，1 momo幣等同 1 元新台幣！",
     "prizes": [
       "最高 10,000 momo幣大獎",
@@ -194,619 +122,6 @@
     "officialUrl": "https://www.momoshop.com.tw/",
     "entry_types": [
       "小遊戲",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-b22374e0",
-    "title": "【即時情報】星巴克12／16起金星「大杯以上買一送一」 非會員推「第二杯半價」",
-    "brand": "星巴克",
-    "tags": [
-      "買一送一",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 4 篇同檔期媒體報導，避免重複洗版）",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1YVVk1UE9mZFhfai03Mi1ZT3NKSEIxd2s4OEk2RWhxdkwxdjNjOEpjSGxVVGFXQUZacWxhcjd1VlpQcUQzVVdhQ0k3TVNSclhEZVE?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1YVVk1UE9mZFhfai03Mi1ZT3NKSEIxd2s4OEk2RWhxdkwxdjNjOEpjSGxVVGFXQUZacWxhcjd1VlpQcUQzVVdhQ0k3TVNSclhEZVE?oc=5",
-    "promo_group": "drinks",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-01d7c8b3",
-    "title": "【即時情報】麻古、可不可、CoCo...12月飲料新品登場！這1杯Threads網友大讚「香醇好喝」， 最新飲料店買一送一優惠總整理",
-    "brand": "CoCo",
-    "tags": [
-      "買一送一",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5lQVZVUlFTakFBQ3hXSmxWMUg4TGhDSkk1aDZOMDRwTUdkcGt0bTlGMXhyb3FMZFoxT1RrLW1uUTA3RlYycjJhRXJmQVNPSDI4?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5lQVZVUlFTakFBQ3hXSmxWMUg4TGhDSkk1aDZOMDRwTUdkcGt0bTlGMXhyb3FMZFoxT1RrLW1uUTA3RlYycjJhRXJmQVNPSDI4?oc=5",
-    "promo_group": "drinks",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-76036ba2",
-    "title": "【即時情報】「紙包雞買一送一」爆排隊潮！肯德基急改購買方式 網友又崩潰了",
-    "brand": "肯德基",
-    "tags": [
-      "買一送一",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 3 篇同檔期媒體報導，避免重複洗版）",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1HZFUyYlliUjZFV2VDczhrWkpwdHR6dmhSYmhMWXVhRGRHTVJHd2lPMWZ0WWNfR00zNHIyWENvM2g2ZHpBNHY1ZksyYm1PRnVrRk12Xw?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1HZFUyYlliUjZFV2VDczhrWkpwdHR6dmhSYmhMWXVhRGRHTVJHd2lPMWZ0WWNfR00zNHIyWENvM2g2ZHpBNHY1ZksyYm1PRnVrRk12Xw?oc=5",
-    "promo_group": "fastfood",
-    "entry_types": [
-      "追蹤帳號",
-      "消費登錄"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-cb0d9380",
-    "title": "【即時情報】肯德基 紙 包 雞 買 一 送 一今天截止 代碼50550改限官網與APP訂購",
-    "brand": "肯德基",
-    "tags": [
-      "買一送一",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE04V1BEQ1lRcGdwOVlnR0oyalJPbmZhMlpRLU9IdTkyVkdVZUZWcjdKUzFncEhmTkpkb05YbmtKcTljQ3FFQ055QWo4REdqY3c?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE04V1BEQ1lRcGdwOVlnR0oyalJPbmZhMlpRLU9IdTkyVkdVZUZWcjdKUzFncEhmTkpkb05YbmtKcTljQ3FFQ055QWo4REdqY3c?oc=5",
-    "promo_group": "fastfood",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-d9a8da03",
-    "title": "【即時情報】麥當勞中薯、薯餅買一送一！買套餐免費送炸雞腿　15大優惠券放送",
-    "brand": "麥當勞",
-    "tags": [
-      "買一送一",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/14 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/14 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9hRWhwQUNSQXMweS10dTVPY3pmQldGbm1DbnVXYkJydkZiVk11U3lyUXRlYUk3LTFrWm91Yms1dVJUSkF1aEVpNGJxMUNkZmY1c1HSAVJBVV95cUxPYUVocEFDUkFzMHktdHU1T2N6ZkJXRm5tQ251V2JCcnZGYlZNdVN5clF0ZWFJNy0xa1pvdWJrNXVSVEpBdWhFaTRicTFDZGZmNXNR?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9hRWhwQUNSQXMweS10dTVPY3pmQldGbm1DbnVXYkJydkZiVk11U3lyUXRlYUk3LTFrWm91Yms1dVJUSkF1aEVpNGJxMUNkZmY1c1HSAVJBVV95cUxPYUVocEFDUkFzMHktdHU1T2N6ZkJXRm5tQ251V2JCcnZGYlZNdVN5clF0ZWFJNy0xa1pvdWJrNXVSVEpBdWhFaTRicTFDZGZmNXNR?oc=5",
-    "promo_group": "fastfood",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-eef08f83",
-    "title": "【即時情報】火力全開！王品6品牌單月展10店狂撒優惠 乾杯推為燒肉而生的台灣限定米",
-    "brand": "王品",
-    "tags": [
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFB6T3NFSm9qZm1vT1JxVEFQb2RscUlacnRyQkJTTUhjbTQ1clZ4RlNyMnJ1UTduRm9lSWVhTVVSRHhiOXU4c3V2SdIBTEFVX3lxTE5XT2EybFBKV0lrZHRBUHpDMnBOLUZYWUc5VW1Jc2paNnJ1eGNWVUd2SVNpRmRzdC04TTRDZ3d6VGZiQkd2TkJzOHhGdlU?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFB6T3NFSm9qZm1vT1JxVEFQb2RscUlacnRyQkJTTUhjbTQ1clZ4RlNyMnJ1UTduRm9lSWVhTVVSRHhiOXU4c3V2SdIBTEFVX3lxTE5XT2EybFBKV0lrZHRBUHpDMnBOLUZYWUc5VW1Jc2paNnJ1eGNWVUd2SVNpRmRzdC04TTRDZ3d6VGZiQkd2TkJzOHhGdlU?oc=5",
-    "promo_group": "restaurant",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-a0c12e68",
-    "title": "【即時情報】爭鮮聖誕盲盒回歸30元抽iPhone、免費吃鮭魚壽司| 樂活情報",
-    "brand": "爭鮮",
-    "tags": [
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 3 篇同檔期媒體報導，避免重複洗版）",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rblE0LU9FM2ZBTWYxdzl2czlEckhEaEcyQ3FlNE9CaUhMZm5BWDg5RzA4b3hqSzUwSzR5NmlhOUhFU3pIOEpCQ1F4WnVGeWF6OG10T0lqU2dsZDk3emc?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rblE0LU9FM2ZBTWYxdzl2czlEckhEaEcyQ3FlNE9CaUhMZm5BWDg5RzA4b3hqSzUwSzR5NmlhOUhFU3pIOEpCQ1F4WnVGeWF6OG10T0lqU2dsZDk3emc?oc=5",
-    "promo_group": "restaurant",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-e3238b62",
-    "title": "【即時情報】免費吃龍蝦、海陸雙饗！王品４品牌推年末優惠，姓名對中「這４字」享75折",
-    "brand": "王品",
-    "tags": [
-      "買一送一",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/14 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/14 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE04OVljMUMxQ0c0a3dGX0pvaXFKMnBtLWxTOENIUkdCbmNHWmRYb0dJQ2p5NTJjVFFrUURSbXFhOTFlcGhWMkp3TG1VbGtRY19abHdPQg?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE04OVljMUMxQ0c0a3dGX0pvaXFKMnBtLWxTOENIUkdCbmNHWmRYb0dJQ2p5NTJjVFFrUURSbXFhOTFlcGhWMkp3TG1VbGtRY19abHdPQg?oc=5",
-    "promo_group": "restaurant",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-8bd71deb",
-    "title": "【即時情報】送龍蝦、A5和牛！王品12月狂開10店 6品牌優惠一次看",
-    "brand": "王品",
-    "tags": [
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE11Y2xqSGVMa19Nd0NIdHMxT1NDSnJ5TkU1cEoyektUb3lLVkpDaE1GZGlFZFp2QjVoUGZ0c25lSS16eW5EYnJtZWNoRzBEX2RLNndJaDBOUXQyRTZlM0hfUExLUHMtdXpIV2s0VEI1Zw?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE11Y2xqSGVMa19Nd0NIdHMxT1NDSnJ5TkU1cEoyektUb3lLVkpDaE1GZGlFZFp2QjVoUGZ0c25lSS16eW5EYnJtZWNoRzBEX2RLNndJaDBOUXQyRTZlM0hfUExLUHMtdXpIV2s0VEI1Zw?oc=5",
-    "promo_group": "restaurant",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-14f3c4e0",
-    "title": "【即時情報】快拿身分證！對中姓名送牛排、生日吃到飽免費、直接打66折，全台12 月餐廳優惠",
-    "brand": "百貨主題餐廳與美食街",
-    "tags": [
-      "買一送一",
-      "熱門好康",
-      "壽星好康"
-    ],
-    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0xeHpvTENFT3htM2JwXzVpUHNtMnprcGoyTDhSQV9IbDEzS1FLaFhBT1hmZFZTdlFmUjBRMm5zVExBeVBpSG9OMU9helJDVzly?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0xeHpvTENFT3htM2JwXzVpUHNtMnprcGoyTDhSQV9IbDEzS1FLaFhBT1hmZFZTdlFmUjBRMm5zVExBeVBpSG9OMU9helJDVzly?oc=5",
-    "promo_group": "restaurant",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-77215079",
-    "title": "【即時情報】「1神卡」權益2027大改變！全聯、7-11改方案，移除13大通路回饋，怎麼刷最划算一文看懂| 陳得馥 | 風生活",
-    "brand": "7-11",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBFX2dXdGRPT2NoSi1VOVNDOGtrTTluV2VvVWl4eDNCaUZuSGxycVdlZ0J4TmFtLTlRYWwyMm1mTUQxUTZUYm5kd0pNOEw3bFdC?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBFX2dXdGRPT2NoSi1VOVNDOGtrTTluV2VvVWl4eDNCaUZuSGxycVdlZ0J4TmFtLTlRYWwyMm1mTUQxUTZUYm5kd0pNOEw3bFdC?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-e4e1a6a6",
-    "title": "【即時情報】全聯買5盒藍莓送超實用贈品！她晚一步撲空崩潰：真的很不錯| 超商賣場蒐好物| Oops",
-    "brand": "全聯",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1DVkpnX2wxVW8wSWd5VDVZb0xWT3E0allzM2tIR0YtblV1emIxMVNpNEY1bXBqNjlaTlBxeWp6dGZrd1hkS2s3VmZNMG9SeW1zOWhB?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1DVkpnX2wxVW8wSWd5VDVZb0xWT3E0allzM2tIR0YtblV1emIxMVNpNEY1bXBqNjlaTlBxeWp6dGZrd1hkS2s3VmZNMG9SeW1zOWhB?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-3b5ac77a",
-    "title": "【即時情報】2026冬至新品湯圓５款推薦！開心果、香菜花生口味必吃，超市、超商優惠整理",
-    "brand": "全聯每週買一送一與特價",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9TQXo1bE55ZmtkV1FaV0FZVnItcnl2akNUcWtHZVdVNk41dVBOblNYUDRvUkFYc1JmcW9UdlVUamh2NVBZemFzZFVxMjBXRmhJT2tlbg?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9TQXo1bE55ZmtkV1FaV0FZVnItcnl2akNUcWtHZVdVNk41dVBOblNYUDRvUkFYc1JmcW9UdlVUamh2NVBZemFzZFVxMjBXRmhJT2tlbg?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-32a28435",
-    "title": "【即時情報】國泰世華CUBE卡2027最新權益出爐！全聯、7-11改方案，回饋怎麼拿？",
-    "brand": "7-11",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9tZVlXQy00UWVmZTVBTTFZMmJ5ODZFWXFtTDJFSXduZWpyQW5RdEtjRzZqelVEeVp0NVFvYTJSdGNVdDZWanVHSlpqN04tdw?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9tZVlXQy00UWVmZTVBTTFZMmJ5ODZFWXFtTDJFSXduZWpyQW5RdEtjRzZqelVEeVp0NVFvYTJSdGNVdDZWanVHSlpqN04tdw?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-621a2324",
-    "title": "【即時情報】去全聯消費不知道虧大了！「11大隱藏實用服務」多數人都沒用過，免費Wi-Fi密碼、 試吃贈品一次看",
-    "brand": "全聯",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43NWdyWUl3cU0zeG9wdXV1T3FMT3pTYllCeE45Q1BWV0o2NUtpTXdia0hMN0NRWDNkX2QyTzNpLVp5dXY5cXVwWXRwV0djc3Z4?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43NWdyWUl3cU0zeG9wdXV1T3FMT3pTYllCeE45Q1BWV0o2NUtpTXdia0hMN0NRWDNkX2QyTzNpLVp5dXY5cXVwWXRwV0djc3Z4?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-f2eabc42",
-    "title": "【即時情報】全聯、愛買連7天「冬至湯圓優惠」快買！　冷凍水餃買1送1",
-    "brand": "全聯",
-    "tags": [
-      "買一送一",
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBjei0tOGVqeXNla19SaEhXSS04NzRqUHJzYUZIamZEYk9CYXRGYm4zVWUwbklZUzNDMGVoWkNQVVRRZEdfNlJaRtIBTEFVX3lxTFAwSUVOS0g3SmFORVd2bUgzVnliV3EyWTRkdUI2dHR3NFFvd3NkTzl2c1RxNkhjZzRPdmFhQ1pLZUJoVmpzX0l5eXJlbHY?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBjei0tOGVqeXNla19SaEhXSS04NzRqUHJzYUZIamZEYk9CYXRGYm4zVWUwbklZUzNDMGVoWkNQVVRRZEdfNlJaRtIBTEFVX3lxTFAwSUVOS0g3SmFORVd2bUgzVnliV3EyWTRkdUI2dHR3NFFvd3NkTzl2c1RxNkhjZzRPdmFhQ1pLZUJoVmpzX0l5eXJlbHY?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-49bb8a5f",
-    "title": "【即時情報】2026好市多隱藏優惠多達87項！12月限時降價：New Balance、Insta360、哈根達斯等10款特價推薦",
-    "brand": "好市多",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 2 篇同檔期媒體報導，避免重複洗版）",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBZZl9PcWpuazFOMlZnMHJvYVpoSVprNUFxa3RvUlFVM3lnQkkxNl95amZEdzByblJWZFRVVmxKT0RXd2g4M2dtQlBkempRUTdoT05ndThmVmczS0R5c0ZhSw?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBZZl9PcWpuazFOMlZnMHJvYVpoSVprNUFxa3RvUlFVM3lnQkkxNl95amZEdzByblJWZFRVVmxKT0RXd2g4M2dtQlBkempRUTdoT05ndThmVmczS0R5c0ZhSw?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-eb90dd3e",
-    "title": "【即時情報】Costco特價區驚現2千美元巴寶莉風衣 引熱議",
-    "brand": "Costco",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8wZ3JFZkdPa3Nra3hlcmN3UkdhdVJ6UWVKLXk2YURsUk04Vmw0XzdpVXJGOGgwbEk5Z2R4Q3JwY0tYNlZNYjFDRUlVNGkyMWZPWnFEUU9Lc2dtUVpERnZYSV9n0gFnQVVfeXFMTW5YRHVzbWd1SHJNQUYzZU1CTFl0d3F2anlsYU5iSTRKZXdOam1USHdRbUJHM1BCVnAzVERONVFaSU9ZdTROMHdCaHF3NEFRQXhoQkRLcXhBY3cxa2RFSnBNZm5WZ3l1cw?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8wZ3JFZkdPa3Nra3hlcmN3UkdhdVJ6UWVKLXk2YURsUk04Vmw0XzdpVXJGOGgwbEk5Z2R4Q3JwY0tYNlZNYjFDRUlVNGkyMWZPWnFEUU9Lc2dtUVpERnZYSV9n0gFnQVVfeXFMTW5YRHVzbWd1SHJNQUYzZU1CTFl0d3F2anlsYU5iSTRKZXdOam1USHdRbUJHM1BCVnAzVERONVFaSU9ZdTROMHdCaHF3NEFRQXhoQkRLcXhBY3cxa2RFSnBNZm5WZ3l1cw?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-0862aeb2",
-    "title": "【即時情報】好市多12月會員護照27款比價！平日限定12/18截止，五月花衛生紙36包比整箱單價低",
-    "brand": "好市多",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTURUdWlicnFfWkh1dlJNbnFvb0RQQ3lodzI5dllBRnNJWHJxR1k1N0ZINDdyMkRsR1JsWjVDZFJmMjhzODVkaDNqdGYtb2RXblhYWlR0c2YxNFRvOGstYTE2dnJHVDY1QmFhMVpmd09JVjU0Qy1LUzNHUXZ2VVdJNWpXZEpld0oyVWc?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTURUdWlicnFfWkh1dlJNbnFvb0RQQ3lodzI5dllBRnNJWHJxR1k1N0ZINDdyMkRsR1JsWjVDZFJmMjhzODVkaDNqdGYtb2RXblhYWlR0c2YxNFRvOGstYTE2dnJHVDY1QmFhMVpmd09JVjU0Qy1LUzNHUXZ2VVdJNWpXZEpld0oyVWc?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-135e0015",
-    "title": "【即時情報】好市多最美風景！視障會員獨自採買 員工全程陪伴暖心服務行之有年",
-    "brand": "好市多",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5ZNXFnTmQyQWlRUTBqcDFPM3hYUE9HRHNvXzZJVmQyRVhvdGJmT3BpUFNVNzQ0YTNkd3ZyWUVTbzJxdjRzTnI3SGtINlUxcmZLRFc0cQ?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5ZNXFnTmQyQWlRUTBqcDFPM3hYUE9HRHNvXzZJVmQyRVhvdGJmT3BpUFNVNzQ0YTNkd3ZyWUVTbzJxdjRzTnI3SGtINlUxcmZLRFc0cQ?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-1157217c",
-    "title": "【即時情報】好市多要漲價了？161億退稅快用光 「優惠可能退場」高層揭原因 | 新奇網搜 | 生活",
-    "brand": "好市多",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/14 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/14 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1yVF95Uy1qaWJvbjFLQkNFUHJlSHU0TGlCaEJCUklNTVRCdnBqYXRSRGdVckMtV3B5NkdhY19jN1p2SFFLcnBpX0luV2E?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1yVF95Uy1qaWJvbjFLQkNFUHJlSHU0TGlCaEJCUklNTVRCdnBqYXRSRGdVckMtV3B5NkdhY19jN1p2SFFLcnBpX0luV2E?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-32cbc550",
-    "title": "【即時情報】限時5天！愛買祭出冬至大優惠 買全雞加高麗菜只要369元",
-    "brand": "愛買",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9mMDhFWmVIdTFyZE5jNlJldUtUN1hIdU1FSUs4SDljZnVLOElwSU04U2dhWGc4LV9LZFRuam9jZk8zeE56OW1uWUt2cWxnQ2tCdEE?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9mMDhFWmVIdTFyZE5jNlJldUtUN1hIdU1FSUs4SDljZnVLOElwSU04U2dhWGc4LV9LZFRuam9jZk8zeE56OW1uWUt2cWxnQ2tCdEE?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-3c52dc84",
-    "title": "【即時情報】限5天！7-11買一送一 全家半價餅乾15元、美廉社大罐洗碗精34元 | 生活消費 | 生活",
-    "brand": "7-11",
-    "tags": [
-      "買一送一",
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 2 篇同檔期媒體報導，避免重複洗版）",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5TS2NtV09VZGdjdjdrLUgzbFhuTXNRMkhyTFBNNWJtUEEzNlVtbV9TNUVQQ254OFdKcFpuUkZYeWp1ZktxeVlBSmVTTy0?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5TS2NtV09VZGdjdjdrLUgzbFhuTXNRMkhyTFBNNWJtUEEzNlVtbV9TNUVQQ254OFdKcFpuUkZYeWp1ZktxeVlBSmVTTy0?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-551e3595",
-    "title": "【即時情報】咖啡優惠來了！7-11拿鐵「買12送6」星巴克第2杯半價",
-    "brand": "星巴克",
-    "tags": [
-      "買一送一",
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 2 篇同檔期媒體報導，避免重複洗版）",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE00R0NZbU4wWUVvY3EtTE9OdVNMVF9rbmlSaGE0d3pGWVp5TkQ2ekFENFV5d2NmYkhLRk8xWmJCU1N1dDJSV2sycnNfNjVIZ2NjM05wcA?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE00R0NZbU4wWUVvY3EtTE9OdVNMVF9rbmlSaGE0d3pGWVp5TkQ2ekFENFV5d2NmYkhLRk8xWmJCU1N1dDJSV2sycnNfNjVIZ2NjM05wcA?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-875a03f1",
-    "title": "【即時情報】泡麵、卡布奇諾「買1送1」　超商連5天優惠一次看",
-    "brand": "超商藥妝週末特價",
-    "tags": [
-      "買一送一",
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5xMDdxQndYUFZxSmhnenNjaDRTVTBjNzlCTjJwdUZmTENJRW5SaFo1NEk4UGZxZnBtenZUNkZaVDBHeW1DUDdBRmFwVjdDMUNTdV9LV01aZmw5NE1CZmfSAUtBVV95cUxPbmN1X1lVZzlneTctOWN3WDI0Z1hpOGl4a1JZN1dTbEpOaTZxb3N4emM0Q2pPTTJubXVBdF9ET3dEZkdHNktydzZQZEE?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5xMDdxQndYUFZxSmhnenNjaDRTVTBjNzlCTjJwdUZmTENJRW5SaFo1NEk4UGZxZnBtenZUNkZaVDBHeW1DUDdBRmFwVjdDMUNTdV9LV01aZmw5NE1CZmfSAUtBVV95cUxPbmN1X1lVZzlneTctOWN3WDI0Z1hpOGl4a1JZN1dTbEpOaTZxb3N4emM0Q2pPTTJubXVBdF9ET3dEZkdHNktydzZQZEE?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-ea5e5062",
-    "title": "【即時情報】7-ELEVEN「咖啡優惠」12/18今天起快閃3天，買2送2、第2杯10元一次看！",
-    "brand": "7-ELEVEN",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/20)",
-    "deadline": "2026/12/20",
-    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5MZDdJdUJLbmJyaE1QQkx5SUl3YnRvRm44dm1Pa0J1dmZ0Ujk1SWZLOFhZMDJoMFk0OTBoUk16ZFB0a2xFajUxQk5SOUN3Q3F3NER5a1NYTTdBT1FJNEtRS1VNRlNtcVRyVXZOTGZ1ZDROMWJrTkpsVUVkWW5nQQ?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5MZDdJdUJLbmJyaE1QQkx5SUl3YnRvRm44dm1Pa0J1dmZ0Ujk1SWZLOFhZMDJoMFk0OTBoUk16ZFB0a2xFajUxQk5SOUN3Q3F3NER5a1NYTTdBT1FJNEtRS1VNRlNtcVRyVXZOTGZ1ZDROMWJrTkpsVUVkWW5nQQ?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號",
       "免消費"
     ],
     "is_expired": false
@@ -862,6 +177,27 @@
     "is_expired": false
   },
   {
+    "id": "22321",
+    "title": "普樂士MR修正帶抽獎與你一起點滴成實力抽日本來回機票",
+    "brand": "精選品牌",
+    "tags": [
+      "抽機票"
+    ],
+    "time": "2026/8/1(六) ~ 2026/12/20(日)",
+    "deadline": "2026/12/20",
+    "qualification": "",
+    "prizes": [
+      "官方大獎（詳見活動官網）"
+    ],
+    "imageUrl": "https://onelife.tw/img/a/22321b.jpg",
+    "activityUrl": "https://events.taiwan-plus.com.tw/40165",
+    "officialUrl": "https://www.taiwan-plus.com.tw/",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "22473",
     "title": "Uber Eats抽獎歡慶10歲生日優惠週週省抽東京機票、iPhone18",
     "brand": "Uber",
@@ -885,22 +221,542 @@
     "is_expired": false
   },
   {
-    "id": "22321",
-    "title": "普樂士MR修正帶抽獎與你一起點滴成實力抽日本來回機票",
-    "brand": "精選品牌",
+    "id": "news-b6e4fc7d",
+    "title": "【即時情報】「星巴克買1送1」12/21今天快閃1天，週一好友分享日星巴克大杯飲料免費多一杯",
+    "brand": "星巴克",
     "tags": [
-      "抽機票"
+      "買一送一",
+      "熱門好康"
     ],
-    "time": "2026/8/1(六) ~ 2026/12/20(日)",
-    "deadline": "2026/12/20",
-    "qualification": "",
+    "time": "即時追蹤 (12/18 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/18 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 5 篇同檔期媒體報導，避免重複洗版）",
     "prizes": [
-      "官方大獎（詳見活動官網）"
+      "每日即時優惠情報"
     ],
-    "imageUrl": "https://onelife.tw/img/a/22321b.jpg",
-    "activityUrl": "https://events.taiwan-plus.com.tw/40165",
-    "officialUrl": "https://www.taiwan-plus.com.tw/",
+    "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNN1VZSFFNZ2Z0MUhFTDhPbV9CMWJtQWVBT21MeFdnbFZ4YWNlSlFDelU2T3M1VW0xMGRwZ2JBWmRjM3BuMU95LVM1c0lSd0QtWGVsQ3REX3k4NjZSeVlKWlVJWFY1bE9ERkJlRUJjQ1RMbF9lR1NmajE0OEJjMmp3aUlZcXdfeVh2djRXaGhVenhhVkpp?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNN1VZSFFNZ2Z0MUhFTDhPbV9CMWJtQWVBT21MeFdnbFZ4YWNlSlFDelU2T3M1VW0xMGRwZ2JBWmRjM3BuMU95LVM1c0lSd0QtWGVsQ3REX3k4NjZSeVlKWlVJWFY1bE9ERkJlRUJjQ1RMbF9lR1NmajE0OEJjMmp3aUlZcXdfeVh2djRXaGhVenhhVkpp?oc=5",
+    "promo_group": "drinks",
     "entry_types": [
+      "分享打卡",
+      "追蹤帳號",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-f621df53",
+    "title": "【即時情報】肯德基紙包雞買一送一只要 181 元！蛋撻、雞腿堡也買一送一，5 大速食優惠一次看",
+    "brand": "肯德基",
+    "tags": [
+      "買一送一",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 5 篇同檔期媒體報導，避免重複洗版）",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5pTXI2a3FQTUNIZ2N1MkUwdWpVTC1iS2IzOUVXQ2ZYaGNNU2d4WlB4WUxDdktjMTU4WHBzMkdmOFY4RDNic3VvWkxaNTc?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5pTXI2a3FQTUNIZ2N1MkUwdWpVTC1iS2IzOUVXQ2ZYaGNNU2d4WlB4WUxDdktjMTU4WHBzMkdmOFY4RDNic3VvWkxaNTc?oc=5",
+    "promo_group": "fastfood",
+    "entry_types": [
+      "追蹤帳號",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-06c8bea7",
+    "title": "【即時情報】王品尾牙優惠開跑！莆田、享鴨平日套餐打9折 丰禾送椒鹽魚下巴",
+    "brand": "王品",
+    "tags": [
+      "買一送一",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/18 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/18 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMihANBVV95cUxQaFhRNlhYdE8zWTlEVkhMcUQ4SWZmZ2s3TUU5NDFMa3Q2R2k2UThtbUlWVkE4RWRtcnRwTlBxWEp3OTdoQTZ1RDV3LXFya2xOdlZlVWNpdnpJcVkzejZ5TDRDb1B1aVhGa1B1amdLWjZSMzlfSFYzNjZOTHhValRIQ3IxT0ZDeEk1NUxOZmJMSmgzTnJJV2FZOWRzS1FiZVdtWmEwRUV3V1ZOeHFnWG45bFl6U1cyU0NUVWx2R3ZNNlZqRl94d21BUDNBNklGdVpMbUdxV0FHR3Qyb0NtdmFpVlllcWlmR0hnMXUzaFdfcWRBbTBwMlVCSnQ0MTBudUJRTkNjV3F3NllWeUFCTlVBMi1PcVpERGZzdnRCRmkwWU5Wb3BiemZfWUNhVFNlaVZSV0M2REd4M1QxeEtnSnJidGRBNjNiT3lVWGZwR2ItUjdYQi03Qk1LdGJxbTh0aG52eDRRTkd1VlhpbzdrdGtHVGdTT2RkLXJPV21VWFlzZ3JSd192?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMihANBVV95cUxQaFhRNlhYdE8zWTlEVkhMcUQ4SWZmZ2s3TUU5NDFMa3Q2R2k2UThtbUlWVkE4RWRtcnRwTlBxWEp3OTdoQTZ1RDV3LXFya2xOdlZlVWNpdnpJcVkzejZ5TDRDb1B1aVhGa1B1amdLWjZSMzlfSFYzNjZOTHhValRIQ3IxT0ZDeEk1NUxOZmJMSmgzTnJJV2FZOWRzS1FiZVdtWmEwRUV3V1ZOeHFnWG45bFl6U1cyU0NUVWx2R3ZNNlZqRl94d21BUDNBNklGdVpMbUdxV0FHR3Qyb0NtdmFpVlllcWlmR0hnMXUzaFdfcWRBbTBwMlVCSnQ0MTBudUJRTkNjV3F3NllWeUFCTlVBMi1PcVpERGZzdnRCRmkwWU5Wb3BiemZfWUNhVFNlaVZSV0M2REd4M1QxeEtnSnJidGRBNjNiT3lVWGZwR2ItUjdYQi03Qk1LdGJxbTh0aG52eDRRTkd1VlhpbzdrdGtHVGdTT2RkLXJPV21VWFlzZ3JSd192?oc=5",
+    "promo_group": "restaurant",
+    "entry_types": [
+      "追蹤帳號",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-eef08f83",
+    "title": "【即時情報】火力全開！王品6品牌單月展10店狂撒優惠 乾杯推為燒肉而生的台灣限定米",
+    "brand": "王品",
+    "tags": [
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFB6T3NFSm9qZm1vT1JxVEFQb2RscUlacnRyQkJTTUhjbTQ1clZ4RlNyMnJ1UTduRm9lSWVhTVVSRHhiOXU4c3V2SdIBTEFVX3lxTE5XT2EybFBKV0lrZHRBUHpDMnBOLUZYWUc5VW1Jc2paNnJ1eGNWVUd2SVNpRmRzdC04TTRDZ3d6VGZiQkd2TkJzOHhGdlU?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFB6T3NFSm9qZm1vT1JxVEFQb2RscUlacnRyQkJTTUhjbTQ1clZ4RlNyMnJ1UTduRm9lSWVhTVVSRHhiOXU4c3V2SdIBTEFVX3lxTE5XT2EybFBKV0lrZHRBUHpDMnBOLUZYWUc5VW1Jc2paNnJ1eGNWVUd2SVNpRmRzdC04TTRDZ3d6VGZiQkd2TkJzOHhGdlU?oc=5",
+    "promo_group": "restaurant",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-a0c12e68",
+    "title": "【即時情報】爭鮮聖誕盲盒回歸30元抽iPhone、免費吃鮭魚壽司| 樂活情報",
+    "brand": "爭鮮",
+    "tags": [
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 3 篇同檔期媒體報導，避免重複洗版）",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rblE0LU9FM2ZBTWYxdzl2czlEckhEaEcyQ3FlNE9CaUhMZm5BWDg5RzA4b3hqSzUwSzR5NmlhOUhFU3pIOEpCQ1F4WnVGeWF6OG10T0lqU2dsZDk3emc?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rblE0LU9FM2ZBTWYxdzl2czlEckhEaEcyQ3FlNE9CaUhMZm5BWDg5RzA4b3hqSzUwSzR5NmlhOUhFU3pIOEpCQ1F4WnVGeWF6OG10T0lqU2dsZDk3emc?oc=5",
+    "promo_group": "restaurant",
+    "entry_types": [
+      "追蹤帳號",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-94144c2f",
+    "title": "【即時情報】台北跨年續攤不怕餓！王品旗下7品牌搶客 這家火鍋開到凌晨3點",
+    "brand": "王品",
+    "tags": [
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oM2ZyOFEwWjlwcG9VcXBkR0phbjc1RDk0a3hiSlRqeEFJdEJvOVoyQk9RWGR3bmZQQWFnb3VyQ19uM3RUdXNkUkF3WnBSeWhPODNCQ0R6U3VXUdIBX0FVX3lxTE96SW5sU01WZ1RFajVLWVpMVFB5czdxMHhZMUJINFRCeXhqc3BBWEFzZHJTOXJrMnpGOTBVSDBJNk9wNFdsa193OWc3c1BkTU93QjdpQnZUQ1ZOZjlmZG00?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oM2ZyOFEwWjlwcG9VcXBkR0phbjc1RDk0a3hiSlRqeEFJdEJvOVoyQk9RWGR3bmZQQWFnb3VyQ19uM3RUdXNkUkF3WnBSeWhPODNCQ0R6U3VXUdIBX0FVX3lxTE96SW5sU01WZ1RFajVLWVpMVFB5czdxMHhZMUJINFRCeXhqc3BBWEFzZHJTOXJrMnpGOTBVSDBJNk9wNFdsa193OWc3c1BkTU93QjdpQnZUQ1ZOZjlmZG00?oc=5",
+    "promo_group": "restaurant",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-be2a57a2",
+    "title": "【即時情報】備戰薔琵颱風！全聯、萬家福、愛買優惠一次看　蔬菜備貨增2倍",
+    "brand": "全聯",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE04N18xS29PdUxtMndmUF9pWEtZdnRqQ1BTNkJiNmdHVTlET25FQk5BT1lVVkZ3OEZxNk83RTJKSkQyWDNzUFNwZtIBTEFVX3lxTE9MZkR0RjU0d29BbzVGV3hQak8tV0ZaVTVJdkc0OWNGeVlZUXQza0dOSndKUzdBam10Ri1wUkpPek5KUVR1cWVSNFdybXY?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE04N18xS29PdUxtMndmUF9pWEtZdnRqQ1BTNkJiNmdHVTlET25FQk5BT1lVVkZ3OEZxNk83RTJKSkQyWDNzUFNwZtIBTEFVX3lxTE9MZkR0RjU0d29BbzVGV3hQak8tV0ZaVTVJdkc0OWNGeVlZUXQza0dOSndKUzdBam10Ri1wUkpPek5KUVR1cWVSNFdybXY?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-77215079",
+    "title": "【即時情報】「1神卡」權益2027大改變！全聯、7-11改方案，移除13大通路回饋，怎麼刷最划算一文看懂| 陳得馥 | 風生活",
+    "brand": "7-11",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBFX2dXdGRPT2NoSi1VOVNDOGtrTTluV2VvVWl4eDNCaUZuSGxycVdlZ0J4TmFtLTlRYWwyMm1mTUQxUTZUYm5kd0pNOEw3bFdC?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBFX2dXdGRPT2NoSi1VOVNDOGtrTTluV2VvVWl4eDNCaUZuSGxycVdlZ0J4TmFtLTlRYWwyMm1mTUQxUTZUYm5kd0pNOEw3bFdC?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-e4e1a6a6",
+    "title": "【即時情報】全聯買5盒藍莓送超實用贈品！她晚一步撲空崩潰：真的很不錯| 超商賣場蒐好物| Oops",
+    "brand": "全聯",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1DVkpnX2wxVW8wSWd5VDVZb0xWT3E0allzM2tIR0YtblV1emIxMVNpNEY1bXBqNjlaTlBxeWp6dGZrd1hkS2s3VmZNMG9SeW1zOWhB?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1DVkpnX2wxVW8wSWd5VDVZb0xWT3E0allzM2tIR0YtblV1emIxMVNpNEY1bXBqNjlaTlBxeWp6dGZrd1hkS2s3VmZNMG9SeW1zOWhB?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-3b5ac77a",
+    "title": "【即時情報】2026冬至新品湯圓５款推薦！開心果、香菜花生口味必吃，超市、超商優惠整理",
+    "brand": "全聯每週買一送一與特價",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9TQXo1bE55ZmtkV1FaV0FZVnItcnl2akNUcWtHZVdVNk41dVBOblNYUDRvUkFYc1JmcW9UdlVUamh2NVBZemFzZFVxMjBXRmhJT2tlbg?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9TQXo1bE55ZmtkV1FaV0FZVnItcnl2akNUcWtHZVdVNk41dVBOblNYUDRvUkFYc1JmcW9UdlVUamh2NVBZemFzZFVxMjBXRmhJT2tlbg?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-32a28435",
+    "title": "【即時情報】國泰世華CUBE卡2027最新權益出爐！全聯、7-11改方案，回饋怎麼拿？",
+    "brand": "7-11",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9tZVlXQy00UWVmZTVBTTFZMmJ5ODZFWXFtTDJFSXduZWpyQW5RdEtjRzZqelVEeVp0NVFvYTJSdGNVdDZWanVHSlpqN04tdw?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9tZVlXQy00UWVmZTVBTTFZMmJ5ODZFWXFtTDJFSXduZWpyQW5RdEtjRzZqelVEeVp0NVFvYTJSdGNVdDZWanVHSlpqN04tdw?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-621a2324",
+    "title": "【即時情報】去全聯消費不知道虧大了！「11大隱藏實用服務」多數人都沒用過，免費Wi-Fi密碼、 試吃贈品一次看",
+    "brand": "全聯",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43NWdyWUl3cU0zeG9wdXV1T3FMT3pTYllCeE45Q1BWV0o2NUtpTXdia0hMN0NRWDNkX2QyTzNpLVp5dXY5cXVwWXRwV0djc3Z4?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43NWdyWUl3cU0zeG9wdXV1T3FMT3pTYllCeE45Q1BWV0o2NUtpTXdia0hMN0NRWDNkX2QyTzNpLVp5dXY5cXVwWXRwV0djc3Z4?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-accb97ec",
+    "title": "【即時情報】Costco蘋果三星聖誕大砍價 優惠截止日就這幾天",
+    "brand": "Costco",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/18 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/18 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5nd0FHN213d01jaG8zVXJvSHhyZlVTeVE4eFVTUXNKVm1zYXlHYzN3SEp4VlFRcmF2WVEzelF3QTZYaWdDZ0ZRbnhaTGVQVWlyNXc5LXpJRzdoc04zd3BBNURn0gFnQVVfeXFMT0QwRXk4TXVzNm1rUTlCVEM3TmgxQ2ZzQ1hQaUJ1TjZRd0piamxZMzNNa2N6Qjh2WDYydXRlc1ltUk1jRm9UVlYzX29HV2hmQWc0LWJzcmNOU1NWNzR2RE1LbXFwTE1Maw?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5nd0FHN213d01jaG8zVXJvSHhyZlVTeVE4eFVTUXNKVm1zYXlHYzN3SEp4VlFRcmF2WVEzelF3QTZYaWdDZ0ZRbnhaTGVQVWlyNXc5LXpJRzdoc04zd3BBNURn0gFnQVVfeXFMT0QwRXk4TXVzNm1rUTlCVEM3TmgxQ2ZzQ1hQaUJ1TjZRd0piamxZMzNNa2N6Qjh2WDYydXRlc1ltUk1jRm9UVlYzX29HV2hmQWc0LWJzcmNOU1NWNzR2RE1LbXFwTE1Maw?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-49bb8a5f",
+    "title": "【即時情報】2026好市多隱藏優惠多達87項！12月限時降價：New Balance、Insta360、哈根達斯等10款特價推薦",
+    "brand": "好市多",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 2 篇同檔期媒體報導，避免重複洗版）",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBZZl9PcWpuazFOMlZnMHJvYVpoSVprNUFxa3RvUlFVM3lnQkkxNl95amZEdzByblJWZFRVVmxKT0RXd2g4M2dtQlBkempRUTdoT05ndThmVmczS0R5c0ZhSw?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBZZl9PcWpuazFOMlZnMHJvYVpoSVprNUFxa3RvUlFVM3lnQkkxNl95amZEdzByblJWZFRVVmxKT0RXd2g4M2dtQlBkempRUTdoT05ndThmVmczS0R5c0ZhSw?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-eb90dd3e",
+    "title": "【即時情報】Costco特價區驚現2千美元巴寶莉風衣 引熱議",
+    "brand": "Costco",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8wZ3JFZkdPa3Nra3hlcmN3UkdhdVJ6UWVKLXk2YURsUk04Vmw0XzdpVXJGOGgwbEk5Z2R4Q3JwY0tYNlZNYjFDRUlVNGkyMWZPWnFEUU9Lc2dtUVpERnZYSV9n0gFnQVVfeXFMTW5YRHVzbWd1SHJNQUYzZU1CTFl0d3F2anlsYU5iSTRKZXdOam1USHdRbUJHM1BCVnAzVERONVFaSU9ZdTROMHdCaHF3NEFRQXhoQkRLcXhBY3cxa2RFSnBNZm5WZ3l1cw?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8wZ3JFZkdPa3Nra3hlcmN3UkdhdVJ6UWVKLXk2YURsUk04Vmw0XzdpVXJGOGgwbEk5Z2R4Q3JwY0tYNlZNYjFDRUlVNGkyMWZPWnFEUU9Lc2dtUVpERnZYSV9n0gFnQVVfeXFMTW5YRHVzbWd1SHJNQUYzZU1CTFl0d3F2anlsYU5iSTRKZXdOam1USHdRbUJHM1BCVnAzVERONVFaSU9ZdTROMHdCaHF3NEFRQXhoQkRLcXhBY3cxa2RFSnBNZm5WZ3l1cw?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-0862aeb2",
+    "title": "【即時情報】好市多12月會員護照27款比價！平日限定12/18截止，五月花衛生紙36包比整箱單價低",
+    "brand": "好市多",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTURUdWlicnFfWkh1dlJNbnFvb0RQQ3lodzI5dllBRnNJWHJxR1k1N0ZINDdyMkRsR1JsWjVDZFJmMjhzODVkaDNqdGYtb2RXblhYWlR0c2YxNFRvOGstYTE2dnJHVDY1QmFhMVpmd09JVjU0Qy1LUzNHUXZ2VVdJNWpXZEpld0oyVWc?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTURUdWlicnFfWkh1dlJNbnFvb0RQQ3lodzI5dllBRnNJWHJxR1k1N0ZINDdyMkRsR1JsWjVDZFJmMjhzODVkaDNqdGYtb2RXblhYWlR0c2YxNFRvOGstYTE2dnJHVDY1QmFhMVpmd09JVjU0Qy1LUzNHUXZ2VVdJNWpXZEpld0oyVWc?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-32cbc550",
+    "title": "【即時情報】限時5天！愛買祭出冬至大優惠 買全雞加高麗菜只要369元",
+    "brand": "愛買",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/17 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/17 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9mMDhFWmVIdTFyZE5jNlJldUtUN1hIdU1FSUs4SDljZnVLOElwSU04U2dhWGc4LV9LZFRuam9jZk8zeE56OW1uWUt2cWxnQ2tCdEE?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9mMDhFWmVIdTFyZE5jNlJldUtUN1hIdU1FSUs4SDljZnVLOElwSU04U2dhWGc4LV9LZFRuam9jZk8zeE56OW1uWUt2cWxnQ2tCdEE?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-f900499c",
+    "title": "【即時情報】愛買特價爛水果省錢！60歲婦「挖掉發黴處照吃」腎功能暴跌 醫點名這6種最危險",
+    "brand": "愛買",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1US25UeFMzSHRjZXNQTTExQl9DSVlET19XNjNGT2NsYjAyUV80c045dHFTczk2Rm5SalJhLWVsdTlMODF1SDFIQV83cWZ6dkRySEJF?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1US25UeFMzSHRjZXNQTTExQl9DSVlET19XNjNGT2NsYjAyUV80c045dHFTczk2Rm5SalJhLWVsdTlMODF1SDFIQV83cWZ6dkRySEJF?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-f2eabc42",
+    "title": "【即時情報】全聯、愛買連7天「冬至湯圓優惠」快買！　冷凍水餃買1送1",
+    "brand": "全聯",
+    "tags": [
+      "買一送一",
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBjei0tOGVqeXNla19SaEhXSS04NzRqUHJzYUZIamZEYk9CYXRGYm4zVWUwbklZUzNDMGVoWkNQVVRRZEdfNlJaRtIBTEFVX3lxTFAwSUVOS0g3SmFORVd2bUgzVnliV3EyWTRkdUI2dHR3NFFvd3NkTzl2c1RxNkhjZzRPdmFhQ1pLZUJoVmpzX0l5eXJlbHY?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBjei0tOGVqeXNla19SaEhXSS04NzRqUHJzYUZIamZEYk9CYXRGYm4zVWUwbklZUzNDMGVoWkNQVVRRZEdfNlJaRtIBTEFVX3lxTFAwSUVOS0g3SmFORVd2bUgzVnliV3EyWTRkdUI2dHR3NFFvd3NkTzl2c1RxNkhjZzRPdmFhQ1pLZUJoVmpzX0l5eXJlbHY?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-551e3595",
+    "title": "【即時情報】咖啡優惠來了！7-11拿鐵「買12送6」星巴克第2杯半價",
+    "brand": "星巴克",
+    "tags": [
+      "買一送一",
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 2 篇同檔期媒體報導，避免重複洗版）",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE00R0NZbU4wWUVvY3EtTE9OdVNMVF9rbmlSaGE0d3pGWVp5TkQ2ekFENFV5d2NmYkhLRk8xWmJCU1N1dDJSV2sycnNfNjVIZ2NjM05wcA?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE00R0NZbU4wWUVvY3EtTE9OdVNMVF9rbmlSaGE0d3pGWVp5TkQ2ekFENFV5d2NmYkhLRk8xWmJCU1N1dDJSV2sycnNfNjVIZ2NjM05wcA?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-3c52dc84",
+    "title": "【即時情報】限5天！7-11買一送一 全家半價餅乾15元、美廉社大罐洗碗精34元 | 生活消費 | 生活",
+    "brand": "7-11",
+    "tags": [
+      "買一送一",
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/16 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/16 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 2 篇同檔期媒體報導，避免重複洗版）",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5TS2NtV09VZGdjdjdrLUgzbFhuTXNRMkhyTFBNNWJtUEEzNlVtbV9TNUVQQ254OFdKcFpuUkZYeWp1ZktxeVlBSmVTTy0?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5TS2NtV09VZGdjdjdrLUgzbFhuTXNRMkhyTFBNNWJtUEEzNlVtbV9TNUVQQ254OFdKcFpuUkZYeWp1ZktxeVlBSmVTTy0?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-875a03f1",
+    "title": "【即時情報】泡麵、卡布奇諾「買1送1」　超商連5天優惠一次看",
+    "brand": "超商藥妝週末特價",
+    "tags": [
+      "買一送一",
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5xMDdxQndYUFZxSmhnenNjaDRTVTBjNzlCTjJwdUZmTENJRW5SaFo1NEk4UGZxZnBtenZUNkZaVDBHeW1DUDdBRmFwVjdDMUNTdV9LV01aZmw5NE1CZmfSAUtBVV95cUxPbmN1X1lVZzlneTctOWN3WDI0Z1hpOGl4a1JZN1dTbEpOaTZxb3N4emM0Q2pPTTJubXVBdF9ET3dEZkdHNktydzZQZEE?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5xMDdxQndYUFZxSmhnenNjaDRTVTBjNzlCTjJwdUZmTENJRW5SaFo1NEk4UGZxZnBtenZUNkZaVDBHeW1DUDdBRmFwVjdDMUNTdV9LV01aZmw5NE1CZmfSAUtBVV95cUxPbmN1X1lVZzlneTctOWN3WDI0Z1hpOGl4a1JZN1dTbEpOaTZxb3N4emM0Q2pPTTJubXVBdF9ET3dEZkdHNktydzZQZEE?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-ff10705a",
+    "title": "【即時情報】全家阿里山咖啡第2杯10元今截止 APP經典美式每杯22.5元、星巴克9款第2杯半價",
+    "brand": "星巴克",
+    "tags": [
+      "買一送一",
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/15 發布，追蹤至 2026/12/21)",
+    "deadline": "2026/12/21",
+    "qualification": "每日即時情報追蹤（2026/12/15 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA4RVNuOWx1ZFI4T0xseHJKRW5TbzlyRmhMa3FuZks1UHByQXN4dWozN0J2VlI1UWlBejJ3NHlCOVVpeVVBTUZsdmhrN0FBZW0yYVE?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA4RVNuOWx1ZFI4T0xseHJKRW5TbzlyRmhMa3FuZks1UHByQXN4dWozN0J2VlI1UWlBejJ3NHlCOVVpeVVBTUZsdmhrN0FBZW0yYVE?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號",
       "免消費"
     ],
     "is_expired": false
@@ -1156,6 +1012,32 @@
     "is_expired": false
   },
   {
+    "id": "ext-game-101",
+    "title": "Epic Games Store 每週限時免費正版 PC 遊戲・本週精選大作 0 元永久入庫領取",
+    "brand": "Epic Games",
+    "tags": [
+      "限免遊戲",
+      "免消費即抽",
+      "熱門好康"
+    ],
+    "time": "每週四晚上 23:00 換檔更新 (本期至 2026/12/24)",
+    "deadline": "2026/12/24",
+    "qualification": "登入 Epic Games 官方網站或客戶端，進入本週免費遊戲專區，點擊『獲取』即可 0 元永久購買並納入個人遊戲收藏庫，永久免費下載遊玩！",
+    "prizes": [
+      "熱門正版 PC 遊戲大作 0 元永久領",
+      "典藏版 DLC 擴充包免費加贈"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://store.epicgames.com/zh-Hant/free-games",
+    "officialUrl": "https://store.epicgames.com/",
+    "entry_types": [
+      "小遊戲",
+      "消費登錄",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "ext-game-ios-01",
     "title": "蘋果 iOS App Store・本週特選付費手遊限時免費・原價 60~150 元正版 0 元永久下載",
     "brand": "Apple App Store",
@@ -1164,8 +1046,8 @@
       "免消費即抽",
       "熱門好康"
     ],
-    "time": "限時免費下載 (本期至 2026/12/23)",
-    "deadline": "2026/12/23",
+    "time": "限時免費下載 (本期至 2026/12/24)",
+    "deadline": "2026/12/24",
     "qualification": "使用 iPhone 或 iPad 打開 App Store，進入遊戲專區點擊『取得』，即可 0 元將原價付費的正版遊戲綁定至個人 Apple ID，即使換機也能終身永久免費重新下載！",
     "prizes": [
       "原價百元正版 iOS 手遊 0 元永久領",
@@ -1191,8 +1073,8 @@
       "免消費即抽",
       "熱門好康"
     ],
-    "time": "限時免費下載 (本期至 2026/12/23)",
-    "deadline": "2026/12/23",
+    "time": "限時免費下載 (本期至 2026/12/24)",
+    "deadline": "2026/12/24",
     "qualification": "打開 Android 手機或平板上的 Google Play 商店，進入特惠專區點擊『安裝』，即可將原價付費的熱門 Android 遊戲 0 元永久繫結至個人的 Google 帳號，官方正版安全無毒！",
     "prizes": [
       "原價付費 Android 正版手遊 0 元永久入庫",
@@ -1202,31 +1084,6 @@
     "imageUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80",
     "activityUrl": "https://play.google.com/store/apps/category/GAME",
     "officialUrl": "https://play.google.com/",
-    "entry_types": [
-      "小遊戲",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "ext-game-gog-01",
-    "title": "GOG.com 經典正版 PC 遊戲無 DRM 限時免費大放送・免防拷一鍵入庫終身珍藏",
-    "brand": "GOG.com",
-    "tags": [
-      "限免遊戲",
-      "免消費即抽"
-    ],
-    "time": "即日起 ~ 2026/12/24",
-    "deadline": "2026/12/24",
-    "qualification": "知名無 DRM 數位平台 GOG 推出限免福利，登入帳號點擊領取，即可永久收藏無加密的正版遊戲完整離線安裝包、原聲帶與高畫質美術集！",
-    "prizes": [
-      "無 DRM 正版 PC 遊戲完整版",
-      "數位版官方原聲帶與高畫質美術集",
-      "免聯網離線安裝檔"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://www.gog.com/#giveaway",
-    "officialUrl": "https://www.gog.com/",
     "entry_types": [
       "小遊戲",
       "免消費"
@@ -1546,8 +1403,8 @@
       "免消費即抽"
     ],
     "promo_group": "drinks",
-    "time": "即日起 ~ 2026/12/29",
-    "deadline": "2026/12/29",
+    "time": "即日起 ~ 2026/12/30",
+    "deadline": "2026/12/30",
     "qualification": "進入星巴克官方 LINE 帳號或數位體驗活動網頁，登入即可每天免費玩刮刮樂一次，人人有獎保證獲得『全品項買一送一券』或『第二杯半價券』！",
     "prizes": [
       "全品項特大杯買一送一專屬券",
@@ -1610,8 +1467,8 @@
     "is_expired": false
   },
   {
-    "id": "dept-rss-24321a25",
-    "title": "【遠東 SOGO】SOGO 大巨蛋感謝慶！會員享 3200 元電子折價券、美食買一送一、三麗鷗消費禮一次看",
+    "id": "dept-rss-b851ea97",
+    "title": "【遠東 SOGO】TWG Tea 茶香馬卡龍買一送一倒數中！平均每顆不到 43 元！忠孝 SOGO 等 4 間門市一次看",
     "brand": "遠東 SOGO",
     "dept_branch": "遠東 SOGO",
     "tags": [
@@ -1622,13 +1479,13 @@
     "promo_group": "restaurant",
     "time": "2026/12/17 ~ 2026/12/31",
     "deadline": "2026/12/31",
-    "qualification": "[遠東 SOGO] SOGO 大巨蛋感謝慶！會員享 3200 元電子折價券、美食買一送一、三麗鷗消費禮一次看（發布日 2026/12/17，點擊連結查看完整憑券／會員／門市適用細則）",
+    "qualification": "[遠東 SOGO] TWG Tea 茶香馬卡龍買一送一倒數中！平均每顆不到 43 元！忠孝 SOGO 等 4 間門市一次看（發布日 2026/12/17，點擊連結查看完整憑券／會員／門市適用細則）",
     "prizes": [
-      "送一、三麗鷗消費禮一次看"
+      "送一倒數中！平均每顆不到 43 元！忠孝 SOGO 等 4"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8wbXg3N2ZORnlpaDVSQ01Oa1g1cEhEa3Q3bDZjMC1ZcDZONVN0bDVrYWRrR2pPWUpsOTNoV0RNU21tdG90cUp3SjNCbVk0RFp1MHBJTVZYVUdzZnM?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8wbXg3N2ZORnlpaDVSQ01Oa1g1cEhEa3Q3bDZjMC1ZcDZONVN0bDVrYWRrR2pPWUpsOTNoV0RNU21tdG90cUp3SjNCbVk0RFp1MHBJTVZYVUdzZnM?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5HdnlESlp1VnVxam92Zll4TGlmS2pvNGQ0b3hTSExXanVpdXdhVm5VUkk1NF94eURYdi02b2h5WFpsZHJmQXUtR1E2RThvREZaczRhWk1QajdocFk?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5HdnlESlp1VnVxam92Zll4TGlmS2pvNGQ0b3hTSExXanVpdXdhVm5VUkk1NF94eURYdi02b2h5WFpsZHJmQXUtR1E2RThvREZaczRhWk1QajdocFk?oc=5",
     "entry_types": [
       "免消費"
     ],
@@ -4017,6 +3874,31 @@
     "is_expired": false
   },
   {
+    "id": "ext-game-gog-01",
+    "title": "GOG.com 經典正版 PC 遊戲無 DRM 限時免費大放送・免防拷一鍵入庫終身珍藏",
+    "brand": "GOG.com",
+    "tags": [
+      "限免遊戲",
+      "免消費即抽"
+    ],
+    "time": "即日起 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "知名無 DRM 數位平台 GOG 推出限免福利，登入帳號點擊領取，即可永久收藏無加密的正版遊戲完整離線安裝包、原聲帶與高畫質美術集！",
+    "prizes": [
+      "無 DRM 正版 PC 遊戲完整版",
+      "數位版官方原聲帶與高畫質美術集",
+      "免聯網離線安裝檔"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://www.gog.com/#giveaway",
+    "officialUrl": "https://www.gog.com/",
+    "entry_types": [
+      "小遊戲",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "ext-game-android-02",
     "title": "Google Play Points 會員福利・週週免費摸彩領手遊代金券與專屬熱門虛寶",
     "brand": "Google Play",
@@ -4349,27 +4231,6 @@
     "is_expired": false
   },
   {
-    "id": "22477",
-    "title": "春風SILLACE抽獎好禮真Duo喵式生活摺學抽iPhone摺疊機",
-    "brand": "正隆",
-    "tags": [
-      "抽iPhone"
-    ],
-    "time": "2026/11/20(五) ~ 2026/12/31(四)",
-    "deadline": "2026/12/31",
-    "qualification": "",
-    "prizes": [
-      "官方大獎（詳見活動官網）"
-    ],
-    "imageUrl": "https://onelife.tw/img/a/22477b.jpg",
-    "activityUrl": "https://drive.google.com/file/d/1pPhZIX5dyJhcy19_MSMkBnSnqMYE_f9O/view",
-    "officialUrl": "https://www.clc.com.tw/",
-    "entry_types": [
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
     "id": "22422",
     "title": "大倉米舖抽獎全聯限定抽TIGER虎牌土鍋壓力IH電子鍋",
     "brand": "精選品牌",
@@ -4455,71 +4316,6 @@
     "is_expired": false
   },
   {
-    "id": "22470",
-    "title": "利口樂抽獎秋遊森呼吸與IU集盒出發抽IU周邊",
-    "brand": "利口樂",
-    "tags": [
-      "熱門好康"
-    ],
-    "time": "2026/10/28(三) ~ 2026/12/31(四)",
-    "deadline": "2026/12/31",
-    "qualification": "",
-    "prizes": [
-      "官方大獎（詳見活動官網）"
-    ],
-    "imageUrl": "https://onelife.tw/img/a/22470b.jpg",
-    "activityUrl": "https://www.surveycake.com/s/3qQzM",
-    "officialUrl": "https://www.ricola.com/zh-tw",
-    "entry_types": [
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "22421",
-    "title": "Panasonic電池抽獎小北百貨限定年末滿額抽iPhone18",
-    "brand": "Panasonic",
-    "tags": [
-      "抽iPhone",
-      "抽家電"
-    ],
-    "time": "2026/10/1(四) ~ 2026/12/31(四)",
-    "deadline": "2026/12/31",
-    "qualification": "",
-    "prizes": [
-      "官方大獎（詳見活動官網）"
-    ],
-    "imageUrl": "https://onelife.tw/img/a/22421b.jpg",
-    "activityUrl": "https://panasonicbattery.hengstyle.com/lottery-content/A56436c2181d",
-    "officialUrl": "https://www.panasonic.com/tw/",
-    "entry_types": [
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "22514",
-    "title": "卡滋抽獎20周年慶買2件抽Switch 2",
-    "brand": "精選品牌",
-    "tags": [
-      "抽家電",
-      "抽3C"
-    ],
-    "time": "2026/11/15(日) ~ 2026/12/31(四)",
-    "deadline": "2026/12/31",
-    "qualification": "",
-    "prizes": [
-      "官方大獎（詳見活動官網）"
-    ],
-    "imageUrl": "https://onelife.tw/img/a/22514b.jpg",
-    "activityUrl": "https://events.popsmile.com.tw/event-40868",
-    "officialUrl": "http://popsmile-event.com.tw/",
-    "entry_types": [
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
     "id": "22456",
     "title": "慶豐食品抽獎歡慶40週年抽飛利浦氣炸鍋",
     "brand": "精選品牌",
@@ -4577,6 +4373,92 @@
     "imageUrl": "https://onelife.tw/img/a/22464b.jpg",
     "activityUrl": "https://www.shallop.com.tw/blogs/news/261112",
     "officialUrl": "https://www.shallop.com.tw/",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "22514",
+    "title": "卡滋抽獎20周年慶買2件抽Switch 2",
+    "brand": "精選品牌",
+    "tags": [
+      "抽家電",
+      "抽3C"
+    ],
+    "time": "2026/11/15(日) ~ 2026/12/31(四)",
+    "deadline": "2026/12/31",
+    "qualification": "",
+    "prizes": [
+      "官方大獎（詳見活動官網）"
+    ],
+    "imageUrl": "https://onelife.tw/img/a/22514b.jpg",
+    "activityUrl": "https://events.popsmile.com.tw/event-40868",
+    "officialUrl": "http://popsmile-event.com.tw/",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "22477",
+    "title": "春風SILLACE抽獎好禮真Duo喵式生活摺學抽iPhone摺疊機",
+    "brand": "正隆",
+    "tags": [
+      "抽iPhone"
+    ],
+    "time": "2026/11/20(五) ~ 2026/12/31(四)",
+    "deadline": "2026/12/31",
+    "qualification": "",
+    "prizes": [
+      "官方大獎（詳見活動官網）"
+    ],
+    "imageUrl": "https://onelife.tw/img/a/22477b.jpg",
+    "activityUrl": "https://drive.google.com/file/d/1pPhZIX5dyJhcy19_MSMkBnSnqMYE_f9O/view",
+    "officialUrl": "https://www.clc.com.tw/",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "22470",
+    "title": "利口樂抽獎秋遊森呼吸與IU集盒出發抽IU周邊",
+    "brand": "利口樂",
+    "tags": [
+      "熱門好康"
+    ],
+    "time": "2026/10/28(三) ~ 2026/12/31(四)",
+    "deadline": "2026/12/31",
+    "qualification": "",
+    "prizes": [
+      "官方大獎（詳見活動官網）"
+    ],
+    "imageUrl": "https://onelife.tw/img/a/22470b.jpg",
+    "activityUrl": "https://www.surveycake.com/s/3qQzM",
+    "officialUrl": "https://www.ricola.com/zh-tw",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "22421",
+    "title": "Panasonic電池抽獎小北百貨限定年末滿額抽iPhone18",
+    "brand": "Panasonic",
+    "tags": [
+      "抽iPhone",
+      "抽家電"
+    ],
+    "time": "2026/10/1(四) ~ 2026/12/31(四)",
+    "deadline": "2026/12/31",
+    "qualification": "",
+    "prizes": [
+      "官方大獎（詳見活動官網）"
+    ],
+    "imageUrl": "https://onelife.tw/img/a/22421b.jpg",
+    "activityUrl": "https://panasonicbattery.hengstyle.com/lottery-content/A56436c2181d",
+    "officialUrl": "https://www.panasonic.com/tw/",
     "entry_types": [
       "免消費"
     ],
@@ -4801,7 +4683,7 @@
   },
   {
     "id": "live-kura-636",
-    "title": "【藏壽司官網】【預告】12/18起~超人力霸王 聯名活動來囉！",
+    "title": "【藏壽司官網】12/18起~超人力霸王 聯名活動來囉！",
     "brand": "藏壽司",
     "tags": [
       "熱門好康"
@@ -4955,7 +4837,7 @@
   },
   {
     "id": "live-kura-638",
-    "title": "【藏壽司官網】【預告】超人力霸王加價購兩波即將登場",
+    "title": "【藏壽司官網】超人力霸王加價購兩波登場",
     "brand": "藏壽司",
     "tags": [
       "熱門好康"
@@ -4976,7 +4858,7 @@
   },
   {
     "id": "live-kura-639",
-    "title": "【藏壽司官網】【預告】超人力霸王應援活動 合照抽限定保溫杯！",
+    "title": "【藏壽司官網】超人力霸王完成指定任務抽獎得好禮",
     "brand": "藏壽司",
     "tags": [
       "熱門好康"
