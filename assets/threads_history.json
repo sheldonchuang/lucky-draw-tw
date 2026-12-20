@@ -26,9 +26,15 @@
     "ext-bday-life-05",
     "ext-bday-life-03",
     "dept-rss-dbfd5728",
-    "dept-qsquare-4be88cdf"
+    "dept-qsquare-4be88cdf",
+    "ext-bogo-tea-01",
+    "22486",
+    "ext-107",
+    "ext-bday-dine-11",
+    "ext-bogo-fast-02",
+    "ext-bday-dine-10"
   ],
-  "post_count": 5,
+  "post_count": 6,
   "daily_idx": 3,
   "runs": [
     {
@@ -64,6 +70,13 @@
       "pillar": "thu",
       "threads": [
         "每週四｜12/18~12/20 週末採買清單"
+      ]
+    },
+    {
+      "at": "2026-12-21 01:21",
+      "pillar": "sun",
+      "threads": [
+        "每週日｜12/21~12/25 上班族生存日曆"
       ]
     }
   ]
