@@ -1,6 +1,6 @@
 {
   "daily_idx": 1,
-  "post_count": 3,
+  "post_count": 4,
   "recent_ids": [
     "news-e043d9a6",
     "ext-tax-101",
@@ -22,7 +22,13 @@
     "ext-110",
     "ext-bday-life-05",
     "dept-rss-4205913e",
-    "dept-rss-e0e936d9"
+    "dept-rss-e0e936d9",
+    "ext-bogo-tea-milksha",
+    "ext-bogo-104",
+    "22485",
+    "ext-bogo-105",
+    "ext-bday-dine-10",
+    "22507"
   ],
   "runs": [
     {
@@ -47,6 +53,14 @@
       "tpl": 4,
       "post_ids": [
         "1525736747285954_122109569865570853"
+      ]
+    },
+    {
+      "at": "2026-12-21 01:25",
+      "pillar": "sun",
+      "tpl": 10,
+      "post_ids": [
+        "1525736747285954_122110659255570853"
       ]
     }
   ]
