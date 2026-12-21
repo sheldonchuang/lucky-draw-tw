@@ -704,3 +704,96 @@ on conflict (stat_date) do update set
   os_macos = greatest(public.daily_traffic.os_macos, excluded.os_macos),
   os_other = greatest(public.daily_traffic.os_other, excluded.os_other),
   updated_at = now();
+
+-- ============================================================================
+-- 15. 近 7 天逐筆訪客瀏覽明細（含時間、頁面路徑、來源、裝置與自動清理）
+-- ============================================================================
+create table if not exists public.visit_logs (
+  id bigserial primary key,
+  visited_at timestamptz not null default now(),
+  stat_date date not null,
+  page_path text not null default '/',
+  device text not null default 'desktop',
+  os text not null default 'other',
+  source text not null default 'direct',
+  is_uv boolean not null default false
+);
+
+create index if not exists idx_visit_logs_visited_at
+  on public.visit_logs(visited_at desc);
+
+alter table public.visit_logs enable row level security;
+
+drop policy if exists "允許公開讀取近期造訪明細" on public.visit_logs;
+create policy "允許公開讀取近期造訪明細"
+  on public.visit_logs for select
+  using (true);
+
+grant select on public.visit_logs to anon, authenticated;
+
+drop function if exists public.record_site_visit(date, boolean, boolean, text, text);
+
+create or replace function public.record_site_visit(
+  p_stat_date date,
+  p_is_uv boolean default false,
+  p_is_threads boolean default false,
+  p_device text default 'desktop',
+  p_os text default 'other',
+  p_page_path text default '/',
+  p_source text default 'direct'
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uv integer := case when coalesce(p_is_uv, false) then 1 else 0 end;
+  v_th integer := case when coalesce(p_is_threads, false) then 1 else 0 end;
+  v_mob integer := case when p_device = 'mobile' then 1 else 0 end;
+  v_desk integer := case when p_device = 'desktop' then 1 else 0 end;
+  v_tab integer := case when p_device = 'tablet' then 1 else 0 end;
+  v_ios integer := case when p_os = 'ios' then 1 else 0 end;
+  v_and integer := case when p_os = 'android' then 1 else 0 end;
+  v_win integer := case when p_os = 'windows' then 1 else 0 end;
+  v_mac integer := case when p_os = 'macos' then 1 else 0 end;
+  v_oth integer := case when p_os not in ('ios', 'android', 'windows', 'macos') then 1 else 0 end;
+  v_path text := coalesce(nullif(left(trim(coalesce(p_page_path, '')), 120), ''), '/');
+  v_src text := coalesce(nullif(left(trim(coalesce(p_source, '')), 32), ''), 'direct');
+begin
+  if p_stat_date is null or p_stat_date < date '2026-11-01' or p_stat_date > (current_date + 2) then
+    return;
+  end if;
+
+  insert into public.daily_traffic (
+    stat_date, pv, uv, threads,
+    dev_mobile, dev_desktop, dev_tablet,
+    os_ios, os_android, os_windows, os_macos, os_other, updated_at
+  )
+  values (
+    p_stat_date, 1, v_uv, v_th,
+    v_mob, v_desk, v_tab,
+    v_ios, v_and, v_win, v_mac, v_oth, now()
+  )
+  on conflict (stat_date) do update set
+    pv = public.daily_traffic.pv + 1,
+    uv = public.daily_traffic.uv + v_uv,
+    threads = public.daily_traffic.threads + v_th,
+    dev_mobile = public.daily_traffic.dev_mobile + v_mob,
+    dev_desktop = public.daily_traffic.dev_desktop + v_desk,
+    dev_tablet = public.daily_traffic.dev_tablet + v_tab,
+    os_ios = public.daily_traffic.os_ios + v_ios,
+    os_android = public.daily_traffic.os_android + v_and,
+    os_windows = public.daily_traffic.os_windows + v_win,
+    os_macos = public.daily_traffic.os_macos + v_mac,
+    os_other = public.daily_traffic.os_other + v_oth,
+    updated_at = now();
+
+  insert into public.visit_logs (stat_date, page_path, device, os, source, is_uv)
+  values (p_stat_date, v_path, left(coalesce(p_device, 'desktop'), 16), left(coalesce(p_os, 'other'), 16), v_src, coalesce(p_is_uv, false));
+
+  delete from public.visit_logs where visited_at < now() - interval '7 days';
+end;
+$$;
+
+grant execute on function public.record_site_visit(date, boolean, boolean, text, text, text, text) to anon, authenticated;

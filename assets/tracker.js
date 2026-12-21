@@ -70,6 +70,12 @@
     } catch (e) {}
   };
 
+  // 過濾自動化瀏覽器與爬蟲，避免機器掃描污染真實人類訪客數據
+  function isAutomatedVisitor(uaStr) {
+    if (navigator.webdriver === true) return true;
+    return /bot\b|crawler|spider|slurp|headlesschrome|phantomjs|selenium|webdriver|puppeteer|playwright|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|bytespider|gptbot|claudebot|ccbot|semrush|ahrefs|mj12bot|dotbot|curl\/|wget\/|python-requests|scrapy/i.test(uaStr || '');
+  }
+
   // 管理後台 (/share) 本身不計入訪客流量
   const path = (window.location.pathname || '').toLowerCase();
   if (path.endsWith('/share') || path.endsWith('/share.html')) return;
@@ -83,6 +89,7 @@
 
     // 裝置與作業系統偵測
     const ua = navigator.userAgent || '';
+    if (isAutomatedVisitor(ua)) return;
     const isTablet = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua));
     const isMobile = !isTablet && (/Mobi|Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) || window.innerWidth <= 768);
     const deviceType = isTablet ? 'tablet' : (isMobile ? 'mobile' : 'desktop');
@@ -93,10 +100,19 @@
     else if (/Windows/i.test(ua)) osType = 'windows';
     else if (/Mac OS X|Macintosh/i.test(ua)) osType = 'macos';
 
-    // 來源判定（Threads 來訪或帶 utm_source=threads）
+    // 來源與頁面路徑判定
     const ref = (document.referrer || '').toLowerCase();
     const search = (window.location.search || '').toLowerCase();
     const isThreads = ref.includes('threads') || search.includes('utm_source=threads');
+    let sourceType = 'direct';
+    if (isThreads) sourceType = 'threads';
+    else if (search.includes('utm_source=fb') || ref.includes('facebook.com') || ref.includes('fb.com')) sourceType = 'fb';
+    else if (search.includes('utm_source=ig') || ref.includes('instagram.com')) sourceType = 'ig';
+    else if (ref.includes('google.')) sourceType = 'google';
+    else if (ref && !ref.includes(window.location.hostname)) sourceType = 'other';
+
+    const rawSearch = (window.location.search || '').replace(/([?&])ig_shot=1(&|$)/, '$1').replace(/[?&]$/, '');
+    const pagePath = ((window.location.pathname || '/') + (rawSearch.length <= 48 ? rawSearch : '')).slice(0, 120) || '/';
 
     // UV 去重（跨全站所有頁面，以台灣日期為準）
     let prevUvDay = '';
@@ -130,7 +146,9 @@
       p_is_uv: isUv,
       p_is_threads: isThreads,
       p_device: deviceType,
-      p_os: osType
+      p_os: osType,
+      p_page_path: pagePath,
+      p_source: sourceType
     })
       .then((res) => {
         if (!res.ok) {

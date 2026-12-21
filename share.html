@@ -1100,6 +1100,35 @@
         </table>
       </div>
 
+      <!-- 近 7 天逐筆訪客瀏覽明細（含精確時間／頁面／裝置／來源） -->
+      <div class="hot-panel-card" style="margin-bottom: 1.5rem;">
+        <div class="hot-panel-header" style="flex-wrap: wrap; gap: 0.5rem;">
+          <div class="hot-panel-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> 最近訪客瀏覽明細（近 7 天・已過濾爬蟲機器人）</div>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <span id="visitLogsStatus" style="font-size:0.74rem; color:var(--text-muted);">同步中...</span>
+            <button type="button" onclick="loadRecentVisitLogs(true)" style="padding:0.28rem 0.68rem; border-radius:8px; border:1px solid var(--border); background:#FAF8F5; color:var(--primary); font-size:0.74rem; font-weight:600; cursor:pointer;">
+              <i class="fa-solid fa-rotate"></i> 重新整理
+            </button>
+          </div>
+        </div>
+        <div style="overflow-x:auto; max-height:340px;">
+          <table class="traffic-table">
+            <thead>
+              <tr>
+                <th style="white-space:nowrap;">台灣時間</th>
+                <th>瀏覽頁面</th>
+                <th style="white-space:nowrap;">來源</th>
+                <th style="white-space:nowrap;">裝置 / 系統</th>
+                <th style="white-space:nowrap;">類型</th>
+              </tr>
+            </thead>
+            <tbody id="visitLogsTableBody">
+              <tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:1.2rem;">載入最近造訪明細中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- 熱門點擊活動 TOP 10 & 分類熱度排行 -->
       <div class="hot-clicks-section">
         <!-- 分類點擊熱度 -->
@@ -2272,6 +2301,71 @@
           badge.style.background = '#FDF4E7';
           badge.style.color = '#8A5A1B';
         }
+      }
+    }
+
+    async function loadRecentVisitLogs(manual = false) {
+      const tbody = document.getElementById('visitLogsTableBody');
+      const statusEl = document.getElementById('visitLogsStatus');
+      if (!tbody || !sbClient) return;
+      if (manual && statusEl) statusEl.innerText = '同步中...';
+      try {
+        const { data: logs, error } = await sbClient
+          .from('visit_logs')
+          .select('visited_at, page_path, device, os, source, is_uv')
+          .order('visited_at', { ascending: false })
+          .limit(50);
+
+        if (error) {
+          const msg = String(error.message || '');
+          const isMissing = msg.includes('does not exist') || String(error.code || '') === '42P01';
+          if (statusEl) statusEl.innerText = isMissing ? '尚未建立 visit_logs 表' : '讀取失敗';
+          tbody.innerHTML = isMissing
+            ? '<tr><td colspan="5" style="text-align:center; color:#8A5A1B; padding:1.25rem; font-size:0.8rem;">尚未於 Supabase 執行 <code>supabase/schema.sql</code> 第 15 節，執行後即可開始記錄每筆精確時間與頁面明細。</td></tr>'
+            : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:1.25rem;">暫無法讀取明細（${escapeHtml(msg)}）</td></tr>`;
+          return;
+        }
+
+        const rows = logs || [];
+        if (statusEl) statusEl.innerText = `最新 ${rows.length} 筆`;
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:1.25rem;">近 7 天尚無造訪明細紀錄（新訪客進站後將即時顯示）。</td></tr>';
+          return;
+        }
+
+        const srcMap = {
+          threads: '<span class="traffic-badge"><i class="fa-brands fa-threads"></i> Threads</span>',
+          fb: '<span style="display:inline-block;padding:0.12rem 0.45rem;border-radius:999px;background:#E8F0FE;color:#1877F2;font-size:0.74rem;font-weight:700;">FB</span>',
+          ig: '<span style="display:inline-block;padding:0.12rem 0.45rem;border-radius:999px;background:#FCEBF3;color:#9E4570;font-size:0.74rem;font-weight:700;">IG</span>',
+          google: '<span style="display:inline-block;padding:0.12rem 0.45rem;border-radius:999px;background:#EDF7ED;color:#2D5A3C;font-size:0.74rem;font-weight:700;">Google</span>',
+          direct: '<span style="color:var(--text-muted);font-size:0.78rem;">直接造訪</span>',
+          other: '<span style="color:var(--text-muted);font-size:0.78rem;">外部導流</span>'
+        };
+        const devMap = { mobile: '📱 手機', desktop: '💻 電腦', tablet: '📟 平板' };
+
+        tbody.innerHTML = rows.map(r => {
+          const dt = new Date(r.visited_at);
+          const timeStr = isNaN(dt.getTime()) ? '-' : dt.toLocaleString('zh-TW', {
+            timeZone: 'Asia/Taipei', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+          });
+          const devLabel = devMap[r.device] || r.device || '-';
+          const osLabel = String(r.os || 'other').toUpperCase();
+          const uvBadge = r.is_uv
+            ? '<span style="color:#2D5A3C;font-weight:700;font-size:0.76rem;">新訪客</span>'
+            : '<span style="color:var(--text-muted);font-size:0.76rem;">回訪</span>';
+          return `
+            <tr>
+              <td style="white-space:nowrap; font-size:0.8rem;">${escapeHtml(timeStr)}</td>
+              <td style="font-family:monospace; font-size:0.78rem; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(r.page_path)}">${escapeHtml(r.page_path || '/')}</td>
+              <td>${srcMap[r.source] || srcMap.other}</td>
+              <td style="white-space:nowrap; font-size:0.8rem;">${devLabel} / ${escapeHtml(osLabel)}</td>
+              <td>${uvBadge}</td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        if (statusEl) statusEl.innerText = '讀取異常';
       }
     }
 
@@ -4445,6 +4539,7 @@ ${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部�
       renderHotClicksFromData();
       Promise.resolve(setLaunchRange()).finally(() => {
         syncCloudHotAnalytics();
+        loadRecentVisitLogs();
       });
       regenerateDailyPosts();
       regenerateFbPosts();
