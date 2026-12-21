@@ -1,30 +1,5 @@
 [
   {
-    "id": "epic-live-7862",
-    "title": "Epic Games 本週限時免費正版遊戲・《Graveyard Keeper》0元永久入庫收藏",
-    "brand": "Epic Games",
-    "tags": [
-      "限免遊戲",
-      "免消費即抽",
-      "熱門好康"
-    ],
-    "time": "即日起 ~ 2026/12/21 23:00 止",
-    "deadline": "2026/12/21",
-    "qualification": "登入 Epic Games Store 帳號，點擊《Graveyard Keeper》免費取得，即可終身保留於個人收藏庫！Graveyard Keeper",
-    "prizes": [
-      "正版《Graveyard Keeper》PC 遊戲完整版 0 元取得",
-      "終身永久免費遊玩"
-    ],
-    "imageUrl": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
-    "activityUrl": "https://store.epicgames.com/zh-Hant/free-games",
-    "officialUrl": "https://store.epicgames.com/",
-    "entry_types": [
-      "小遊戲",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
     "id": "dept-rss-e0e936d9",
     "title": "【誠品生活】禮物交換所──讓驚喜交換，麵包小偷好禮等你抽！",
     "brand": "誠品生活",
@@ -96,25 +71,50 @@
     "is_expired": false
   },
   {
-    "id": "epic-up-559",
-    "title": "Epic Games 下週預告限時免費大作・《Mystery Game 6 - Holiday Sale 2026》即將登場 0元領取",
+    "id": "epic-live-310",
+    "title": "Epic Games 本週限時免費正版遊戲・《Demonic Mahjong》0元永久入庫收藏",
     "brand": "Epic Games",
     "tags": [
       "限免遊戲",
-      "免消費即抽"
+      "免消費即抽",
+      "熱門好康"
     ],
-    "time": "2026/12/21 ~ 2026/12/22",
+    "time": "即日起 ~ 2026/12/22 23:00 止",
     "deadline": "2026/12/22",
-    "qualification": "Epic Games 官方預告下期限免大作《Mystery Game 6 - Holiday Sale 2026》，換檔當日即可 0 元永久領取入庫！Mystery Game 6 - Holiday Sale 2026",
+    "qualification": "登入 Epic Games Store 帳號，點擊《Demonic Mahjong》免費取得，即可終身保留於個人收藏庫！Demonic Mahjong",
     "prizes": [
-      "正版《Mystery Game 6 - Holiday Sale 2026》免費取得資格",
-      "典藏遊戲授權"
+      "正版《Demonic Mahjong》PC 遊戲完整版 0 元取得",
+      "終身永久免費遊玩"
     ],
-    "imageUrl": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+    "imageUrl": "https://cdn1.epicgames.com/spt-assets/deab0f327953498eadab2da419bd91f6/demonic-mahjong-185x7.png",
     "activityUrl": "https://store.epicgames.com/zh-Hant/free-games",
     "officialUrl": "https://store.epicgames.com/",
     "entry_types": [
       "小遊戲",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-0ef7de6f",
+    "title": "【新光三越 桃園站前店】WN COLD STONE X 蜷尾家 | 新品上市",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 桃園站前店",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/12/08 ~ 2026/12/22",
+    "deadline": "2026/12/22",
+    "qualification": "[新光三越 桃園站前店] COLD STONE X蜷尾家 新品上市 | 季節限定米嗲脆脆、椪糖鹽之花、魔法奶油啤酒季節限定，新品上市",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1208/0c071900-f16d-4f48-981d-c752f5d55c83.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/171/20261208000004",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
       "免消費"
     ],
     "is_expired": false
@@ -350,6 +350,30 @@
     "is_expired": false
   },
   {
+    "id": "epic-up-4867",
+    "title": "Epic Games 下週預告限時免費大作・《Mystery Game 7 - Holiday Sale 2026》即將登場 0元領取",
+    "brand": "Epic Games",
+    "tags": [
+      "限免遊戲",
+      "免消費即抽"
+    ],
+    "time": "2026/12/22 ~ 2026/12/23",
+    "deadline": "2026/12/23",
+    "qualification": "Epic Games 官方預告下期限免大作《Mystery Game 7 - Holiday Sale 2026》，換檔當日即可 0 元永久領取入庫！Mystery Game 7 - Holiday Sale 2026",
+    "prizes": [
+      "正版《Mystery Game 7 - Holiday Sale 2026》免費取得資格",
+      "典藏遊戲授權"
+    ],
+    "imageUrl": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+    "activityUrl": "https://store.epicgames.com/zh-Hant/free-games",
+    "officialUrl": "https://store.epicgames.com/",
+    "entry_types": [
+      "小遊戲",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "ext-bogo-tea-coco",
     "title": "CoCo 都可・每週三好友日「都可訂」線上領券指定飲品買一送一／第二杯 10 元",
     "brand": "CoCo都可",
@@ -375,25 +399,49 @@
     "is_expired": false
   },
   {
-    "id": "news-33a44210",
-    "title": "【即時情報】星巴克明天買一送一！12/21週一限定「好友分享日」，大杯飲料免費多一杯",
+    "id": "news-1e15b30a",
+    "title": "【即時情報】星巴克買一送一12/22登場！「耶誕快樂分享日」限時9小時，這些飲品不適用",
     "brand": "星巴克",
     "tags": [
       "買一送一",
       "熱門好康"
     ],
-    "time": "即時追蹤 (12/19 發布，追蹤至 2026/12/24)",
+    "time": "即時追蹤 (12/21 發布，追蹤至 2026/12/24)",
     "deadline": "2026/12/24",
-    "qualification": "每日即時情報追蹤（2026/12/19 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 5 篇同檔期媒體報導，避免重複洗版）",
+    "qualification": "每日即時情報追蹤（2026/12/21 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 4 篇同檔期媒體報導，避免重複洗版）",
     "prizes": [
       "每日即時優惠情報"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcWpzV29oZ1AtTU8yQ3ZkcUVIY1VGYlJDb1hBdUlwNWxhRjFmdU9tUkwtWjAzdzlpdFNuZ0RrWlhqMk9yS3J3UFZzWVVwYkwzeEtwckdDQjEwdFdjaS1UclBzM1M5Ml9vWW1rTlhfaHJFSEtQYmtOUVV5a0VtZUdvX0JiSWR4aEE?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcWpzV29oZ1AtTU8yQ3ZkcUVIY1VGYlJDb1hBdUlwNWxhRjFmdU9tUkwtWjAzdzlpdFNuZ0RrWlhqMk9yS3J3UFZzWVVwYkwzeEtwckdDQjEwdFdjaS1UclBzM1M5Ml9vWW1rTlhfaHJFSEtQYmtOUVV5a0VtZUdvX0JiSWR4aEE?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9GaGJmTzBRVEk5Q1lDZ2RYWkxwcmlpUzZyYVAxRU5FVTNBZ2lXZTNaUjZpNF94RGw2a1h0ck1lZ2tOLTFyVGVEVW1NbDh3cVZ3R0J2UUswQmV2S2I1YkM3QVBn?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9GaGJmTzBRVEk5Q1lDZ2RYWkxwcmlpUzZyYVAxRU5FVTNBZ2lXZTNaUjZpNF94RGw2a1h0ck1lZ2tOLTFyVGVEVW1NbDh3cVZ3R0J2UUswQmV2S2I1YkM3QVBn?oc=5",
     "promo_group": "drinks",
     "entry_types": [
       "分享打卡",
+      "追蹤帳號",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-99d7a116",
+    "title": "【即時情報】耶誕手搖優惠！CoCo買1送1 85度C第2杯30元",
+    "brand": "CoCo",
+    "tags": [
+      "買一送一",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/21 發布，追蹤至 2026/12/24)",
+    "deadline": "2026/12/24",
+    "qualification": "每日即時情報追蹤（2026/12/21 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 2 篇同檔期媒體報導，避免重複洗版）",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9qT3VDOTNGX3ZJWi1ibE4wa3UyUUVqb25fS2FEcGI4NkVwZThVYmhKSzBuY25RRTNQanQ3bUlzWGZ4bEE0dXZXcF8wNVNfUQ?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9qT3VDOTNGX3ZJWi1ibE4wa3UyUUVqb25fS2FEcGI4NkVwZThVYmhKSzBuY25RRTNQanQ3bUlzWGZ4bEE0dXZXcF8wNVNfUQ?oc=5",
+    "promo_group": "drinks",
+    "entry_types": [
       "追蹤帳號",
       "免消費"
     ],
@@ -409,7 +457,7 @@
     ],
     "time": "即時追蹤 (12/21 發布，追蹤至 2026/12/24)",
     "deadline": "2026/12/24",
-    "qualification": "每日即時情報追蹤（2026/12/21 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "qualification": "每日即時情報追蹤（2026/12/21 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 3 篇同檔期媒體報導，避免重複洗版）",
     "prizes": [
       "每日即時優惠情報"
     ],
@@ -424,47 +472,66 @@
     "is_expired": false
   },
   {
-    "id": "news-41938b33",
-    "title": "【即時情報】吉豚屋「肉之日」免費加肉！頂呱呱聖誕歡聚限時優惠　CoCo都可買一送一",
-    "brand": "CoCo",
-    "tags": [
-      "買一送一",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/20 發布，追蹤至 2026/12/24)",
-    "deadline": "2026/12/24",
-    "qualification": "每日即時情報追蹤（2026/12/20 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE45Und6ZC1SVjBNNGpDUXRQYXl1MS1rODgxWmt0RmpJaHh2Q3M4V1BKcW8wZFE3SDVwY0xFeEs1NWpCeDRESTZLdtIBTEFVX3lxTFBVWjVQSWpzdjZ4QWZzSloxVEh6TlNndWptaHFyelFJWTRYVmxHSG9PSmRWX3NXaUx2QS1ZblRmLU5neFFmWk5ETkpRZDk?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE45Und6ZC1SVjBNNGpDUXRQYXl1MS1rODgxWmt0RmpJaHh2Q3M4V1BKcW8wZFE3SDVwY0xFeEs1NWpCeDRESTZLdtIBTEFVX3lxTFBVWjVQSWpzdjZ4QWZzSloxVEh6TlNndWptaHFyelFJWTRYVmxHSG9PSmRWX3NXaUx2QS1ZblRmLU5neFFmWk5ETkpRZDk?oc=5",
-    "promo_group": "fastfood",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-78edea60",
-    "title": "【即時情報】2027年1月優惠懶人包：漢堡王買一送一、達美樂外帶買大送大、九族櫻花祭早鳥880起｜問Yahoo就對了！",
+    "id": "news-25c4b0f4",
+    "title": "【即時情報】聖誕週開工15大優惠！咖啡買20送20、炸雞８塊179元，漢堡王５層牛肉堡回歸",
     "brand": "漢堡王",
     "tags": [
-      "買一送一",
       "熱門好康"
     ],
-    "time": "即時追蹤 (12/20 發布，追蹤至 2026/12/24)",
+    "time": "即時追蹤 (12/21 發布，追蹤至 2026/12/24)",
     "deadline": "2026/12/24",
-    "qualification": "每日即時情報追蹤（2026/12/20 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "qualification": "每日即時情報追蹤（2026/12/21 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
     "prizes": [
       "每日即時優惠情報"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiyARBVV95cUxQc3Y2enVBdTIzZUNUUDYwQUNMVTdUVnVfZHJOQ0Z0TzRiY2JDd0tMaHJLQmJFUnNnRFhobnduRTY2d2hZWEdCMDlDLU51bmVUVk1EQ1F3My1GNHpZaC0xOC1zdkxQbFMtSHNvblZsREZjOWdMSk1ZOVU2RGJZSEdfS3k3aWw2eVViLWhOZldzYjhjMHBhV1JoM2FVWVlwd1pfWUNMbWgwZ3NpTGk0X1dKZDl3b00zSTRhQTNITTlSWGhfeGozY2NrZFdkXzJ0UXhnRHBrUHEzLXJpN3lWWTFGZ1BLMkk1eDEwZndqTU5UbWZWSGp0LUJRcGNFUXctdEpqQTYydy1OdnE5QU91WTZ0amc3Sko4UkhVQTdsazh5c25Veno2NlZMckFZaDk4aFNJQWFyU2VqcjdnYVhpMV9uZmpCVVZ4eEhtQndrNkIwRVFrWmd6Tk5yOTBzMGpVVk9CM0JULVhpZ3FYOGtaQUc5MWxxVjhNY1pTZE9fYUtwdGNoUUs0TFVpQTY3LU1scnJueGpKQzV6dFRxd25MRU9MS0xDeGxzaTBvU0NFZE5XSm12ZTJPcUFDeHFsSjVSRTREREdOTndXa0dKVGIyTEdfWVhxYTJNVFJ6OVlvQnk1aEkwa0czcUNKXzVhX0tRRy0xU2dNOTZtc0ZJUG5kX1ZXelVpRDhNRzYyV3FkX0xRNGZYRnpiVXBuRC1YZHVmb2tLM1RQZkdBRkNaMEtpT25vS0VRWXBQNUIyai1aTGdTcXpJT3RSOVVBUw?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiyARBVV95cUxQc3Y2enVBdTIzZUNUUDYwQUNMVTdUVnVfZHJOQ0Z0TzRiY2JDd0tMaHJLQmJFUnNnRFhobnduRTY2d2hZWEdCMDlDLU51bmVUVk1EQ1F3My1GNHpZaC0xOC1zdkxQbFMtSHNvblZsREZjOWdMSk1ZOVU2RGJZSEdfS3k3aWw2eVViLWhOZldzYjhjMHBhV1JoM2FVWVlwd1pfWUNMbWgwZ3NpTGk0X1dKZDl3b00zSTRhQTNITTlSWGhfeGozY2NrZFdkXzJ0UXhnRHBrUHEzLXJpN3lWWTFGZ1BLMkk1eDEwZndqTU5UbWZWSGp0LUJRcGNFUXctdEpqQTYydy1OdnE5QU91WTZ0amc3Sko4UkhVQTdsazh5c25Veno2NlZMckFZaDk4aFNJQWFyU2VqcjdnYVhpMV9uZmpCVVZ4eEhtQndrNkIwRVFrWmd6Tk5yOTBzMGpVVk9CM0JULVhpZ3FYOGtaQUc5MWxxVjhNY1pTZE9fYUtwdGNoUUs0TFVpQTY3LU1scnJueGpKQzV6dFRxd25MRU9MS0xDeGxzaTBvU0NFZE5XSm12ZTJPcUFDeHFsSjVSRTREREdOTndXa0dKVGIyTEdfWVhxYTJNVFJ6OVlvQnk1aEkwa0czcUNKXzVhX0tRRy0xU2dNOTZtc0ZJUG5kX1ZXelVpRDhNRzYyV3FkX0xRNGZYRnpiVXBuRC1YZHVmb2tLM1RQZkdBRkNaMEtpT25vS0VRWXBQNUIyai1aTGdTcXpJT3RSOVVBUw?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAwTXpZbEJFMVI5OTNoS3NpUzRMVmx2cm5JR0tqMXp3QngyamV0dENEQmxrVF9IbXJNTWNBdHU3NUplUG1nTnJubjEwNFI5QTg3TjBWQQ?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAwTXpZbEJFMVI5OTNoS3NpUzRMVmx2cm5JR0tqMXp3QngyamV0dENEQmxrVF9IbXJNTWNBdHU3NUplUG1nTnJubjEwNFI5QTg3TjBWQQ?oc=5",
     "promo_group": "fastfood",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-af5b04d4",
+    "title": "【即時情報】壽司郎「鮭魚聖誕樹」限時7天開吃 爭鮮抽30盤鮭魚壽司免費吃",
+    "brand": "爭鮮",
+    "tags": [
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/21 發布，追蹤至 2026/12/24)",
+    "deadline": "2026/12/24",
+    "qualification": "每日即時情報追蹤（2026/12/21 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMi-wJBVV95cUxQT2U0eXJ4LS1LTjRfNVZHVkdMZEJiWFJ1ZjFoT3JQSzFrcm5QX3d3dWMxY3JKTjVUMndEQVRjU1JfY3cwWkhOaEFGYmVYVWZWVDVWd000Rml1UEVEYTRobS1uZEN3ODhXRHQ0LWJQWTRkcExhb1RxUW0ydXRpcGNTLWhERzVPbUNndkJYbUhENkZCLUFydDlHb2FtdkNpa2Z1ZHZaZUg3aWE0c3RXTlpJRHBJSW5JNDNSajU2R2Qtd08zNzAzeUYtV010elh1U2NYZmI0dVBCcDlXS3NoOWRXWlFGVjZlOEw5ZTBRYS00U2dWN2VwdVVjQy1VbkE5d2pIc0J2clpoOVkxNlRwMHFuOWlVNG9fWVZvd0tCVXZYV1FkRnFvN1lDbDFDWXFLVEd5VVphUUNSRE81akpGN3ZuX0VacUtqcEVLendieUdybkNQTno0RnBQMm9GMWxaXzBhVnIxcVU2YVJvTHdfTEhlSlFtemxSN0lSdFI4?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMi-wJBVV95cUxQT2U0eXJ4LS1LTjRfNVZHVkdMZEJiWFJ1ZjFoT3JQSzFrcm5QX3d3dWMxY3JKTjVUMndEQVRjU1JfY3cwWkhOaEFGYmVYVWZWVDVWd000Rml1UEVEYTRobS1uZEN3ODhXRHQ0LWJQWTRkcExhb1RxUW0ydXRpcGNTLWhERzVPbUNndkJYbUhENkZCLUFydDlHb2FtdkNpa2Z1ZHZaZUg3aWE0c3RXTlpJRHBJSW5JNDNSajU2R2Qtd08zNzAzeUYtV010elh1U2NYZmI0dVBCcDlXS3NoOWRXWlFGVjZlOEw5ZTBRYS00U2dWN2VwdVVjQy1VbkE5d2pIc0J2clpoOVkxNlRwMHFuOWlVNG9fWVZvd0tCVXZYV1FkRnFvN1lDbDFDWXFLVEd5VVphUUNSRE81akpGN3ZuX0VacUtqcEVLendieUdybkNQTno0RnBQMm9GMWxaXzBhVnIxcVU2YVJvTHdfTEhlSlFtemxSN0lSdFI4?oc=5",
+    "promo_group": "restaurant",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-9eec051c",
+    "title": "【即時情報】壽司郎DIGIRO中和、新莊接力開幕 生鮭魚3貫60元、耶誕萌抱吊飾曝光",
+    "brand": "壽司郎",
+    "tags": [
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/21 發布，追蹤至 2026/12/24)",
+    "deadline": "2026/12/24",
+    "qualification": "每日即時情報追蹤（2026/12/21 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBQS2k1aVpocGFBMjVuazdfcW81SmhRRDQ1dlMzb2J0Ykp3el91QV9HUWlyMHJRTWF2NUFZQ1dheERMRTRoZEk5bHpXbDRTaTAzN0dJVzBwVVdZbnZBY3oyMXlnMUFkUQ?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBQS2k1aVpocGFBMjVuazdfcW81SmhRRDQ1dlMzb2J0Ykp3el91QV9HUWlyMHJRTWF2NUFZQ1dheERMRTRoZEk5bHpXbDRTaTAzN0dJVzBwVVdZbnZBY3oyMXlnMUFkUQ?oc=5",
+    "promo_group": "restaurant",
     "entry_types": [
       "追蹤帳號",
       "免消費"
@@ -472,8 +539,8 @@
     "is_expired": false
   },
   {
-    "id": "news-0b41cb92",
-    "title": "【即時情報】王品尾牙優惠來了！莆田、享鴨平日6人套餐9折 再送招牌好菜",
+    "id": "news-2b3f59c6",
+    "title": "【即時情報】王品尾牙聚餐優惠來了！三大中餐品牌齊祭好康 套餐9折再送好菜",
     "brand": "王品",
     "tags": [
       "買一送一",
@@ -481,13 +548,13 @@
     ],
     "time": "即時追蹤 (12/18 發布，追蹤至 2026/12/24)",
     "deadline": "2026/12/24",
-    "qualification": "每日即時情報追蹤（2026/12/18 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 3 篇同檔期媒體報導，避免重複洗版）",
+    "qualification": "每日即時情報追蹤（2026/12/18 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 2 篇同檔期媒體報導，避免重複洗版）",
     "prizes": [
       "每日即時優惠情報"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE52RTZDNUV1bzd5RUVkRGVGZl82cG9QUGFRN1BDQTZSanlVMW5FeGdfX1AtcS1pRlBSXzN2NWtFRmpZOFJMR0pzWkZJM3BqZWFpN1d3al9xeVnSAVhBVV95cUxOdkU2QzVFdW83eUVFZERlRmZfNnBvUFBhUTdQQ0E2Ump5VTFuRXhnX19QLXEtaUZQUl8zdjVrRUZqWThSTEdKc1pGSTNwamVhaTdXd2pfcXlZ?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE52RTZDNUV1bzd5RUVkRGVGZl82cG9QUGFRN1BDQTZSanlVMW5FeGdfX1AtcS1pRlBSXzN2NWtFRmpZOFJMR0pzWkZJM3BqZWFpN1d3al9xeVnSAVhBVV95cUxOdkU2QzVFdW83eUVFZERlRmZfNnBvUFBhUTdQQ0E2Ump5VTFuRXhnX19QLXEtaUZQUl8zdjVrRUZqWThSTEdKc1pGSTNwamVhaTdXd2pfcXlZ?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9TbFpyX1BsbXlPWnYzRC14MGdWVS1EMlhPX1B2cEVrTmN6OV9rSkwza2UxRUtIWmwzbHZ4V0hKZE10X2FTMEQ1ZEd0UEx3emhxVXVyVjc4LUEzYVlM0gFiQVVfeXFMTUlxNGZCdXo5Q0EyWHlNWl9DUXBabl9vNjN0dE9XSkFhREp1bzFjYlRhWkE4T2Q1Q3NYWUtDVTJsekZBUW1DbUt5T1ItTnJnRXRYUm5MRHo4ZE5lb1pvLUxEVlE?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9TbFpyX1BsbXlPWnYzRC14MGdWVS1EMlhPX1B2cEVrTmN6OV9rSkwza2UxRUtIWmwzbHZ4V0hKZE10X2FTMEQ1ZEd0UEx3emhxVXVyVjc4LUEzYVlM0gFiQVVfeXFMTUlxNGZCdXo5Q0EyWHlNWl9DUXBabl9vNjN0dE9XSkFhREp1bzFjYlRhWkE4T2Q1Q3NYWUtDVTJsekZBUW1DbUt5T1ItTnJnRXRYUm5MRHo4ZE5lb1pvLUxEVlE?oc=5",
     "promo_group": "restaurant",
     "entry_types": [
       "追蹤帳號",
@@ -543,53 +610,6 @@
     "is_expired": false
   },
   {
-    "id": "news-912644fa",
-    "title": "【即時情報】影音／客「吃過茶碗蒸」放回轉台！影片流出 台灣壽司郎怒回4字",
-    "brand": "壽司郎",
-    "tags": [
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/19 發布，追蹤至 2026/12/24)",
-    "deadline": "2026/12/24",
-    "qualification": "每日即時情報追蹤（2026/12/19 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1kZkZsU1d6X09kZjJCT0xMdzhvaXJ6QlFXdkpEV09WdHRHOC0xSFpTWmZRN1Z1LUlLN1pXQmVZT2w4TVc4YXdFRU1yaG00dw?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1kZkZsU1d6X09kZjJCT0xMdzhvaXJ6QlFXdkpEV09WdHRHOC0xSFpTWmZRN1Z1LUlLN1pXQmVZT2w4TVc4YXdFRU1yaG00dw?oc=5",
-    "promo_group": "restaurant",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-14f3c4e0",
-    "title": "【即時情報】快拿身分證！對中姓名送牛排、生日吃到飽免費、直接打66折，全台12 月餐廳優惠",
-    "brand": "百貨主題餐廳與美食街",
-    "tags": [
-      "買一送一",
-      "熱門好康",
-      "壽星好康"
-    ],
-    "time": "即時追蹤 (12/19 發布，追蹤至 2026/12/24)",
-    "deadline": "2026/12/24",
-    "qualification": "每日即時情報追蹤（2026/12/19 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0xeHpvTENFT3htM2JwXzVpUHNtMnprcGoyTDhSQV9IbDEzS1FLaFhBT1hmZFZTdlFmUjBRMm5zVExBeVBpSG9OMU9helJDVzly?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0xeHpvTENFT3htM2JwXzVpUHNtMnprcGoyTDhSQV9IbDEzS1FLaFhBT1hmZFZTdlFmUjBRMm5zVExBeVBpSG9OMU9helJDVzly?oc=5",
-    "promo_group": "restaurant",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
     "id": "news-9a1d9215",
     "title": "【即時情報】飯店Buffet優惠懶人包｜2026年末最新餐券價：下午茶599起、午餐799起！島語、饗食天堂、君悅凱菲屋、美福彩匯吃到飽怎麼買最划算",
     "brand": "饗食天堂",
@@ -612,23 +632,24 @@
     "is_expired": false
   },
   {
-    "id": "news-d1c4c3fe",
-    "title": "【即時情報】外帶最優惠！薄多義「外帶主餐買1送1、指定主餐65折」",
-    "brand": "薄多義",
+    "id": "news-18e01d31",
+    "title": "【即時情報】冬至湯圓優惠戰！全聯下殺2盒91元 超商最省第2件5折",
+    "brand": "全聯",
     "tags": [
       "買一送一",
+      "每週特價",
       "熱門好康"
     ],
-    "time": "即時追蹤 (12/19 發布，追蹤至 2026/12/24)",
+    "time": "即時追蹤 (12/21 發布，追蹤至 2026/12/24)",
     "deadline": "2026/12/24",
-    "qualification": "每日即時情報追蹤（2026/12/19 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "qualification": "每日即時情報追蹤（2026/12/21 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 2 篇同檔期媒體報導，避免重複洗版）",
     "prizes": [
       "每日即時優惠情報"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9sM3R2c0ZobDlGZS0tUGhVUUpVTjh4dEVTY3RyX19TR0R2eWJaS2NjcE1lZmVXUWFVck9TOXFQVE4xcTAya0ww?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9sM3R2c0ZobDlGZS0tUGhVUUpVTjh4dEVTY3RyX19TR0R2eWJaS2NjcE1lZmVXUWFVck9TOXFQVE4xcTAya0ww?oc=5",
-    "promo_group": "restaurant",
+    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMizAJBVV95cUxPdk1wVkRrZ3BhS0xMbU1TZG9DQ3dwQ2ZtMVJ6V3R4dGZRS1J1bUxGRDlXMzBjTHAySFpKclRGTHVSLUJlaTRYTi1PTXRxc0tjQk40dHduNE9pdzQxRjQtd1JkM1RfRHg4dXNzdzMzNmVaUUh3eHo0czM0VUs1OFNKeW9Hc0R3ZWdMZnc2enlubTlHTG96RTFFcFJFT21lZDlRc2dGT3FucDZOalU0UGxjMjFaUXlWbEU0cU5tUHhLSTVJTkVUTkZJcWR0eVRxZDFxRWZ5Q1pzbXpsVzNEOHAzalZNMGEwb1VmdHVGZ09KUVktV1BON0dGbXB0UkRRei1GWlcyLUlGa3ZON3RGaTc3Z0FpRmhwYldiNEhtb2gtdWg3VXBYVlZmX2gyS0M5ZlUxc0ROZ2FmSW9OLTI2TGdqZC04em9QYXlORWVKUA?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMizAJBVV95cUxPdk1wVkRrZ3BhS0xMbU1TZG9DQ3dwQ2ZtMVJ6V3R4dGZRS1J1bUxGRDlXMzBjTHAySFpKclRGTHVSLUJlaTRYTi1PTXRxc0tjQk40dHduNE9pdzQxRjQtd1JkM1RfRHg4dXNzdzMzNmVaUUh3eHo0czM0VUs1OFNKeW9Hc0R3ZWdMZnc2enlubTlHTG96RTFFcFJFT21lZDlRc2dGT3FucDZOalU0UGxjMjFaUXlWbEU0cU5tUHhLSTVJTkVUTkZJcWR0eVRxZDFxRWZ5Q1pzbXpsVzNEOHAzalZNMGEwb1VmdHVGZ09KUVktV1BON0dGbXB0UkRRei1GWlcyLUlGa3ZON3RGaTc3Z0FpRmhwYldiNEhtb2gtdWg3VXBYVlZmX2gyS0M5ZlUxc0ROZ2FmSW9OLTI2TGdqZC04em9QYXlORWVKUA?oc=5",
+    "promo_group": "supermarket",
     "entry_types": [
       "追蹤帳號",
       "免消費"
@@ -662,7 +683,7 @@
   },
   {
     "id": "news-9ff59b4a",
-    "title": "【即時情報】冬至湯圓優惠懶人包！全聯、愛買、萬家福創意新品齊發 限時39元起 | 生活 | 要聞",
+    "title": "【即時情報】冬至湯圓優惠懶人包！全聯、愛買、萬家福創意新品齊發 限時39元起",
     "brand": "全聯",
     "tags": [
       "每週特價",
@@ -675,8 +696,8 @@
       "每日即時優惠情報"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNUU4zQUxUUVJyRkZTbkUtRHJSb3hhZkdPSnROR0dIWTBYdENjYmlCbFBndm5NQXE4cEw5UXFGX2NvNzVFUTFwU0RmRUI1RDgxLWtqa05CZ2laR2ViS3FheE54czB1N1F5QzhLcE5ucDRLX21CR1ZFMG9oT2lRLWZycEEyTQ?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNUU4zQUxUUVJyRkZTbkUtRHJSb3hhZkdPSnROR0dIWTBYdENjYmlCbFBndm5NQXE4cEw5UXFGX2NvNzVFUTFwU0RmRUI1RDgxLWtqa05CZ2laR2ViS3FheE54czB1N1F5QzhLcE5ucDRLX21CR1ZFMG9oT2lRLWZycEEyTQ?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE85RVhFSXlHZE9GYUkzNU81ZmZvVld1NUZaMU9ZSS0zLUVNaEZPbmpoS1BaOUxJeDJuZVFEbF9qVmxDMXRkb3UxaHNwcTBvS0FyOW1VN2M1eWhGYVpH?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE85RVhFSXlHZE9GYUkzNU81ZmZvVld1NUZaMU9ZSS0zLUVNaEZPbmpoS1BaOUxJeDJuZVFEbF9qVmxDMXRkb3UxaHNwcTBvS0FyOW1VN2M1eWhGYVpH?oc=5",
     "promo_group": "supermarket",
     "entry_types": [
       "追蹤帳號"
@@ -707,22 +728,22 @@
     "is_expired": false
   },
   {
-    "id": "news-0b475aea",
-    "title": "【即時情報】冬至湯圓去哪買？全聯、7-11、萬家福價格比拼：桂冠湯圓它最便宜 | 生活消費 | 生活",
-    "brand": "7-11",
+    "id": "news-65ee6fc0",
+    "title": "【即時情報】年末囤貨趁現在！全聯哈根達斯雪糕買2送1 美廉社可可、奶茶買2送3",
+    "brand": "全聯",
     "tags": [
       "每週特價",
       "熱門好康"
     ],
-    "time": "即時追蹤 (12/19 發布，追蹤至 2026/12/24)",
+    "time": "即時追蹤 (12/21 發布，追蹤至 2026/12/24)",
     "deadline": "2026/12/24",
-    "qualification": "每日即時情報追蹤（2026/12/19 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "qualification": "每日即時情報追蹤（2026/12/21 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
     "prizes": [
       "每日即時優惠情報"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5KMGpSU0tIR3RHalFXOWlldHYyTVRyUXdRRG85M0tXa0pIUHMtNjY5WTlxZm5HbnY3Nzg5ZzRTOUhFSVZnRXNVdXpNUVc?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5KMGpSU0tIR3RHalFXOWlldHYyTVRyUXdRRG85M0tXa0pIUHMtNjY5WTlxZm5HbnY3Nzg5ZzRTOUhFSVZnRXNVdXpNUVc?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1IVjlMcmJaMENvX05XeGlRU3RpOVpQNmZ5dHR5MmVYaUdpUUZLWGZieF9jczhiYXdmOUd6TGhpOUpYbG01alMtbVV1RmFvbVZLVHV30gFYQVVfeXFMTkZlZGlGaF9FWWQ0SDAwSklOOHIwUXhhU01LaE5IaXBNaG81MUdjZ2g4anFfN3FIdFVYYmRQV2RJTEVBTHNmdmpJNFp0ekhxZktNT25EWGdBdg?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1IVjlMcmJaMENvX05XeGlRU3RpOVpQNmZ5dHR5MmVYaUdpUUZLWGZieF9jczhiYXdmOUd6TGhpOUpYbG01alMtbVV1RmFvbVZLVHV30gFYQVVfeXFMTkZlZGlGaF9FWWQ0SDAwSklOOHIwUXhhU01LaE5IaXBNaG81MUdjZ2g4anFfN3FIdFVYYmRQV2RJTEVBTHNmdmpJNFp0ekhxZktNT25EWGdBdg?oc=5",
     "promo_group": "supermarket",
     "entry_types": [
       "追蹤帳號"
@@ -730,9 +751,9 @@
     "is_expired": false
   },
   {
-    "id": "news-41ebb0bc",
-    "title": "【即時情報】全聯DM別丟！她神妙用「震撼全場」　婆媽：3大節日必備",
-    "brand": "全聯",
+    "id": "news-b388ded5",
+    "title": "【即時情報】美國好市多綠色價標傳停用，員工稱為省成本！97美分結尾藏特價暗號！",
+    "brand": "好市多",
     "tags": [
       "每週特價",
       "熱門好康"
@@ -743,9 +764,55 @@
     "prizes": [
       "每日即時優惠情報"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9aZmtSTkRHR1ZweXhoMVA2YlFnOGZkWVdRNmx1cTYtYkVpQ2JUcFlHS3REelkyY1Z1cWR3V25YWXdFWDhlTVdZ0gFLQVVfeXFMUGdIcHNlYmJUTjR5aW5jUEFqdDd1amFsdGZQeWlOeWU3bk9SMmRuMDhmbUpZSHJCRjNXLXZZSWl3Y1ZYR200N2tmTFU4?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9aZmtSTkRHR1ZweXhoMVA2YlFnOGZkWVdRNmx1cTYtYkVpQ2JUcFlHS3REelkyY1Z1cWR3V25YWXdFWDhlTVdZ0gFLQVVfeXFMUGdIcHNlYmJUTjR5aW5jUEFqdDd1amFsdGZQeWlOeWU3bk9SMmRuMDhmbUpZSHJCRjNXLXZZSWl3Y1ZYR200N2tmTFU4?oc=5",
+    "imageUrl": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB4bndRWnRaRXllVXZralNBTF9OZzVQb2pBME9rbEl3V0pyOFc2bndqc25OYWFsV2NKTTV4NlFFQ0phdmphZGhGMXl4N2I?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB4bndRWnRaRXllVXZralNBTF9OZzVQb2pBME9rbEl3V0pyOFc2bndqc25OYWFsV2NKTTV4NlFFQ0phdmphZGhGMXl4N2I?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-accb97ec",
+    "title": "【即時情報】Costco蘋果三星聖誕大砍價 優惠截止日就這幾天",
+    "brand": "Costco",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/18 發布，追蹤至 2026/12/24)",
+    "deadline": "2026/12/24",
+    "qualification": "每日即時情報追蹤（2026/12/18 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5nd0FHN213d01jaG8zVXJvSHhyZlVTeVE4eFVTUXNKVm1zYXlHYzN3SEp4VlFRcmF2WVEzelF3QTZYaWdDZ0ZRbnhaTGVQVWlyNXc5LXpJRzdoc04zd3BBNURn0gFnQVVfeXFMT0QwRXk4TXVzNm1rUTlCVEM3TmgxQ2ZzQ1hQaUJ1TjZRd0piamxZMzNNa2N6Qjh2WDYydXRlc1ltUk1jRm9UVlYzX29HV2hmQWc0LWJzcmNOU1NWNzR2RE1LbXFwTE1Maw?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5nd0FHN213d01jaG8zVXJvSHhyZlVTeVE4eFVTUXNKVm1zYXlHYzN3SEp4VlFRcmF2WVEzelF3QTZYaWdDZ0ZRbnhaTGVQVWlyNXc5LXpJRzdoc04zd3BBNURn0gFnQVVfeXFMT0QwRXk4TXVzNm1rUTlCVEM3TmgxQ2ZzQ1hQaUJ1TjZRd0piamxZMzNNa2N6Qjh2WDYydXRlc1ltUk1jRm9UVlYzX29HV2hmQWc0LWJzcmNOU1NWNzR2RE1LbXFwTE1Maw?oc=5",
+    "promo_group": "supermarket",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-1209f25e",
+    "title": "【即時情報】美國、歐洲好市多 Costco 2027年初連開6家新店！全球33家展店計畫曝光！",
+    "brand": "好市多",
+    "tags": [
+      "每週特價",
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/18 發布，追蹤至 2026/12/24)",
+    "deadline": "2026/12/24",
+    "qualification": "每日即時情報追蹤（2026/12/18 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBoM3FCdlg2alVyRUo5WkZFS3lBOEd3Y0ltYXUyY1h6T29fcVNGdjVWMXg1NjZwXzF5SU9PejFGTU5JbjZDRHZjN0k1MXo?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBoM3FCdlg2alVyRUo5WkZFS3lBOEd3Y0ltYXUyY1h6T29fcVNGdjVWMXg1NjZwXzF5SU9PejFGTU5JbjZDRHZjN0k1MXo?oc=5",
     "promo_group": "supermarket",
     "entry_types": [
       "追蹤帳號"
@@ -776,8 +843,8 @@
     "is_expired": false
   },
   {
-    "id": "news-e5859bdd",
-    "title": "【即時情報】周一開工咖啡優惠！7-11買1送1可寄杯 全家拿鐵買5送5：限今明天 | 生活消費 | 生活",
+    "id": "news-affd8b10",
+    "title": "【即時情報】咖啡買20 送 20、燒仙草買一送一！7-11、全家、萊爾富、OKmart、美廉社等冬至熱飲優惠懶人包",
     "brand": "7-11",
     "tags": [
       "買一送一",
@@ -791,8 +858,8 @@
       "每日即時優惠情報"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9xU1ktcHExU1RNaE9kQkpPVk9nWkJsTW5jRFBpN2NjMWtrQW1ONkh4dExhZUhqYzFzTWxSckdIc1RTdlo4cVBsT28yUFI?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9xU1ktcHExU1RNaE9kQkpPVk9nWkJsTW5jRFBpN2NjMWtrQW1ONkh4dExhZUhqYzFzTWxSckdIc1RTdlo4cVBsT28yUFI?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBCb1Rlc3FoRTFtUUZOWlJ0b3hIOW03QkN6Ui1mV1JnTzdHZXJrUHlJTWJ0alpsa1lhS2U4WWJBVjJsOWtoTF9IaFBhcDY3V0lWTVh2bThGSWE0Z1U?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBCb1Rlc3FoRTFtUUZOWlJ0b3hIOW03QkN6Ui1mV1JnTzdHZXJrUHlJTWJ0alpsa1lhS2U4WWJBVjJsOWtoTF9IaFBhcDY3V0lWTVh2bThGSWE0Z1U?oc=5",
     "promo_group": "supermarket",
     "entry_types": [
       "追蹤帳號",
@@ -847,6 +914,30 @@
     "is_expired": false
   },
   {
+    "id": "dept-sogo-tm-26110412290894",
+    "title": "【SOGO 台北天母館】12月APP消費禮",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北天母館",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/22 ~ 2026/12/24",
+    "deadline": "2026/12/24",
+    "qualification": "[SOGO 台北天母館] 兌換地點：4F全館贈獎處｜活動期間使用APP會員累點(卡號20084開頭)於全館當日單筆消費滿1,500元(含)以上，出示同卡號積點電子發票及銷貨明細，即可兌換「雪花聖誕抱枕」壹個。｜※顏色隨機出貨，恕不挑款，贈品依現場實際發放為主",
+    "prizes": [
+      "即可兌換「雪花聖誕抱枕」"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26112703443401901.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tm/news/26110412290894",
+    "officialUrl": "https://info.sogo.com.tw/tm/newslist",
+    "entry_types": [
+      "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "ext-game-101",
     "title": "Epic Games Store 每週限時免費正版 PC 遊戲・本週精選大作 0 元永久入庫領取",
     "brand": "Epic Games",
@@ -894,6 +985,153 @@
     "is_expired": false
   },
   {
+    "id": "dept-skm-9d37946a",
+    "title": "【新光三越 全台】耶誕驚喜挑戰",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 全台",
+    "tags": [
+      "百貨公告",
+      "熱門好康",
+      "大獎抽獎"
+    ],
+    "promo_group": "retail",
+    "time": "2026/11/20 ~ 2026/12/25",
+    "deadline": "2026/12/25",
+    "qualification": "[新光三越 全台] 到全台新光三越耶誕樹玩耶誕驚喜挑戰，完成任務抽好禮，100%中獎！還有機會把iPhone、AirPods帶回家！詳情請見",
+    "prizes": [
+      "新光三越 贈獎優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1120/12ff1a57-6830-4004-bd3a-9b269e8e062e.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/s/pYHlnlSb",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-27a63f17",
+    "title": "【新光三越 台北天母店】【2026耶誕節】點點心意兌好禮",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台北天母店",
+    "tags": [
+      "百貨公告",
+      "熱門好康",
+      "大獎抽獎"
+    ],
+    "promo_group": "retail",
+    "time": "2026/11/19 ~ 2026/12/25",
+    "deadline": "2026/12/25",
+    "qualification": "[新光三越 台北天母店] 【2026耶誕節】點點心意兌好禮",
+    "prizes": [
+      "新光三越 點數優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1119/dd9b5c67-b34c-48bf-b433-43fe88c5e3a5.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/151/202611160005",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-9855300a",
+    "title": "【新光三越 台北天母店】【2026耶誕節】歡慶耶誕卡友禮&銀行滿額禮",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台北天母店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/11/19 ~ 2026/12/25",
+    "deadline": "2026/12/25",
+    "qualification": "[新光三越 台北天母店] 【2026耶誕節】歡慶耶誕卡友禮&銀行滿額禮",
+    "prizes": [
+      "新光三越 贈獎優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1119/d4543172-d47c-4f23-a01b-cb35f16debbc.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/151/202611160004",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-c4557c1c",
+    "title": "【新光三越 台南新天地】金選好物｜年末新裝，奢華入冬",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台南新天地",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/11/20 ~ 2026/12/25",
+    "deadline": "2026/12/25",
+    "qualification": "[新光三越 台南新天地] 金選好物｜年末新裝，奢華入冬",
+    "prizes": [
+      "新光三越 贈獎優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1206/15039468-5612-4d0a-a09d-19aedc2a61d9.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/321/321golddec3",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-ae5720f2",
+    "title": "【新光三越 台南新天地】2026星動耶誕｜耶誕新裝 奢華入冬",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台南新天地",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/11/20 ~ 2026/12/25",
+    "deadline": "2026/12/25",
+    "qualification": "[新光三越 台南新天地] 2026星動耶誕｜耶誕新裝 奢華入冬，以精緻冬季穿搭點亮耶誕氛圍，從優雅服飾到質感配件，演繹冬日奢華魅力，為歲末佳節穿出專屬的時尚品味。",
+    "prizes": [
+      "新光三越 贈獎優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1120/b1d9b328-45e5-4a80-8753-ba065d550417.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/321/3211120christmas02",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-rss-b01a0a6d",
+    "title": "【誠品生活】2026月讀一冊：年度贈禮兌換領取須知",
+    "brand": "誠品生活",
+    "dept_branch": "誠品生活",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/11 ~ 2026/12/25",
+    "deadline": "2026/12/25",
+    "qualification": "[誠品生活] 2026月讀一冊：年度贈禮兌換領取須知（發布日 2026/12/11，點擊連結查看完整憑券／會員／門市適用細則）",
+    "prizes": [
+      "贈禮兌換領取須知"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9SNmFZUlJjN1B0bTVOWkFTTnRuaWFEdGlBc3Rla3B6ZGp1Y3NxNkRfV1RBaml0RkFrYXU5V0YzQkZBckdIR2ZkUVdHa2FtUktwckFYd1FLcHFUTkE?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9SNmFZUlJjN1B0bTVOWkFTTnRuaWFEdGlBc3Rla3B6ZGp1Y3NxNkRfV1RBaml0RkFrYXU5V0YzQkZBckdIR2ZkUVdHa2FtUktwckFYd1FLcHFUTkE?oc=5",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "22450",
     "title": "臺中購物節抽精品好宅、百萬現金、汽車",
     "brand": "精選品牌",
@@ -933,6 +1171,153 @@
     "officialUrl": "https://www.unilever.com.tw/",
     "entry_types": [
       "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tp1-26110709224973",
+    "title": "【SOGO 台北忠孝館】禮享聖誕滿額贈",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北忠孝館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康",
+      "大獎抽獎"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/03 ~ 2026/12/27",
+    "deadline": "2026/12/27",
+    "qualification": "[SOGO 台北忠孝館] 兌換地點：12F贈獎處及APP線上兌換｜活動期間持APP(20084開頭條碼)於忠孝館(不含Nespresso Boutique)單日累積消費滿10,000元以上，即可持APP及同卡號紙本銷貨明細兌換各級好禮壹份。｜滿10,000元",
+    "prizes": [
+      "兌換各級好禮壹份"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26110904473790401.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tp1/news/26110709224973",
+    "officialUrl": "https://info.sogo.com.tw/tp1/newslist",
+    "entry_types": [
+      "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tp2-26112718381542",
+    "title": "【SOGO 台北復興館】樂享耶誕 銀行獻禮",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北復興館",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/03 ~ 2026/12/27",
+    "deadline": "2026/12/27",
+    "qualification": "[SOGO 台北復興館] 兌換方式： APP兌換或忠孝館12F/復興館9F 贈獎處｜活動內容：持指定銀行信用卡當日當館單卡刷卡達指定門檻，即可兌換「SOGO電子商品券」壹份。｜※每卡/每日/每館限兌換壹份，不得跨等級/跨館兌換，超過金額恕無法累積兌換。",
+    "prizes": [
+      "兌換或忠孝館12F/復興館9F 贈獎處"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26112706374870801.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tp2/news/26112718381542",
+    "officialUrl": "https://info.sogo.com.tw/tp2/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-zl-26112715281565",
+    "title": "【SOGO 中壢店】樂享耶誕 銀行獻禮",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 中壢店",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/03 ~ 2026/12/27",
+    "deadline": "2026/12/27",
+    "qualification": "[SOGO 中壢店] 兌換地點：APP線上兌換｜活動期間持指定銀行信用卡，當日當店單卡刷卡消費達指定門檻，即可兌換『SOGO電子商品券』壹份。｜(每卡/每日/每店限兌換壹份，不得跨門檻/跨店兌換，超過金額恕無法累積兌換)",
+    "prizes": [
+      "即可兌換『SOGO電子商品券』"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26112704411963611.jpg",
+    "activityUrl": "https://info.sogo.com.tw/zl/news/26112715281565",
+    "officialUrl": "https://info.sogo.com.tw/zl/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-home-26112718471277",
+    "title": "【遠東 SOGO 全台】台北店 樂享耶誕 銀行獻禮",
+    "brand": "遠東 SOGO",
+    "dept_branch": "遠東 SOGO 全台",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/03 ~ 2026/12/27",
+    "deadline": "2026/12/27",
+    "qualification": "[遠東 SOGO 全台] 兌換方式： APP兌換或忠孝館12F/復興館9F 贈獎處｜活動內容：持指定銀行信用卡當日當館單卡刷卡達指定門檻，即可兌換「SOGO電子商品券」壹份。｜※每卡/每日/每館限兌換壹份，不得跨等級/跨館兌換，超過金額恕無法累積兌換。",
+    "prizes": [
+      "兌換或忠孝館12F/復興館9F 贈獎處"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26112706463614901.jpg",
+    "activityUrl": "https://info.sogo.com.tw/home/news/26112718471277",
+    "officialUrl": "https://info.sogo.com.tw/home/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-1fe61c17",
+    "title": "【新光三越 全台】新光三越兒童卡耶誕繪本",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 全台",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/11/26 ~ 2026/12/27",
+    "deadline": "2026/12/27",
+    "qualification": "[新光三越 全台] 今年耶誕，跟著小恐龍走進魔法百貨，一起尋找傳說中的星光耶誕禮物⭐️",
+    "prizes": [
+      "新光三越 卡友優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1110/c3ee752f-1488-4c66-8b12-23eb966a4483.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/MxBFAAZIxA",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-1e264758",
+    "title": "【新光三越 高雄左營店】菜柒市集｜綠色聖誕・蔬食好生活",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 高雄左營店",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/11/10 ~ 2026/12/27",
+    "deadline": "2026/12/27",
+    "qualification": "[新光三越 高雄左營店] 12/26-12/27菜柒市集登陸新光三越高雄左營店！集結特色蔬食、親子手作、免廢市集及ESG趣味闖關，親子手作早鳥優惠開放報名中，邀請大小朋友一起體驗綠色聖誕，探索永續生活的樂趣！",
+    "prizes": [
+      "新光三越 生活優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1210/9669137d-20af-4c05-af30-66d4dd47dd35.png.webp",
+    "activityUrl": "https://www.skm.com.tw/page/351/20262627cc",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "邀請好友",
+      "小遊戲"
     ],
     "is_expired": false
   },
@@ -1085,30 +1470,6 @@
     "is_expired": false
   },
   {
-    "id": "dept-rss-920f5952",
-    "title": "【誠品生活】打翻水壺害誠品書浸溼！她霸氣花1.4萬買下還要免費送 網讚：太有品！",
-    "brand": "誠品生活",
-    "dept_branch": "誠品生活",
-    "tags": [
-      "百貨公告",
-      "熱門好康"
-    ],
-    "promo_group": "retail",
-    "time": "2026/12/14 ~ 2026/12/28",
-    "deadline": "2026/12/28",
-    "qualification": "[誠品生活] 打翻水壺害誠品書浸溼！她霸氣花1.4萬買下還要免費送 網讚：太有品！（發布日 2026/12/14，點擊連結查看完整憑券／會員／門市適用細則）",
-    "prizes": [
-      "送 網讚：太有品！"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5WTmg3alNiUEF2M182SUVYSjJaQTBWeGoxWjM2TmlZWElxVzFWZ1pOVy1aa2VaaFZqQjBjd2JYWFR1WXNDZXFqUl9sbVY3YUxacFI1WlFKck5OQXZaNVRIM2dEY1VwZWZsRTFVWA?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5WTmg3alNiUEF2M182SUVYSjJaQTBWeGoxWjM2TmlZWElxVzFWZ1pOVy1aa2VaaFZqQjBjd2JYWFR1WXNDZXFqUl9sbVY3YUxacFI1WlFKck5OQXZaNVRIM2dEY1VwZWZsRTFVWA?oc=5",
-    "entry_types": [
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
     "id": "dept-rss-6f563e1b",
     "title": "【誠品生活】ETtoday新聞雲. . 【逛誠品書濕】意外打翻水⋯她花1.4萬買整排書免費送\nThreads @peitzu_312 授權",
     "brand": "誠品生活",
@@ -1133,8 +1494,8 @@
     "is_expired": false
   },
   {
-    "id": "dept-rss-f918c908",
-    "title": "【誠品生活】逛誠品打翻水毀整排書！她砸1.4萬元全買下 還免費送人：超有品 | 新奇網搜 | 生活",
+    "id": "dept-rss-920f5952",
+    "title": "【誠品生活】打翻水壺害誠品書浸溼！她霸氣花1.4萬買下還要免費送 網讚：太有品！",
     "brand": "誠品生活",
     "dept_branch": "誠品生活",
     "tags": [
@@ -1144,13 +1505,37 @@
     "promo_group": "retail",
     "time": "2026/12/14 ~ 2026/12/28",
     "deadline": "2026/12/28",
-    "qualification": "[誠品生活] 逛誠品打翻水毀整排書！她砸1.4萬元全買下 還免費送人：超有品 | 新奇網搜 | 生活（發布日 2026/12/14，點擊連結查看完整憑券／會員／門市適用細則）",
+    "qualification": "[誠品生活] 打翻水壺害誠品書浸溼！她霸氣花1.4萬買下還要免費送 網讚：太有品！（發布日 2026/12/14，點擊連結查看完整憑券／會員／門市適用細則）",
     "prizes": [
-      "送人：超有品 | 新奇網搜 | 生活"
+      "送 網讚：太有品！"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5SdGYxdXdZYlBfcHU5eE1mYWRqZkM1c0tocklVX0sxRXZRdlpqMjBtWTlvNzU0S0pFQXU5SThmUC0ybmhUajdHNEFDNXU?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5SdGYxdXdZYlBfcHU5eE1mYWRqZkM1c0tocklVX0sxRXZRdlpqMjBtWTlvNzU0S0pFQXU5SThmUC0ybmhUajdHNEFDNXU?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5WTmg3alNiUEF2M182SUVYSjJaQTBWeGoxWjM2TmlZWElxVzFWZ1pOVy1aa2VaaFZqQjBjd2JYWFR1WXNDZXFqUl9sbVY3YUxacFI1WlFKck5OQXZaNVRIM2dEY1VwZWZsRTFVWA?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5WTmg3alNiUEF2M182SUVYSjJaQTBWeGoxWjM2TmlZWElxVzFWZ1pOVy1aa2VaaFZqQjBjd2JYWFR1WXNDZXFqUl9sbVY3YUxacFI1WlFKck5OQXZaNVRIM2dEY1VwZWZsRTFVWA?oc=5",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-rss-ab461f0c",
+    "title": "【誠品生活】打翻水毀誠品整排書！她花1.4萬全買下「免費送」 網讚：超有品",
+    "brand": "誠品生活",
+    "dept_branch": "誠品生活",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/14 ~ 2026/12/28",
+    "deadline": "2026/12/28",
+    "qualification": "[誠品生活] 打翻水毀誠品整排書！她花1.4萬全買下「免費送」 網讚：超有品（發布日 2026/12/14，點擊連結查看完整憑券／會員／門市適用細則）",
+    "prizes": [
+      "送」 網讚：超有品"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE42ZVZ0MC1VMzJxNHJoM2EtZ2M4d1pza2twLXowUGRBaEZBZnptRVV3SkwtSDBtLVRHUDZBWVlhZGs5TWhZNi1KQWdfdTBCSnFZcnRCbzBKc1l6QmNkNHgyTmdrSlbSAWpBVV95cUxOUXlwanYzQlRtWmFfWWVaR21BeEVKRGZjY1Q2U1ZLQmZ5NXpVRmNoXzlncTV5dlVBX0ZqTkV4bzhvdmdMTmppZmJCVXAtYkZndW92eEZPbWIweElqYjBrQUtZMF9BUEJ4eXdR?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE42ZVZ0MC1VMzJxNHJoM2EtZ2M4d1pza2twLXowUGRBaEZBZnptRVV3SkwtSDBtLVRHUDZBWVlhZGs5TWhZNi1KQWdfdTBCSnFZcnRCbzBKc1l6QmNkNHgyTmdrSlbSAWpBVV95cUxOUXlwanYzQlRtWmFfWWVaR21BeEVKRGZjY1Q2U1ZLQmZ5NXpVRmNoXzlncTV5dlVBX0ZqTkV4bzhvdmdMTmppZmJCVXAtYkZndW92eEZPbWIweElqYjBrQUtZMF9BUEJ4eXdR?oc=5",
     "entry_types": [
       "免消費"
     ],
@@ -1251,6 +1636,277 @@
     "officialUrl": "",
     "entry_types": [
       "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tp2-26110909580203",
+    "title": "【SOGO 台北復興館】2026年12月國泰世華CUBE信用卡加碼活動",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北復興館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[SOGO 台北復興館] 步驟1：CUBE JCB卡友選擇JCB冬日遊權益（不分級享基本3.5%小樹點回饋）｜或CUBE信用卡友選擇樂饗購權益享最高3.3%(Level 3)小樹點回饋｜步驟2：領取「遠東SOGO加碼優惠券」（再享+0.5%回饋）",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26110909574711011.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tp2/news/26110909580203",
+    "officialUrl": "https://info.sogo.com.tw/tp2/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tm-26110315292307",
+    "title": "【SOGO 台北天母館】2026年12月國泰世華CUBE信用卡加碼活動",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北天母館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[SOGO 台北天母館] 步驟1：CUBE JCB卡友選擇JCB冬日遊權益（不分級享基本3.5%小樹點回饋）｜或CUBE信用卡友選擇樂饗購權益享最高3.3%(Level 3)小樹點回饋｜步驟2：領取「遠東SOGO加碼優惠券」（再享+0.5%回饋）",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26110303285893511.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tm/news/26110315292307",
+    "officialUrl": "https://info.sogo.com.tw/tm/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-zl-26110910053470",
+    "title": "【SOGO 中壢店】2026年12月國泰世華CUBE信用卡加碼活動",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 中壢店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[SOGO 中壢店] 步驟1：CUBE JCB卡友選擇JCB冬日遊權益（不分級享基本3.5%小樹點回饋）｜或CUBE信用卡友選擇樂饗購權益享最高3.3%(Level 3)小樹點回饋｜步驟2：領取「遠東SOGO加碼優惠券」（再享+0.5%回饋）",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26110910045443101.jpg",
+    "activityUrl": "https://info.sogo.com.tw/zl/news/26110910053470",
+    "officialUrl": "https://info.sogo.com.tw/zl/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-hcbc-26110910090503",
+    "title": "【SOGO 新竹店】2026年12月國泰世華CUBE信用卡加碼活動",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 新竹店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[SOGO 新竹店] 步驟1：CUBE JCB卡友選擇JCB冬日遊權益（不分級享基本3.5%小樹點回饋）｜或CUBE信用卡友選擇樂饗購權益享最高3.3%(Level 3)小樹點回饋｜步驟2：領取「遠東SOGO加碼優惠券」（再享+0.5%回饋）",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26110910084666201.jpg",
+    "activityUrl": "https://info.sogo.com.tw/hcbc/news/26110910090503",
+    "officialUrl": "https://info.sogo.com.tw/hcbc/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-ks-26110910114012",
+    "title": "【SOGO 高雄店】2026年12月國泰世華CUBE信用卡加碼活動",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 高雄店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[SOGO 高雄店] 步驟1：CUBE JCB卡友選擇JCB冬日遊權益（不分級享基本3.5%小樹點回饋）｜或CUBE信用卡友選擇樂饗購權益享最高3.3%(Level 3)小樹點回饋｜步驟2：領取「遠東SOGO加碼優惠券」（再享+0.5%回饋）",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26110910110868711.jpg",
+    "activityUrl": "https://info.sogo.com.tw/ks/news/26110910114012",
+    "officialUrl": "https://info.sogo.com.tw/ks/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-home-26112012100409",
+    "title": "【遠東 SOGO 全台】2026線上愛心捐點活動-點點傳愛・童享未來",
+    "brand": "遠東 SOGO",
+    "dept_branch": "遠東 SOGO 全台",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[遠東 SOGO 全台] 活動期間，邀請APP會員一起暖心做公益，幫助弱勢家庭～開啟APP進入『愛心捐點』，線上捐贈快樂購點數150點，即可獲得「50元折價券」2張。｜活動所得快樂購點數轉換成現金後，全數捐贈予瑪利亞基金會『0-3歲瑪利寶寶極早期療育服務計畫』專案，幫助弱勢兒童生活所需，守護小朋友快樂幸福成長茁壯。(本活動捐贈金額以實際兌換的HappyGo點數金額進行捐贈)｜指定期間持券至SOGO全台各店或Garden City大巨蛋店指定專櫃，可享單筆消費250元(含以上)，立即折抵50元之優惠。每",
+    "prizes": [
+      "兌換的HappyGo點數金額進行捐贈)"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26112012181018011.jpg",
+    "activityUrl": "https://info.sogo.com.tw/home/news/26112012100409",
+    "officialUrl": "https://info.sogo.com.tw/home/newslist",
+    "entry_types": [
+      "邀請好友",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-f04fdb23",
+    "title": "【新光三越 全台】新光三越使用運動幣「添裝備」、「做運動」最高可抵500元",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 全台",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/03/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[新光三越 全台] 新光三越使用運動幣「添裝備」、「做運動」最高可抵500元",
+    "prizes": [
+      "最高可抵500元 新光三越使用運動幣「添裝備」、「做運動」最"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/0525/ed7c316b-ddfe-4983-a319-65f7973eb4be.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/wh260224plus01",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-68922367",
+    "title": "【新光三越 SKM Park】新光三越臺北車站 星願奇蹟之森",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/11/18 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[新光三越 SKM Park] 星願奇蹟之森",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1119/4d8754f4-2368-49d5-8168-f470c205fe02.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/112/2026111001",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-ecb02eab",
+    "title": "【新光三越 SKM Park】Merry食刻｜臺北車站人氣餐廳搶先訂",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/11/18 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[新光三越 SKM Park] 異國大餐、冬日鍋物、限定甜點與微醺派對，派對大餐×交換禮物一站購足",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1212/a0f87820-cc80-442a-89bf-01d855f48a5d.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/112/20261112003",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-98be144b",
+    "title": "【新光三越 高雄左營店】NEW OPEN 新櫃登場｜強檔美食",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 高雄左營店",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/11/08 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[新光三越 高雄左營店] 人氣美食再添新亮點！多家話題餐飲品牌，為您的味蕾帶來全新享受。",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/0713/b63c551c-554e-4c63-81a4-1dbca7e1e5bb.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/351/20261108001new",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-87cd68aa",
+    "title": "【新光三越 台北信義新天地、新光三越 SKM Park】2026年耶誕禮物不踩雷！台北信義新天地嚴選30款新光三越必買推薦",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台北信義新天地、新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/13 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[新光三越 台北信義新天地、新光三越 SKM Park] 還在煩惱2026聖誕交換禮物買什麼？新光三越台北信義新天地精選30樣今年必買推薦！ 依預算與送禮對象分類，網羅高CP值實用小物、冬季限定彩妝與人氣甜點禮盒。不用再一家家慢慢逛，跟著這份2026耶誕禮物攻略精準下手，讓你成為全場最會挑禮物的耶誕老人！",
+    "prizes": [
+      "送禮對象分類"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1214/2725a59d-12d7-4e5a-a8ad-5e503c194988.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/123/xinyi-xmas-gift-2026",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
     ],
     "is_expired": false
   },
@@ -4474,6 +5130,30 @@
     "is_expired": false
   },
   {
+    "id": "dept-sogo-ks-26111217280256",
+    "title": "【SOGO 高雄店】樂享耶誕 銀行獻禮",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 高雄店",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/03 ~ 2027/01/01",
+    "deadline": "2027/01/01",
+    "qualification": "[SOGO 高雄店] 兌換方式：APP線上兌換｜◎活動內容：活動期間刷指定銀行信用卡當日單卡達指定門檻，即可兌換『SOGO電子商品券』壹份。｜※每卡/每日限兌換壹份，不得跨門檻兌換，超過金額恕無法累積兌換。",
+    "prizes": [
+      "即可兌換『SOGO電子商品券』"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26111205275155001.jpg",
+    "activityUrl": "https://info.sogo.com.tw/ks/news/26111217280256",
+    "officialUrl": "https://info.sogo.com.tw/ks/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "dept-rss-dbfd5728",
     "title": "【誠品生活】會員專區",
     "brand": "誠品生活",
@@ -4492,6 +5172,30 @@
     "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
     "activityUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeTJ6ZnAxSkpnMlRjbDV3cFVrRWRPd24wVlVZcXpZYUFKeU9Rd0Z1TklKQTJBSkJWMHhUbUl4SWJCOVlqcmpfS1hVdDZuWTVmV09UZ3BoV3lNbVpsV2pOTXBKbkJhaXRHYTRrby1naW1VcldrZ3N3Y1psWi1LcGd2cnhfYnVtOC1OV010VExXNm5jNG1lWGVQYQ?oc=5",
     "officialUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeTJ6ZnAxSkpnMlRjbDV3cFVrRWRPd24wVlVZcXpZYUFKeU9Rd0Z1TklKQTJBSkJWMHhUbUl4SWJCOVlqcmpfS1hVdDZuWTVmV09UZ3BoV3lNbVpsV2pOTXBKbkJhaXRHYTRrby1naW1VcldrZ3N3Y1psWi1LcGd2cnhfYnVtOC1OV010VExXNm5jNG1lWGVQYQ?oc=5",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-a5885c1c",
+    "title": "【新光三越 SKM Park】聖誕聚餐推薦｜台北車站 2F 美食暖心登場",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/11/18 ~ 2027/01/02",
+    "deadline": "2027/01/02",
+    "qualification": "[新光三越 SKM Park] 聖誕節即將到來，聚餐行程準備好了嗎？從熱騰騰的酸菜魚、道地韓式料理，到日式拉麵與豐盛海鮮鍋物，台北車站 2F 精選人氣美食，推出聖誕限定套餐與冬季推薦餐點。不論是好友相聚、情侶約會，還是家人團圓，都能找到最適合的節慶美味！",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1212/9cee9a0a-494f-4834-9b35-b9cb2a8392cf.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/112/20261128001",
+    "officialUrl": "https://www.skm.com.tw/eventz",
     "entry_types": [
       "免消費"
     ],
@@ -4524,10 +5228,85 @@
     "is_expired": false
   },
   {
-    "id": "dept-rss-6c11fa55",
-    "title": "【新光三越】新光三越高雄左營店本館11F《東離劍遊紀》10週年紀念英雄集結快閃同步推出多款全新商品與限量滿額贈好禮",
+    "id": "dept-sogo-tp1-26110709311428",
+    "title": "【SOGO 台北忠孝館】歡新快樂送400元折價券",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北忠孝館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/17 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[SOGO 台北忠孝館] 歡新快樂送200元折價券｜活動期間下載APP並註冊會員成功(含活動前已註冊之指定APP會員)，即可獲得「忠孝館200元電子折價券」｜限指定專櫃，消費單筆3,000元(含)現折200元1張(單筆消費限用一張，本券不予以累折及轉贈)",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26111811544309211.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tp1/news/26110709311428",
+    "officialUrl": "https://info.sogo.com.tw/tp1/newslist",
+    "entry_types": [
+      "註冊會員",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tm-26111918214922",
+    "title": "【SOGO 台北天母館】遠東快樂信用卡4%購物金",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北天母館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/21 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[SOGO 台北天母館] 兌換地點：APP線上兌換或4F全館贈獎處兌換｜活動期間持遠東快樂信用卡當日單卡累積消費滿10,000元(含)以上，即可兌換4% 『SOGO電子抵用券』壹份。｜2、領取銀行贈品需憑台灣地區發行之銀行信用卡及當日同卡號簽帳單、電子發票及銷貨明細，贈品限刷卡消費當日兌換，逾期恕無法兌換，如電子發票、銷貨明細、簽單遺失，恕無法參加本活動。",
+    "prizes": [
+      "兌換或4F全館贈獎處兌換"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26112704584803701.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tm/news/26111918214922",
+    "officialUrl": "https://info.sogo.com.tw/tm/newslist",
+    "entry_types": [
+      "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-hcbc-26120318091629",
+    "title": "【SOGO 新竹店】全館來店禮",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 新竹店",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/17 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[SOGO 新竹店] 兌換地點：3F贈獎處｜活動方式：活動期間於SOGO百貨新竹店使用APP會員QR CODE(20084開頭卡號)消費集點當日單筆滿500元(含)以上，即可兌換「DiCOV香檬氣泡水」壹瓶。(限量2,000瓶)｜1.活動期間每人/每壹APP帳號/每張發票限兌換壹份，恕不累贈，APP畫面翻拍截圖無效，為維護來店領取顧客之權益，恕不接受代領。",
+    "prizes": [
+      "即可兌換「DiCOV香檬氣泡水」"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26120811032800511.jpg",
+    "activityUrl": "https://info.sogo.com.tw/hcbc/news/26120318091629",
+    "officialUrl": "https://info.sogo.com.tw/hcbc/newslist",
+    "entry_types": [
+      "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-57128af0",
+    "title": "【新光三越 台北天母店】【2026跨年慶】跨年好禮大放送",
     "brand": "新光三越",
-    "dept_branch": "新光三越",
+    "dept_branch": "新光三越 台北天母店",
     "tags": [
       "買一送一",
       "百貨公告",
@@ -4535,15 +5314,64 @@
       "大獎抽獎"
     ],
     "promo_group": "retail",
-    "time": "2026/12/20 ~ 2027/01/03",
+    "time": "2026/12/17 ~ 2027/01/03",
     "deadline": "2027/01/03",
-    "qualification": "[新光三越] 新光三越高雄左營店本館11F《東離劍遊紀》10週年紀念英雄集結快閃同步推出多款全新商品與限量滿額贈好禮（發布日 2026/12/20，點擊連結查看完整憑券／會員／門市適用細則）",
+    "qualification": "[新光三越 台北天母店] 跨年好禮大放送！會員享SKM Points點數回饋，還有起司鍋、電暖器、電磁爐等實用好禮，指定期間消費滿額即可擇一兌換，把新年好運與好禮帶回家！",
     "prizes": [
-      "百貨會員／消費滿額禮"
+      "送 跨年好禮大放送！會員享SKM Points點數回饋"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zRF9lUWVwck9ITkNnZkI0ZEFFWUY4UnE5NmxYR0lCZlg4S0szZ0FnRUlSZXU5a0Z4cVdGaVhkNFRpeEdzUE02YW5lSDdhTGJvRFZNanFJeWoyWjY2RWRMTnVuTmp1S0hO?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zRF9lUWVwck9ITkNnZkI0ZEFFWUY4UnE5NmxYR0lCZlg4S0szZ0FnRUlSZXU5a0Z4cVdGaVhkNFRpeEdzUE02YW5lSDdhTGJvRFZNanFJeWoyWjY2RWRMTnVuTmp1S0hO?oc=5",
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1215/9ac97332-31a1-4a53-9985-256e11b03e92.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/151/202612151001",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-da231429",
+    "title": "【新光三越 台南新天地】金選好物｜年度爆品一次收",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台南新天地",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/18 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[新光三越 台南新天地] 金選好物｜年度爆品一次收",
+    "prizes": [
+      "新光三越 贈獎優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1218/28e99313-5352-4528-9658-d6ac7ddb0e2a.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/321/321golddec2-1",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-4dba5002",
+    "title": "【新光三越 高雄左營店】尾牙年終好禮大賞",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 高雄左營店",
+    "tags": [
+      "百貨公告",
+      "熱門好康",
+      "大獎抽獎"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/16 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[新光三越 高雄左營店] 精選美妝年度必收好物、質感家電新品，尾牙年終送禮推薦。",
+    "prizes": [
+      "送禮推薦"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1216/55f9091b-e034-404c-b395-9cef10e67c70.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/351/20261216004",
+    "officialUrl": "https://www.skm.com.tw/eventz",
     "entry_types": [
       "免消費"
     ],
@@ -4613,6 +5441,56 @@
     "officialUrl": "https://www.qsquare.com.tw/event-list.php?lv01_type=ALL",
     "entry_types": [
       "分享打卡"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-rss-7624b46b",
+    "title": "【誠品生活】法蘭茲與朋友們《海底歷險記》沉浸式奇幻歌舞劇｜誠品會員購票優惠",
+    "brand": "誠品生活",
+    "dept_branch": "誠品生活",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/21 ~ 2027/01/04",
+    "deadline": "2027/01/04",
+    "qualification": "[誠品生活] 法蘭茲與朋友們《海底歷險記》沉浸式奇幻歌舞劇｜誠品會員購票優惠（發布日 2026/12/21，點擊連結查看完整憑券／會員／門市適用細則）",
+    "prizes": [
+      "百貨會員／消費滿額禮"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB6MzIzUkdmQTNadUNnLTAwOGU1VjhNMTNvNW1jVGprU0ZtdzdvdU41Q01xbmlNWFRKU2dob19LVVBJX0luQWg3SGNoM2dXUjVlU1ZDWHI1OTJfTG8?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB6MzIzUkdmQTNadUNnLTAwOGU1VjhNMTNvNW1jVGprU0ZtdzdvdU41Q01xbmlNWFRKU2dob19LVVBJX0luQWg3SGNoM2dXUjVlU1ZDWHI1OTJfTG8?oc=5",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-rss-6c11fa55",
+    "title": "【新光三越】新光三越高雄左營店本館11F《東離劍遊紀》10週年紀念英雄集結快閃同步推出多款全新商品與限量滿額贈好禮",
+    "brand": "新光三越",
+    "dept_branch": "新光三越",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康",
+      "大獎抽獎"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/21 ~ 2027/01/04",
+    "deadline": "2027/01/04",
+    "qualification": "[新光三越] 新光三越高雄左營店本館11F《東離劍遊紀》10週年紀念英雄集結快閃同步推出多款全新商品與限量滿額贈好禮（發布日 2026/12/21，點擊連結查看完整憑券／會員／門市適用細則）",
+    "prizes": [
+      "百貨會員／消費滿額禮"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBDYnlkckJLOEN3OXRhTnc0amhXTTBxUEREMTVFdHZZS01QSDdjYThCS0hUYlpNdGhlNlB0ZjJNYXlhZm5sMzVqeUtPWTBxcVFMQzlpd0pFOFBNbm5YUkQxdjFDTy1pa2c?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBDYnlkckJLOEN3OXRhTnc0amhXTTBxUEREMTVFdHZZS01QSDdjYThCS0hUYlpNdGhlNlB0ZjJNYXlhZm5sMzVqeUtPWTBxcVFMQzlpd0pFOFBNbm5YUkQxdjFDTy1pa2c?oc=5",
+    "entry_types": [
+      "免消費"
     ],
     "is_expired": false
   },
@@ -4967,6 +5845,30 @@
     "imageUrl": "https://onelife.tw/img/a/22515b.jpg",
     "activityUrl": "https://www.kagome.com.tw/tw/news/%E6%B4%BB%E5%8B%95%E8%A8%8A%E6%81%AF/%E5%8F%AF%E6%9E%9C%E7%BE%8E-%E7%BE%8E%E5%BC%8F%E8%95%83%E8%8C%84%E9%86%AC%E5%A5%BD%E7%A6%AE%E9%9B%99%E9%87%8D%E9%80%81",
     "officialUrl": "https://www.kagome.com.tw/",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-home-26113017475375",
+    "title": "【遠東 SOGO 全台】WINTER SALE 銀行獻禮",
+    "brand": "遠東 SOGO",
+    "dept_branch": "遠東 SOGO 全台",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/28 ~ 2027/01/18",
+    "deadline": "2027/01/18",
+    "qualification": "[遠東 SOGO 全台] 兌換地點：APP兌換 或 忠孝館12F／復興館9F贈獎處｜活動期間持指定銀行信用卡，當日當館單卡刷卡消費達指定門檻，即可兌換「SOGO電子商品券」壹份。｜※每卡／每日／每館限兌換壹份，不得跨門檻／跨館兌換，超過金額恕無法累積兌換。",
+    "prizes": [
+      "兌換 或 忠孝館12F／復興館9F贈獎處"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26120902593306011.jpg",
+    "activityUrl": "https://info.sogo.com.tw/home/news/26113017475375",
+    "officialUrl": "https://info.sogo.com.tw/home/newslist",
     "entry_types": [
       "免消費"
     ],
@@ -5521,6 +6423,131 @@
     "is_expired": false
   },
   {
+    "id": "dept-sogo-tp1-26121410492073",
+    "title": "【SOGO 台北忠孝館】中國信託SOGO聯名卡餐飲加碼",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北忠孝館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2027/01/01 ~ 2027/03/31",
+    "deadline": "2027/03/31",
+    "qualification": "[SOGO 台北忠孝館] 活動方式：當日當館刷聯名卡單卡於指定餐廳/美食街(不含銘店/超市)累積滿600元贈SOGO 45元電子抵用券。｜(每卡/每日/每館限兌換壹份，恕不累贈，全台限量10,000份，數量有限贈完為止)。｜兌換方式：APP兌換或忠孝館12F/復興館9F贈獎處",
+    "prizes": [
+      "兌換壹份，恕不累贈，全台限量10,000份，數量有限贈完為止"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26121410494513801.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tp1/news/26121410492073",
+    "officialUrl": "https://info.sogo.com.tw/tp1/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tp2-26121411402791",
+    "title": "【SOGO 台北復興館】中國信託SOGO聯名卡餐飲加碼",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北復興館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2027/01/01 ~ 2027/03/31",
+    "deadline": "2027/03/31",
+    "qualification": "[SOGO 台北復興館] 活動方式：當日當館刷聯名卡單卡於指定餐廳/美食街(不含銘店/超市)累積滿600元贈SOGO 45元電子抵用券。｜(每卡/每日/每館限兌換壹份，恕不累贈，全台限量10,000份，數量有限贈完為止)。｜兌換方式：APP兌換或忠孝館12F/復興館9F贈獎處",
+    "prizes": [
+      "兌換壹份，恕不累贈，全台限量10,000份，數量有限贈完為止"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26121411405495401.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tp2/news/26121411402791",
+    "officialUrl": "https://info.sogo.com.tw/tp2/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-zl-26121711002580",
+    "title": "【SOGO 中壢店】中信SOGO聯名卡餐飲加碼",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 中壢店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2027/01/01 ~ 2027/03/31",
+    "deadline": "2027/03/31",
+    "qualification": "[SOGO 中壢店] 兌換方式：APP兌換｜活動方式：當日於中壢店刷聯名卡單卡於指定餐廳/美食街(不含銘店/超市)累積滿600元贈SOGO 45元電子抵用券｜(每卡/每日/每店限兌換壹份，恕不累贈，每月全台限量10,000份，數量有限贈完為止)。",
+    "prizes": [
+      "兌換壹份，恕不累贈，每月全台限量10,000份，數量有限贈完"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26121711020865901.jpg",
+    "activityUrl": "https://info.sogo.com.tw/zl/news/26121711002580",
+    "officialUrl": "https://info.sogo.com.tw/zl/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-hcbc-26121412192999",
+    "title": "【SOGO 新竹店】中國信託SOGO聯名卡餐飲加碼",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 新竹店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2027/01/01 ~ 2027/03/31",
+    "deadline": "2027/03/31",
+    "qualification": "[SOGO 新竹店] 活動方式：當日當店刷聯名卡單卡於指定餐廳/輕食累積滿600元贈SOGO45元電子抵用券。｜(每卡/每日/每店限兌換壹份，恕不累贈，全台限量10,000份，數量有限贈完為止)。｜兌換方式：APP線上兌換",
+    "prizes": [
+      "兌換壹份，恕不累贈，全台限量10,000份，數量有限贈完為止"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26121412183948801.jpg",
+    "activityUrl": "https://info.sogo.com.tw/hcbc/news/26121412192999",
+    "officialUrl": "https://info.sogo.com.tw/hcbc/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-ks-26121412005781",
+    "title": "【SOGO 高雄店】中國信託SOGO聯名卡餐飲加碼",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 高雄店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2027/01/01 ~ 2027/03/31",
+    "deadline": "2027/03/31",
+    "qualification": "[SOGO 高雄店] 兌換方式：APP兌換｜活動方式：當日刷中國信託SOGO聯名卡單卡於指定餐廳/美食街(不含銘店/超商)累積滿600元贈SOGO 45元電子抵用券｜(每卡/每日限兌換壹份，恕不累贈，每月全台限量10,000份，數量有限贈完為止)。",
+    "prizes": [
+      "兌換壹份，恕不累贈，每月全台限量10,000份，數量有限贈完"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26121412020390111.jpg",
+    "activityUrl": "https://info.sogo.com.tw/ks/news/26121412005781",
+    "officialUrl": "https://info.sogo.com.tw/ks/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "ext-106",
     "title": "金車伯朗咖啡40週年慶・登錄發票抽歐洲奢華雙人遊與精品家電",
     "brand": "金車伯朗",
@@ -5605,6 +6632,31 @@
     "imageUrl": "https://onelife.tw/img/a/22452b.jpg",
     "activityUrl": "https://100spotlights.taiwan.net.tw/",
     "officialUrl": "https://www.motc.gov.tw/",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-6ec4db28",
+    "title": "【新光三越 全台】聯名卡專屬優惠",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 全台",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2024/01/01 ~ 2027/12/31",
+    "deadline": "2027/12/31",
+    "qualification": "[新光三越 全台] 持新光三越聯名卡於全台新光三越百貨公司消費，一般商品平時可享 9 折或 95 折優惠(公賣品、特價品、及部分商品及專櫃除外)，特賣期間部份商品可再享 95 折(不得與貴賓卡優惠合併使用)。",
+    "prizes": [
+      "折或 95 折優惠(公賣品、特價品、及部分商品及專櫃除外)"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/0716/1ec5cb55-99b1-4967-bd31-aa22eabd1942.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/MxBDAAAAxA",
+    "officialUrl": "https://www.skm.com.tw/eventz",
     "entry_types": [
       "免消費"
     ],
