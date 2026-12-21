@@ -104,19 +104,27 @@ def build_line_text(events: list[dict], today_str: str) -> str:
 
 
 def fetch_subscribers() -> list[dict]:
-    sb_url = os.environ.get("SUPABASE_URL", "").rstrip("/")
-    sb_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
+    sb_url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    sb_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
     if not sb_url or not sb_key:
         return []
+    headers = {
+        "apikey": sb_key,
+        "User-Agent": "LuckyGo-WeeklyDigest/1.0",
+    }
+    # 舊版 JWT (eyJ...) 需帶 Authorization Bearer；新版 sb_secret_... 不可當成 JWT 傳入 Authorization
+    if sb_key.startswith("eyJ"):
+        headers["Authorization"] = f"Bearer {sb_key}"
     req = urllib.request.Request(
         f"{sb_url}/rest/v1/newsletter_subscribers?is_active=eq.true&select=email,channel,frequency",
-        headers={
-            "apikey": sb_key,
-            "Authorization": f"Bearer {sb_key}",
-        },
+        headers=headers,
     )
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"讀取 Supabase 訂閱者失敗 (HTTP {exc.code}): {body[:300]}") from exc
 
 
 def send_via_resend(to_email: str, subject: str, html_body: str, api_key: str) -> None:
