@@ -4340,8 +4340,8 @@ ${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部�
         id: 'ig_token',
         name: 'IG_ACCESS_TOKEN',
         usage: 'Instagram 輪播自動發文',
-        typeLabel: 'Meta 60 天長效（2026-12-04 延長）',
-        expiresAt: '2027-02-02',
+        typeLabel: 'Meta 60 天長效（2026-12-21 延長）',
+        expiresAt: '2027-02-19',
         renewDays: 60,
         renewUrl: 'https://developers.facebook.com/tools/debug/accesstoken/',
         renewHint: 'Access Token Tool',
@@ -4407,7 +4407,10 @@ ${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部�
 
       const rowsHtml = DEFAULT_TOKENS_META.map(meta => {
         const hasOverride = Object.prototype.hasOwnProperty.call(overrides, meta.id);
-        const expiresAt = hasOverride ? overrides[meta.id].expiresAt : meta.expiresAt;
+        let expiresAt = hasOverride ? overrides[meta.id].expiresAt : meta.expiresAt;
+        if (hasOverride && meta.expiresAt && expiresAt && expiresAt < meta.expiresAt) {
+          expiresAt = meta.expiresAt;
+        }
         const expDate = expiresAt ? parseLocalDateOnly(expiresAt) : null;
 
         let expCell = '<span style="color:#2D5A3C; font-weight:700;">永不過期</span>';
