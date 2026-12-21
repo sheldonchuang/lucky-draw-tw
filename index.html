@@ -5495,6 +5495,30 @@
     let currentIndustryFilter = 'ALL';
     let searchQuery = '';
 
+    // ===== 📦 打包清單基礎存取（需置於 renderCards 之前確保首次渲染即可讀取） =====
+    const PACK_LIST_KEY = 'luckygo_pack_list_v1';
+    let currentSharedPackIds = [];
+
+    function getPackedIds() {
+      try {
+        const raw = localStorage.getItem(PACK_LIST_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePackedIds(ids) {
+      try {
+        localStorage.setItem(PACK_LIST_KEY, JSON.stringify(ids));
+      } catch (e) {}
+    }
+
+    function isEventPacked(id) {
+      return getPackedIds().includes(id);
+    }
+
     const INDUSTRY_DEFS = [
       { id: 'restaurant', name: '餐飲速食', icon: '🍔', regex: /麥當勞|肯德基|必勝客|漢堡王|摩斯|頂呱呱|bb\.q|起家雞|繼光|王品|石二鍋|聚|青花驕|和牛涮|乾杯|火鍋|鍋物|燒肉|壽司|爭鮮|藏壽司|拉麵|吉野家|松屋|すき家|饗食|美食街|餐廳|Buffet/i },
       { id: 'retail', name: '超商超市', icon: '🛒', regex: /7-11|7-ELEVEN|全家|萊爾富|OK超商|全聯|好市多|Costco|家樂福|大潤發|愛買|超商|康康五|康康5/i },
@@ -8611,28 +8635,7 @@
     }
 
     // ===== 📦 打包清單分享 (?list=id1,id2,id3) =====
-    const PACK_LIST_KEY = 'luckygo_pack_list_v1';
-    let currentSharedPackIds = [];
-
-    function getPackedIds() {
-      try {
-        const raw = localStorage.getItem(PACK_LIST_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function savePackedIds(ids) {
-      try {
-        localStorage.setItem(PACK_LIST_KEY, JSON.stringify(ids));
-      } catch (e) {}
-    }
-
-    function isEventPacked(id) {
-      return getPackedIds().includes(id);
-    }
+    // PACK_LIST_KEY、getPackedIds、savePackedIds、isEventPacked 已定義於主 script 頂部
 
     function buildPackShareUrl(ids) {
       const origin = (window.location && /^https?:/.test(window.location.origin))
