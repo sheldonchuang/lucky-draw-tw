@@ -78,8 +78,9 @@ def build_email_html(events: list[dict], today_str: str) -> str:
     </tr>
     {rows_html}
     <tr>
-      <td style="padding:18px 24px;text-align:center;background:#FAF8F5;font-size:12px;color:#8C857B;">
-        前往 <a href="https://luckygo-b74.pages.dev/" style="color:#2D4B3E;font-weight:700;">LuckyGo 官網</a> 探索全部 200+ 檔官方活動
+      <td style="padding:18px 24px;text-align:center;background:#FAF8F5;font-size:12px;color:#8C857B;line-height:1.6;">
+        前往 <a href="https://luckygo-b74.pages.dev/" style="color:#2D4B3E;font-weight:700;">LuckyGo 官網</a> 探索全部 200+ 檔官方活動<br>
+        <span style="font-size:11px;color:#A19B91;">此信件寄送給 LuckyGo 註冊會員與訂閱者；若不想再收到週報，歡迎回信至 luckygotwoneandonly@gmail.com 告知取消。</span>
       </td>
     </tr>
   </table>
@@ -103,11 +104,7 @@ def build_line_text(events: list[dict], today_str: str) -> str:
     return "\n".join(lines)
 
 
-def fetch_subscribers() -> list[dict]:
-    sb_url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
-    sb_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
-    if not sb_url or not sb_key:
-        return []
+def build_supabase_headers(sb_key: str) -> dict[str, str]:
     headers = {
         "apikey": sb_key,
         "User-Agent": "LuckyGo-WeeklyDigest/1.0",
@@ -115,16 +112,53 @@ def fetch_subscribers() -> list[dict]:
     # 舊版 JWT (eyJ...) 需帶 Authorization Bearer；新版 sb_secret_... 不可當成 JWT 傳入 Authorization
     if sb_key.startswith("eyJ"):
         headers["Authorization"] = f"Bearer {sb_key}"
+    return headers
+
+
+def fetch_subscribers() -> tuple[list[dict], set[str]]:
+    sb_url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    sb_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not sb_url or not sb_key:
+        return [], set()
     req = urllib.request.Request(
-        f"{sb_url}/rest/v1/newsletter_subscribers?is_active=eq.true&select=email,channel,frequency",
-        headers=headers,
+        f"{sb_url}/rest/v1/newsletter_subscribers?select=email,channel,frequency,is_active",
+        headers=build_supabase_headers(sb_key),
     )
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+            rows = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"讀取 Supabase 訂閱者失敗 (HTTP {exc.code}): {body[:300]}") from exc
+
+    active_rows = [r for r in rows if r.get("is_active") is True]
+    opted_out = {str(r["email"]).strip().lower() for r in rows if r.get("is_active") is False and r.get("email")}
+    return active_rows, opted_out
+
+
+def fetch_registered_member_emails() -> list[str]:
+    """透過 Supabase Auth Admin API 讀取已註冊網站會員的 Email"""
+    sb_url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    sb_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not sb_url or not sb_key:
+        return []
+    req = urllib.request.Request(
+        f"{sb_url}/auth/v1/admin/users?page=1&per_page=1000",
+        headers=build_supabase_headers(sb_key),
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        print(f"⚠️ 讀取 Supabase 註冊會員名單失敗 (HTTP {exc.code}): {body[:200]}")
+        return []
+    users = payload.get("users", []) if isinstance(payload, dict) else []
+    return [
+        str(u["email"]).strip()
+        for u in users
+        if isinstance(u, dict) and u.get("email")
+    ]
 
 
 def send_via_resend(to_email: str, subject: str, html_body: str, api_key: str) -> None:
@@ -186,8 +220,18 @@ def main() -> None:
         print(f"[DRY RUN] 已產生 {len(events)} 檔活動週報預覽。")
         return
 
-    subscribers = fetch_subscribers()
-    emails = sorted({s["email"] for s in subscribers if s.get("email")})
+    subscribers, opted_out = fetch_subscribers()
+    member_emails = fetch_registered_member_emails()
+
+    email_map: dict[str, str] = {}
+    for addr in [s.get("email") for s in subscribers if s.get("email")] + member_emails:
+        clean_addr = str(addr).strip()
+        low = clean_addr.lower()
+        if clean_addr and "@" in clean_addr and low not in opted_out:
+            email_map.setdefault(low, clean_addr)
+
+    emails = sorted(email_map.values(), key=str.lower)
+    print(f"名單統計：訂閱者 {len(subscribers)} 筆、網站註冊會員 {len(member_emails)} 位、排除退訂 {len(opted_out)} 位 → 實際待寄 {len(emails)} 位。")
 
     resend_key = os.environ.get("RESEND_API_KEY", "").strip()
     smtp_user = os.environ.get("SMTP_USER", "").strip()
