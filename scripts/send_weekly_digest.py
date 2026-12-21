@@ -161,6 +161,34 @@ def fetch_registered_member_emails() -> list[str]:
     ]
 
 
+def send_via_brevo(to_email: str, subject: str, html_body: str, api_key: str) -> None:
+    sender_email = os.environ.get("BREVO_FROM", "luckygotwoneandonly@gmail.com").strip()
+    payload = json.dumps(
+        {
+            "sender": {"name": "LuckyGo 台灣生活抽獎誌", "email": sender_email},
+            "to": [{"email": to_email}],
+            "subject": subject,
+            "htmlContent": html_body,
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.brevo.com/v3/smtp/email",
+        data=payload,
+        headers={
+            "api-key": api_key,
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            resp.read()
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"HTTP {exc.code}: {body[:250]}") from exc
+
+
 def send_via_resend(to_email: str, subject: str, html_body: str, api_key: str) -> None:
     payload = json.dumps(
         {
@@ -184,17 +212,29 @@ def send_via_resend(to_email: str, subject: str, html_body: str, api_key: str) -
 
 
 def send_via_smtp(to_emails: list[str], subject: str, html_body: str, user: str, password: str) -> None:
-    host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
-    port = int(os.environ.get("SMTP_PORT", "465"))
-    with smtplib.SMTP_SSL(host, port, timeout=20) as server:
+    host = os.environ.get("SMTP_HOST", "smtp.gmail.com").strip() or "smtp.gmail.com"
+    port = int(os.environ.get("SMTP_PORT", "465") or "465")
+    sender_addr = os.environ.get("SMTP_FROM", user).strip() or user
+
+    def _send_all(server):
         server.login(user, password)
         for to_email in to_emails:
             msg = MIMEMultipart("alternative")
             msg["Subject"] = subject
-            msg["From"] = f"LuckyGo 台灣生活抽獎誌 <{user}>"
+            msg["From"] = f"LuckyGo 台灣生活抽獎誌 <{sender_addr}>"
             msg["To"] = to_email
             msg.attach(MIMEText(html_body, "html", "utf-8"))
-            server.sendmail(user, [to_email], msg.as_string())
+            server.sendmail(sender_addr, [to_email], msg.as_string())
+
+    if port == 587:
+        with smtplib.SMTP(host, port, timeout=20) as server:
+            server.ehlo()
+            server.starttls()
+            server.ehlo()
+            _send_all(server)
+    else:
+        with smtplib.SMTP_SSL(host, port, timeout=20) as server:
+            _send_all(server)
 
 
 def main() -> None:
@@ -233,12 +273,24 @@ def main() -> None:
     emails = sorted(email_map.values(), key=str.lower)
     print(f"名單統計：訂閱者 {len(subscribers)} 筆、網站註冊會員 {len(member_emails)} 位、排除退訂 {len(opted_out)} 位 → 實際待寄 {len(emails)} 位。")
 
+    brevo_key = os.environ.get("BREVO_API_KEY", "").strip()
     resend_key = os.environ.get("RESEND_API_KEY", "").strip()
     smtp_user = os.environ.get("SMTP_USER", "").strip()
     smtp_pass = os.environ.get("SMTP_PASS", "").strip()
 
     if emails:
-        if resend_key:
+        if brevo_key:
+            sent_ok = 0
+            for addr in emails:
+                try:
+                    send_via_brevo(addr, subject, html_body, brevo_key)
+                    sent_ok += 1
+                except Exception as exc:
+                    print(f"Brevo 寄送失敗 ({addr}): {exc}")
+            print(f"已透過 Brevo 發送 {sent_ok}/{len(emails)} 封週報。")
+            if sent_ok == 0:
+                raise SystemExit(1)
+        elif resend_key:
             for addr in emails:
                 try:
                     send_via_resend(addr, subject, html_body, resend_key)
@@ -249,7 +301,7 @@ def main() -> None:
             send_via_smtp(emails, subject, html_body, smtp_user, smtp_pass)
             print(f"已透過 SMTP 發送 {len(emails)} 封週報。")
         else:
-            print(f"共有 {len(emails)} 位 Email 訂閱者，但尚未設定 RESEND_API_KEY 或 SMTP_USER/SMTP_PASS，略過寄信。")
+            print(f"共有 {len(emails)} 位 Email 訂閱者，但尚未設定 BREVO_API_KEY、RESEND_API_KEY 或 SMTP_USER/SMTP_PASS，略過寄信。")
     else:
         print("目前無啟用中的 Email 訂閱者（或未設定 SUPABASE_SERVICE_ROLE_KEY）。")
 
