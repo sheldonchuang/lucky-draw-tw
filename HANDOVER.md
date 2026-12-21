@@ -23,7 +23,7 @@
 
 ### 前台主要頁面
 1. **[index.html](./index.html)（主站首頁）**：
-   - **頂部輪播橫幅**：展示卡片標示 **「免費友情曝光」**（4 組輪播）；Email 聯繫與合作按鈕維持 **「贊助商申請」**（`mailto:luckygotwoneandonly@gmail.com?subject=LuckyGo%20贊助商申請`）。
+   - **頂部輪播橫幅**：展示卡片標示 **「免費友情曝光」**（2 組輪播）；Email 聯繫與合作按鈕維持 **「贊助商申請」**（`mailto:luckygotwoneandonly@gmail.com?subject=LuckyGo%20贊助商申請`）。
    - **「☕ 請站長喝咖啡」小額贊助入口與彈窗（桌面＆手機雙適配）**：
      - 入口包含桌機頁首按鈕（`.btn-coffee-header`）、手機導覽列右上固定膠囊鈕（`.btn-coffee-mobile`）、第一屏輕量提示條（`.coffee-strip`）、頁尾按鈕，以及 `nearby-deals.html`／`birthday-monthly.html` 導覽列連回 `index.html?coffee=1`。
      - 點擊開啟 `#coffeeSupportModal`（`openCoffeeModal()`），含完整說明文案與「下次再說」（`closeCoffeeModal()` 退回主畫面）／「Portaly 請喝咖啡 ↗」（`https://portaly.cc/luckygo/support`）兩按鈕，並追蹤 GA4 事件 `open_coffee_modal`、`click_portaly_coffee`。
