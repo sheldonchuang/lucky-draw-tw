@@ -406,6 +406,7 @@ create policy "站長與訂閱者本人可更新訂閱設定"
   );
 
 grant select, insert, update on public.newsletter_subscribers to anon, authenticated;
+grant all on public.newsletter_subscribers to service_role;
 
 -- ============================================================================
 -- 12. 活動卡片網友即時回報／防雷標籤（Crowdsourced Status）
