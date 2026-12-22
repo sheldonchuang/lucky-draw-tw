@@ -1969,6 +1969,80 @@ def get_dynamic_free_intelligence(today):
         }
     ]
 
+# === 外送平台優惠碼專區：foodpanda / Uber Eats 每日更新 ===
+def get_delivery_coupon_events():
+    today = datetime.now()
+    today_date = today.date()
+    cur_month = today.month
+    cur_year = today.year
+    next_month_last = (today.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+    month_end_str = next_month_last.strftime("%Y/%m/%d")
+
+    events = []
+
+    # 12 月 foodpanda PRO 連續三波免費領優惠碼（依今日日期自動保留有效波段）
+    dec_waves = [
+        {"brand": "拉亞漢堡", "code": "拉亞請你吃", "start": "12/3", "end": "12/16", "end_date": datetime(2026, 12, 16).date()},
+        {"brand": "NU PASTA", "code": "義起請你吃", "start": "12/8", "end": "12/22", "end_date": datetime(2026, 12, 22).date()},
+        {"brand": "吉野家", "code": "吉野家請你吃", "start": "12/16", "end": "12/31", "end_date": datetime(2026, 12, 31).date()},
+    ]
+    if today_date <= datetime(2026, 12, 31).date():
+        active_waves = [w for w in dec_waves if today_date <= w["end_date"]]
+        wave_codes = [
+            {
+                "code": w["code"],
+                "desc": f"foodpanda PRO 免費領｜{w['brand']}（{w['start']}～{w['end']}）"
+            }
+            for w in active_waves
+        ]
+        events.append({
+            "id": "delivery-foodpanda-pro-dec2026",
+            "title": "foodpanda PRO 12月連續三波免費領・輸入優惠碼享拉亞漢堡／NU PASTA／吉野家免費吃",
+            "brand": "foodpanda",
+            "promo_group": "delivery",
+            "tags": ["買一送一", "熱門好康"],
+            "time": "2026/12/03 ~ 2026/12/31（三波接力）",
+            "deadline": "2026/12/31",
+            "qualification": "foodpanda PRO 會員於指定期間開啟 foodpanda APP 輸入優惠碼直接免費領：1️⃣ 拉亞漢堡【拉亞請你吃】（12/3～12/16）、2️⃣ NU PASTA【義起請你吃】（12/8～12/22）、3️⃣ 吉野家【吉野家請你吃】（12/16～12/31），數量有限兌完為止！",
+            "prizes": ["拉亞漢堡：拉亞請你吃 (12/3-12/16)", "NU PASTA：義起請你吃 (12/8-12/22)", "吉野家：吉野家請你吃 (12/16-12/31)"],
+            "coupon_codes": wave_codes,
+            "imageUrl": "https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=600&q=80",
+            "activityUrl": "https://www.foodpanda.com.tw/",
+            "officialUrl": "https://www.foodpanda.com.tw/"
+        })
+
+    events.extend([
+        {
+            "id": "delivery-foodpanda-monthly",
+            "title": f"foodpanda {cur_month}月外送優惠碼＆pandamart 熊貓超市折價券・每日限量領",
+            "brand": "foodpanda",
+            "promo_group": "delivery",
+            "tags": ["買一送一", "熱門好康"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}（每日追蹤）",
+            "deadline": month_end_str,
+            "qualification": "foodpanda 與 pandapro 會員每月美食外送、生鮮雜貨、熊貓超市與外帶自取優惠碼集中整理，於 APP「優惠券」輸入代碼即可現折或享免運。",
+            "prizes": ["美食外送滿額現折", "生鮮雜貨 / 熊貓超市折扣", "pandapro 專屬優惠碼"],
+            "imageUrl": "https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=600&q=80",
+            "activityUrl": "https://www.foodpanda.com.tw/",
+            "officialUrl": "https://www.foodpanda.com.tw/"
+        },
+        {
+            "id": "delivery-ubereats-monthly",
+            "title": f"Uber Eats {cur_month}月優惠碼＆Uber One 會員買一送一・每日外送省錢專區",
+            "brand": "Uber Eats",
+            "promo_group": "delivery",
+            "tags": ["買一送一", "熱門好康"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}（每日追蹤）",
+            "deadline": month_end_str,
+            "qualification": "打開 Uber Eats APP 進入「帳戶 → 優惠」輸入當月新舊戶優惠序號，享指定餐廳買一送一、生鮮雜貨滿額折抵與 Uber One 會員 0 元外送費優惠！",
+            "prizes": ["指定餐廳買一送一", "Uber One 會員免運＋專屬折抵", "生鮮雜貨／優市優惠券"],
+            "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+            "activityUrl": "https://www.ubereats.com/tw",
+            "officialUrl": "https://www.ubereats.com/tw"
+        }
+    ])
+    return events
+
 # === 行動支付回饋專區：常態性行動支付優惠 ===
 def get_mobile_payment_events():
     today = datetime.now()
@@ -2307,9 +2381,9 @@ def extract_coupon_codes(event):
     txt = f"{title} {qual}"
     if not any(k in txt for k in ['優惠碼', '折扣碼', '優惠代碼', '神券', 'promo code', '輸入【']):
         return None
-    # 僅擷取緊接在關鍵字後或括號內的 4~12 碼英數字（排除純年份 2024~2029）
+    # 僅擷取緊接在關鍵字後或括號內的 4~12 碼英數字或中文優惠碼（排除純年份 2024~2029）
     patterns = [
-        r'(?:優惠碼|折扣碼|優惠代碼|輸入)[：:\s【「\[]+([A-Z0-9]{4,12})(?:[】」\]\s，,。.]|$)',
+        r'(?:優惠碼|折扣碼|優惠代碼|輸入)[：:\s【「\[]+([A-Z0-9\u4e00-\u9fff]{3,12})(?:[】」\]\s，,。.]|$)',
         r'神券[【\[]([A-Z0-9\s/]{4,25})[】\]]'
     ]
     found = []
@@ -2425,9 +2499,18 @@ def crawl_brand_official_and_news(today):
         'Mo-Mo', '古拉爵', '薄多義', 'BELLINI', '貳樓', '金色三麥', 'TGI FRIDAYS', 'Texas Roadhouse', '莫凡彼', 'Woosa', 'LADY M',
         '瓦城', '時時香', '大心', '饗食天堂', '饗饗', '旭集', '開飯川食堂', '饗泰多', '漢來海港', '島語', '添好運', '點點心', '檀島', '鼎泰豐', '涓豆腐', '北村豆腐家', '段純貞', '三商巧福',
         '全聯', '好市多', 'Costco', '家樂福', '大潤發', '愛買', '萊爾富', 'OK超商', '寶雅', '屈臣氏', '康是美',
+        'foodpanda', 'Uber Eats', 'UberEats', '拉亞漢堡', 'NU PASTA', '吉野家',
         '新光三越', 'SOGO', '遠東百貨', '微風', '誠品', '台北101', '漢神', '夢時代', '華泰名品城', '三井', 'MITSUI OUTLET', '無印良品', 'UNIQLO', '特賣會', '廠拍'
     ]
     rss_feeds = [
+        {
+            'name': '外送平台 foodpanda / Uber Eats 優惠碼',
+            'query': '優惠碼 OR 折扣碼 OR 免費領 OR 買一送一 foodpanda OR "Uber Eats" OR UberEats',
+            'promo_group': 'delivery',
+            'default_tags': ['買一送一'],
+            'img': 'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=600&q=80',
+            'limit': 6
+        },
         {
             'name': '咖啡手搖甜點冰品',
             'query': '買一送一 OR 寄杯 OR 優惠 星巴克 OR 路易莎 OR CoCo OR 迷客夏 OR 春水堂 OR "Mister Donut" OR "COLD STONE" OR 31冰淇淋',
@@ -3174,7 +3257,8 @@ if __name__ == '__main__':
     # 4. 取得長期驗證的官方精選大獎活動
     additional_events = get_additional_verified_events()
 
-    # 4.5 行動支付回饋專區
+    # 4.5 外送平台與行動支付回饋專區
+    delivery_coupon_events = get_delivery_coupon_events()
     mobile_payment_events = get_mobile_payment_events()
 
     # 5. 合併所有活動並去重
@@ -3182,7 +3266,7 @@ if __name__ == '__main__':
     combined_events = []
     
     # 優先加入即時限免遊戲、品牌官網即時活動、百貨即時公告與動態情報
-    for e in live_epic_events + live_brand_events + live_dept_events + dynamic_intelligence_events + additional_events + mobile_payment_events:
+    for e in live_epic_events + live_brand_events + live_dept_events + dynamic_intelligence_events + additional_events + delivery_coupon_events + mobile_payment_events:
         if e['id'] not in seen_ids:
             seen_ids.add(e['id'])
             combined_events.append(e)
