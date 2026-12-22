@@ -1566,6 +1566,29 @@
         </div>
       </div>
 
+      <!-- 🕵️ 每日 13:30 Threads 海巡雷達（5 大主題 × 1 篇回文） -->
+      <div class="post-card" style="border: 2px solid #2C4A5E; background: linear-gradient(180deg, #F5F9FC 0%, #FFFFFF 100%); margin-bottom: 1.5rem;">
+        <div class="card-top" style="border-bottom-color: #D7E4EE;">
+          <div>
+            <span class="template-tag" style="color: #1E3A4D; font-size: 1rem;">
+              <i class="fa-solid fa-radar"></i> 每日 13:30 Threads 海巡雷達（5 大主題 × 1 篇）
+            </span>
+            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
+              每天 13:30 自動更新「訂飲料、咖啡、速食、連鎖餐廳、遊戲限免」最新 2～3 行自然回文，並寄送至站長信箱，零封號風險。
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+            <span id="patrolDateBadge" style="font-size: 0.76rem; font-weight: 700; padding: 0.28rem 0.7rem; border-radius: 999px; background: #2C4A5E; color: #FFFFFF;">載入中...</span>
+            <a href="https://github.com/sheldonchuang/lucky-draw-tw/actions/workflows/threads-patrol.yml" target="_blank" rel="noopener" class="btn btn-copy" style="padding: 0.28rem 0.65rem; font-size: 0.76rem; background: #fff; border-color: #B4CBDC; color: #1E3A4D; text-decoration: none;">
+              <i class="fa-solid fa-play"></i> 13:30 排程 ↗
+            </a>
+          </div>
+        </div>
+        <div id="threadsPatrolList" style="display: grid; gap: 0.85rem;">
+          <div style="font-size: 0.85rem; color: var(--text-muted);">正在讀取今日海巡精選清單...</div>
+        </div>
+      </div>
+
       <!-- 範本 1：超商族發票共鳴款 -->
       <div class="post-card">
         <div class="card-top">
@@ -3209,7 +3232,79 @@
       if (typeof renderThreadsRitualColumns === 'function') {
         renderThreadsRitualColumns();
       }
+      if (typeof renderThreadsPatrolRadar === 'function') {
+        renderThreadsPatrolRadar();
+      }
     }
+
+    window.togglePatrolDone = function(dateStr, key) {
+      const storageKey = 'luckygo_patrol_done_' + dateStr;
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_) {}
+      doneMap[key] = !doneMap[key];
+      try { localStorage.setItem(storageKey, JSON.stringify(doneMap)); } catch (_) {}
+      if (typeof window._lastPatrolPack === 'object' && window._lastPatrolPack) {
+        renderPatrolItems(window._lastPatrolPack);
+      }
+    };
+
+    function renderPatrolItems(pack) {
+      const container = document.getElementById('threadsPatrolList');
+      const badge = document.getElementById('patrolDateBadge');
+      if (!container) return;
+      const themes = Array.isArray(pack && pack.themes) ? pack.themes : [];
+      const dateStr = (pack && pack.date) || new Date().toISOString().slice(0, 10);
+      if (badge) badge.textContent = `${dateStr}｜共 ${themes.length} 主題`;
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem('luckygo_patrol_done_' + dateStr) || '{}'); } catch (_) {}
+      if (!themes.length) {
+        container.innerHTML = '<div style="font-size:0.85rem;color:var(--text-muted);">尚未產生今日海巡資料，可點擊右上角「13:30 排程 ↗」手動執行一次。</div>';
+        return;
+      }
+      container.innerHTML = themes.map((item) => {
+        const isDone = !!doneMap[item.key];
+        const safeText = String(item.reply_text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const linksHtml = Array.isArray(item.discovered_threads) && item.discovered_threads.length
+          ? `<div style="font-size:0.78rem;margin-top:0.35rem;color:var(--text-muted);">偵測到串文：${item.discovered_threads.map(t => `<a href="${t.url}" target="_blank" rel="noopener" style="color:#1E3A4D;margin-right:0.6rem;">${String(t.title || t.url).replace(/</g, '&lt;')} ↗</a>`).join('')}</div>`
+          : '';
+        return `
+          <div style="border:1px solid ${isDone ? '#9BC4AD' : '#DCE6EE'};background:${isDone ? '#F2F9F4' : '#FFFFFF'};border-radius:10px;padding:0.8rem 0.9rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.45rem;">
+              <div style="font-weight:700;font-size:0.9rem;color:#1E3A4D;">
+                ${item.emoji || '🔎'} ${item.label || item.key}
+                <span style="font-size:0.76rem;font-weight:500;color:var(--text-muted);margin-left:0.4rem;">關鍵字：${item.query || ''}</span>
+              </div>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                <a href="${item.threads_search_url}" target="_blank" rel="noopener" class="btn btn-threads" style="padding:0.28rem 0.65rem;font-size:0.76rem;text-decoration:none;">
+                  <i class="fa-brands fa-threads"></i> 搜最新串文 ↗
+                </a>
+                <button type="button" class="btn btn-copy" onclick="togglePatrolDone('${dateStr}', '${item.key}')" style="padding:0.28rem 0.65rem;font-size:0.76rem;${isDone ? 'background:#2D4B3E;color:#fff;border-color:#2D4B3E;' : ''}">
+                  ${isDone ? '✅ 今日已回' : '⬜ 標記已回'}
+                </button>
+              </div>
+            </div>
+            ${linksHtml}
+            <textarea id="patrol-reply-${item.key}" class="textarea-box" style="min-height:74px;margin-top:0.35rem;font-size:0.84rem;">${safeText}</textarea>
+            <div class="actions-bar" style="margin-top:0.35rem;">
+              <button type="button" class="btn btn-copy" onclick="copyText('patrol-reply-${item.key}')"><i class="fa-regular fa-copy"></i> 複製 2～3 行回文</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.renderThreadsPatrolRadar = async function() {
+      try {
+        const res = await fetch('./assets/threads_patrol.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const pack = await res.json();
+        window._lastPatrolPack = pack;
+        renderPatrolItems(pack);
+      } catch (_) {
+        const badge = document.getElementById('patrolDateBadge');
+        if (badge) badge.textContent = '待排程產出';
+      }
+    };
 
     window.switchRitualView = function(key, btnEl) {
       ['m28', 'sun', 'thu'].forEach(k => {

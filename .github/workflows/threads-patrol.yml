@@ -1,0 +1,56 @@
+name: LuckyGo Daily Threads Patrol
+
+on:
+  schedule:
+    # 每天台灣時間 13:30 (UTC 05:30) 產出 5 大主題海巡精選＋2～3行回文並寄信通知
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '僅更新 assets/threads_patrol.json，不寄送 Email'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-patrol
+  cancel-in-progress: false
+
+jobs:
+  patrol:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate Daily Threads Patrol Pack & Notify
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          python3 scripts/threads_patrol.py $DRY_FLAG
+
+      - name: Commit Daily Patrol JSON
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add assets/threads_patrol.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update daily Threads patrol pack"
+            git push
+          else
+            echo "No changes to threads_patrol.json"
+          fi
