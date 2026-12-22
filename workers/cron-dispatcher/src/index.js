@@ -37,10 +37,11 @@ async function dispatchWorkflow(env, workflowFile, inputs = null) {
     body.inputs = inputs;
   }
 
+  const token = String(env.GH_TOKEN || "").trim();
   const res = await fetch(url, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${env.GH_TOKEN}`,
+      Authorization: `Bearer ${token}`,
       Accept: "application/vnd.github+json",
       "User-Agent": "luckygo-cron-dispatcher",
       "X-GitHub-Api-Version": "2022-11-28",
@@ -105,12 +106,18 @@ export default {
     const runAll = Promise.allSettled(
       tasks.map((t) => dispatchWorkflow(env, t.workflow, t.inputs))
     ).then((results) => {
+      const failures = [];
       for (const r of results) {
         if (r.status === "fulfilled") {
           console.log("[ok]", JSON.stringify(r.value));
         } else {
-          console.error("[err]", r.reason?.message || r.reason);
+          const msg = r.reason?.message || String(r.reason);
+          console.error("[err]", msg);
+          failures.push(msg);
         }
+      }
+      if (failures.length > 0) {
+        throw new Error(`Dispatch failures (${failures.length}): ${failures.join(" | ")}`);
       }
     });
 
@@ -120,9 +127,31 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const tw = getTaiwanParts(Date.now());
+    const token = String(env.GH_TOKEN || "").trim();
+    let ghCheck = undefined;
+    if (url.searchParams.get("check") === "gh" && token) {
+      try {
+        const r = await fetch("https://api.github.com/repos/" + (env.GITHUB_OWNER || "sheldonchuang") + "/" + (env.GITHUB_REPO || "lucky-draw-tw") + "/actions/workflows", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "User-Agent": "luckygo-cron-dispatcher",
+            "X-GitHub-Api-Version": "2022-11-28",
+          },
+        });
+        ghCheck = {
+          ok: r.ok,
+          status: r.status,
+          scopes: r.headers.get("x-oauth-scopes") || "(fine-grained/none)",
+        };
+      } catch (e) {
+        ghCheck = { ok: false, error: e?.message || String(e) };
+      }
+    }
     return Response.json({
       service: "luckygo-cron-dispatcher",
-      ghTokenConfigured: Boolean(env.GH_TOKEN),
+      ghTokenConfigured: Boolean(token),
+      ghCheck,
       taiwanTime: `${tw.year}-${String(tw.month).padStart(2, "0")}-${String(tw.day).padStart(2, "0")} ${String(tw.hour).padStart(2, "0")}:${String(tw.minute).padStart(2, "0")}`,
       crons: [
         "0 0,16 * * * (TW 08:00 / 00:00 -> daily-update.yml)",
