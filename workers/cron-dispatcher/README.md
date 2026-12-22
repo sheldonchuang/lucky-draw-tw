@@ -7,9 +7,10 @@
 | Cron (UTC) | 台灣時間 | 觸發對象 |
 | :--- | :--- | :--- |
 | `0 0,16 * * *` | 每日 `00:00`、`08:00` | `daily-update.yml`（全站爬蟲與 SSG 更新） |
-| `30 3 * * 2,3` | 每週二、三 `11:30` | `threads-ritual.yml`、`fb-ritual.yml`、`ig-ritual.yml`（`pillar=daily`） |
+| `30 3 * * TUE,WED` | 每週二、三 `11:30` | `threads-ritual.yml`、`fb-ritual.yml`、`ig-ritual.yml`（`pillar=daily`） |
+| `30 5 * * *` | 每日 `13:30` | `threads-patrol.yml`（海巡雷達與 2～3 行回文通知） |
 | `0 12 * * *` | 每日 `20:00`（僅週四或 28 號發） | `pillar=thu`（週四）與 `pillar=m28`（28 號），撞期時兩者皆觸發 |
-| `30 12 * * 0` | 每週日 `20:30` | `threads-ritual.yml`、`fb-ritual.yml`、`ig-ritual.yml`（`pillar=sun`） |
+| `30 12 * * SUN` | 每週日 `20:30` | `threads-ritual.yml`、`fb-ritual.yml`、`ig-ritual.yml`（`pillar=sun`） |
 
 ## 3 分鐘部署方式
 

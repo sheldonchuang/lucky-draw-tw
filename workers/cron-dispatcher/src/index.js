@@ -62,15 +62,18 @@ function resolveTargetsForCron(cron, scheduledTimeMs) {
   if (cron === "0 0,16 * * *") {
     return { tw, tasks: [{ workflow: "daily-update.yml", inputs: null }] };
   }
+  if (cron === "30 5 * * *") {
+    return { tw, tasks: [{ workflow: "threads-patrol.yml", inputs: { dry_run: "false" } }] };
+  }
 
   const pillars = [];
-  if (cron === "30 3 * * 2,3") {
+  if (cron === "30 3 * * TUE,WED" || cron === "30 3 * * 2,3") {
     pillars.push("daily");
   } else if (cron === "0 12 * * *") {
     // 每日台灣時間 20:00 檢查：每月 28 號發 m28、週四發 thu（撞期兩者皆發）
     if (tw.day === 28) pillars.push("m28");
     if (tw.dow === 4) pillars.push("thu");
-  } else if (cron === "30 12 * * 0") {
+  } else if (cron === "30 12 * * SUN" || cron === "30 12 * * 0") {
     pillars.push("sun");
   }
 
@@ -123,9 +126,10 @@ export default {
       taiwanTime: `${tw.year}-${String(tw.month).padStart(2, "0")}-${String(tw.day).padStart(2, "0")} ${String(tw.hour).padStart(2, "0")}:${String(tw.minute).padStart(2, "0")}`,
       crons: [
         "0 0,16 * * * (TW 08:00 / 00:00 -> daily-update.yml)",
-        "30 3 * * 2,3 (TW Tue/Wed 11:30 -> daily)",
+        "30 3 * * TUE,WED (TW Tue/Wed 11:30 -> daily)",
+        "30 5 * * * (TW 13:30 -> threads-patrol.yml)",
         "0 12 * * * (TW 20:00 -> Thu=thu, 28th=m28)",
-        "30 12 * * 0 (TW Sun 20:30 -> sun)",
+        "30 12 * * SUN (TW Sun 20:30 -> sun)",
       ],
       note: url.pathname === "/health" ? "healthy" : "ok",
     });
