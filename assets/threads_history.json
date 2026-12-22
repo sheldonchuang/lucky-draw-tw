@@ -32,10 +32,12 @@
     "ext-107",
     "ext-bday-dine-11",
     "ext-bogo-fast-02",
-    "ext-bday-dine-10"
+    "ext-bday-dine-10",
+    "ext-bday-buffet-02",
+    "ext-bogo-korean-02"
   ],
-  "post_count": 6,
-  "daily_idx": 3,
+  "post_count": 7,
+  "daily_idx": 4,
   "runs": [
     {
       "at": "2026-12-04 10:04",
@@ -77,6 +79,13 @@
       "pillar": "sun",
       "threads": [
         "每週日｜12/21~12/25 上班族生存日曆"
+      ]
+    },
+    {
+      "at": "2026-12-22 16:54",
+      "pillar": "daily",
+      "threads": [
+        "每週二三輪流範本｜範本四：LuckyGo 今日即時更新總覽"
       ]
     }
   ]
