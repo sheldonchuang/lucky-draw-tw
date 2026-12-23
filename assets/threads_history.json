@@ -34,10 +34,14 @@
     "ext-bogo-fast-02",
     "ext-bday-dine-10",
     "ext-bday-buffet-02",
-    "ext-bogo-korean-02"
+    "ext-bogo-korean-02",
+    "ext-tax-102",
+    "ext-tax-105",
+    "ext-sushi-01",
+    "ext-bogo-105"
   ],
-  "post_count": 7,
-  "daily_idx": 4,
+  "post_count": 8,
+  "daily_idx": 5,
   "runs": [
     {
       "at": "2026-12-04 10:04",
@@ -86,6 +90,13 @@
       "pillar": "daily",
       "threads": [
         "每週二三輪流範本｜範本四：LuckyGo 今日即時更新總覽"
+      ]
+    },
+    {
+      "at": "2026-12-23 17:59",
+      "pillar": "daily",
+      "threads": [
+        "每週二三輪流範本｜範本五：發票換禮券＆買一送一神券"
       ]
     }
   ]
