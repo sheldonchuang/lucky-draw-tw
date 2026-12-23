@@ -1,87 +1,87 @@
 {
-  "date": "2026-12-22",
-  "updated_at": "2026-12-22T20:53:24+08:00",
+  "date": "2026-12-23",
+  "updated_at": "2026-12-23T20:34:24+08:00",
   "schedule": "每日 13:30 (台灣時間)",
   "themes": [
     {
       "key": "drinks",
       "label": "訂飲料",
       "emoji": "🧋",
-      "query": "訂飲料 優惠",
-      "threads_search_url": "https://www.threads.com/search?q=%E8%A8%82%E9%A3%B2%E6%96%99%20%E5%84%AA%E6%83%A0&serp_type=recent",
+      "query": "手搖飲 買一送一",
+      "threads_search_url": "https://www.threads.com/search?q=%E6%89%8B%E6%90%96%E9%A3%B2%20%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "ext-bogo-tea-01",
-        "title": "知名手搖飲聯合買一送一（CoCo都可 / 迷客夏 / 珍煮丹 / 麻古茶坊）・週三好友日與線上點餐領券特惠",
-        "brand": "手搖飲聯合",
-        "deadline": "2026/12/31"
+        "id": "ext-bogo-tea-coco",
+        "title": "CoCo 都可・每週三好友日「都可訂」線上領券指定飲品買一送一／第二杯 10 元",
+        "brand": "CoCo都可",
+        "deadline": "2026/12/23"
       },
       "landing_url": "https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol",
-      "reply_text": "最近手搖控可以順手領這波「知名手搖飲聯合買一送一（CoCo都可 / 迷客夏 / 珍煮丹 / 麻古茶坊）・週三好…」（活動到 2026/12/31）：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
+      "reply_text": "剛好看到今天「CoCo 都可・每週三好友日「都可訂」線上領券指定飲品買一送一／第二杯 10 元」有優惠，喝飲料前可以先看一下～\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
     },
     {
       "key": "coffee",
       "label": "咖啡",
       "emoji": "☕",
-      "query": "星巴克 買一送一",
-      "threads_search_url": "https://www.threads.com/search?q=%E6%98%9F%E5%B7%B4%E5%85%8B%20%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80&serp_type=recent",
+      "query": "超商 咖啡 買一送一",
+      "threads_search_url": "https://www.threads.com/search?q=%E8%B6%85%E5%95%86%20%E5%92%96%E5%95%A1%20%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "news-4d407b29",
-        "title": "【即時情報】星巴克買一送一今12/22限時9小時！耶誕分享日怎麼買？不適用飲品一次看",
+        "id": "news-4f6e4385",
+        "title": "【即時情報】2026 本週咖啡優惠懶人包（12/21～12/27）：星巴克買 1 送 1、全家買 20 送 20、7-11 買 2 送 2",
         "brand": "星巴克",
-        "deadline": "2026/12/25"
+        "deadline": "2026/12/26"
       },
       "landing_url": "https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol",
-      "reply_text": "今天需要咖啡續命的話，這波「星巴克買一送一今12/22限時9小時！耶誕分享日怎麼買？不適用飲品一次看」剛好有活動：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
+      "reply_text": "路過提醒一下，「2026 本週咖啡優惠懶人包（12/21～12/27）：星巴克買 1 送 1、全家買…」目前還有（到 2026/12/26），買之前可以先確認～\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
     },
     {
       "key": "fastfood",
       "label": "速食優惠",
       "emoji": "🍔",
-      "query": "肯德基 優惠",
-      "threads_search_url": "https://www.threads.com/search?q=%E8%82%AF%E5%BE%B7%E5%9F%BA%20%E5%84%AA%E6%83%A0&serp_type=recent",
+      "query": "必勝客 優惠",
+      "threads_search_url": "https://www.threads.com/search?q=%E5%BF%85%E5%8B%9D%E5%AE%A2%20%E5%84%AA%E6%83%A0&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "news-c42343a6",
-        "title": "【即時情報】冬至「麥當勞買一送一」開嗑大薯雞塊 歡樂送優惠免費吃炸雞",
-        "brand": "麥當勞",
-        "deadline": "2026/12/25"
+        "id": "delivery-foodpanda-monthly",
+        "title": "foodpanda 12月外送優惠碼＆pandamart 熊貓超市折價券・每日限量領",
+        "brand": "foodpanda",
+        "deadline": "2026/12/31"
       },
       "landing_url": "https://luckygo-b74.pages.dev/coupons.html?utm_source=threads_patrol",
-      "reply_text": "吃速食別直接原價點～今天整理到「冬至「麥當勞買一送一」開嗑大薯雞塊 歡樂送優惠免費吃炸雞」，折扣碼都幫放好在這：\n👉 https://luckygo-b74.pages.dev/coupons.html?utm_source=threads_patrol"
+      "reply_text": "剛好有看到「foodpanda 12月外送優惠碼＆pandamart 熊貓超市折價券・每日限量領」這檔優惠，順手分享給有需要的脆友：\n👉 https://luckygo-b74.pages.dev/coupons.html?utm_source=threads_patrol"
     },
     {
       "key": "restaurant",
       "label": "連鎖餐廳優惠",
       "emoji": "🍽️",
-      "query": "餐廳 優惠",
-      "threads_search_url": "https://www.threads.com/search?q=%E9%A4%90%E5%BB%B3%20%E5%84%AA%E6%83%A0&serp_type=recent",
+      "query": "壽司郎 優惠",
+      "threads_search_url": "https://www.threads.com/search?q=%E5%A3%BD%E5%8F%B8%E9%83%8E%20%E5%84%AA%E6%83%A0&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "news-bfa9b606",
-        "title": "【即時情報】尾牙聚餐王品中餐享9折！免費招待金絲麥片蝦與魚下巴",
-        "brand": "王品",
-        "deadline": "2026/12/25"
+        "id": "delivery-ubereats-monthly",
+        "title": "Uber Eats 12月優惠碼＆Uber One 會員買一送一・每日外送省錢專區",
+        "brand": "Uber Eats",
+        "deadline": "2026/12/31"
       },
       "landing_url": "https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol",
-      "reply_text": "分享這檔餐飲優惠「尾牙聚餐王品中餐享9折！免費招待金絲麥片蝦與魚下巴」，我把今天全台連鎖餐廳折扣都彙整在這了：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
+      "reply_text": "最近聚餐可以參考這波「Uber Eats 12月優惠碼＆Uber One 會員買一送一・每日外送省錢專區」，活動到 2026/12/31 止：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
     },
     {
       "key": "games",
       "label": "遊戲限時免費",
       "emoji": "🎮",
-      "query": "Steam 限免",
-      "threads_search_url": "https://www.threads.com/search?q=Steam%20%E9%99%90%E5%85%8D&serp_type=recent",
+      "query": "Epic 免費遊戲",
+      "threads_search_url": "https://www.threads.com/search?q=Epic%20%E5%85%8D%E8%B2%BB%E9%81%8A%E6%88%B2&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "22439",
-        "title": "7-11抽獎遊戲電信預付卡儲值集點GO抽iPhone18",
-        "brand": "7-11",
+        "id": "ext-game-steam-01",
+        "title": "Steam 平台限時免費「喜加一」・正版熱門名作 0 元永久領取入庫終身遊玩",
+        "brand": "Steam",
         "deadline": "2026/12/28"
       },
       "landing_url": "https://luckygo-b74.pages.dev/?tag=%E9%99%90%E5%85%8D%E9%81%8A%E6%88%B2&utm_source=threads_patrol",
-      "reply_text": "還沒領的記得去入庫！這波「7-11抽獎遊戲電信預付卡儲值集點GO抽iPhone18」期限只到 2026/12/28：\n👉 https://luckygo-b74.pages.dev/?tag=%E9%99%90%E5%85%8D%E9%81%8A%E6%88%B2&utm_source=threads_patrol"
+      "reply_text": "今天限免清單剛好有「Steam 平台限時免費「喜加一」・正版熱門名作 0 元永久領取入庫終身遊玩」，怕漏掉的話這邊有隨時更新整理：\n👉 https://luckygo-b74.pages.dev/?tag=%E9%99%90%E5%85%8D%E9%81%8A%E6%88%B2&utm_source=threads_patrol"
     }
   ]
 }
