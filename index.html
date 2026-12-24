@@ -1773,10 +1773,23 @@
       border: 1.5px solid #2F3530;
       color: #2F3530;
       border-radius: 999px;
-      padding: 0.22rem 0.72rem;
+      padding: 0.24rem 0.75rem;
       font-size: 0.76rem;
       font-weight: 700;
       box-shadow: 0 2px 0 #2F3530;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+    .cute-pill:hover {
+      background: #FFF3D6;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 0 #2F3530;
+    }
+    .cute-pill:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #2F3530;
     }
     .intent-launcher {
       max-width: 960px;
@@ -4974,9 +4987,9 @@
         <h1 class="hero-title">在尋常日子裡，遇見<span>真實的好康驚喜</span></h1>
         <p class="hero-desc">嚴選全台官方抽獎、發票換禮券、買一送一、外送優惠碼與酷澎低價雷達，一鍵直達官方領取。</p>
         <div class="cute-pill-row">
-          <span class="cute-pill">🐕 Lucky 柴犬店長嚴選</span>
-          <span class="cute-pill">✨ 免費 免登入</span>
-          <span class="cute-pill">🔄 每日自動更新</span>
+          <a href="./daily-deals.html" class="cute-pill">🐕 Lucky 柴犬店長嚴選</a>
+          <button type="button" class="cute-pill" onclick="handleCutePillFree()">✨ 免費 免登入</button>
+          <button type="button" class="cute-pill" onclick="handleCutePillLatest()">🔄 每日自動更新</button>
         </div>
         <div class="search-wrapper">
           <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -5840,6 +5853,21 @@
         p.classList.toggle('active', p.getAttribute('data-entry') === type);
       });
       renderEvents();
+    }
+
+    function handleCutePillFree() {
+      filterByEntryType('免消費');
+      const grid = document.getElementById('eventsGrid');
+      if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function handleCutePillLatest() {
+      if (typeof filterByIndustry === 'function' && currentIndustryFilter !== 'ALL') {
+        filterByIndustry('ALL');
+      }
+      filterByEntryType('ALL');
+      const grid = document.getElementById('eventsGrid');
+      if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     const PAGE_SIZE = 9; // 每頁固定 9 檔抽獎活動 (3x3 完美矩陣排版)
     let currentPage = 1;
