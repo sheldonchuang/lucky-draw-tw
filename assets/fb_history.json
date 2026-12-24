@@ -1,6 +1,6 @@
 {
   "daily_idx": 3,
-  "post_count": 6,
+  "post_count": 7,
   "recent_ids": [
     "news-e043d9a6",
     "ext-tax-101",
@@ -34,7 +34,15 @@
     "ext-108",
     "22402",
     "22508",
-    "22487"
+    "22487",
+    "news-b11c8b85",
+    "news-f8f1b1f8",
+    "ext-supermarket-costco",
+    "news-cd6a7d54",
+    "news-3fceb3f5",
+    "news-7da7f405",
+    "dept-qsquare-143fc472",
+    "dept-rss-920f5952"
   ],
   "runs": [
     {
@@ -83,6 +91,14 @@
       "tpl": 3,
       "post_ids": [
         "1525736747285954_122111522085570853"
+      ]
+    },
+    {
+      "at": "2026-12-24 20:02",
+      "pillar": "thu",
+      "tpl": 4,
+      "post_ids": [
+        "1525736747285954_122111851197570853"
       ]
     }
   ]
