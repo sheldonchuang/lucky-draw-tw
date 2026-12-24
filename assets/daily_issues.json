@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-25T00:12:48+08:00",
+  "updated_at": "2026-12-25T05:11:19+08:00",
   "issues": [
     {
       "issue_no": 2,
       "date": "2026-12-25",
       "weekday": "五",
-      "generated_at": "2026-12-25T00:12:48+08:00",
+      "generated_at": "2026-12-25T05:11:19+08:00",
       "sections": {
         "featured": [
           {
@@ -198,7 +198,7 @@
         ],
         "flash": [
           {
-            "id": "epic-live-5544",
+            "id": "epic-live-2446",
             "title": "Epic Games 本週限時免費正版遊戲・《Sea of Stars: Sunset Edition》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2026/12/25",
@@ -214,7 +214,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-5544.html"
+            "detail_url": "./event/epic-live-2446.html"
           },
           {
             "id": "ext-pts-101",
@@ -291,7 +291,7 @@
         ],
         "free_draws": [
           {
-            "id": "epic-up-7162",
+            "id": "epic-up-7797",
             "title": "Epic Games 下週預告限時免費大作・《Mystery Game 10 - Holiday Sale 2026》即將登場 0元領取",
             "brand": "Epic Games",
             "deadline": "2026/12/26",
@@ -306,7 +306,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-up-7162.html"
+            "detail_url": "./event/epic-up-7797.html"
           },
           {
             "id": "ext-game-steam-01",
