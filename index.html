@@ -2667,6 +2667,37 @@
       display: none;
     }
     .industry-clear-btn:hover { background: #FDF2F2; }
+    @media (max-width: 760px) {
+      .industry-top5-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.55rem;
+        padding: 0.7rem 0.85rem;
+        text-align: left;
+      }
+      .industry-top5-label {
+        margin-right: 0;
+        font-size: 0.8rem;
+      }
+      .industry-top5-list {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        gap: 0.45rem;
+      }
+      .industry-top5-list::-webkit-scrollbar { display: none; }
+      .industry-pill {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 0.34rem 0.72rem;
+        font-size: 0.78rem;
+      }
+      .industry-clear-btn {
+        align-self: flex-start;
+      }
+    }
 
     /* ===== 個人活動收藏清單 (Phase 2) ===== */
     .btn-fav-header {
