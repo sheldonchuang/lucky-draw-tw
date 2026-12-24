@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2D4B3E">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <title>今日必搶日報（每日刊期制懶人包）｜LuckyGo 台灣生活抽獎誌</title>
+  <meta name="description" content="每天 3 分鐘刷完台灣最新必搶優惠！依刊期整理今日精選、可一鍵複製優惠碼、限時快閃倒數與免費抽獎。">
+  <link rel="canonical" href="https://luckygo-b74.pages.dev/daily-deals.html">
+  <script>
+    window.LUCKYGO_GA4_ID = 'G-2ZKHDTYL1Z';
+    if (window.LUCKYGO_GA4_ID && !window.LUCKYGO_GA4_ID.includes('XXXX')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.LUCKYGO_GA4_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', window.LUCKYGO_GA4_ID);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
+      --accent: #2D4B3E; --accent-light: #EAF2ED; --warm: #B8652B; --border: #E5E0D5;
+      --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; }
+    .topbar {
+      background: rgba(252,249,244,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+      padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .brand-link { text-decoration: none; color: var(--text); font-family: var(--font-serif); font-weight: 900; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .nav-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav-pill { text-decoration: none; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .nav-pill:hover { background: var(--accent-light); }
+    .container { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
+    .hero {
+      background: linear-gradient(135deg, #2D4B3E 0%, #1E352B 100%); color: #fff;
+      border-radius: 18px; padding: 1.75rem 1.5rem; margin-bottom: 1.25rem;
+    }
+    .hero-badge { display: inline-block; background: rgba(255,255,255,0.16); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .hero h1 { font-family: var(--font-serif); font-size: 1.65rem; margin-bottom: 0.4rem; }
+    .hero p { font-size: 0.9rem; opacity: 0.9; }
+    .issue-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0.75rem 1rem; margin-bottom: 1rem;
+    }
+    .issue-nav-btn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 9px;
+      padding: 0.4rem 0.8rem; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .issue-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .jump-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .jump-btn {
+      text-decoration: none; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    }
+    .jump-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .section-block { margin-bottom: 1.75rem; }
+    .section-title { font-family: var(--font-serif); font-size: 1.2rem; color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.45rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.9rem; }
+    .deal-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.05rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem;
+    }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.76rem; }
+    .brand-tag { background: var(--accent-light); color: var(--accent); font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 6px; }
+    .exp-tag { color: var(--warm); font-weight: 700; }
+    .deal-title { font-size: 0.95rem; font-weight: 700; color: var(--text); line-height: 1.45; }
+    .code-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .code-btn {
+      border: 1px dashed #2D4B3E; background: #F4F9F6; color: #1F362C; border-radius: 7px;
+      padding: 0.26rem 0.6rem; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .card-actions { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
+    .btn-go {
+      flex: 1; text-align: center; text-decoration: none; background: var(--accent); color: #fff;
+      padding: 0.42rem 0.7rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+    }
+    .btn-detail {
+      text-decoration: none; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 0.42rem 0.7rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1E352B; color: #fff;
+      padding: 0.55rem 1.1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; display: none; z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./index.html" class="brand-link">🍀 LuckyGo 今日必搶日報</a>
+    <nav class="nav-pills">
+      <a href="./index.html" class="nav-pill">🏠 回首頁</a>
+      <a href="./coupang-radar.html" class="nav-pill">🏷️ 酷澎低價雷達</a>
+      <a href="./referral-board.html" class="nav-pill">🤝 推薦碼互助板</a>
+      <a href="./coupons.html" class="nav-pill">🎟️ 優惠碼庫</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge" id="issueBadge">每日日報載入中...</span>
+      <h1>今日必搶懶人包（3 分鐘刷完重點）</h1>
+      <p id="issueSubtitle">每天自動嚴選最值得領的優惠碼、限時快閃倒數與免費抽獎，免登入直接看。</p>
+    </section>
+
+    <div class="issue-bar">
+      <button type="button" class="issue-nav-btn" id="prevIssueBtn" onclick="stepIssue(1)">← 前一期</button>
+      <div style="display:flex;align-items:center;gap:0.5rem;">
+        <label for="issueSelect" style="font-size:0.82rem;color:var(--muted);font-weight:600;">切換刊期：</label>
+        <select id="issueSelect" onchange="selectIssue(this.value)" style="padding:0.35rem 0.6rem;border-radius:8px;border:1px solid var(--border);font-size:0.84rem;"></select>
+      </div>
+      <button type="button" class="issue-nav-btn" id="nextIssueBtn" onclick="stepIssue(-1)">下一期 →</button>
+    </div>
+
+    <div class="jump-bar">
+      <a href="#sec-featured" class="jump-btn">🔥 今日必搶精選</a>
+      <a href="#sec-coupons" class="jump-btn">🎫 優惠碼／免費領</a>
+      <a href="#sec-flash" class="jump-btn">⚡ 限時快閃倒數</a>
+      <a href="#sec-free" class="jump-btn">🎁 每日免消費抽獎</a>
+    </div>
+
+    <div id="digestContent"></div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="./assets/tracker.js" defer></script>
+  <script src="./data.js?v=202612241455"></script>
+  <script>
+    let ISSUES = [];
+    let currentIdx = 0;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => { el.style.display = 'none'; }, 2200);
+    }
+
+    function copyCode(code) {
+      navigator.clipboard.writeText(code).then(() => showToast(`已複製優惠碼：${code}`));
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderCard(item) {
+      const remTxt = item.remaining_days === 0 ? '今天截止！' : (item.remaining_days <= 4 ? `剩 ${item.remaining_days} 天` : `至 ${item.deadline}`);
+      const codes = (item.coupon_codes || []).map(c =>
+        `<button type="button" class="code-btn" onclick="copyCode('${esc(c.code)}')">📋 ${esc(c.code)}</button>`
+      ).join('');
+      return `
+        <article class="deal-card">
+          <div>
+            <div class="card-meta">
+              <span class="brand-tag">${esc(item.brand)}</span>
+              <span class="exp-tag">${esc(remTxt)}</span>
+            </div>
+            <h3 class="deal-title" style="margin-top:0.45rem;">${esc(item.title)}</h3>
+          </div>
+          ${codes ? `<div class="code-row">${codes}</div>` : ''}
+          <div class="card-actions">
+            <a href="${esc(item.url)}" target="_blank" rel="noopener" class="btn-go">前往領取 ↗</a>
+            <a href="${esc(item.detail_url)}" class="btn-detail">詳情</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSection(id, title, items) {
+      if (!items || !items.length) return '';
+      return `
+        <section class="section-block" id="${id}">
+          <h2 class="section-title">${title}（${items.length}）</h2>
+          <div class="cards-grid">${items.map(renderCard).join('')}</div>
+        </section>
+      `;
+    }
+
+    function renderIssue(idx) {
+      currentIdx = Math.max(0, Math.min(idx, ISSUES.length - 1));
+      const issue = ISSUES[currentIdx];
+      if (!issue) return;
+      document.getElementById('issueBadge').textContent = `第 ${issue.issue_no} 期｜${issue.date}（週${issue.weekday || ''}）`;
+      const s = issue.sections || {};
+      const total = (s.featured?.length || 0) + (s.coupons?.length || 0) + (s.flash?.length || 0) + (s.free_draws?.length || 0);
+      document.getElementById('issueSubtitle').textContent = `本期共精選 ${total} 則當日最划算優惠，快速刷完不漏接。`;
+      document.getElementById('issueSelect').value = String(currentIdx);
+      document.getElementById('prevIssueBtn').disabled = currentIdx >= ISSUES.length - 1;
+      document.getElementById('nextIssueBtn').disabled = currentIdx <= 0;
+
+      document.getElementById('digestContent').innerHTML =
+        renderSection('sec-featured', '🔥 今日必搶精選', s.featured) +
+        renderSection('sec-coupons', '🎫 優惠碼／免費領', s.coupons) +
+        renderSection('sec-flash', '⚡ 限時快閃倒數', s.flash) +
+        renderSection('sec-free', '🎁 每日免消費抽獎', s.free_draws);
+    }
+
+    function stepIssue(delta) { renderIssue(currentIdx + delta); }
+    function selectIssue(val) { renderIssue(Number(val) || 0); }
+
+    async function init() {
+      try {
+        const res = await fetch('./assets/daily_issues.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.issues) && data.issues.length) ISSUES = data.issues;
+        }
+      } catch (_) {}
+
+      if (!ISSUES.length && Array.isArray(window.INITIAL_EVENTS)) {
+        const active = window.INITIAL_EVENTS.filter(e => !e.is_expired).slice(0, 12).map(e => ({
+          id: e.id, title: e.title, brand: e.brand || '官方', deadline: e.deadline || '官網公告',
+          remaining_days: 7, coupon_codes: e.coupon_codes || [], url: e.activityUrl || e.officialUrl || '#',
+          detail_url: `./event/${e.id}.html`
+        }));
+        ISSUES = [{ issue_no: 1, date: new Date().toISOString().slice(0, 10), weekday: '', sections: { featured: active } }];
+      }
+
+      const sel = document.getElementById('issueSelect');
+      sel.innerHTML = ISSUES.map((it, i) => `<option value="${i}">第 ${it.issue_no} 期（${it.date}）</option>`).join('');
+      renderIssue(0);
+    }
+    init();
+  </script>
+</body>
+</html>

@@ -798,3 +798,51 @@ end;
 $$;
 
 grant execute on function public.record_site_visit(date, boolean, boolean, text, text, text, text) to anon, authenticated;
+
+-- ============================================================================
+-- 16. 推薦碼互助板（公開瀏覽、匿名投稿與使用次數統計）
+-- ============================================================================
+create table if not exists public.referral_codes (
+  id bigserial primary key,
+  category text not null default '生活日常',
+  brand text not null,
+  code text not null,
+  reward text not null,
+  url text not null default '',
+  author_name text not null default '熱心脆友',
+  use_count integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_referral_codes_created_at
+  on public.referral_codes(created_at desc);
+
+alter table public.referral_codes enable row level security;
+
+drop policy if exists "允許公開讀取推薦碼" on public.referral_codes;
+create policy "允許公開讀取推薦碼"
+  on public.referral_codes for select
+  using (true);
+
+drop policy if exists "允許公開張貼推薦碼" on public.referral_codes;
+create policy "允許公開張貼推薦碼"
+  on public.referral_codes for insert
+  with check (char_length(brand) between 1 and 40 and char_length(code) between 1 and 60);
+
+grant select, insert on public.referral_codes to anon, authenticated;
+grant usage, select on sequence public.referral_codes_id_seq to anon, authenticated;
+
+create or replace function public.increment_referral_use(p_id bigint)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  update public.referral_codes
+  set use_count = use_count + 1
+  where id = p_id;
+end;
+$$;
+
+grant execute on function public.increment_referral_use(bigint) to anon, authenticated;

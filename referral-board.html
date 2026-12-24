@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2D4B3E">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <title>推薦碼互助板（外送／網購／銀行／行動支付邀請碼）｜LuckyGo</title>
+  <meta name="description" content="台灣網友推薦碼互助板！免費張貼或複製 Uber Eats、foodpanda、街口、LINE Pay、酷澎、數位銀行新戶邀請碼，雙方拿回饋不浪費。">
+  <link rel="canonical" href="https://luckygo-b74.pages.dev/referral-board.html">
+  <script>
+    window.LUCKYGO_GA4_ID = 'G-2ZKHDTYL1Z';
+    if (window.LUCKYGO_GA4_ID && !window.LUCKYGO_GA4_ID.includes('XXXX')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.LUCKYGO_GA4_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', window.LUCKYGO_GA4_ID);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
+      --accent: #2D4B3E; --accent-light: #EAF2ED; --warm: #B8652B; --border: #E5E0D5;
+      --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; }
+    .topbar {
+      background: rgba(252,249,244,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+      padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .brand-link { text-decoration: none; color: var(--text); font-family: var(--font-serif); font-weight: 900; font-size: 1.1rem; }
+    .nav-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav-pill { text-decoration: none; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .container { max-width: 980px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
+    .hero {
+      background: linear-gradient(135deg, #2D4B3E 0%, #244035 100%); color: #fff;
+      border-radius: 18px; padding: 1.6rem 1.5rem; margin-bottom: 1.25rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .hero h1 { font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 0.35rem; }
+    .hero p { font-size: 0.88rem; opacity: 0.92; }
+    .btn-primary {
+      background: #FFF3D6; color: #5E3F04; border: none; border-radius: 10px;
+      padding: 0.6rem 1rem; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+    }
+    .submit-box {
+      background: var(--surface); border: 2px solid var(--accent); border-radius: 14px;
+      padding: 1.15rem; margin-bottom: 1.25rem; display: none;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+    .form-input { width: 100%; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.86rem; }
+    .toolbar { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+    .cat-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 0.38rem 0.8rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .search-input {
+      flex: 1; min-width: 200px; padding: 0.45rem 0.8rem; border: 1px solid var(--border);
+      border-radius: 999px; font-size: 0.85rem; background: var(--surface);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.9rem; }
+    .ref-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;
+    }
+    .ref-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; }
+    .cat-badge { background: var(--accent-light); color: var(--accent); font-weight: 700; padding: 0.16rem 0.55rem; border-radius: 6px; }
+    .brand-title { font-size: 1rem; font-weight: 800; color: var(--text); margin-top: 0.35rem; }
+    .reward-desc { font-size: 0.84rem; color: var(--muted); }
+    .code-box {
+      background: #F6FAF7; border: 1px dashed var(--accent); border-radius: 8px; padding: 0.45rem 0.7rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+    }
+    .code-val { font-family: monospace; font-size: 0.92rem; font-weight: 700; color: var(--accent); word-break: break-all; }
+    .copy-btn {
+      background: var(--accent); color: #fff; border: none; border-radius: 7px;
+      padding: 0.32rem 0.65rem; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1E352B; color: #fff;
+      padding: 0.55rem 1.1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; display: none; z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./index.html" class="brand-link">🤝 LuckyGo 推薦碼互助板</a>
+    <nav class="nav-pills">
+      <a href="./index.html" class="nav-pill">🏠 回首頁</a>
+      <a href="./daily-deals.html" class="nav-pill">📰 今日必搶日報</a>
+      <a href="./coupang-radar.html" class="nav-pill">🏷️ 酷澎低價雷達</a>
+      <a href="./coupons.html" class="nav-pill">🎟️ 優惠碼庫</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>台灣網友推薦碼互助板</h1>
+        <p>新註冊前先來這找邀請碼，雙方都能拿折價券或刷卡金！也歡迎免費張貼你的邀請碼讓大家輪流用。</p>
+      </div>
+      <button type="button" class="btn-primary" onclick="toggleSubmitBox()">➕ 我要張貼推薦碼</button>
+    </section>
+
+    <section class="submit-box" id="submitBox">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-size:1.05rem;color:var(--accent);">張貼新的推薦碼／邀請連結</h2>
+        <button type="button" onclick="toggleSubmitBox()" style="border:none;background:none;font-size:1.1rem;cursor:pointer;">✕</button>
+      </div>
+      <form onsubmit="submitReferral(event)">
+        <div class="form-grid">
+          <select id="fCategory" class="form-input" required>
+            <option value="外送平台">外送平台</option>
+            <option value="網購電商">網購電商</option>
+            <option value="行動支付">行動支付</option>
+            <option value="數位銀行／證券">數位銀行／證券</option>
+            <option value="旅遊住宿">旅遊住宿</option>
+            <option value="生活日常">生活日常</option>
+          </select>
+          <input id="fBrand" class="form-input" type="text" placeholder="品牌名稱（例：Uber Eats、LINE Bank）" maxlength="32" required>
+          <input id="fCode" class="form-input" type="text" placeholder="推薦碼 / 邀請碼（例：eats-xxxx）" maxlength="48" required>
+          <input id="fReward" class="form-input" type="text" placeholder="雙方優惠說明（例：首單滿150折100）" maxlength="90" required>
+          <input id="fUrl" class="form-input" type="url" placeholder="專屬邀請連結（選填 https://...）">
+          <input id="fAuthor" class="form-input" type="text" placeholder="你的暱稱（選填，預設：熱心脆友）" maxlength="20">
+        </div>
+        <div style="margin-top:0.85rem;display:flex;justify-content:flex-end;gap:0.5rem;">
+          <button type="submit" class="copy-btn" style="padding:0.5rem 1.1rem;font-size:0.85rem;">✅ 送出分享</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="toolbar">
+      <button type="button" class="cat-btn active" onclick="setCat('全部', this)">全部</button>
+      <button type="button" class="cat-btn" onclick="setCat('外送平台', this)">🛵 外送平台</button>
+      <button type="button" class="cat-btn" onclick="setCat('網購電商', this)">🛒 網購電商</button>
+      <button type="button" class="cat-btn" onclick="setCat('行動支付', this)">📱 行動支付</button>
+      <button type="button" class="cat-btn" onclick="setCat('數位銀行／證券', this)">🏦 數位銀行／證券</button>
+      <button type="button" class="cat-btn" onclick="setCat('旅遊住宿', this)">✈️ 旅遊住宿</button>
+      <input id="searchInput" class="search-input" type="text" placeholder="搜尋品牌、推薦碼或優惠..." oninput="renderBoard()">
+    </div>
+
+    <div id="boardGrid" class="grid"></div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="./assets/tracker.js" defer></script>
+  <script>
+    const SUPABASE_URL = 'https://vqlsxubuluoedjcfapqr.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZxbHN4dWJ1bHVvZWRqY2ZhcHFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NDQ0ODUsImV4cCI6MjExMTMyMDQ4NX0.1hZX7EV64NK40A-iJ-TTjBwUQCOoj5jcTzG3sRlQPXM';
+    const sb = (window.supabase && SUPABASE_URL) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    const STARTER_CODES = [
+      { id: 'starter-1', category: '網購電商', brand: 'Coupang 酷澎', code: '首購App領滿千折200', reward: '首次下載酷澎 App 下單享首購優惠券，火箭速配隔日到貨。', url: 'https://www.tw.coupang.com/', author_name: 'LuckyGo 精選', use_count: 18 },
+      { id: 'starter-2', category: '外送平台', brand: 'Uber Eats', code: '新戶輸入首購優惠碼', reward: '新註冊會員於「帳戶→優惠」輸入朋友推薦碼，首筆訂單享滿額現折優惠。', url: 'https://www.ubereats.com/tw', author_name: 'LuckyGo 精選', use_count: 14 },
+      { id: 'starter-3', category: '行動支付', brand: '街口支付', code: '歡迎張貼你的街口邀請碼', reward: '透過邀請連結新註冊綁定帳戶，雙方皆有機會領街口幣或折價券。', url: 'https://www.jkopay.com/', author_name: '互助板範例', use_count: 9 },
+      { id: 'starter-4', category: '數位銀行／證券', brand: '將來銀行 / LINE Bank / Richart', code: '歡迎張貼你的開戶邀請碼', reward: '數位帳戶新戶輸入邀請碼完成開戶與指定任務，領新戶現金回饋。', url: '', author_name: '互助板範例', use_count: 11 }
+    ];
+
+    let allRows = [...STARTER_CODES];
+    let currentCat = '全部';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._rTimer);
+      window._rTimer = setTimeout(() => { el.style.display = 'none'; }, 2200);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function toggleSubmitBox() {
+      const box = document.getElementById('submitBox');
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function setCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderBoard();
+    }
+
+    async function copyRef(id, code, url) {
+      try { await navigator.clipboard.writeText(code); } catch (_) {}
+      showToast(`已複製推薦碼：${code}`);
+      if (sb && typeof id === 'number') {
+        try { await sb.rpc('increment_referral_use', { p_id: id }); } catch (_) {}
+      }
+      if (url && /^https?:\/\//i.test(url)) {
+        setTimeout(() => window.open(url, '_blank', 'noopener'), 400);
+      }
+    }
+
+    function renderBoard() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const filtered = allRows.filter(r => {
+        if (currentCat !== '全部' && r.category !== currentCat) return false;
+        if (q) {
+          const blob = `${r.brand} ${r.code} ${r.reward} ${r.category}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+      const grid = document.getElementById('boardGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem;">目前此分類尚無推薦碼，快點擊上方「➕ 我要張貼推薦碼」搶頭香！</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(r => `
+        <article class="ref-card">
+          <div>
+            <div class="ref-head">
+              <span class="cat-badge">${esc(r.category)}</span>
+              <span style="color:var(--muted);">👤 ${esc(r.author_name || '熱心脆友')} · 已用 ${Number(r.use_count || 0)} 次</span>
+            </div>
+            <h3 class="brand-title">${esc(r.brand)}</h3>
+            <p class="reward-desc">${esc(r.reward)}</p>
+          </div>
+          <div class="code-box">
+            <span class="code-val">${esc(r.code)}</span>
+            <button type="button" class="copy-btn" onclick='copyRef(${JSON.stringify(r.id)}, ${JSON.stringify(r.code)}, ${JSON.stringify(r.url || "")})'>📋 複製使用</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function loadReferrals() {
+      if (sb) {
+        try {
+          const { data, error } = await sb.from('referral_codes').select('*').order('created_at', { ascending: false }).limit(80);
+          if (!error && Array.isArray(data) && data.length) {
+            allRows = [...data, ...STARTER_CODES];
+          }
+        } catch (_) {}
+      }
+      renderBoard();
+    }
+
+    async function submitReferral(e) {
+      e.preventDefault();
+      const row = {
+        category: document.getElementById('fCategory').value,
+        brand: document.getElementById('fBrand').value.trim(),
+        code: document.getElementById('fCode').value.trim(),
+        reward: document.getElementById('fReward').value.trim(),
+        url: document.getElementById('fUrl').value.trim(),
+        author_name: document.getElementById('fAuthor').value.trim() || '熱心脆友'
+      };
+      if (sb) {
+        const { data, error } = await sb.from('referral_codes').insert([row]).select();
+        if (!error && data && data.length) {
+          allRows.unshift(data[0]);
+          showToast('已成功張貼到推薦碼互助板！');
+          e.target.reset();
+          toggleSubmitBox();
+          renderBoard();
+          return;
+        }
+      }
+      allRows.unshift({ ...row, id: 'local-' + Date.now(), use_count: 0 });
+      showToast('已暫存顯示（請確認 Supabase 已建立 referral_codes 資料表）');
+      e.target.reset();
+      toggleSubmitBox();
+      renderBoard();
+    }
+
+    loadReferrals();
+  </script>
+</body>
+</html>

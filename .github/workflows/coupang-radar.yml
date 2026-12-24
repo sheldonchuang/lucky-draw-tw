@@ -1,0 +1,44 @@
+name: LuckyGo Coupang Price Radar
+
+on:
+  schedule:
+    # 每 2 小時自動掃描一次酷澎／PTT 省錢板標錯價與破盤低價情報
+    - cron: '15 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coupang-radar
+  cancel-in-progress: false
+
+jobs:
+  scan-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Scan Coupang & Deal Radar
+        run: |
+          python3 scripts/crawl_coupang_radar.py
+
+      - name: Commit Radar JSON
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add assets/coupang_radar.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update Coupang price radar"
+            git push
+          else
+            echo "No changes to coupang_radar.json"
+          fi

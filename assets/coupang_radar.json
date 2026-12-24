@@ -1,0 +1,53 @@
+{
+  "updated_at": "2026-12-24T14:54:55+08:00",
+  "date": "2026-12-24 14:54",
+  "count": 3,
+  "shortcuts": [
+    {
+      "label": "🚀 酷澎火箭速配今日特賣",
+      "url": "https://www.tw.coupang.com/np/campaigns/82",
+      "desc": "官方每日限時閃購與火箭速配低價"
+    },
+    {
+      "label": "🧻 衛生紙／濕紙巾箱購低價",
+      "url": "https://www.tw.coupang.com/np/search?q=%E8%A1%9B%E7%94%9F%E7%B4%99",
+      "desc": "比價箱購衛生紙、抽取式常態破盤"
+    },
+    {
+      "label": "☕ 咖啡／飲料箱購補貨",
+      "url": "https://www.tw.coupang.com/np/search?q=%E5%92%96%E5%95%A1",
+      "desc": "即溶、濾掛、瓶裝咖啡整箱折扣"
+    },
+    {
+      "label": "⚡ PTT 省錢板「酷澎」即時搜尋",
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/search?q=%E9%85%B7%E6%BE%8E",
+      "desc": "直達 PTT Lifeismoney 最新鄉民回報"
+    }
+  ],
+  "items": [
+    {
+      "title": "[情報] 酷澎 SanDisk 1TB 隨身碟 4280元",
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798015795.A.3CA.html",
+      "source": "PTT 省錢板",
+      "category": "標錯價/Bug價",
+      "price_badge": "4280元",
+      "published_at": "2026-12-24"
+    },
+    {
+      "title": "蝦皮還是酷澎比較省？日用品補貨先看這 3 筆錢，別只看商品標價",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0wRXR3dVpscmR5TTFUUTVVQklkVktqU0J4RS1QWkp4b3lsdDNKZ2Q1V1RmdjNlQUsyN2FUaTZtZ1h1eDJ5RXloQXYxVHMzeU9ZbHhKbWpWazNYdW9IS0HSAWNBVV95cUxQQ1kwRjQyNk9nejBUbGNuem1Ld1UyQ0lGU0dHSnI4anJUb250Ulp3YnpHWUR0ckpoQlpYa0xleDAwZkx0c0ZrV00wdENaLVMwcUFCbXdqcDNGTGxKMVlpaHg4bWM?oc=5",
+      "source": "即時省錢情報",
+      "category": "綜合低價",
+      "price_badge": "即時低價",
+      "published_at": "2026-12-23"
+    },
+    {
+      "title": "【活動】2026新竹馬× 酷澎雲端跑全台一起跑！挑戰里程拿優惠、抽智慧手錶| 文章",
+      "url": "https://news.google.com/rss/articles/CBMimgRBVV95cUxNUjYtTFduY25TM1FFckZlOVpZOEwyV0ZLQXB0Z2RRNGdiZGwtYlNNcXM0WXdtTnZQblZucE1jaTJScjhlNEJQYnNKYl9lNGFwY3hJbzFwQ3RFYUtwOFhfNnZYSnJENmUyU1Riejl4QkkwVDlpYkVTc3hHbGhGc1BMX2xvUjA2ZmxVTDZ3Y0o4VFNDdXdzZ01LUEpPUEIzT0dZT3F4WmVkWDBOWW00S0IxWXlIS0Z6aXI0NWtGS3VKQWZ0a0Z4eDk0cnhuTDhwSnp4Z1JFNFU4VVFTVkNTTHZUcU44eVJ6eXNTZG1Hc1o4ZXVvN093ZDFYRGRyMURyTU9rY21MYnRHY1FHTmx6ZXVFYVc3Z2Q0ZllLWXY1WFpXX0xaWmVwZExPZVQybTM0bExsRVdPaUJNRzdMZ2J5MnpJb29pV1VKd2ZURk1DNkRFRHU1aXZKb0JNUHZEcHZpdWRMbDE2Vzl2QVozOVhBMFhGSW9iM2ZUVEhDT1JfSC0zUXRZcGZrQVdObFgxeEowd2dqYjg4R3hjb2lQaXNMRmtIRW01NGlsZlhTb2t0RDRrU1l1ek00bWVOUG1zVTRPYkZ1aGk3LUFXa3hTWVZEbFN4T09QTTdGdWQ4aG9nXzZweTc3T3dIQmVrQmMtSTZHNHN3cEd0aFlwNHpBZVR1RWE5R3RaX2Yyd2ZFUUVwWm5penhtNmkzYmNiR3FB?oc=5",
+      "source": "即時省錢情報",
+      "category": "綜合低價",
+      "price_badge": "即時低價",
+      "published_at": "2026-12-20"
+    }
+  ]
+}
