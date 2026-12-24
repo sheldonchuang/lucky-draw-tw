@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 190" fill="none">
+  <!-- Sparkles -->
+  <path d="M162 24L168 10" stroke="#F4B942" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M174 32L186 22" stroke="#F4B942" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M180 45L194 42" stroke="#F4B942" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Left Ear -->
+  <path d="M48 64L34 18C32 12 39 8 44 12L80 42Z" fill="#E79948" stroke="#2F3530" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M51 54L42 25L68 44Z" fill="#F6C1B5"/>
+
+  <!-- Right Ear -->
+  <path d="M140 42L176 12C181 8 188 12 186 18L172 64Z" fill="#E79948" stroke="#2F3530" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M152 44L178 25L169 54Z" fill="#F6C1B5"/>
+
+  <!-- Head Base (Shiba Orange) -->
+  <path d="M40 98C40 56 72 34 110 34C148 34 180 56 180 98C180 138 148 160 110 160C72 160 40 138 40 98Z" fill="#E79948" stroke="#2F3530" stroke-width="4.5"/>
+
+  <!-- Classic Shiba Cream Cheeks & Muzzle (Urajiro) -->
+  <path d="M43 106C54 96 74 96 86 105C96 112 102 106 110 106C118 106 124 112 134 105C146 96 166 96 177 106C174 138 145 158 110 158C75 158 46 138 43 106Z" fill="#FFF7EB"/>
+  <path d="M43 106C54 96 74 96 86 105C96 112 102 106 110 106C118 106 124 112 134 105C146 96 166 96 177 106" stroke="#2F3530" stroke-width="3" stroke-linecap="round" opacity="0.14"/>
+
+  <!-- Shiba Eyebrow Dots (豆豆眉) -->
+  <ellipse cx="83" cy="75" rx="6.5" ry="4.5" transform="rotate(-10 83 75)" fill="#FFF7EB"/>
+  <ellipse cx="137" cy="75" rx="6.5" ry="4.5" transform="rotate(10 137 75)" fill="#FFF7EB"/>
+
+  <!-- Eyes -->
+  <circle cx="80" cy="91" r="6.5" fill="#2F3530"/>
+  <circle cx="78" cy="88.5" r="2.2" fill="#FFFFFF"/>
+  <circle cx="140" cy="91" r="6.5" fill="#2F3530"/>
+  <circle cx="138" cy="88.5" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="62" cy="107" rx="9" ry="5.5" fill="#F49B8E" opacity="0.65"/>
+  <ellipse cx="158" cy="107" rx="9" ry="5.5" fill="#F49B8E" opacity="0.65"/>
+
+  <!-- Nose & Smile -->
+  <ellipse cx="110" cy="104" rx="7.5" ry="5.2" fill="#2F3530"/>
+  <path d="M110 109V117" stroke="#2F3530" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M97 117C101 124 108 122 110 117C112 122 119 124 123 117" stroke="#2F3530" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Lucky Green Bandana / Collar -->
+  <path d="M62 148C82 158 138 158 158 148L148 166C128 173 92 173 72 166Z" fill="#2D4B3E" stroke="#2F3530" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="110" cy="162" r="7" fill="#F4B942" stroke="#2F3530" stroke-width="3"/>
+
+  <!-- Peeking Paws -->
+  <g>
+    <rect x="52" y="148" width="32" height="24" rx="12" fill="#FFF7EB" stroke="#2F3530" stroke-width="4.2"/>
+    <path d="M62 160V169M72 160V169" stroke="#2F3530" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="136" y="148" width="32" height="24" rx="12" fill="#FFF7EB" stroke="#2F3530" stroke-width="4.2"/>
+    <path d="M148 160V169M158 160V169" stroke="#2F3530" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -109,12 +109,13 @@
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div>
-        <h1>台灣網友推薦碼互助板</h1>
-        <p>新註冊前先來這找邀請碼，雙方都能拿折價券或刷卡金！也歡迎免費張貼你的邀請碼讓大家輪流用。</p>
+    <section class="hero" style="background:linear-gradient(135deg,#FFF7E8 0%,#FCEFD6 100%);color:#222B26;border:2px solid #2F3530;box-shadow:0 4px 0 #2F3530;">
+      <div style="flex:1;min-width:230px;">
+        <h1 style="color:#1F362C;">台灣網友推薦碼互助板</h1>
+        <p style="color:#4D5B53;">新註冊前先來這找邀請碼，雙方都能拿折價券或刷卡金！也歡迎免費張貼你的邀請碼讓大家輪流用。</p>
+        <button type="button" class="btn-primary" style="margin-top:0.75rem;border:1.5px solid #2F3530;box-shadow:0 2px 0 #2F3530;" onclick="toggleSubmitBox()">➕ 我要張貼推薦碼</button>
       </div>
-      <button type="button" class="btn-primary" onclick="toggleSubmitBox()">➕ 我要張貼推薦碼</button>
+      <img src="./assets/shiba-mascot.svg" alt="LuckyGo 日本柴犬吉祥物" style="width:118px;height:auto;flex-shrink:0;">
     </section>
 
     <section class="submit-box" id="submitBox">

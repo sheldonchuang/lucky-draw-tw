@@ -1731,6 +1731,108 @@
       font-weight: 400;
     }
 
+    /* 可愛日本柴犬吉祥物與情境卡（對標極簡可愛工具風） */
+    .hero-mascot-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      max-width: 880px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .hero-mascot-text { flex: 1; min-width: 0; }
+    .hero-shiba-box {
+      flex-shrink: 0;
+      width: 148px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: shibaBob 3.6s ease-in-out infinite;
+    }
+    .hero-shiba-box img {
+      width: 142px;
+      height: auto;
+      filter: drop-shadow(0 6px 12px rgba(47,53,48,0.1));
+    }
+    @keyframes shibaBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .cute-pill-row {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.95rem;
+    }
+    .cute-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #FFFDF8;
+      border: 1.5px solid #2F3530;
+      color: #2F3530;
+      border-radius: 999px;
+      padding: 0.22rem 0.72rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 2px 0 #2F3530;
+    }
+    .intent-launcher {
+      max-width: 960px;
+      margin: 1.05rem auto 0.35rem;
+      text-align: left;
+    }
+    .intent-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #5C5B55;
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .intent-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .intent-card {
+      text-decoration: none;
+      background: #FFFFFF;
+      border: 1.5px solid #2F3530;
+      border-radius: 14px;
+      padding: 0.65rem 0.8rem;
+      box-shadow: 0 3px 0 #2F3530;
+      color: #222B26;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      display: block;
+    }
+    .intent-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #2F3530;
+      background: #FFFBF2;
+    }
+    .intent-card-sub {
+      font-size: 0.72rem;
+      color: #6B756D;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+    .intent-card-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1F362C;
+      line-height: 1.3;
+    }
+    @media (max-width: 760px) {
+      .hero-mascot-wrap { flex-direction: column-reverse; text-align: center; gap: 0.6rem; }
+      .cute-pill-row { justify-content: center; }
+      .hero-shiba-box { width: 112px; }
+      .hero-shiba-box img { width: 108px; }
+      .intent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    }
+
     /* 搜尋欄：溫和簡約紙質質感 */
     .search-wrapper {
       position: relative;
@@ -4810,14 +4912,45 @@
 
   <!-- Hero 區域 -->
   <section class="hero">
-    <div class="hero-content">
-      <div class="hero-subtitle-top">DAILY SELECTION · 台灣生活抽獎與免費情報誌</div>
-      <h1 class="hero-title">在尋常日子裡，遇見<span>真實的好康驚喜</span></h1>
-      <p class="hero-desc">嚴選全台官方抽獎、發票換禮券、超商買一送一、壽星免費好康、限免遊戲與每日領點，一鍵直達官方登錄。</p>
-      
-      <div class="search-wrapper">
-        <i class="fa-solid fa-magnifying-glass search-icon"></i>
-        <input type="text" id="searchInput" class="search-input" placeholder="搜尋好康（如：禮券、買一送一、壽星、Epic、機票、7-11）...">
+    <div class="hero-mascot-wrap">
+      <div class="hero-mascot-text">
+        <div class="hero-subtitle-top">DAILY SELECTION · 柴犬店長的台灣省錢抽獎誌</div>
+        <h1 class="hero-title">在尋常日子裡，遇見<span>真實的好康驚喜</span></h1>
+        <p class="hero-desc">嚴選全台官方抽獎、發票換禮券、買一送一、外送優惠碼與酷澎低價雷達，一鍵直達官方領取。</p>
+        <div class="cute-pill-row">
+          <span class="cute-pill">🐕 Lucky 柴犬店長嚴選</span>
+          <span class="cute-pill">✨ 免費 免登入</span>
+          <span class="cute-pill">🔄 每日自動更新</span>
+        </div>
+        <div class="search-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" class="search-input" placeholder="搜尋好康（如：禮券、買一送一、壽星、foodpanda、酷澎、7-11）...">
+        </div>
+      </div>
+      <div class="hero-shiba-box" title="LuckyGo 柴犬店長幫你省錢！">
+        <img src="./assets/shiba-mascot.svg" alt="LuckyGo 日本柴犬吉祥物">
+      </div>
+    </div>
+
+    <div class="intent-launcher">
+      <div class="intent-label">🐾 我現在想…</div>
+      <div class="intent-grid">
+        <a href="./daily-deals.html" class="intent-card">
+          <div class="intent-card-sub">每日日報</div>
+          <div class="intent-card-title">📰 3分鐘刷今日必搶</div>
+        </a>
+        <a href="./coupang-radar.html" class="intent-card">
+          <div class="intent-card-sub">網購撿便宜</div>
+          <div class="intent-card-title">🏷️ 掃酷澎標錯價雷達</div>
+        </a>
+        <a href="./coupons.html" class="intent-card">
+          <div class="intent-card-sub">點餐／外送</div>
+          <div class="intent-card-title">🎟️ 領外送／速食神券</div>
+        </a>
+        <a href="./referral-board.html" class="intent-card">
+          <div class="intent-card-sub">新戶互助</div>
+          <div class="intent-card-title">🤝 貼／用網友推薦碼</div>
+        </a>
       </div>
     </div>
 
