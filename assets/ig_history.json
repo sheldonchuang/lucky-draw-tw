@@ -1,6 +1,6 @@
 {
   "daily_idx": 2,
-  "post_count": 4,
+  "post_count": 5,
   "recent_ids": [],
   "runs": [
     {
@@ -26,6 +26,12 @@
       "pillar": "daily",
       "tpl": 2,
       "id": "18126240107276923"
+    },
+    {
+      "at": "2026-12-24 20:01",
+      "pillar": "thu",
+      "tpl": 3,
+      "id": "18031817630864785"
     }
   ]
 }
