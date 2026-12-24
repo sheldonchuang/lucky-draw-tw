@@ -38,9 +38,17 @@
     "ext-tax-102",
     "ext-tax-105",
     "ext-sushi-01",
-    "ext-bogo-105"
+    "ext-bogo-105",
+    "news-f8f1b1f8",
+    "ext-supermarket-pxmart",
+    "ext-supermarket-costco",
+    "news-3fceb3f5",
+    "ext-supermarket-cvs",
+    "ext-110",
+    "dept-rss-920f5952",
+    "dept-qsquare-5482b4c5"
   ],
-  "post_count": 8,
+  "post_count": 9,
   "daily_idx": 5,
   "runs": [
     {
@@ -97,6 +105,13 @@
       "pillar": "daily",
       "threads": [
         "每週二三輪流範本｜範本五：發票換禮券＆買一送一神券"
+      ]
+    },
+    {
+      "at": "2026-12-24 20:01",
+      "pillar": "thu",
+      "threads": [
+        "每週四｜12/25~12/27 週末採買清單"
       ]
     }
   ]
