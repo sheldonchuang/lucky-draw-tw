@@ -2064,6 +2064,20 @@ def get_mobile_payment_events():
             "officialUrl": "https://pay.line.me/tw/"
         },
         {
+            "id": "pay-line-shopping-coffee-9",
+            "title": "LINE 逛逛不定時驚喜券・領 $21 優惠券「最低 $9 喝 7-11 咖啡」",
+            "brand": "LINE 逛逛 / 7-ELEVEN",
+            "promo_group": "drinks",
+            "tags": ["超商專區", "行動支付", "買一送一", "熱門好康"],
+            "time": f"{cur_year}/{cur_month:02d}/01 ~ {month_end_str}（不定時限量領取）",
+            "deadline": month_end_str,
+            "qualification": "開啟 LINE App → 點選「逛逛」→ 尋找「$9喝咖啡與精選優惠券」專區，不定時釋出 7-ELEVEN $21 優惠券（可折抵茶飲或咖啡，折抵後最低 $9 喝咖啡），限量領完為止，建議每天巡一下！",
+            "prizes": ["7-11 $21 飲品折價券（最低 $9 喝咖啡）", "LINE 逛逛不定時精選折價券"],
+            "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
+            "activityUrl": "https://shopping.line.me/",
+            "officialUrl": "https://shopping.line.me/"
+        },
+        {
             "id": "pay-allpay-001",
             "title": f"全支付 {cur_month}月全聯/超商/量販回饋・消費最高享 10% 全支付點數回饋",
             "brand": "全支付",
