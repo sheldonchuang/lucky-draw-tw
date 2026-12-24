@@ -2671,28 +2671,49 @@
       .industry-top5-bar {
         flex-direction: column;
         align-items: stretch;
-        gap: 0.55rem;
-        padding: 0.7rem 0.85rem;
+        gap: 0.5rem;
+        padding: 0.65rem 0.75rem;
         text-align: left;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
       }
       .industry-top5-label {
         margin-right: 0;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
       }
       .industry-top5-list {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 2px;
-        gap: 0.45rem;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0.4rem;
+        width: 100%;
+        min-width: 0;
       }
-      .industry-top5-list::-webkit-scrollbar { display: none; }
       .industry-pill {
-        flex-shrink: 0;
+        grid-column: span 2;
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        padding: 0.34rem 0.25rem;
+        font-size: 0.72rem;
+        gap: 0.22rem;
         white-space: nowrap;
-        padding: 0.34rem 0.72rem;
-        font-size: 0.78rem;
+        overflow: hidden;
+      }
+      .industry-pill:nth-child(4),
+      .industry-pill:nth-child(5) {
+        grid-column: span 3;
+      }
+      .industry-rank-badge {
+        width: 15px;
+        height: 15px;
+        font-size: 0.64rem;
+        flex-shrink: 0;
+      }
+      .industry-count {
+        font-size: 0.65rem;
+        padding: 0.04rem 0.28rem;
+        flex-shrink: 0;
       }
       .industry-clear-btn {
         align-self: flex-start;
