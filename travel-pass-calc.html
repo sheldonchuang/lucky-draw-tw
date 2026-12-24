@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2D4B3E">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <title>日韓旅行 Pass 回本計算器（大阪周遊卡／JR／釜山／首爾）｜LuckyGo</title>
+  <meta name="description" content="出國前 30 秒算一下！勾選日本東京、關西大阪、韓國釜山與首爾想去的景點和車資，自動計算買旅行 Pass 到底有沒有回本。">
+  <link rel="canonical" href="https://luckygo-b74.pages.dev/travel-pass-calc.html">
+  <script>
+    window.LUCKYGO_GA4_ID = 'G-2ZKHDTYL1Z';
+    if (window.LUCKYGO_GA4_ID && !window.LUCKYGO_GA4_ID.includes('XXXX')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.LUCKYGO_GA4_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', window.LUCKYGO_GA4_ID);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
+      --accent: #2D4B3E; --accent-light: #EAF2ED; --warm: #B8652B; --border: #E5E0D5;
+      --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; }
+    .topbar {
+      background: rgba(252,249,244,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+      padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .brand-link { text-decoration: none; color: var(--text); font-family: var(--font-serif); font-weight: 900; font-size: 1.1rem; }
+    .nav-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav-pill { text-decoration: none; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .container { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
+    .hero {
+      background: linear-gradient(135deg,#FFF7E8 0%,#FCEFD6 100%); color: #222B26;
+      border: 2px solid #2F3530; box-shadow: 0 4px 0 #2F3530; border-radius: 18px;
+      padding: 1.5rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .hero h1 { font-family: var(--font-serif); font-size: 1.55rem; color: #1F362C; margin-bottom: 0.35rem; }
+    .hero p { font-size: 0.88rem; color: #4D5B53; }
+    .pass-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .pass-btn {
+      border: 1.5px solid #2F3530; background: #FFFDF8; color: #222B26; border-radius: 12px;
+      padding: 0.5rem 0.85rem; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .pass-btn.active { background: #2D4B3E; color: #fff; }
+    .result-banner {
+      background: var(--surface); border: 2px solid #2F3530; border-radius: 16px;
+      padding: 1.15rem 1.25rem; margin-bottom: 1.15rem; box-shadow: 0 3px 0 #2F3530;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; align-items: center;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .stat-val { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 900; color: var(--accent); }
+    .verdict-box { padding: 0.6rem 0.9rem; border-radius: 10px; font-weight: 800; font-size: 0.95rem; text-align: center; }
+    .verdict-yes { background: #E3F5EA; color: #175C36; border: 1px solid #96D4B0; }
+    .verdict-no { background: #FFF3E0; color: #8A4B08; border: 1px solid #F0C48D; }
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.65rem; }
+    .spot-item {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 0.75rem 0.85rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; cursor: pointer;
+    }
+    .spot-item.checked { border-color: #2D4B3E; background: #F4F9F6; }
+    .spot-price { font-size: 0.82rem; font-weight: 800; color: var(--warm); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./index.html" class="brand-link">🚄 LuckyGo 旅行 Pass 回本計算</a>
+    <nav class="nav-pills">
+      <a href="./index.html" class="nav-pill">🏠 回首頁</a>
+      <a href="./credit-card-calc.html" class="nav-pill">💳 信用卡回饋計算</a>
+      <a href="./daily-deals.html" class="nav-pill">📰 今日必搶日報</a>
+      <a href="./coupons.html" class="nav-pill">🎟️ 優惠碼庫</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div style="flex:1;min-width:230px;">
+        <h1>日韓旅行 Pass 回本計算器</h1>
+        <p>出國前勾選想去的景點與車資，柴犬店長立刻幫你算出買周遊券有沒有回本，不花冤枉錢！</p>
+      </div>
+      <img src="./assets/shiba-mascot.svg" alt="LuckyGo 日本柴犬吉祥物" style="width:118px;height:auto;flex-shrink:0;">
+    </section>
+
+    <div class="pass-tabs" id="passTabs"></div>
+
+    <section class="result-banner">
+      <div>
+        <div class="stat-label">Pass 售價（當地幣 / 約合台幣）</div>
+        <div class="stat-val" id="passCostVal">-</div>
+      </div>
+      <div>
+        <div class="stat-label">已勾選景點＋交通原價總和</div>
+        <div class="stat-val" id="spotsTotalVal">-</div>
+      </div>
+      <div id="verdictBox" class="verdict-box verdict-no">請勾選下方行程</div>
+    </section>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;gap:0.5rem;">
+      <span style="font-size:0.9rem;font-weight:700;color:#1F362C;">☑️ 勾選你打算去的景點或搭乘路段：</span>
+      <button type="button" onclick="clearChecks()" style="border:1px solid var(--border);background:var(--surface);padding:0.32rem 0.7rem;border-radius:8px;font-size:0.8rem;cursor:pointer;">清空勾選</button>
+    </div>
+
+    <div id="spotsGrid" class="spots-grid"></div>
+  </main>
+
+  <script src="./assets/tracker.js" defer></script>
+  <script>
+    const PASSES = [
+      {
+        id: 'osaka2d',
+        name: '🇯🇵 大阪周遊卡 2 日券',
+        currency: 'JPY',
+        rateToTwd: 0.215,
+        price: 5500,
+        spots: [
+          { name: '大阪城天守閣門票', price: 600, checked: true },
+          { name: '梅田藍天大廈 空中庭園展望台', price: 2000, checked: true },
+          { name: '道頓堀水上觀光船', price: 1500, checked: true },
+          { name: 'HEP FIVE 摩天輪', price: 800, checked: false },
+          { name: '通天閣 一般展望台', price: 1000, checked: true },
+          { name: '大阪生活今昔館', price: 600, checked: false },
+          { name: '天保山大摩天輪', price: 900, checked: false },
+          { name: '聖瑪麗亞號 觀光船', price: 1800, checked: false },
+          { name: '大阪地鐵 2 日搭乘估算（6趟）', price: 1440, checked: true }
+        ]
+      },
+      {
+        id: 'tokyo_wide',
+        name: '🇯🇵 JR 東京廣域周遊券 (3日)',
+        currency: 'JPY',
+        rateToTwd: 0.215,
+        price: 15000,
+        spots: [
+          { name: '東京 ⇄ 輕井澤 新幹線來回', price: 11200, checked: true },
+          { name: '新宿 ⇄ 河口湖 富士回遊來回', price: 8260, checked: true },
+          { name: '東京 ⇄ 越後湯澤 (GALA) 來回', price: 13000, checked: false },
+          { name: '東京 ⇄ 日光/鬼怒川 來回', price: 8200, checked: false },
+          { name: '成田特快 N’EX 單程進市區', price: 3070, checked: false },
+          { name: '東京市區 JR 山手線（3日約8趟）', price: 1600, checked: true }
+        ]
+      },
+      {
+        id: 'busan48',
+        name: '🇰🇷 釜山 Visit Busan Pass (48h)',
+        currency: 'KRW',
+        rateToTwd: 0.0235,
+        price: 85000,
+        spots: [
+          { name: '釜山樂天世界冒險樂園', price: 47000, checked: true },
+          { name: '海雲台海岸膠囊/海岸列車', price: 16000, checked: true },
+          { name: 'BUSAN X the SKY 觀景台', price: 27000, checked: true },
+          { name: 'Skyline Luge 斜坡滑車', price: 27000, checked: false },
+          { name: '松島海上纜車（水晶車廂）', price: 22000, checked: false },
+          { name: 'ClubD Oasis 汗蒸幕 SPA', price: 30000, checked: true },
+          { name: '甘川文化村 韓服體驗', price: 15000, checked: false }
+        ]
+      },
+      {
+        id: 'seoul48',
+        name: '🇰🇷 首爾轉轉卡 Discover Seoul (48h)',
+        currency: 'KRW',
+        rateToTwd: 0.0235,
+        price: 70000,
+        spots: [
+          { name: '首爾樂天世界門票', price: 62000, checked: true },
+          { name: 'N首爾塔 展望台', price: 21000, checked: true },
+          { name: 'AREX 仁川機場快線單程', price: 11000, checked: true },
+          { name: '景福宮＋韓服體驗', price: 18000, checked: false },
+          { name: 'COEX 水族館', price: 33000, checked: false },
+          { name: '首爾城市觀光巴士', price: 24000, checked: false }
+        ]
+      }
+    ];
+
+    let activePassIdx = 0;
+
+    function renderTabs() {
+      document.getElementById('passTabs').innerHTML = PASSES.map((p, i) => `
+        <button type="button" class="pass-btn ${i === activePassIdx ? 'active' : ''}" onclick="selectPass(${i})">${p.name}</button>
+      `).join('');
+    }
+
+    function selectPass(idx) {
+      activePassIdx = idx;
+      renderTabs();
+      renderPass();
+    }
+
+    function toggleSpot(idx) {
+      const p = PASSES[activePassIdx];
+      p.spots[idx].checked = !p.spots[idx].checked;
+      renderPass();
+    }
+
+    function clearChecks() {
+      PASSES[activePassIdx].spots.forEach(s => { s.checked = false; });
+      renderPass();
+    }
+
+    function renderPass() {
+      const p = PASSES[activePassIdx];
+      const sym = p.currency === 'JPY' ? '¥' : '₩';
+      const totalLocal = p.spots.reduce((sum, s) => sum + (s.checked ? s.price : 0), 0);
+      const passTwd = Math.round(p.price * p.rateToTwd);
+      const totalTwd = Math.round(totalLocal * p.rateToTwd);
+      const diffTwd = totalTwd - passTwd;
+
+      document.getElementById('passCostVal').textContent = `${sym}${p.price.toLocaleString()} (約 NT$${passTwd.toLocaleString()})`;
+      document.getElementById('spotsTotalVal').textContent = `${sym}${totalLocal.toLocaleString()} (約 NT$${totalTwd.toLocaleString()})`;
+
+      const vb = document.getElementById('verdictBox');
+      if (diffTwd >= 0) {
+        vb.className = 'verdict-box verdict-yes';
+        vb.textContent = `✅ 已回本！買 Pass 現省約 NT$${diffTwd.toLocaleString()}`;
+      } else {
+        vb.className = 'verdict-box verdict-no';
+        vb.textContent = `💡 尚未回本（差 NT$${Math.abs(diffTwd).toLocaleString()}），建議單買`;
+      }
+
+      document.getElementById('spotsGrid').innerHTML = p.spots.map((s, idx) => `
+        <label class="spot-item ${s.checked ? 'checked' : ''}" onclick="toggleSpot(${idx});return false;">
+          <span style="display:flex;align-items:center;gap:0.5rem;font-size:0.86rem;font-weight:600;">
+            <input type="checkbox" ${s.checked ? 'checked' : ''} style="width:16px;height:16px;accent-color:#2D4B3E;">
+            ${s.name}
+          </span>
+          <span class="spot-price">${sym}${s.price.toLocaleString()}</span>
+        </label>
+      `).join('');
+    }
+
+    renderTabs();
+    renderPass();
+  </script>
+</body>
+</html>

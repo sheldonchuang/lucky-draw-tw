@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2D4B3E">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <title>2026 台灣信用卡刷卡回饋計算機（這筆刷哪張最划算）｜LuckyGo</title>
+  <meta name="description" content="免費免登入台灣信用卡回饋試算工具！選擇超商、外送、網購、日韓旅遊、餐廳通路並輸入金額，3 秒比較國泰 CUBE、台新太陽/玫瑰、玉山 Unicard、永豐 DAWAY、富邦 J 卡回饋金額。">
+  <link rel="canonical" href="https://luckygo-b74.pages.dev/credit-card-calc.html">
+  <script>
+    window.LUCKYGO_GA4_ID = 'G-2ZKHDTYL1Z';
+    if (window.LUCKYGO_GA4_ID && !window.LUCKYGO_GA4_ID.includes('XXXX')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.LUCKYGO_GA4_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', window.LUCKYGO_GA4_ID);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
+      --accent: #2D4B3E; --accent-light: #EAF2ED; --warm: #B8652B; --border: #E5E0D5;
+      --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; }
+    .topbar {
+      background: rgba(252,249,244,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+      padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .brand-link { text-decoration: none; color: var(--text); font-family: var(--font-serif); font-weight: 900; font-size: 1.1rem; }
+    .nav-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav-pill { text-decoration: none; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .container { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
+    .hero {
+      background: linear-gradient(135deg,#FFF7E8 0%,#FCEFD6 100%); color: #222B26;
+      border: 2px solid #2F3530; box-shadow: 0 4px 0 #2F3530; border-radius: 18px;
+      padding: 1.5rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .hero h1 { font-family: var(--font-serif); font-size: 1.55rem; color: #1F362C; margin-bottom: 0.35rem; }
+    .hero p { font-size: 0.88rem; color: #4D5B53; }
+    .calc-panel {
+      background: var(--surface); border: 2px solid #2F3530; border-radius: 16px;
+      padding: 1.2rem; margin-bottom: 1.25rem; box-shadow: 0 3px 0 #2F3530;
+    }
+    .channel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 0.55rem; margin: 0.7rem 0 1rem; }
+    .ch-btn {
+      border: 1.5px solid #2F3530; background: #FFFDF8; color: #222B26; border-radius: 12px;
+      padding: 0.55rem 0.6rem; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .ch-btn.active { background: #2D4B3E; color: #fff; }
+    .amount-row { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+    .amount-input {
+      flex: 1; min-width: 180px; padding: 0.6rem 0.85rem; border: 1.5px solid #2F3530;
+      border-radius: 10px; font-size: 1rem; font-weight: 700;
+    }
+    .quick-amt {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      padding: 0.42rem 0.7rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .rank-list { display: grid; gap: 0.75rem; }
+    .card-row {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 1rem 1.1rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.85rem; flex-wrap: wrap;
+    }
+    .card-row.best { border: 2px solid #2D4B3E; background: #F4F9F6; }
+    .rank-tag { display: inline-block; font-size: 0.75rem; font-weight: 800; padding: 0.16rem 0.55rem; border-radius: 999px; background: #EAF2ED; color: #1F362C; }
+    .card-row.best .rank-tag { background: #2D4B3E; color: #fff; }
+    .reward-money { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 900; color: #B8652B; text-align: right; }
+    .reward-rate { font-size: 0.78rem; color: var(--muted); font-weight: 700; text-align: right; }
+    .note-box { margin-top: 1.25rem; font-size: 0.78rem; color: var(--muted); background: #FFFDF8; border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./index.html" class="brand-link">💳 LuckyGo 信用卡回饋試算</a>
+    <nav class="nav-pills">
+      <a href="./index.html" class="nav-pill">🏠 回首頁</a>
+      <a href="./travel-pass-calc.html" class="nav-pill">🚄 旅行 Pass 回本計算</a>
+      <a href="./daily-deals.html" class="nav-pill">📰 今日必搶日報</a>
+      <a href="./payment-deals.html" class="nav-pill">📱 行動支付專區</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div style="flex:1;min-width:230px;">
+        <h1>台灣信用卡刷卡回饋計算機</h1>
+        <p>刷卡前花 3 秒算一下！選消費通路＋輸入金額，柴犬店長立刻幫你算出哪張卡實拿回饋最多。</p>
+      </div>
+      <img src="./assets/shiba-mascot.svg" alt="LuckyGo 日本柴犬吉祥物" style="width:118px;height:auto;flex-shrink:0;">
+    </section>
+
+    <section class="calc-panel">
+      <div style="font-size:0.86rem;font-weight:700;color:#1F362C;">1️⃣ 選擇消費通路：</div>
+      <div class="channel-grid" id="channelGrid">
+        <button type="button" class="ch-btn active" data-ch="convenience" onclick="setChannel('convenience', this)">🏪 超商 (7-11/全家)</button>
+        <button type="button" class="ch-btn" data-ch="delivery" onclick="setChannel('delivery', this)">🛵 外送 (熊貓/UE)</button>
+        <button type="button" class="ch-btn" data-ch="ec" onclick="setChannel('ec', this)">🛒 網購 (蝦皮/momo)</button>
+        <button type="button" class="ch-btn" data-ch="dining" onclick="setChannel('dining', this)">🍽️ 餐廳/百貨</button>
+        <button type="button" class="ch-btn" data-ch="jpkr" onclick="setChannel('jpkr', this)">✈️ 日本/韓國海外</button>
+        <button type="button" class="ch-btn" data-ch="general" onclick="setChannel('general', this)">💳 一般消費/水電</button>
+      </div>
+
+      <div style="font-size:0.86rem;font-weight:700;color:#1F362C;margin-bottom:0.45rem;">2️⃣ 輸入消費金額（新台幣）：</div>
+      <div class="amount-row">
+        <input id="amountInput" class="amount-input" type="number" min="1" step="1" value="1000" oninput="renderResults()">
+        <button type="button" class="quick-amt" onclick="setAmount(300)">$300</button>
+        <button type="button" class="quick-amt" onclick="setAmount(1000)">$1,000</button>
+        <button type="button" class="quick-amt" onclick="setAmount(3000)">$3,000</button>
+        <button type="button" class="quick-amt" onclick="setAmount(10000)">$10,000</button>
+      </div>
+    </section>
+
+    <div id="rankList" class="rank-list"></div>
+
+    <div class="note-box">
+      ※ 回饋試算依台灣主流銀行常態與熱門權益（如切換方案、綁定行動支付／電子帳單）估算；實際回饋上限、登錄門檻與排除項目請以各銀行最新公告為準。
+    </div>
+  </main>
+
+  <script src="./assets/tracker.js" defer></script>
+  <script>
+    const CARDS = [
+      {
+        name: '國泰世華 CUBE 卡',
+        note: '需在 CUBE App 切換對應權益（樂饗購／集精選／趣旅行／玩數位）',
+        rates: { convenience: 2.0, delivery: 3.0, ec: 3.0, dining: 3.0, jpkr: 3.0, general: 0.3 },
+        caps: { convenience: 99999, delivery: 99999, ec: 99999, dining: 99999, jpkr: 99999, general: 99999 }
+      },
+      {
+        name: '台新 玫瑰卡 / 太陽卡（切換刷）',
+        note: '切換「好饗刷」或「大筆刷／韓日」享指定通路高回饋（台新 Point）',
+        rates: { convenience: 3.3, delivery: 3.3, ec: 1.0, dining: 3.3, jpkr: 3.3, general: 0.3 },
+        caps: { convenience: 10000, delivery: 10000, ec: 10000, dining: 10000, jpkr: 10000, general: 99999 }
+      },
+      {
+        name: '玉山 Unicard（UP 選／百大特店）',
+        note: '綁定 e 化帳單與指定支付，百大指定通路最高 3.5%～4.5% e point',
+        rates: { convenience: 3.5, delivery: 3.5, ec: 3.5, dining: 3.5, jpkr: 3.5, general: 1.0 },
+        caps: { convenience: 2000, delivery: 2000, ec: 2000, dining: 2000, jpkr: 2000, general: 99999 }
+      },
+      {
+        name: '永豐 DAWAY 卡（LINE Pay 專屬）',
+        note: '綁定 LINE Pay 消費享高回饋，超商/外送/一般生活通路都能用',
+        rates: { convenience: 2.0, delivery: 4.5, ec: 2.0, dining: 4.5, jpkr: 2.5, general: 2.0 },
+        caps: { convenience: 800, delivery: 800, ec: 800, dining: 800, jpkr: 800, general: 99999 }
+      },
+      {
+        name: '台北富邦 J 卡（日韓／LINE Pay 神卡）',
+        note: '日韓當地實體消費搭配季登錄加碼最高可達 6%，國內一般 1% 起',
+        rates: { convenience: 1.0, delivery: 1.0, ec: 1.0, dining: 1.0, jpkr: 6.0, general: 1.0 },
+        caps: { convenience: 99999, delivery: 99999, ec: 99999, dining: 99999, jpkr: 1500, general: 99999 }
+      },
+      {
+        name: '聯邦 吉鶴卡（日本／國內無腦刷）',
+        note: '日本 QUICPay / 實體刷卡高回饋，國內保費與一般消費亦穩定回饋',
+        rates: { convenience: 1.0, delivery: 1.0, ec: 1.0, dining: 1.0, jpkr: 4.0, general: 1.0 },
+        caps: { convenience: 99999, delivery: 99999, ec: 99999, dining: 99999, jpkr: 2500, general: 99999 }
+      },
+      {
+        name: '玉山 U Bear 卡（網購／外送）',
+        note: '網購與外送平台主力卡，指定數位影音再享加碼',
+        rates: { convenience: 1.0, delivery: 3.0, ec: 3.0, dining: 1.0, jpkr: 1.0, general: 1.0 },
+        caps: { convenience: 99999, delivery: 200, ec: 200, dining: 99999, jpkr: 99999, general: 99999 }
+      }
+    ];
+
+    let currentChannel = 'convenience';
+
+    function setChannel(ch, btn) {
+      currentChannel = ch;
+      document.querySelectorAll('.ch-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderResults();
+    }
+
+    function setAmount(val) {
+      document.getElementById('amountInput').value = val;
+      renderResults();
+    }
+
+    function renderResults() {
+      const amt = Math.max(0, Number(document.getElementById('amountInput').value) || 0);
+      const computed = CARDS.map(c => {
+        const rate = c.rates[currentChannel] || 0;
+        const cap = c.caps[currentChannel] || 99999;
+        const rawReward = amt * (rate / 100);
+        const finalReward = Math.min(rawReward, cap);
+        const hitCap = rawReward > cap;
+        return { ...c, rate, cap, finalReward, hitCap };
+      }).sort((a, b) => b.finalReward - a.finalReward || b.rate - a.rate);
+
+      document.getElementById('rankList').innerHTML = computed.map((item, idx) => {
+        const isBest = idx === 0;
+        const badge = isBest ? '👑 最推薦第 1 名' : `第 ${idx + 1} 名`;
+        const capNote = item.hitCap ? `（已達單期上限 $${item.cap}）` : '';
+        return `
+          <article class="card-row ${isBest ? 'best' : ''}">
+            <div style="flex:1;min-width:210px;">
+              <span class="rank-tag">${badge}</span>
+              <h3 style="font-size:1.02rem;font-weight:800;margin-top:0.35rem;">${item.name}</h3>
+              <p style="font-size:0.8rem;color:var(--muted);margin-top:0.15rem;">${item.note}</p>
+            </div>
+            <div>
+              <div class="reward-money">+ $${Math.round(item.finalReward).toLocaleString()}</div>
+              <div class="reward-rate">預估回饋率 ${item.rate}% ${capNote}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+    renderResults();
+  </script>
+</body>
+</html>
