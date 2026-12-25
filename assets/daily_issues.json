@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-26T00:13:52+08:00",
+  "updated_at": "2026-12-26T05:15:24+08:00",
   "issues": [
     {
       "issue_no": 3,
       "date": "2026-12-26",
       "weekday": "六",
-      "generated_at": "2026-12-26T00:13:52+08:00",
+      "generated_at": "2026-12-26T05:15:24+08:00",
       "sections": {
         "featured": [
           {
@@ -62,8 +62,8 @@
             "detail_url": "./event/news-0fba6a4e.html"
           },
           {
-            "id": "news-b6e4fc7d",
-            "title": "【即時情報】「星巴克買1送1」12/28快閃1天，週一好友分享日星巴克大杯飲料免費多一杯",
+            "id": "news-3fceb3f5",
+            "title": "【即時情報】聖誕咖啡優惠懶人包！星巴克買一送一、萊爾富第２杯５元，買10送10快囤貨",
             "brand": "星巴克",
             "deadline": "2026/12/28",
             "remaining_days": 2,
@@ -75,29 +75,12 @@
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNzVQUk9Jc0RUeG9zeVFfR0IwSFNTUm9CNERQOGQtcTVRRVhyMkV4eEk5RXdxN0UwN2hhZlk0UmdtaS1pQ3VNM05wWWZRVUdvbkVJZ0M3SmFHUXl2WVJ3QUl3OVBQQ3c4ek5WdlZaZTJ4WkxGRXlzMUpjM0V0eWdkbHVackNGX1dLZzZPdFVka2NqdUtB?oc=5",
-            "detail_url": "./event/news-b6e4fc7d.html"
+            "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBwd1ZGcEthUnU3eVhkelRwaXFqWnVMSVF0V2ZTRjFPUl83V3d4ZVRIYW9OVlFGSTBrWk03U2Fwbl9USDl0ZE1ZVWdrdWVuLXNJMVVnbg?oc=5",
+            "detail_url": "./event/news-3fceb3f5.html"
           },
           {
-            "id": "news-8760c60a",
-            "title": "【即時情報】紙包雞買一送一塞爆了！肯德基祭新規「取消現場點餐」　全面改線上訂購",
-            "brand": "肯德基",
-            "deadline": "2026/12/28",
-            "remaining_days": 2,
-            "tags": [
-              "買一送一",
-              "熱門好康"
-            ],
-            "prizes": [
-              "每日即時優惠情報"
-            ],
-            "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5nMzh2aDhGeUFOTjhOWkliRXBXaHFoMHFrUmlFM0dpY1VQMDRJUFo3S1RKSHpwdTcyYjlXNGVtTEZlMklFeVozUdIBTEFVX3lxTFBldmNJMlloU3JCeDNOWjBhZDV5Q01pTm10SGozOVhFUGliaWdSaTdxN1ZRelB1cnlmQldYUDdTMVczOTNLRVBxOExwcHk?oc=5",
-            "detail_url": "./event/news-8760c60a.html"
-          },
-          {
-            "id": "news-d3bd4650",
-            "title": "【即時情報】聖誕連假吃什麼？麥當勞買一送一、肯德基分享桶399元、CoCo珍奶39元！10大速食＋手搖優惠懶人包",
+            "id": "news-6b98f3bf",
+            "title": "【即時情報】聖誕節五桐號、CoCo買一送一！迷客夏2杯99元 可不可、青山優惠 | 美食旅遊 | 生活",
             "brand": "CoCo",
             "deadline": "2026/12/28",
             "remaining_days": 2,
@@ -109,8 +92,25 @@
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOXhoNjdIMUc4OGFGSkFCR21jc3F0ajBmdnM0VGRTVXY2Wl9NLVE5ZjZKSXFBZHhpYnBnR0NPZHpLY0xpWWZ0X0twdmttZXV4RjZsWFVaOGRUa3N1NWZzM3dJMVN1d2xoV1MzemVZYUFaWmowZ3UtSGZySGhFbVJsR19mNjc1ejFfRlZxeXNUbFpEanVHZFhKVkdGTUNzVWJpS2pocnQwYWxiNnZIZmRYVk1uU1ZOUk0?oc=5",
-            "detail_url": "./event/news-d3bd4650.html"
+            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE90QlBoXy0zckRMSFpKVm9udUdwR2JOODhYYWZoMUNEdmFlNDFsLTRaWjRJVk9keDJNWlI5RWkyVkNkQXZueGRJNTlieEo?oc=5",
+            "detail_url": "./event/news-6b98f3bf.html"
+          },
+          {
+            "id": "news-426448e5",
+            "title": "【即時情報】聖誕節速食優惠》麥當勞買一送一、炸雞桶下殺 必勝客披薩省破千元",
+            "brand": "必勝客",
+            "deadline": "2026/12/28",
+            "remaining_days": 2,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "每日即時優惠情報"
+            ],
+            "coupon_codes": [],
+            "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5ndXR6R1pIVWhGTTFNZGROYm9DdnpRLWNsdTVQQUhLVUxhSlFKRlFrSXF1blN3T0FFaVJJay0zejFoT2RkbmxHRkxBWkpYdw?oc=5",
+            "detail_url": "./event/news-426448e5.html"
           }
         ],
         "coupons": [
@@ -202,7 +202,7 @@
         ],
         "flash": [
           {
-            "id": "epic-live-853",
+            "id": "epic-live-1722",
             "title": "Epic Games 本週限時免費正版遊戲・《DEATHLOOP》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2026/12/26",
@@ -218,7 +218,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-853.html"
+            "detail_url": "./event/epic-live-1722.html"
           },
           {
             "id": "ext-pts-101",
@@ -295,7 +295,7 @@
         ],
         "free_draws": [
           {
-            "id": "epic-up-1901",
+            "id": "epic-up-929",
             "title": "Epic Games 下週預告限時免費大作・《Mystery Game 11 - Holiday Sale 2026》即將登場 0元領取",
             "brand": "Epic Games",
             "deadline": "2026/12/27",
@@ -310,7 +310,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-up-1901.html"
+            "detail_url": "./event/epic-up-929.html"
           },
           {
             "id": "ext-game-steam-01",
