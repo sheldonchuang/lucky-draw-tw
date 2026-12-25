@@ -1,46 +1,46 @@
 {
-  "date": "2026-12-24",
-  "updated_at": "2026-12-24T20:42:10+08:00",
+  "date": "2026-12-25",
+  "updated_at": "2026-12-25T13:31:00+08:00",
   "schedule": "每日 13:30 (台灣時間)",
   "themes": [
     {
       "key": "drinks",
       "label": "訂飲料",
       "emoji": "🧋",
-      "query": "飲料 優惠",
-      "threads_search_url": "https://www.threads.com/search?q=%E9%A3%B2%E6%96%99%20%E5%84%AA%E6%83%A0&serp_type=recent",
+      "query": "訂飲料 優惠",
+      "threads_search_url": "https://www.threads.com/search?q=%E8%A8%82%E9%A3%B2%E6%96%99%20%E5%84%AA%E6%83%A0&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "news-c4634649",
-        "title": "【即時情報】CoCo珍奶39元、五桐號買一送一！聖誕節「手搖飲優惠」14間，COMEBUY第２杯５折",
+        "id": "news-dc7f65af",
+        "title": "【即時情報】手搖飲聖誕優惠　迷客夏1+1組合99元、CoCo推39元珍奶",
         "brand": "CoCo",
-        "deadline": "2026/12/27"
+        "deadline": "2026/12/28"
       },
       "landing_url": "https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol",
-      "reply_text": "分享給今天想訂飲料的脆友，這檔「CoCo珍奶39元、五桐號買一送一！聖誕節「手搖飲優惠」14間，COMEBUY第２杯…」還蠻划算的：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
+      "reply_text": "最近手搖控可以順手領這波「手搖飲聖誕優惠　迷客夏1+1組合99元、CoCo推39元珍奶」（活動到 2026/12/28）：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
     },
     {
       "key": "coffee",
       "label": "咖啡",
       "emoji": "☕",
-      "query": "路易莎 優惠",
-      "threads_search_url": "https://www.threads.com/search?q=%E8%B7%AF%E6%98%93%E8%8E%8E%20%E5%84%AA%E6%83%A0&serp_type=recent",
+      "query": "星巴克 買一送一",
+      "threads_search_url": "https://www.threads.com/search?q=%E6%98%9F%E5%B7%B4%E5%85%8B%20%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "news-13a38473",
-        "title": "【即時情報】2026 本週咖啡優惠懶人包（12/24～12/27）：85 度 C 第二杯 30 元、全家第二杯 10 元、7-11 買 2 送 2",
+        "id": "news-681deaf5",
+        "title": "【即時情報】萊爾富拆大門迎戰跨年人潮！咖啡買1送1　7-11動員千人、備貨量增3倍",
         "brand": "7-11",
-        "deadline": "2026/12/27"
+        "deadline": "2026/12/28"
       },
       "landing_url": "https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol",
-      "reply_text": "咖啡族可以順便看這檔「2026 本週咖啡優惠懶人包（12/24～12/27）：85 度 C 第二杯 30 …」，每天幫大家把買一送一集中整理好了：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
+      "reply_text": "今天需要咖啡續命的話，這波「萊爾富拆大門迎戰跨年人潮！咖啡買1送1　7-11動員千人、備貨量增3倍」剛好有活動：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
     },
     {
       "key": "fastfood",
       "label": "速食優惠",
       "emoji": "🍔",
-      "query": "麥當勞 優惠碼",
-      "threads_search_url": "https://www.threads.com/search?q=%E9%BA%A5%E7%95%B6%E5%8B%9E%20%E5%84%AA%E6%83%A0%E7%A2%BC&serp_type=recent",
+      "query": "肯德基 優惠",
+      "threads_search_url": "https://www.threads.com/search?q=%E8%82%AF%E5%BE%B7%E5%9F%BA%20%E5%84%AA%E6%83%A0&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
         "id": "delivery-foodpanda-monthly",
@@ -49,39 +49,39 @@
         "deadline": "2026/12/31"
       },
       "landing_url": "https://luckygo-b74.pages.dev/coupons.html?utm_source=threads_patrol",
-      "reply_text": "點餐前可以先對一下！這波「foodpanda 12月外送優惠碼＆pandamart 熊貓超市折價券・每日限量領」優惠還有效（到 2026/12/31）：\n👉 https://luckygo-b74.pages.dev/coupons.html?utm_source=threads_patrol"
+      "reply_text": "吃速食別直接原價點～今天整理到「foodpanda 12月外送優惠碼＆pandamart 熊貓超市折價券・每日限量領」，折扣碼都幫放好在這：\n👉 https://luckygo-b74.pages.dev/coupons.html?utm_source=threads_patrol"
     },
     {
       "key": "restaurant",
       "label": "連鎖餐廳優惠",
       "emoji": "🍽️",
-      "query": "火鍋 買一送一",
-      "threads_search_url": "https://www.threads.com/search?q=%E7%81%AB%E9%8D%8B%20%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80&serp_type=recent",
+      "query": "餐廳 優惠",
+      "threads_search_url": "https://www.threads.com/search?q=%E9%A4%90%E5%BB%B3%20%E5%84%AA%E6%83%A0&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "delivery-ubereats-monthly",
-        "title": "Uber Eats 12月優惠碼＆Uber One 會員買一送一・每日外送省錢專區",
-        "brand": "Uber Eats",
+        "id": "ext-bbq-02",
+        "title": "燒肉Like / 原燒 Oh my!原燒・會員入會免費贈肉盤＆單人燒肉加菜券・王品瘋美食壽星禮",
+        "brand": "燒肉Like/原燒",
         "deadline": "2026/12/31"
       },
       "landing_url": "https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol",
-      "reply_text": "剛好整理到連鎖餐廳的「Uber Eats 12月優惠碼＆Uber One 會員買一送一・每日外送省錢專區」優惠，訂位前可以先看這頁懶人包：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
+      "reply_text": "分享這檔餐飲優惠「燒肉Like / 原燒 Oh my!原燒・會員入會免費贈肉盤＆單人燒肉加菜券・王品瘋…」，我把今天全台連鎖餐廳折扣都彙整在這了：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
     },
     {
       "key": "games",
       "label": "遊戲限時免費",
       "emoji": "🎮",
-      "query": "遊戲 限時免費",
-      "threads_search_url": "https://www.threads.com/search?q=%E9%81%8A%E6%88%B2%20%E9%99%90%E6%99%82%E5%85%8D%E8%B2%BB&serp_type=recent",
+      "query": "Steam 限免",
+      "threads_search_url": "https://www.threads.com/search?q=Steam%20%E9%99%90%E5%85%8D&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "ext-game-android-01",
-        "title": "Google Play 商店・本週特選付費 Android 手遊 0 元限免・原價 70~210 元正版手遊免破解直接入庫",
+        "id": "ext-game-android-02",
+        "title": "Google Play Points 會員福利・週週免費摸彩領手遊代金券與專屬熱門虛寶",
         "brand": "Google Play",
-        "deadline": "2026/12/30"
+        "deadline": "2026/12/31"
       },
       "landing_url": "https://luckygo-b74.pages.dev/?tag=%E9%99%90%E5%85%8D%E9%81%8A%E6%88%B2&utm_source=threads_patrol",
-      "reply_text": "順手提醒一下，目前「Google Play 商店・本週特選付費 Android 手遊 0 元限免・原價 …」限時免費領取中，連結整理在這頁：\n👉 https://luckygo-b74.pages.dev/?tag=%E9%99%90%E5%85%8D%E9%81%8A%E6%88%B2&utm_source=threads_patrol"
+      "reply_text": "還沒領的記得去入庫！這波「Google Play Points 會員福利・週週免費摸彩領手遊代金券與專屬熱門虛…」期限只到 2026/12/31：\n👉 https://luckygo-b74.pages.dev/?tag=%E9%99%90%E5%85%8D%E9%81%8A%E6%88%B2&utm_source=threads_patrol"
     }
   ]
 }
