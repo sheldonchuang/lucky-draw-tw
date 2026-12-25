@@ -1,19 +1,55 @@
 {
-  "updated_at": "2026-12-25T05:11:19+08:00",
+  "updated_at": "2026-12-25T08:10:29+08:00",
   "issues": [
     {
       "issue_no": 2,
       "date": "2026-12-25",
       "weekday": "五",
-      "generated_at": "2026-12-25T05:11:19+08:00",
+      "generated_at": "2026-12-25T08:10:29+08:00",
       "sections": {
         "featured": [
+          {
+            "id": "ext-bogo-101",
+            "title": "7-ELEVEN 超值五六日「週末特惠買一送一」・CITY CAFE 特大美式咖啡/現萃茶寄杯優惠",
+            "brand": "7-ELEVEN",
+            "deadline": "2026/12/27",
+            "remaining_days": 2,
+            "tags": [
+              "買一送一",
+              "超商專區"
+            ],
+            "prizes": [
+              "CITY CAFE 特大美式買一送一",
+              "OPENPOINT 咖啡寄杯優惠組"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.7-11.com.tw/",
+            "detail_url": "./event/ext-bogo-101.html"
+          },
+          {
+            "id": "ext-bogo-102",
+            "title": "全家便利商店「康康5週末特惠」・Let's Café 特大拿鐵寄杯/私品茶/霜淇淋任選買一送一",
+            "brand": "全家",
+            "deadline": "2026/12/27",
+            "remaining_days": 2,
+            "tags": [
+              "買一送一",
+              "超商專區"
+            ],
+            "prizes": [
+              "Let's Café 特大拿鐵買一送一",
+              "隨買跨店取咖啡寄杯特惠"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.family.com.tw/",
+            "detail_url": "./event/ext-bogo-102.html"
+          },
           {
             "id": "news-37117b93",
             "title": "【即時情報】快訊／午餐時間foodpanda「突無法結帳」！官方回應了",
             "brand": "foodpanda",
-            "deadline": "2026/12/27",
-            "remaining_days": 2,
+            "deadline": "2026/12/28",
+            "remaining_days": 3,
             "tags": [
               "買一送一",
               "熱門好康"
@@ -26,28 +62,11 @@
             "detail_url": "./event/news-37117b93.html"
           },
           {
-            "id": "news-6b98f3bf",
-            "title": "【即時情報】聖誕節五桐號、CoCo買一送一！迷客夏2杯99元 可不可、青山優惠 | 美食旅遊 | 生活",
-            "brand": "CoCo",
-            "deadline": "2026/12/27",
-            "remaining_days": 2,
-            "tags": [
-              "買一送一",
-              "熱門好康"
-            ],
-            "prizes": [
-              "每日即時優惠情報"
-            ],
-            "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE90QlBoXy0zckRMSFpKVm9udUdwR2JOODhYYWZoMUNEdmFlNDFsLTRaWjRJVk9keDJNWlI5RWkyVkNkQXZueGRJNTlieEo?oc=5",
-            "detail_url": "./event/news-6b98f3bf.html"
-          },
-          {
-            "id": "news-3fceb3f5",
-            "title": "【即時情報】聖誕咖啡優惠懶人包！星巴克買一送一、萊爾富第２杯５元，買10送10快囤貨",
+            "id": "news-d34d7d9e",
+            "title": "【即時情報】2026聖誕優惠！買一送一麥當勞、CoCo飲料、星巴克咖啡 樂園免費 | 美食旅遊 | 生活",
             "brand": "星巴克",
-            "deadline": "2026/12/27",
-            "remaining_days": 2,
+            "deadline": "2026/12/28",
+            "remaining_days": 3,
             "tags": [
               "買一送一",
               "熱門好康"
@@ -56,31 +75,32 @@
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBwd1ZGcEthUnU3eVhkelRwaXFqWnVMSVF0V2ZTRjFPUl83V3d4ZVRIYW9OVlFGSTBrWk03U2Fwbl9USDl0ZE1ZVWdrdWVuLXNJMVVnbg?oc=5",
-            "detail_url": "./event/news-3fceb3f5.html"
+            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAzeDMzRl82SFFFZ0ptSkE3ZFd6bmJFRGN4Rm1SZXJTNHEzQ0ZfcFFycmxrRDVWWTlISV94dG1DRmZwWHdENWxxSVZPQnQ?oc=5",
+            "detail_url": "./event/news-d34d7d9e.html"
           },
           {
-            "id": "news-13a38473",
-            "title": "【即時情報】2026 本週咖啡優惠懶人包（12/24～12/27）：85 度 C 第二杯 30 元、全家第二杯 10 元、7-11 買 2 送 2",
-            "brand": "7-11",
-            "deadline": "2026/12/27",
-            "remaining_days": 2,
+            "id": "news-d3bd4650",
+            "title": "【即時情報】聖誕連假吃什麼？麥當勞買一送一、肯德基分享桶399元、CoCo珍奶39元！10大速食＋手搖優惠懶人包",
+            "brand": "CoCo",
+            "deadline": "2026/12/28",
+            "remaining_days": 3,
             "tags": [
+              "買一送一",
               "熱門好康"
             ],
             "prizes": [
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAwMnFXallrWWVtSnVJYW13YmpHV2ItdXBaY2tMMG53VnZHcGgtN1pNRnVTVElrZTRTZWp5QUEzM1RMUVZveTNaR0dBOG0?oc=5",
-            "detail_url": "./event/news-13a38473.html"
+            "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOXhoNjdIMUc4OGFGSkFCR21jc3F0ajBmdnM0VGRTVXY2Wl9NLVE5ZjZKSXFBZHhpYnBnR0NPZHpLY0xpWWZ0X0twdmttZXV4RjZsWFVaOGRUa3N1NWZzM3dJMVN1d2xoV1MzemVZYUFaWmowZ3UtSGZySGhFbVJsR19mNjc1ejFfRlZxeXNUbFpEanVHZFhKVkdGTUNzVWJpS2pocnQwYWxiNnZIZmRYVk1uU1ZOUk0?oc=5",
+            "detail_url": "./event/news-d3bd4650.html"
           },
           {
             "id": "news-dc7f65af",
             "title": "【即時情報】手搖飲聖誕優惠　迷客夏1+1組合99元、CoCo推39元珍奶",
             "brand": "CoCo",
-            "deadline": "2026/12/27",
-            "remaining_days": 2,
+            "deadline": "2026/12/28",
+            "remaining_days": 3,
             "tags": [
               "熱門好康"
             ],
@@ -90,23 +110,6 @@
             "coupon_codes": [],
             "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1FVFd0aDdnTkNuMWpmQXk1UHZXWGZialZvdjBHNTA0d2Uyb2NKaURNV0JJN0pTMDFCX2tJMmRjRXJka3JOaDVJYkVOM1l2NzBPSGdaRnl4RlFqZ9IBT0FVX3lxTE53Yk85Y0hfYXVFYThMdkNvcC1tdHdCdnA2MTE3WWdvcVBEV0ViNGhOU1NFQVJLMV9fSUVqZGhPNnhlWXdEczhQNDVPZWRhaVk?oc=5",
             "detail_url": "./event/news-dc7f65af.html"
-          },
-          {
-            "id": "news-b5e8eb6e",
-            "title": "【即時情報】聖誕速食優惠懶人包！達美樂、麥當勞買一送一 7大品牌優惠一次看｜熱門話題",
-            "brand": "麥當勞",
-            "deadline": "2026/12/27",
-            "remaining_days": 2,
-            "tags": [
-              "買一送一",
-              "熱門好康"
-            ],
-            "prizes": [
-              "每日即時優惠情報"
-            ],
-            "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0yX0hKaXhJQ2dMMERnblFSWDVJRnNjcm9pVzZ3ZkNLWWhoNXhRcENmQThGV2hfaTVOMF9zTk5VUWtyZDJiR1pOc2xtaFgtWm1sdndF?oc=5",
-            "detail_url": "./event/news-b5e8eb6e.html"
           }
         ],
         "coupons": [
@@ -198,7 +201,7 @@
         ],
         "flash": [
           {
-            "id": "epic-live-2446",
+            "id": "epic-live-1505",
             "title": "Epic Games 本週限時免費正版遊戲・《Sea of Stars: Sunset Edition》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2026/12/25",
@@ -214,14 +217,49 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-2446.html"
+            "detail_url": "./event/epic-live-1505.html"
+          },
+          {
+            "id": "22450",
+            "title": "臺中購物節抽精品好宅、百萬現金、汽車",
+            "brand": "精選品牌",
+            "deadline": "2026/12/25",
+            "remaining_days": 0,
+            "tags": [
+              "抽汽車",
+              "抽現金"
+            ],
+            "prizes": [
+              "官方大獎（詳見活動官網）"
+            ],
+            "coupon_codes": [],
+            "url": "https://fun.taichung.gov.tw/",
+            "detail_url": "./event/22450.html"
+          },
+          {
+            "id": "epic-up-3481",
+            "title": "Epic Games 下週預告限時免費大作・《Mystery Game 10 - Holiday Sale 2026》即將登場 0元領取",
+            "brand": "Epic Games",
+            "deadline": "2026/12/26",
+            "remaining_days": 1,
+            "tags": [
+              "限免遊戲",
+              "免消費即抽"
+            ],
+            "prizes": [
+              "正版《Mystery Game 10 - Holiday Sale 2026》免費取得資格",
+              "典藏遊戲授權"
+            ],
+            "coupon_codes": [],
+            "url": "https://store.epicgames.com/zh-Hant/free-games",
+            "detail_url": "./event/epic-up-3481.html"
           },
           {
             "id": "ext-pts-101",
             "title": "LINE 官方「LINE POINTS 免費賺點任務」・每日免消費看短片/加好友即領免費點數（1點抵1元）",
             "brand": "LINE 台灣",
-            "deadline": "2026/12/25",
-            "remaining_days": 0,
+            "deadline": "2026/12/26",
+            "remaining_days": 1,
             "tags": [
               "免費領點",
               "免消費即抽"
@@ -238,8 +276,8 @@
             "id": "ext-pts-102",
             "title": "蝦皮購物 Shopee「每日免費簽到領蝦幣」・天天簽到與蝦皮果園免消費天天領折抵金",
             "brand": "蝦皮購物",
-            "deadline": "2026/12/25",
-            "remaining_days": 0,
+            "deadline": "2026/12/26",
+            "remaining_days": 1,
             "tags": [
               "免費領點",
               "免消費即抽"
@@ -251,13 +289,15 @@
             "coupon_codes": [],
             "url": "https://shopee.tw/shopee-coins",
             "detail_url": "./event/ext-pts-102.html"
-          },
+          }
+        ],
+        "free_draws": [
           {
             "id": "ext-pts-103",
             "title": "街口支付「每日簽到免費領街口幣」・免消費天天領幣折抵水電瓦斯與超商消費",
             "brand": "街口支付",
-            "deadline": "2026/12/25",
-            "remaining_days": 0,
+            "deadline": "2026/12/26",
+            "remaining_days": 1,
             "tags": [
               "免費領點",
               "超商專區"
@@ -274,8 +314,8 @@
             "id": "ext-pts-104",
             "title": "MOMO 購物網「天天簽到免費抽萬點 momo幣」・登入即抽無門檻現金折抵幣",
             "brand": "MOMO購物網",
-            "deadline": "2026/12/25",
-            "remaining_days": 0,
+            "deadline": "2026/12/26",
+            "remaining_days": 1,
             "tags": [
               "免費領點",
               "免消費即抽"
@@ -287,26 +327,6 @@
             "coupon_codes": [],
             "url": "https://www.momoshop.com.tw/",
             "detail_url": "./event/ext-pts-104.html"
-          }
-        ],
-        "free_draws": [
-          {
-            "id": "epic-up-7797",
-            "title": "Epic Games 下週預告限時免費大作・《Mystery Game 10 - Holiday Sale 2026》即將登場 0元領取",
-            "brand": "Epic Games",
-            "deadline": "2026/12/26",
-            "remaining_days": 1,
-            "tags": [
-              "限免遊戲",
-              "免消費即抽"
-            ],
-            "prizes": [
-              "正版《Mystery Game 10 - Holiday Sale 2026》免費取得資格",
-              "典藏遊戲授權"
-            ],
-            "coupon_codes": [],
-            "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-up-7797.html"
           },
           {
             "id": "ext-game-steam-01",
@@ -328,44 +348,6 @@
             "detail_url": "./event/ext-game-steam-01.html"
           },
           {
-            "id": "ext-game-ios-01",
-            "title": "蘋果 iOS App Store・本週特選付費手遊限時免費・原價 60~150 元正版 0 元永久下載",
-            "brand": "Apple App Store",
-            "deadline": "2026/12/30",
-            "remaining_days": 5,
-            "tags": [
-              "限免遊戲",
-              "免消費即抽",
-              "熱門好康"
-            ],
-            "prizes": [
-              "原價百元正版 iOS 手遊 0 元永久領",
-              "無廣告乾淨完整版遊戲授權"
-            ],
-            "coupon_codes": [],
-            "url": "https://www.apple.com/tw/app-store/",
-            "detail_url": "./event/ext-game-ios-01.html"
-          },
-          {
-            "id": "ext-game-android-01",
-            "title": "Google Play 商店・本週特選付費 Android 手遊 0 元限免・原價 70~210 元正版手遊免破解直接入庫",
-            "brand": "Google Play",
-            "deadline": "2026/12/30",
-            "remaining_days": 5,
-            "tags": [
-              "限免遊戲",
-              "免消費即抽",
-              "熱門好康"
-            ],
-            "prizes": [
-              "原價付費 Android 正版手遊 0 元永久入庫",
-              "官方正版免破解安全授權"
-            ],
-            "coupon_codes": [],
-            "url": "https://play.google.com/store/apps/category/GAME",
-            "detail_url": "./event/ext-game-android-01.html"
-          },
-          {
             "id": "ext-sushi-02",
             "title": "壽司郎 Sushiro・台灣壽司郎 APP 集點換免費甜點／折價券・每月限定祭典特惠",
             "brand": "壽司郎",
@@ -382,6 +364,25 @@
             "coupon_codes": [],
             "url": "https://www.sushiro.com.tw/",
             "detail_url": "./event/ext-sushi-02.html"
+          },
+          {
+            "id": "ext-hotpot-02",
+            "title": "築間幸福鍋物・加入官方 LINE 會員免費領「肉品／海鮮 7 選 1」電子優惠券",
+            "brand": "築間幸福鍋物",
+            "deadline": "2026/12/31",
+            "remaining_days": 6,
+            "tags": [
+              "免消費即抽",
+              "壽星好康",
+              "熱門好康"
+            ],
+            "prizes": [
+              "免費肉品/海鮮 7 選 1 兌換券",
+              "會員點數免費兌換整份鍋物套餐"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.jhujian.com.tw/",
+            "detail_url": "./event/ext-hotpot-02.html"
           }
         ]
       }
