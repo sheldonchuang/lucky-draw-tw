@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-25T08:10:29+08:00",
+  "updated_at": "2026-12-25T11:51:36+08:00",
   "issues": [
     {
       "issue_no": 2,
       "date": "2026-12-25",
       "weekday": "五",
-      "generated_at": "2026-12-25T08:10:29+08:00",
+      "generated_at": "2026-12-25T11:51:36+08:00",
       "sections": {
         "featured": [
           {
@@ -79,21 +79,20 @@
             "detail_url": "./event/news-d34d7d9e.html"
           },
           {
-            "id": "news-d3bd4650",
-            "title": "【即時情報】聖誕連假吃什麼？麥當勞買一送一、肯德基分享桶399元、CoCo珍奶39元！10大速食＋手搖優惠懶人包",
-            "brand": "CoCo",
+            "id": "news-13a38473",
+            "title": "【即時情報】2026 本週咖啡優惠懶人包（12/24～12/27）：85 度 C 第二杯 30 元、全家第二杯 10 元、7-11 買 2 送 2",
+            "brand": "7-11",
             "deadline": "2026/12/28",
             "remaining_days": 3,
             "tags": [
-              "買一送一",
               "熱門好康"
             ],
             "prizes": [
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOXhoNjdIMUc4OGFGSkFCR21jc3F0ajBmdnM0VGRTVXY2Wl9NLVE5ZjZKSXFBZHhpYnBnR0NPZHpLY0xpWWZ0X0twdmttZXV4RjZsWFVaOGRUa3N1NWZzM3dJMVN1d2xoV1MzemVZYUFaWmowZ3UtSGZySGhFbVJsR19mNjc1ejFfRlZxeXNUbFpEanVHZFhKVkdGTUNzVWJpS2pocnQwYWxiNnZIZmRYVk1uU1ZOUk0?oc=5",
-            "detail_url": "./event/news-d3bd4650.html"
+            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAwMnFXallrWWVtSnVJYW13YmpHV2ItdXBaY2tMMG53VnZHcGgtN1pNRnVTVElrZTRTZWp5QUEzM1RMUVZveTNaR0dBOG0?oc=5",
+            "detail_url": "./event/news-13a38473.html"
           },
           {
             "id": "news-dc7f65af",
@@ -201,7 +200,7 @@
         ],
         "flash": [
           {
-            "id": "epic-live-1505",
+            "id": "epic-live-9921",
             "title": "Epic Games 本週限時免費正版遊戲・《Sea of Stars: Sunset Edition》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2026/12/25",
@@ -217,7 +216,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-1505.html"
+            "detail_url": "./event/epic-live-9921.html"
           },
           {
             "id": "22450",
@@ -237,7 +236,7 @@
             "detail_url": "./event/22450.html"
           },
           {
-            "id": "epic-up-3481",
+            "id": "epic-up-1279",
             "title": "Epic Games 下週預告限時免費大作・《Mystery Game 10 - Holiday Sale 2026》即將登場 0元領取",
             "brand": "Epic Games",
             "deadline": "2026/12/26",
@@ -252,7 +251,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-up-3481.html"
+            "detail_url": "./event/epic-up-1279.html"
           },
           {
             "id": "ext-pts-101",
