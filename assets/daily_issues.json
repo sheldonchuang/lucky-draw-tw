@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-28T00:12:11+08:00",
+  "updated_at": "2026-12-28T04:29:57+08:00",
   "issues": [
     {
       "issue_no": 5,
       "date": "2026-12-28",
       "weekday": "一",
-      "generated_at": "2026-12-28T00:12:11+08:00",
+      "generated_at": "2026-12-28T04:29:57+08:00",
       "sections": {
         "featured": [
           {
@@ -79,22 +79,6 @@
             "detail_url": "./event/news-6b98f3bf.html"
           },
           {
-            "id": "news-79be1b5c",
-            "title": "【即時情報】Mister Donut 生系列甜甜圈再推新作，三款濃醇風味登場！同場加碼「福吉新年」濃郁焙茶香陪你甜蜜迎新年",
-            "brand": "Mister Donut",
-            "deadline": "2026/12/30",
-            "remaining_days": 2,
-            "tags": [
-              "熱門好康"
-            ],
-            "prizes": [
-              "每日即時優惠情報"
-            ],
-            "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9PU3VVSGZFTVVWRlIzYmt2eW9saGdaMzVSWlV0TDM1U3hWV21mcEtZa2lnZHJQNnZtSUdBaDkxVXFjWHJyaWcyT0VR?oc=5",
-            "detail_url": "./event/news-79be1b5c.html"
-          },
-          {
             "id": "news-b5e8eb6e",
             "title": "【即時情報】聖誕速食優惠懶人包！達美樂、麥當勞買一送一 7大品牌優惠一次看｜熱門話題",
             "brand": "麥當勞",
@@ -110,6 +94,23 @@
             "coupon_codes": [],
             "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0yX0hKaXhJQ2dMMERnblFSWDVJRnNjcm9pVzZ3ZkNLWWhoNXhRcENmQThGV2hfaTVOMF9zTk5VUWtyZDJiR1pOc2xtaFgtWm1sdndF?oc=5",
             "detail_url": "./event/news-b5e8eb6e.html"
+          },
+          {
+            "id": "news-948db73a",
+            "title": "【即時情報】速食聖誕優惠懶人包　肯德基炸雞桶餐399元、麥當勞買1送1",
+            "brand": "肯德基",
+            "deadline": "2026/12/30",
+            "remaining_days": 2,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "每日即時優惠情報"
+            ],
+            "coupon_codes": [],
+            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBubU9HalBzYTd3dEViRzR6ZmVqVDFGYmQ1elVBWUprVXF6SlR3OUszZHBnVVdQcHI5SnpsTm40eG9FVEVDRW1qVl8wY24wNDdxVVpYNm5nT19MemtjWVHSAUtBVV95cUxPUm9JRUlNZHBRT1JtZGtmcmZyNllaaGRGLUdlUU8xZlo1NV80LXluNjlUbm93R2trMzllYlRCWnRuLUU3aDhzQUFLYnM?oc=5",
+            "detail_url": "./event/news-948db73a.html"
           }
         ],
         "coupons": [
@@ -201,7 +202,7 @@
         ],
         "flash": [
           {
-            "id": "epic-live-3504",
+            "id": "epic-live-3036",
             "title": "Epic Games 本週限時免費正版遊戲・《Monument Valley 3》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2026/12/28",
@@ -217,7 +218,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-3504.html"
+            "detail_url": "./event/epic-live-3036.html"
           },
           {
             "id": "dept-rss-920f5952",
@@ -237,23 +238,6 @@
             "detail_url": "./event/dept-rss-920f5952.html"
           },
           {
-            "id": "dept-rss-f918c908",
-            "title": "【誠品生活】逛誠品打翻水毀整排書！她砸1.4萬元全買下 還免費送人：超有品 | 新奇網搜 | 生活",
-            "brand": "誠品生活",
-            "deadline": "2026/12/28",
-            "remaining_days": 0,
-            "tags": [
-              "百貨公告",
-              "熱門好康"
-            ],
-            "prizes": [
-              "送人：超有品 | 新奇網搜 | 生活"
-            ],
-            "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5SdGYxdXdZYlBfcHU5eE1mYWRqZkM1c0tocklVX0sxRXZRdlpqMjBtWTlvNzU0S0pFQXU5SThmUC0ybmhUajdHNEFDNXU?oc=5",
-            "detail_url": "./event/dept-rss-f918c908.html"
-          },
-          {
             "id": "dept-rss-ab461f0c",
             "title": "【誠品生活】打翻水毀誠品整排書！她花1.4萬全買下「免費送」 網讚：超有品",
             "brand": "誠品生活",
@@ -269,6 +253,23 @@
             "coupon_codes": [],
             "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE42ZVZ0MC1VMzJxNHJoM2EtZ2M4d1pza2twLXowUGRBaEZBZnptRVV3SkwtSDBtLVRHUDZBWVlhZGs5TWhZNi1KQWdfdTBCSnFZcnRCbzBKc1l6QmNkNHgyTmdrSlbSAWpBVV95cUxOUXlwanYzQlRtWmFfWWVaR21BeEVKRGZjY1Q2U1ZLQmZ5NXpVRmNoXzlncTV5dlVBX0ZqTkV4bzhvdmdMTmppZmJCVXAtYkZndW92eEZPbWIweElqYjBrQUtZMF9BUEJ4eXdR?oc=5",
             "detail_url": "./event/dept-rss-ab461f0c.html"
+          },
+          {
+            "id": "dept-rss-f918c908",
+            "title": "【誠品生活】逛誠品打翻水毀整排書！她砸1.4萬元全買下 還免費送人：超有品 | 新奇網搜 | 生活",
+            "brand": "誠品生活",
+            "deadline": "2026/12/28",
+            "remaining_days": 0,
+            "tags": [
+              "百貨公告",
+              "熱門好康"
+            ],
+            "prizes": [
+              "送人：超有品 | 新奇網搜 | 生活"
+            ],
+            "coupon_codes": [],
+            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5SdGYxdXdZYlBfcHU5eE1mYWRqZkM1c0tocklVX0sxRXZRdlpqMjBtWTlvNzU0S0pFQXU5SThmUC0ybmhUajdHNEFDNXU?oc=5",
+            "detail_url": "./event/dept-rss-f918c908.html"
           },
           {
             "id": "ext-game-steam-01",
@@ -364,7 +365,7 @@
             "detail_url": "./event/ext-pts-104.html"
           },
           {
-            "id": "epic-up-5645",
+            "id": "epic-up-2116",
             "title": "Epic Games 下週預告限時免費大作・《Mystery Game 13 - Holiday Sale 2026》即將登場 0元領取",
             "brand": "Epic Games",
             "deadline": "2026/12/29",
@@ -379,7 +380,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-up-5645.html"
+            "detail_url": "./event/epic-up-2116.html"
           }
         ]
       }
