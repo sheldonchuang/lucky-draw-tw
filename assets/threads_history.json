@@ -46,9 +46,15 @@
     "ext-supermarket-cvs",
     "ext-110",
     "dept-rss-920f5952",
-    "dept-qsquare-5482b4c5"
+    "dept-qsquare-5482b4c5",
+    "ext-bogo-101",
+    "ext-bogo-tea-milksha",
+    "news-0fba6a4e",
+    "news-948db73a",
+    "ext-fc-twcn-01",
+    "ext-bogo-103"
   ],
-  "post_count": 9,
+  "post_count": 10,
   "daily_idx": 5,
   "runs": [
     {
@@ -112,6 +118,13 @@
       "pillar": "thu",
       "threads": [
         "每週四｜12/25~12/27 週末採買清單"
+      ]
+    },
+    {
+      "at": "2026-12-27 20:30",
+      "pillar": "sun",
+      "threads": [
+        "每週日｜12/28~1/1 上班族生存日曆"
       ]
     }
   ]
