@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T08:13:33+08:00",
+  "updated_at": "2026-12-27T11:23:58+08:00",
   "issues": [
     {
       "issue_no": 4,
       "date": "2026-12-27",
       "weekday": "日",
-      "generated_at": "2026-12-27T08:13:33+08:00",
+      "generated_at": "2026-12-27T11:23:58+08:00",
       "sections": {
         "featured": [
           {
@@ -28,8 +28,8 @@
             "detail_url": "./event/22439.html"
           },
           {
-            "id": "news-b6e4fc7d",
-            "title": "【即時情報】「星巴克買1送1」12/28快閃1天，週一好友分享日星巴克大杯飲料免費多一杯",
+            "id": "news-33a44210",
+            "title": "【即時情報】星巴克明天買一送一！12/28週一限定「好友分享日」，大杯飲料免費多一杯",
             "brand": "星巴克",
             "deadline": "2026/12/30",
             "remaining_days": 3,
@@ -41,8 +41,8 @@
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQamJybE1DdlVrajJJRUdzX1M2bzFIY2hDVmJQdEZFakxqOE8zNHdyU1dzby0xdUdDajRFUUZSeUU0bXQ2ODJwU2hzbzFmMEJ3Qk5SRDIxekNHbEdfX2k3OUlUUkdRNTlOanhPOHN5TEg2RlplUFY1aWVkdThwVkl3Z2FNSlZWUUhzbDlzcUp4ZWt1QmVu?oc=5",
-            "detail_url": "./event/news-b6e4fc7d.html"
+            "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQS2hmYko4b1MyQ1hnbjR3Rjh6ZFRSS2NrYTVySW5JM3ZsSDA4OUQzbm1UXzEzSWxyYkRiWGlsTWJCZS13dXNvZmRvdmhkZlhxcm5IZGd4czN2dGlIdUZ2UVpCWWcyajE5STVQbndMdDhrYnlHcHQwWUszZDBINVRoQWZUUkdqODA?oc=5",
+            "detail_url": "./event/news-33a44210.html"
           },
           {
             "id": "news-0fba6a4e",
@@ -79,24 +79,6 @@
             "detail_url": "./event/news-6b98f3bf.html"
           },
           {
-            "id": "news-7da7f405",
-            "title": "【即時情報】平安夜優惠2026！7-11買1送1、CoCo珍奶「39元」",
-            "brand": "7-11",
-            "deadline": "2026/12/30",
-            "remaining_days": 3,
-            "tags": [
-              "買一送一",
-              "熱門好康",
-              "每週特價"
-            ],
-            "prizes": [
-              "每日即時優惠情報"
-            ],
-            "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOR0tMemVITGpTZ2JfX3NCVzE0VVFGSEtPYUJ0RF9xMWluQk43RGhCVUFoM0Z6NW8zSEdZam9scGtVNGRjbmhpNlFKVFRvLVRFeTMxUWk2NmNWblZRQXhEeFd0cWh3RkU0TlYxOHdHWkpJQTZhME5iVWxfdFUyNW5wVVBqVXRYYmhYWEZLbmFWejBFb196bWszSTY1cVcwMkJ2Y2JaU3Y2STM5dmZENzNDdzhOdk92dWlHQ2xhMDR1b2MxM1FBTTBUaUN4LWsxUU1JdTVMV1RvdGk2ejF6aHdHeUZXZjM3bmpVX2Rid1RHR0w4djlEZlVrRWl1eEJXMXF0cllJa25mRndoT1U?oc=5",
-            "detail_url": "./event/news-7da7f405.html"
-          },
-          {
             "id": "news-b5e8eb6e",
             "title": "【即時情報】聖誕速食優惠懶人包！達美樂、麥當勞買一送一 7大品牌優惠一次看｜熱門話題",
             "brand": "麥當勞",
@@ -112,6 +94,23 @@
             "coupon_codes": [],
             "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0yX0hKaXhJQ2dMMERnblFSWDVJRnNjcm9pVzZ3ZkNLWWhoNXhRcENmQThGV2hfaTVOMF9zTk5VUWtyZDJiR1pOc2xtaFgtWm1sdndF?oc=5",
             "detail_url": "./event/news-b5e8eb6e.html"
+          },
+          {
+            "id": "news-426448e5",
+            "title": "【即時情報】聖誕節速食優惠》麥當勞買一送一、炸雞桶下殺 必勝客披薩省破千元",
+            "brand": "必勝客",
+            "deadline": "2026/12/30",
+            "remaining_days": 3,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "每日即時優惠情報"
+            ],
+            "coupon_codes": [],
+            "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5ndXR6R1pIVWhGTTFNZGROYm9DdnpRLWNsdTVQQUhLVUxhSlFKRlFrSXF1blN3T0FFaVJJay0zejFoT2RkbmxHRkxBWkpYdw?oc=5",
+            "detail_url": "./event/news-426448e5.html"
           }
         ],
         "coupons": [
@@ -203,7 +202,7 @@
         ],
         "flash": [
           {
-            "id": "epic-live-8144",
+            "id": "epic-live-7817",
             "title": "Epic Games 本週限時免費正版遊戲・《UNBEATABLE》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2026/12/27",
@@ -219,7 +218,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-8144.html"
+            "detail_url": "./event/epic-live-7817.html"
           },
           {
             "id": "dept-qsquare-4be88cdf",
@@ -294,7 +293,7 @@
         ],
         "free_draws": [
           {
-            "id": "epic-up-1159",
+            "id": "epic-up-9402",
             "title": "Epic Games 下週預告限時免費大作・《Mystery Game 12 - Holiday Sale 2026》即將登場 0元領取",
             "brand": "Epic Games",
             "deadline": "2026/12/28",
@@ -309,7 +308,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-up-1159.html"
+            "detail_url": "./event/epic-up-9402.html"
           },
           {
             "id": "ext-game-steam-01",
