@@ -1,15 +1,7 @@
 {
   "daily_idx": 3,
-  "post_count": 8,
+  "post_count": 9,
   "recent_ids": [
-    "news-e043d9a6",
-    "ext-tax-101",
-    "ext-supermarket-costco",
-    "news-03d3fbf4",
-    "ext-supermarket-carrefour",
-    "news-e043d9a6",
-    "news-7a08f673",
-    "dept-rss-5c193394",
     "dept-rss-bd45506e",
     "news-34c714ff",
     "news-882134af",
@@ -48,7 +40,28 @@
     "pay-pluspay-001",
     "news-948db73a",
     "news-b5e8eb6e",
-    "ext-fc-twcn-01"
+    "ext-fc-twcn-01",
+    "ext-bday-park-07",
+    "ext-bday-park-05",
+    "ext-bday-103",
+    "ext-bday-dine-03",
+    "ext-bday-dine-07",
+    "ext-mall-01",
+    "ext-bday-dine-02",
+    "ext-bday-ktv-01",
+    "ext-bday-104",
+    "ext-bday-ktv-02",
+    "ext-bday-life-03",
+    "ext-107",
+    "ext-pts-104",
+    "ext-game-ios-01",
+    "ext-109",
+    "22467",
+    "ext-pts-101",
+    "ext-hotpot-03",
+    "ext-tonkatsu-01",
+    "ext-grp-wowprime",
+    "ext-theme-west-01"
   ],
   "runs": [
     {
@@ -113,6 +126,15 @@
       "tpl": 10,
       "post_ids": [
         "1525736747285954_122112902547570853"
+      ]
+    },
+    {
+      "at": "2026-12-28 20:01",
+      "pillar": "m28",
+      "tpl": 8,
+      "post_ids": [
+        "1525736747285954_122113115379570853",
+        "1525736747285954_122113115475570853"
       ]
     }
   ]
