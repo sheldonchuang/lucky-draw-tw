@@ -1,32 +1,13 @@
 {
-  "updated_at": "2026-12-28T08:10:50+08:00",
+  "updated_at": "2026-12-28T11:56:59+08:00",
   "issues": [
     {
       "issue_no": 5,
       "date": "2026-12-28",
       "weekday": "一",
-      "generated_at": "2026-12-28T08:10:50+08:00",
+      "generated_at": "2026-12-28T11:56:59+08:00",
       "sections": {
         "featured": [
-          {
-            "id": "22439",
-            "title": "7-11抽獎遊戲電信預付卡儲值集點GO抽iPhone18",
-            "brand": "7-11",
-            "deadline": "2026/12/28",
-            "remaining_days": 0,
-            "tags": [
-              "超商專區",
-              "開蓋序號抽",
-              "限免遊戲",
-              "抽iPhone"
-            ],
-            "prizes": [
-              "官方大獎（詳見活動官網）"
-            ],
-            "coupon_codes": [],
-            "url": "https://www.7-11.com.tw/special/article_new.aspx?item=News_C020",
-            "detail_url": "./event/22439.html"
-          },
           {
             "id": "ext-bogo-tea-coco",
             "title": "CoCo 都可・每週三好友日「都可訂」線上領券指定飲品買一送一／第二杯 10 元",
@@ -63,8 +44,8 @@
             "detail_url": "./event/22523.html"
           },
           {
-            "id": "news-33a44210",
-            "title": "【即時情報】星巴克明天買一送一！12/28週一限定「好友分享日」，大杯飲料免費多一杯",
+            "id": "news-1c31c307",
+            "title": "【即時情報】星巴克買一送一最後１天！紫耀抹茶、草莓優格星冰樂開賣，星沁爽99元倒數",
             "brand": "星巴克",
             "deadline": "2026/12/31",
             "remaining_days": 3,
@@ -76,12 +57,29 @@
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQS2hmYko4b1MyQ1hnbjR3Rjh6ZFRSS2NrYTVySW5JM3ZsSDA4OUQzbm1UXzEzSWxyYkRiWGlsTWJCZS13dXNvZmRvdmhkZlhxcm5IZGd4czN2dGlIdUZ2UVpCWWcyajE5STVQbndMdDhrYnlHcHQwWUszZDBINVRoQWZUUkdqODA?oc=5",
-            "detail_url": "./event/news-33a44210.html"
+            "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9FZ1JKNHhySmJVMEdoWkc2blNEcUE0bU1Yb2hTMnNOanByOW14QnNxSkZmVjdzVl9sZDY4S1NlRk5sR20tajVQek1wZkhHRWdCVFVSWA?oc=5",
+            "detail_url": "./event/news-1c31c307.html"
           },
           {
-            "id": "news-ae670007",
-            "title": "【即時情報】CoCo買一送一！一日快閃「粉角奶茶」兩杯只要60元，一月加碼這3款任選2杯80元|美食",
+            "id": "news-f2c6b807",
+            "title": "【即時情報】麥當勞「中薯買一送一」！免費送大薯、薯餅、飲料，「五七地瓜球」只要50元",
+            "brand": "麥當勞",
+            "deadline": "2026/12/31",
+            "remaining_days": 3,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "每日即時優惠情報"
+            ],
+            "coupon_codes": [],
+            "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8wTVV5a1FPLU5fMEhWVlJoRFpMcVc3QXhEQ1dYbWtLa3RsWEtpUk11LVA2NW1xcXlySVpjTHRyNnpiWk00eFB0bVA2Ylduc09ydXM1UA?oc=5",
+            "detail_url": "./event/news-f2c6b807.html"
+          },
+          {
+            "id": "news-d3bd4650",
+            "title": "【即時情報】聖誕連假吃什麼？麥當勞買一送一、肯德基分享桶399元、CoCo珍奶39元！10大速食＋手搖優惠懶人包",
             "brand": "CoCo",
             "deadline": "2026/12/31",
             "remaining_days": 3,
@@ -93,13 +91,13 @@
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE40b05CamhtOGNVSlRWRTVfT3FLZDFvUVktTEdoQ3g0UlBKdFZvc1BDMzdiUVJOQ2oxVEp3dkJhQzYwdDV0T1pkMklzdzZ5dkJiaFA2Tjc4dG1PRlNIU3c?oc=5",
-            "detail_url": "./event/news-ae670007.html"
+            "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOXhoNjdIMUc4OGFGSkFCR21jc3F0ajBmdnM0VGRTVXY2Wl9NLVE5ZjZKSXFBZHhpYnBnR0NPZHpLY0xpWWZ0X0twdmttZXV4RjZsWFVaOGRUa3N1NWZzM3dJMVN1d2xoV1MzemVZYUFaWmowZ3UtSGZySGhFbVJsR19mNjc1ejFfRlZxeXNUbFpEanVHZFhKVkdGTUNzVWJpS2pocnQwYWxiNnZIZmRYVk1uU1ZOUk0?oc=5",
+            "detail_url": "./event/news-d3bd4650.html"
           },
           {
-            "id": "news-0fba6a4e",
-            "title": "【即時情報】2026手搖飲連假優惠總整理！ CoCo珍奶39元一路喝到跨年可不可指定飲品享第二杯6折｜熱門話題",
-            "brand": "CoCo",
+            "id": "news-426448e5",
+            "title": "【即時情報】聖誕節速食優惠》麥當勞買一送一、炸雞桶下殺 必勝客披薩省破千元",
+            "brand": "必勝客",
             "deadline": "2026/12/31",
             "remaining_days": 3,
             "tags": [
@@ -110,8 +108,8 @@
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5CTkhSWG5YSEdXRG5yR09talF2MEl2U2JZaE5Gdy1pcWZpZUl0NlY5eWlUZnRoWkVqa3Z5akhzM2pPU2thWG11YklSbGxxckZyNTA4?oc=5",
-            "detail_url": "./event/news-0fba6a4e.html"
+            "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5ndXR6R1pIVWhGTTFNZGROYm9DdnpRLWNsdTVQQUhLVUxhSlFKRlFrSXF1blN3T0FFaVJJay0zejFoT2RkbmxHRkxBWkpYdw?oc=5",
+            "detail_url": "./event/news-426448e5.html"
           }
         ],
         "coupons": [
@@ -203,7 +201,7 @@
         ],
         "flash": [
           {
-            "id": "epic-live-2640",
+            "id": "epic-live-2861",
             "title": "Epic Games 本週限時免費正版遊戲・《Monument Valley 3》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2026/12/28",
@@ -219,24 +217,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-2640.html"
-          },
-          {
-            "id": "dept-sogo-home-26091815502326",
-            "title": "【遠東 SOGO 全台】HAPPY GO Pay 週年慶首四日期間回饋",
-            "brand": "遠東 SOGO",
-            "deadline": "2026/12/28",
-            "remaining_days": 0,
-            "tags": [
-              "百貨公告",
-              "熱門好康"
-            ],
-            "prizes": [
-              "百貨會員／滿額好康優惠"
-            ],
-            "coupon_codes": [],
-            "url": "https://info.sogo.com.tw/home/news/26091815502326",
-            "detail_url": "./event/dept-sogo-home-26091815502326.html"
+            "detail_url": "./event/epic-live-2861.html"
           },
           {
             "id": "dept-rss-920f5952",
@@ -288,11 +269,30 @@
             "coupon_codes": [],
             "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE42ZVZ0MC1VMzJxNHJoM2EtZ2M4d1pza2twLXowUGRBaEZBZnptRVV3SkwtSDBtLVRHUDZBWVlhZGs5TWhZNi1KQWdfdTBCSnFZcnRCbzBKc1l6QmNkNHgyTmdrSlbSAWpBVV95cUxOUXlwanYzQlRtWmFfWWVaR21BeEVKRGZjY1Q2U1ZLQmZ5NXpVRmNoXzlncTV5dlVBX0ZqTkV4bzhvdmdMTmppZmJCVXAtYkZndW92eEZPbWIweElqYjBrQUtZMF9BUEJ4eXdR?oc=5",
             "detail_url": "./event/dept-rss-ab461f0c.html"
+          },
+          {
+            "id": "22439",
+            "title": "7-11抽獎遊戲電信預付卡儲值集點GO抽iPhone18",
+            "brand": "7-11",
+            "deadline": "2026/12/28",
+            "remaining_days": 0,
+            "tags": [
+              "超商專區",
+              "開蓋序號抽",
+              "限免遊戲",
+              "抽iPhone"
+            ],
+            "prizes": [
+              "官方大獎（詳見活動官網）"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.7-11.com.tw/special/article_new.aspx?item=News_C020",
+            "detail_url": "./event/22439.html"
           }
         ],
         "free_draws": [
           {
-            "id": "epic-up-40",
+            "id": "epic-up-4053",
             "title": "Epic Games 下週預告限時免費大作・《Mystery Game 13 - Holiday Sale 2026》即將登場 0元領取",
             "brand": "Epic Games",
             "deadline": "2026/12/29",
@@ -307,7 +307,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-up-40.html"
+            "detail_url": "./event/epic-up-4053.html"
           },
           {
             "id": "ext-pts-101",
