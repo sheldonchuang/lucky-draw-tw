@@ -4411,9 +4411,9 @@ ${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部�
         id: 'gh_token',
         name: 'GH_TOKEN',
         usage: 'Cloudflare Worker 準點觸發用',
-        typeLabel: 'GitHub PAT（2026-12-02 建立，預設 30 天）',
-        expiresAt: '2027-01-01',
-        renewDays: 30,
+        typeLabel: 'GitHub PAT（2026-12-28 更新，永不過期）',
+        expiresAt: null,
+        renewDays: 0,
         renewUrl: 'https://github.com/settings/tokens',
         renewHint: 'GitHub Tokens',
         targetUrl: 'https://dash.cloudflare.com/',
@@ -4505,6 +4505,9 @@ ${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部�
         let expiresAt = hasOverride ? overrides[meta.id].expiresAt : meta.expiresAt;
         if (hasOverride && meta.expiresAt && expiresAt && expiresAt < meta.expiresAt) {
           expiresAt = meta.expiresAt;
+        }
+        if (hasOverride && meta.expiresAt === null && expiresAt && expiresAt <= '2027-01-01') {
+          expiresAt = null;
         }
         const expDate = expiresAt ? parseLocalDateOnly(expiresAt) : null;
 
