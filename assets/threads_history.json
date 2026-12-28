@@ -1,19 +1,5 @@
 {
   "recent_ids": [
-    "news-e043d9a6",
-    "ext-tax-101",
-    "ext-supermarket-costco",
-    "news-03d3fbf4",
-    "ext-supermarket-carrefour",
-    "news-e043d9a6",
-    "news-7a08f673",
-    "dept-rss-5c193394",
-    "dept-rss-bd45506e",
-    "22502",
-    "news-7e42d331",
-    "22499",
-    "ext-hotpot-02",
-    "ext-grp-tofu",
     "ext-pts-101",
     "22477",
     "22508",
@@ -52,9 +38,30 @@
     "news-0fba6a4e",
     "news-948db73a",
     "ext-fc-twcn-01",
-    "ext-bogo-103"
+    "ext-bogo-103",
+    "ext-bday-park-02",
+    "ext-bday-park-06",
+    "ext-bday-park-03",
+    "ext-bday-dine-03",
+    "ext-pasta-01",
+    "ext-bday-101",
+    "ext-hotpot-03",
+    "ext-bday-104",
+    "ext-bday-ktv-02",
+    "ext-bday-life-01",
+    "ext-bday-cafe-01",
+    "ext-pts-104",
+    "ext-game-ios-01",
+    "ext-107",
+    "ext-109",
+    "22467",
+    "epic-live-2861",
+    "epic-up-4053",
+    "ext-pts-102",
+    "ext-hotpot-03",
+    "ext-grp-eatogether"
   ],
-  "post_count": 10,
+  "post_count": 11,
   "daily_idx": 5,
   "runs": [
     {
@@ -125,6 +132,14 @@
       "pillar": "sun",
       "threads": [
         "每週日｜12/28~1/1 上班族生存日曆"
+      ]
+    },
+    {
+      "at": "2026-12-28 20:01",
+      "pillar": "m28",
+      "threads": [
+        "每月28號｜1月壽星免費吃喝清單",
+        "每月28號｜1月免消費大獎Top10"
       ]
     }
   ]
