@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-30T00:10:11+08:00",
+  "updated_at": "2026-12-30T06:11:42+08:00",
   "issues": [
     {
       "issue_no": 7,
       "date": "2026-12-30",
       "weekday": "三",
-      "generated_at": "2026-12-30T00:10:11+08:00",
+      "generated_at": "2026-12-30T06:11:42+08:00",
       "sections": {
         "featured": [
           {
@@ -24,6 +24,24 @@
             "coupon_codes": [],
             "url": "https://www.facebook.com/share/p/1KDxPzu5dv/",
             "detail_url": "./event/22523.html"
+          },
+          {
+            "id": "dept-rss-b851ea97",
+            "title": "【遠東 SOGO】TWG Tea 茶香馬卡龍買一送一倒數中！平均每顆不到 43 元！忠孝 SOGO 等 4 間門市一次看",
+            "brand": "遠東 SOGO",
+            "deadline": "2026/12/31",
+            "remaining_days": 1,
+            "tags": [
+              "買一送一",
+              "百貨公告",
+              "熱門好康"
+            ],
+            "prizes": [
+              "送一倒數中！平均每顆不到 43 元！忠孝 SOGO 等 4"
+            ],
+            "coupon_codes": [],
+            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5HdnlESlp1VnVxam92Zll4TGlmS2pvNGQ0b3hTSExXanVpdXdhVm5VUkk1NF94eURYdi02b2h5WFpsZHJmQXUtR1E2RThvREZaczRhWk1QajdocFk?oc=5",
+            "detail_url": "./event/dept-rss-b851ea97.html"
           },
           {
             "id": "ext-tax-104",
@@ -96,24 +114,6 @@
             "coupon_codes": [],
             "url": "https://www.louisacoffee.co/",
             "detail_url": "./event/ext-bogo-coffee-02.html"
-          },
-          {
-            "id": "ext-bogo-tea-01",
-            "title": "知名手搖飲聯合買一送一（CoCo都可 / 迷客夏 / 珍煮丹 / 麻古茶坊）・週三好友日與線上點餐領券特惠",
-            "brand": "手搖飲聯合",
-            "deadline": "2026/12/31",
-            "remaining_days": 1,
-            "tags": [
-              "買一送一",
-              "熱門好康"
-            ],
-            "prizes": [
-              "CoCo 週三好友日買一送一 / 領券折價",
-              "迷客夏／珍煮丹線上訂餐折價券"
-            ],
-            "coupon_codes": [],
-            "url": "https://order.nidin.shop/",
-            "detail_url": "./event/ext-bogo-tea-01.html"
           }
         ],
         "coupons": [
@@ -201,27 +201,6 @@
             ],
             "url": "https://www.foodpanda.com.tw/",
             "detail_url": "./event/delivery-foodpanda-pro-dec2026.html"
-          },
-          {
-            "id": "news-1c47331b",
-            "title": "【即時情報】【肯德基免費點心】foodpanda 自取輸入「肯德基請你吃」：蛋撻＋小薯＋小杯綠茶，12/30 23:59 前領取攻略",
-            "brand": "肯德基",
-            "deadline": "2027/01/01",
-            "remaining_days": 2,
-            "tags": [
-              "熱門好康"
-            ],
-            "prizes": [
-              "每日即時優惠情報"
-            ],
-            "coupon_codes": [
-              {
-                "code": "肯德基請你吃",
-                "desc": "【即時情報】【肯德基免費點心】foodpanda 自取輸入「肯德基請你吃」：蛋撻＋小薯＋小杯綠茶，12/30 23:59"
-              }
-            ],
-            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpaUV5MmJ3eFpieUZVcGptbHBCcUx1NVhKbE9NSkhnUnJkeXE5Mm15b2NSS0xzTXl0aUdOREthQzJaTTNDamcwUm9YVG5DRHRjeTNYbmF3VVNyWGFFekHSAWNBVV95cUxQTGsxU3ZtNDJuT0xyV1FMb1Uyd3N6MTFZNmNxWXhYRTB5NXVJM1FTTmxXblJ0YjBuNmoxNHNfR3IxbUNwNjdVeGkxLXZlZUpsS3hsLVNLejhlQkwweFJiNDBPam8?oc=5",
-            "detail_url": "./event/news-1c47331b.html"
           }
         ],
         "flash": [
