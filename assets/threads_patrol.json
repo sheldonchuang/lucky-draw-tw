@@ -1,87 +1,87 @@
 {
-  "date": "2026-12-28",
-  "updated_at": "2026-12-28T22:42:17+08:00",
+  "date": "2026-12-29",
+  "updated_at": "2026-12-29T13:30:59+08:00",
   "schedule": "每日 13:30 (台灣時間)",
   "themes": [
     {
       "key": "drinks",
       "label": "訂飲料",
       "emoji": "🧋",
-      "query": "訂飲料 優惠",
-      "threads_search_url": "https://www.threads.com/search?q=%E8%A8%82%E9%A3%B2%E6%96%99%20%E5%84%AA%E6%83%A0&serp_type=recent",
+      "query": "手搖飲 買一送一",
+      "threads_search_url": "https://www.threads.com/search?q=%E6%89%8B%E6%90%96%E9%A3%B2%20%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "ext-bogo-tea-macu",
-        "title": "麻古茶坊 / 珍煮丹 / 可不可熟成紅茶・LINE 會員領券買一送一＆你訂線上點餐折扣",
-        "brand": "麻古/珍煮丹/可不可",
+        "id": "ext-bogo-tea-milksha",
+        "title": "迷客夏 Milksha・迷點線上訂餐會員禮＆週三週五指定飲品優惠・點數折現金",
+        "brand": "迷客夏",
         "deadline": "2026/12/31"
       },
       "landing_url": "https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol",
-      "reply_text": "最近手搖控可以順手領這波「麻古茶坊 / 珍煮丹 / 可不可熟成紅茶・LINE 會員領券買一送一＆你訂線上點餐折…」（活動到 2026/12/31）：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
+      "reply_text": "剛好看到今天「迷客夏 Milksha・迷點線上訂餐會員禮＆週三週五指定飲品優惠・點數折現金」有優惠，喝飲料前可以先看一下～\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
     },
     {
       "key": "coffee",
       "label": "咖啡",
       "emoji": "☕",
-      "query": "星巴克 買一送一",
-      "threads_search_url": "https://www.threads.com/search?q=%E6%98%9F%E5%B7%B4%E5%85%8B%20%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80&serp_type=recent",
+      "query": "超商 咖啡 買一送一",
+      "threads_search_url": "https://www.threads.com/search?q=%E8%B6%85%E5%95%86%20%E5%92%96%E5%95%A1%20%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "ext-bogo-coffee-02",
-        "title": "路易莎咖啡 Louisa Coffee・黑卡會員專屬月度優惠・指定精品手沖 / 拿鐵享 85 折優惠券與 11 點前早餐超值折抵",
-        "brand": "路易莎咖啡",
+        "id": "ext-108",
+        "title": "全家便利商店 FamilyMart App 每日簽到免消費免費抽百杯特濃拿鐵與點數大獎",
+        "brand": "全家",
         "deadline": "2026/12/31"
       },
       "landing_url": "https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol",
-      "reply_text": "今天需要咖啡續命的話，這波「路易莎咖啡 Louisa Coffee・黑卡會員專屬月度優惠・指定精品手沖 / 拿鐵…」剛好有活動：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
+      "reply_text": "路過提醒一下，「全家便利商店 FamilyMart App 每日簽到免消費免費抽百杯特濃拿鐵與點數大…」目前還有（到 2026/12/31），買之前可以先確認～\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
     },
     {
       "key": "fastfood",
       "label": "速食優惠",
       "emoji": "🍔",
-      "query": "肯德基 優惠",
-      "threads_search_url": "https://www.threads.com/search?q=%E8%82%AF%E5%BE%B7%E5%9F%BA%20%E5%84%AA%E6%83%A0&serp_type=recent",
+      "query": "必勝客 優惠",
+      "threads_search_url": "https://www.threads.com/search?q=%E5%BF%85%E5%8B%9D%E5%AE%A2%20%E5%84%AA%E6%83%A0&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "delivery-foodpanda-monthly",
-        "title": "foodpanda 12月外送優惠碼＆pandamart 熊貓超市折價券・每日限量領",
+        "id": "delivery-foodpanda-pro-dec2026",
+        "title": "foodpanda PRO 12月連續三波免費領・輸入優惠碼享拉亞漢堡／NU PASTA／吉野家免費吃",
         "brand": "foodpanda",
         "deadline": "2026/12/31"
       },
       "landing_url": "https://luckygo-b74.pages.dev/coupons.html?utm_source=threads_patrol",
-      "reply_text": "吃速食別直接原價點～今天整理到「foodpanda 12月外送優惠碼＆pandamart 熊貓超市折價券・每日限量領」，折扣碼都幫放好在這：\n👉 https://luckygo-b74.pages.dev/coupons.html?utm_source=threads_patrol"
+      "reply_text": "剛好有看到「foodpanda PRO 12月連續三波免費領・輸入優惠碼享拉亞漢堡／NU PAS…」這檔優惠，順手分享給有需要的脆友：\n👉 https://luckygo-b74.pages.dev/coupons.html?utm_source=threads_patrol"
     },
     {
       "key": "restaurant",
       "label": "連鎖餐廳優惠",
       "emoji": "🍽️",
-      "query": "餐廳 優惠",
-      "threads_search_url": "https://www.threads.com/search?q=%E9%A4%90%E5%BB%B3%20%E5%84%AA%E6%83%A0&serp_type=recent",
+      "query": "壽司郎 優惠",
+      "threads_search_url": "https://www.threads.com/search?q=%E5%A3%BD%E5%8F%B8%E9%83%8E%20%E5%84%AA%E6%83%A0&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "ext-bbq-01",
-        "title": "乾杯燒肉 / 老乾杯・KANPAI GO！CLUB 會員入會禮＆當月壽星贈精緻肉品・八點乾杯免費續杯",
-        "brand": "乾杯集團",
+        "id": "ext-bbq-02",
+        "title": "燒肉Like / 原燒 Oh my!原燒・會員入會免費贈肉盤＆單人燒肉加菜券・王品瘋美食壽星禮",
+        "brand": "燒肉Like/原燒",
         "deadline": "2026/12/31"
       },
       "landing_url": "https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol",
-      "reply_text": "分享這檔餐飲優惠「乾杯燒肉 / 老乾杯・KANPAI GO！CLUB 會員入會禮＆當月壽星贈精緻肉品・…」，我把今天全台連鎖餐廳折扣都彙整在這了：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
+      "reply_text": "最近聚餐可以參考這波「燒肉Like / 原燒 Oh my!原燒・會員入會免費贈肉盤＆單人燒肉加菜券・王品瘋…」，活動到 2026/12/31 止：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
     },
     {
       "key": "games",
       "label": "遊戲限時免費",
       "emoji": "🎮",
-      "query": "Steam 限免",
-      "threads_search_url": "https://www.threads.com/search?q=Steam%20%E9%99%90%E5%85%8D&serp_type=recent",
+      "query": "Epic 免費遊戲",
+      "threads_search_url": "https://www.threads.com/search?q=Epic%20%E5%85%8D%E8%B2%BB%E9%81%8A%E6%88%B2&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "epic-up-4053",
-        "title": "Epic Games 下週預告限時免費大作・《Mystery Game 13 - Holiday Sale 2026》即將登場 0元領取",
-        "brand": "Epic Games",
-        "deadline": "2026/12/29"
+        "id": "ext-game-android-01",
+        "title": "Google Play 商店・本週特選付費 Android 手遊 0 元限免・原價 70~210 元正版手遊免破解直接入庫",
+        "brand": "Google Play",
+        "deadline": "2027/01/04"
       },
       "landing_url": "https://luckygo-b74.pages.dev/?tag=%E9%99%90%E5%85%8D%E9%81%8A%E6%88%B2&utm_source=threads_patrol",
-      "reply_text": "還沒領的記得去入庫！這波「Epic Games 下週預告限時免費大作・《Mystery Game 13 - H…」期限只到 2026/12/29：\n👉 https://luckygo-b74.pages.dev/?tag=%E9%99%90%E5%85%8D%E9%81%8A%E6%88%B2&utm_source=threads_patrol"
+      "reply_text": "今天限免清單剛好有「Google Play 商店・本週特選付費 Android 手遊 0 元限免・原價 …」，怕漏掉的話這邊有隨時更新整理：\n👉 https://luckygo-b74.pages.dev/?tag=%E9%99%90%E5%85%8D%E9%81%8A%E6%88%B2&utm_source=threads_patrol"
     }
   ]
 }
