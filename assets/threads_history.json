@@ -1,8 +1,5 @@
 {
   "recent_ids": [
-    "ext-pts-101",
-    "22477",
-    "22508",
     "22369",
     "news-be2a57a2",
     "news-621a2324",
@@ -59,10 +56,13 @@
     "epic-up-4053",
     "ext-pts-102",
     "ext-hotpot-03",
-    "ext-grp-eatogether"
+    "ext-grp-eatogether",
+    "ext-game-android-02",
+    "ext-game-android-01",
+    "ext-game-gog-01"
   ],
-  "post_count": 11,
-  "daily_idx": 5,
+  "post_count": 12,
+  "daily_idx": 6,
   "runs": [
     {
       "at": "2026-12-04 10:04",
@@ -140,6 +140,13 @@
       "threads": [
         "每月28號｜1月壽星免費吃喝清單",
         "每月28號｜1月免消費大獎Top10"
+      ]
+    },
+    {
+      "at": "2026-12-29 12:03",
+      "pillar": "daily",
+      "threads": [
+        "每週二三輪流範本｜範本六：PC／雙平台手遊限免喜加一"
       ]
     }
   ]
