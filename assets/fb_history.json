@@ -1,9 +1,7 @@
 {
-  "daily_idx": 3,
-  "post_count": 9,
+  "daily_idx": 4,
+  "post_count": 10,
   "recent_ids": [
-    "dept-rss-bd45506e",
-    "news-34c714ff",
     "news-882134af",
     "news-b22374e0",
     "ext-supermarket-pxmart",
@@ -61,7 +59,9 @@
     "ext-hotpot-03",
     "ext-tonkatsu-01",
     "ext-grp-wowprime",
-    "ext-theme-west-01"
+    "ext-theme-west-01",
+    "ext-sushi-02",
+    "22477"
   ],
   "runs": [
     {
@@ -135,6 +135,14 @@
       "post_ids": [
         "1525736747285954_122113115379570853",
         "1525736747285954_122113115475570853"
+      ]
+    },
+    {
+      "at": "2026-12-29 11:31",
+      "pillar": "daily",
+      "tpl": 4,
+      "post_ids": [
+        "1525736747285954_122113314633570853"
       ]
     }
   ]
