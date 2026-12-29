@@ -1,6 +1,6 @@
 [
   {
-    "id": "epic-live-4806",
+    "id": "epic-live-477",
     "title": "Epic Games 本週限時免費正版遊戲・《Alien: Isolation》0元永久入庫收藏",
     "brand": "Epic Games",
     "tags": [
@@ -292,6 +292,399 @@
     "officialUrl": "",
     "entry_types": [
       "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tp1-26110909550756",
+    "title": "【SOGO 台北忠孝館】2026年12月國泰世華CUBE信用卡加碼活動",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北忠孝館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[SOGO 台北忠孝館] 步驟1：CUBE JCB卡友選擇JCB冬日遊權益（不分級享基本3.5%小樹點回饋）｜或CUBE信用卡友選擇樂饗購權益享最高3.3%(Level 3)小樹點回饋｜步驟2：領取「遠東SOGO加碼優惠券」（再享+0.5%回饋）",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26110909545756311.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tp1/news/26110909550756",
+    "officialUrl": "https://info.sogo.com.tw/tp1/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tp2-26110909580203",
+    "title": "【SOGO 台北復興館】2026年12月國泰世華CUBE信用卡加碼活動",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北復興館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[SOGO 台北復興館] 步驟1：CUBE JCB卡友選擇JCB冬日遊權益（不分級享基本3.5%小樹點回饋）｜或CUBE信用卡友選擇樂饗購權益享最高3.3%(Level 3)小樹點回饋｜步驟2：領取「遠東SOGO加碼優惠券」（再享+0.5%回饋）",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26110909574711011.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tp2/news/26110909580203",
+    "officialUrl": "https://info.sogo.com.tw/tp2/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tm-26110315292307",
+    "title": "【SOGO 台北天母館】2026年12月國泰世華CUBE信用卡加碼活動",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北天母館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[SOGO 台北天母館] 步驟1：CUBE JCB卡友選擇JCB冬日遊權益（不分級享基本3.5%小樹點回饋）｜或CUBE信用卡友選擇樂饗購權益享最高3.3%(Level 3)小樹點回饋｜步驟2：領取「遠東SOGO加碼優惠券」（再享+0.5%回饋）",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26110303285893511.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tm/news/26110315292307",
+    "officialUrl": "https://info.sogo.com.tw/tm/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-zl-26110910053470",
+    "title": "【SOGO 中壢店】2026年12月國泰世華CUBE信用卡加碼活動",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 中壢店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[SOGO 中壢店] 步驟1：CUBE JCB卡友選擇JCB冬日遊權益（不分級享基本3.5%小樹點回饋）｜或CUBE信用卡友選擇樂饗購權益享最高3.3%(Level 3)小樹點回饋｜步驟2：領取「遠東SOGO加碼優惠券」（再享+0.5%回饋）",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26110910045443101.jpg",
+    "activityUrl": "https://info.sogo.com.tw/zl/news/26110910053470",
+    "officialUrl": "https://info.sogo.com.tw/zl/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-hcbc-26110910090503",
+    "title": "【SOGO 新竹店】2026年12月國泰世華CUBE信用卡加碼活動",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 新竹店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[SOGO 新竹店] 步驟1：CUBE JCB卡友選擇JCB冬日遊權益（不分級享基本3.5%小樹點回饋）｜或CUBE信用卡友選擇樂饗購權益享最高3.3%(Level 3)小樹點回饋｜步驟2：領取「遠東SOGO加碼優惠券」（再享+0.5%回饋）",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26110910084666201.jpg",
+    "activityUrl": "https://info.sogo.com.tw/hcbc/news/26110910090503",
+    "officialUrl": "https://info.sogo.com.tw/hcbc/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-ks-26110910114012",
+    "title": "【SOGO 高雄店】2026年12月國泰世華CUBE信用卡加碼活動",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 高雄店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[SOGO 高雄店] 步驟1：CUBE JCB卡友選擇JCB冬日遊權益（不分級享基本3.5%小樹點回饋）｜或CUBE信用卡友選擇樂饗購權益享最高3.3%(Level 3)小樹點回饋｜步驟2：領取「遠東SOGO加碼優惠券」（再享+0.5%回饋）",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26110910110868711.jpg",
+    "activityUrl": "https://info.sogo.com.tw/ks/news/26110910114012",
+    "officialUrl": "https://info.sogo.com.tw/ks/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-home-26112012100409",
+    "title": "【遠東 SOGO 全台】2026線上愛心捐點活動-點點傳愛・童享未來",
+    "brand": "遠東 SOGO",
+    "dept_branch": "遠東 SOGO 全台",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[遠東 SOGO 全台] 活動期間，邀請APP會員一起暖心做公益，幫助弱勢家庭～開啟APP進入『愛心捐點』，線上捐贈快樂購點數150點，即可獲得「50元折價券」2張。｜活動所得快樂購點數轉換成現金後，全數捐贈予瑪利亞基金會『0-3歲瑪利寶寶極早期療育服務計畫』專案，幫助弱勢兒童生活所需，守護小朋友快樂幸福成長茁壯。(本活動捐贈金額以實際兌換的HappyGo點數金額進行捐贈)｜指定期間持券至SOGO全台各店或Garden City大巨蛋店指定專櫃，可享單筆消費250元(含以上)，立即折抵50元之優惠。每",
+    "prizes": [
+      "兌換的HappyGo點數金額進行捐贈)"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26112012181018011.jpg",
+    "activityUrl": "https://info.sogo.com.tw/home/news/26112012100409",
+    "officialUrl": "https://info.sogo.com.tw/home/newslist",
+    "entry_types": [
+      "邀請好友",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-home-26091815134472",
+    "title": "【遠東 SOGO 全台】Happy GO Pay 單筆滿額5倍贈",
+    "brand": "遠東 SOGO",
+    "dept_branch": "遠東 SOGO 全台",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/10/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[遠東 SOGO 全台] 全台各店 Happy GO Pay 單筆滿額5倍贈｜●活動內容：活動期間內於SOGO百貨使用HAPPY GO Pay符合下列活動條件即享HAPPY GO點數回饋｜※配合銀行：遠銀、台新(已兌換完畢)、第一、滙豐",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26092205014849211.jpg",
+    "activityUrl": "https://info.sogo.com.tw/home/news/26091815134472",
+    "officialUrl": "https://info.sogo.com.tw/home/newslist",
+    "entry_types": [
+      "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-home-25121113565353",
+    "title": "【遠東 SOGO 全台】2026年度銀行刷卡【3期／5期／6期‧分期0利率】",
+    "brand": "遠東 SOGO",
+    "dept_branch": "遠東 SOGO 全台",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/01/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[遠東 SOGO 全台] 單筆滿3,000元(含)以上，即可辦理3期免息分期零利率優惠；｜單筆滿5,000元(含)以上，即可辦理5期免息分期零利率優惠；｜單筆滿6,000元(含)以上，即可辦理6期免息分期零利率優惠。",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2025/25121102123569011.jpg",
+    "activityUrl": "https://info.sogo.com.tw/home/news/25121113565353",
+    "officialUrl": "https://info.sogo.com.tw/home/newslist",
+    "entry_types": [
+      "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-f04fdb23",
+    "title": "【新光三越 全台】新光三越使用運動幣「添裝備」、「做運動」最高可抵500元",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 全台",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/03/01 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[新光三越 全台] 新光三越使用運動幣「添裝備」、「做運動」最高可抵500元",
+    "prizes": [
+      "最高可抵500元 新光三越使用運動幣「添裝備」、「做運動」最"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/0525/ed7c316b-ddfe-4983-a319-65f7973eb4be.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/wh260224plus01",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-2d65c362",
+    "title": "【新光三越 桃園站前店】WN 耶誕甜品推薦",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 桃園站前店",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/12/23 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[新光三越 桃園站前店] 耶誕甜品推薦-COLDSTONE、31冰淇淋、春水堂、鬍子茶、HAPPY FARMER",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1223/933c830d-5561-4b17-8526-770c9d014a90.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/171/20261223000003",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-472594ee",
+    "title": "【新光三越 桃園站前店】WN 歲末歡聚 | 餐廳訂位",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 桃園站前店",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/12/23 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[新光三越 桃園站前店] 六大人氣美食品牌齊聚一堂，打造歲末最豐盛的歡聚饗宴！從饗食天堂的多元自助美味、瓦城的經典泰式風味、時時香的創意中式料理、勝博殿的日式炸豬排、燒肉SMILE的熱情燒肉，到點點心的各式精緻港點，讓每一刻都充滿幸福滋味。無論是家人團圓、好友相聚，或年末聚餐，都能享受豐盛佳餚與療癒點心，一起分享美食、舉杯歡聚，為這一年留下最美味的回憶！",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1223/68bf8e6e-2902-4784-bd34-86a6b4422173.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/171/20261223000004",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "分享打卡"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-68922367",
+    "title": "【新光三越 SKM Park】新光三越臺北車站 星願奇蹟之森",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/11/18 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[新光三越 SKM Park] 星願奇蹟之森",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1119/4d8754f4-2368-49d5-8168-f470c205fe02.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/112/2026111001",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-ecb02eab",
+    "title": "【新光三越 SKM Park】Merry食刻｜臺北車站人氣餐廳搶先訂",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/11/18 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[新光三越 SKM Park] 異國大餐、冬日鍋物、限定甜點與微醺派對，派對大餐×交換禮物一站購足",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1212/a0f87820-cc80-442a-89bf-01d855f48a5d.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/112/20261112003",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-98be144b",
+    "title": "【新光三越 高雄左營店】NEW OPEN 新櫃登場｜強檔美食",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 高雄左營店",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/11/08 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[新光三越 高雄左營店] 人氣美食再添新亮點！多家話題餐飲品牌，為您的味蕾帶來全新享受。",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/0713/b63c551c-554e-4c63-81a4-1dbca7e1e5bb.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/351/20261108001new",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-87cd68aa",
+    "title": "【新光三越 台北信義新天地、新光三越 SKM Park】2026年耶誕禮物不踩雷！台北信義新天地嚴選30款新光三越必買推薦",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台北信義新天地、新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/13 ~ 2026/12/31",
+    "deadline": "2026/12/31",
+    "qualification": "[新光三越 台北信義新天地、新光三越 SKM Park] 還在煩惱2026聖誕交換禮物買什麼？新光三越台北信義新天地精選30樣今年必買推薦！ 依預算與送禮對象分類，網羅高CP值實用小物、冬季限定彩妝與人氣甜點禮盒。不用再一家家慢慢逛，跟著這份2026耶誕禮物攻略精準下手，讓你成為全場最會挑禮物的耶誕老人！",
+    "prizes": [
+      "送禮對象分類"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1214/2725a59d-12d7-4e5a-a8ad-5e503c194988.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/123/xinyi-xmas-gift-2026",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
     ],
     "is_expired": false
   },
@@ -3693,6 +4086,28 @@
     "is_expired": false
   },
   {
+    "id": "news-1de494f7",
+    "title": "【即時情報】「咖啡優惠」年底倒數！星巴克套餐164元起只到今天",
+    "brand": "星巴克",
+    "tags": [
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/29 發布，追蹤至 2027/01/01)",
+    "deadline": "2027/01/01",
+    "qualification": "每日即時情報追蹤（2026/12/29 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE40elpzamNXazZXeTQybWJwdFNMQWJVNllWbUp3dzd3RDFtNHpzdmJCaDRySVdBbTZNNW5WNUtnUUdlVHFBZzBORXVVLVBCMGwxYVRScXFxcWpKSDBPeklUX09ob2c5RmRnZkUxdEo5RDg4R2tZOFZiRXRuMFJpUQ?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE40elpzamNXazZXeTQybWJwdFNMQWJVNllWbUp3dzd3RDFtNHpzdmJCaDRySVdBbTZNNW5WNUtnUUdlVHFBZzBORXVVLVBCMGwxYVRScXFxcWpKSDBPeklUX09ob2c5RmRnZkUxdEo5RDg4R2tZOFZiRXRuMFJpUQ?oc=5",
+    "promo_group": "drinks",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "news-ae670007",
     "title": "【即時情報】CoCo買一送一！一日快閃「粉角奶茶」兩杯只要60元，一月加碼這3款任選2杯80元|美食",
     "brand": "CoCo",
@@ -3717,28 +4132,6 @@
     "is_expired": false
   },
   {
-    "id": "news-ad5389a7",
-    "title": "【即時情報】星巴克 買 一 送 一 12月28日最後一個週一 uniopen卡友大杯優惠",
-    "brand": "星巴克",
-    "tags": [
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/28 發布，追蹤至 2027/01/01)",
-    "deadline": "2027/01/01",
-    "qualification": "每日即時情報追蹤（2026/12/28 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5CMWR5TTZBZENCeVlRbU1GaVVKYVdtdnF3V21JNElwdHE0Q0Yycktvck1ZQ05aVDRfQUhNU0J4VkFwVzc0SGVqbFFiRExmbHc?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5CMWR5TTZBZENCeVlRbU1GaVVKYVdtdnF3V21JNElwdHE0Q0Yycktvck1ZQ05aVDRfQUhNU0J4VkFwVzc0SGVqbFFiRExmbHc?oc=5",
-    "promo_group": "drinks",
-    "entry_types": [
-      "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
     "id": "news-1db2013c",
     "title": "【即時情報】麥當勞、拿坡里買一送一！８間「跨年速食優惠」必收，肯德基送６顆蛋塔",
     "brand": "肯德基",
@@ -3759,6 +4152,34 @@
     "entry_types": [
       "追蹤帳號",
       "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "news-1c47331b",
+    "title": "【即時情報】【肯德基免費點心】foodpanda 自取輸入「肯德基請你吃」：蛋撻＋小薯＋小杯綠茶，12/30 23:59 前領取攻略",
+    "brand": "肯德基",
+    "tags": [
+      "熱門好康"
+    ],
+    "time": "即時追蹤 (12/29 發布，追蹤至 2027/01/01)",
+    "deadline": "2027/01/01",
+    "qualification": "每日即時情報追蹤（2026/12/29 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "prizes": [
+      "每日即時優惠情報"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpaUV5MmJ3eFpieUZVcGptbHBCcUx1NVhKbE9NSkhnUnJkeXE5Mm15b2NSS0xzTXl0aUdOREthQzJaTTNDamcwUm9YVG5DRHRjeTNYbmF3VVNyWGFFekHSAWNBVV95cUxQTGsxU3ZtNDJuT0xyV1FMb1Uyd3N6MTFZNmNxWXhYRTB5NXVJM1FTTmxXblJ0YjBuNmoxNHNfR3IxbUNwNjdVeGkxLXZlZUpsS3hsLVNLejhlQkwweFJiNDBPam8?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpaUV5MmJ3eFpieUZVcGptbHBCcUx1NVhKbE9NSkhnUnJkeXE5Mm15b2NSS0xzTXl0aUdOREthQzJaTTNDamcwUm9YVG5DRHRjeTNYbmF3VVNyWGFFekHSAWNBVV95cUxQTGsxU3ZtNDJuT0xyV1FMb1Uyd3N6MTFZNmNxWXhYRTB5NXVJM1FTTmxXblJ0YjBuNmoxNHNfR3IxbUNwNjdVeGkxLXZlZUpsS3hsLVNLejhlQkwweFJiNDBPam8?oc=5",
+    "promo_group": "fastfood",
+    "entry_types": [
+      "追蹤帳號"
+    ],
+    "coupon_codes": [
+      {
+        "code": "肯德基請你吃",
+        "desc": "【即時情報】【肯德基免費點心】foodpanda 自取輸入「肯德基請你吃」：蛋撻＋小薯＋小杯綠茶，12/30 23:59"
+      }
     ],
     "is_expired": false
   },
@@ -3985,7 +4406,7 @@
     ],
     "time": "即時追蹤 (12/28 發布，追蹤至 2027/01/01)",
     "deadline": "2027/01/01",
-    "qualification": "每日即時情報追蹤（2026/12/28 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 3 篇同檔期媒體報導，避免重複洗版）",
+    "qualification": "每日即時情報追蹤（2026/12/28 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 4 篇同檔期媒體報導，避免重複洗版）",
     "prizes": [
       "每日即時優惠情報"
     ],
@@ -4119,6 +4540,31 @@
     "is_expired": false
   },
   {
+    "id": "dept-sogo-ks-26113017293658",
+    "title": "【SOGO 高雄店】跨年慶特別加碼",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 高雄店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/19 ~ 2027/01/01",
+    "deadline": "2027/01/01",
+    "qualification": "[SOGO 高雄店] 兌換方式：APP線上兌換｜當日滿3,000元送300元電子抵用券｜單筆滿5,000元送400元電子抵用券",
+    "prizes": [
+      "滿3,000元送300元電子抵用券"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26120110371326411.jpg",
+    "activityUrl": "https://info.sogo.com.tw/ks/news/26113017293658",
+    "officialUrl": "https://info.sogo.com.tw/ks/newslist",
+    "entry_types": [
+      "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "dept-rss-dbfd5728",
     "title": "【誠品生活】會員專區",
     "brand": "誠品生活",
@@ -4137,6 +4583,225 @@
     "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
     "activityUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPTW04NFhVS3JzR09EcTVqVWdZdnlKTDVoWTFGVzFqWjhPX1E2NkcteUUyZ3dodFNWeThUbjE1WnlDOENrQU5BZ20wU0t0RzBMVjlLem9PWk1ROHFoa3hwR0VKbTBFRXViY2tfZ1VwQ09hZktic0duYWN6MmpzLWFUTjd2MGpITXRYblVscmIzVHZmelVjX2RvaHB3?oc=5",
     "officialUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPTW04NFhVS3JzR09EcTVqVWdZdnlKTDVoWTFGVzFqWjhPX1E2NkcteUUyZ3dodFNWeThUbjE1WnlDOENrQU5BZ20wU0t0RzBMVjlLem9PWk1ROHFoa3hwR0VKbTBFRXViY2tfZ1VwQ09hZktic0duYWN6MmpzLWFUTjd2MGpITXRYblVscmIzVHZmelVjX2RvaHB3?oc=5",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-a5885c1c",
+    "title": "【新光三越 SKM Park】聖誕聚餐推薦｜台北車站 2F 美食暖心登場",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/11/18 ~ 2027/01/02",
+    "deadline": "2027/01/02",
+    "qualification": "[新光三越 SKM Park] 聖誕節即將到來，聚餐行程準備好了嗎？從熱騰騰的酸菜魚、道地韓式料理，到日式拉麵與豐盛海鮮鍋物，台北車站 2F 精選人氣美食，推出聖誕限定套餐與冬季推薦餐點。不論是好友相聚、情侶約會，還是家人團圓，都能找到最適合的節慶美味！",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1212/9cee9a0a-494f-4834-9b35-b9cb2a8392cf.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/112/20261128001",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tp1-26110709311428",
+    "title": "【SOGO 台北忠孝館】歡新快樂送400元折價券",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北忠孝館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/17 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[SOGO 台北忠孝館] 歡新快樂送200元折價券｜活動期間下載APP並註冊會員成功(含活動前已註冊之指定APP會員)，即可獲得「忠孝館200元電子折價券」｜限指定專櫃，消費單筆3,000元(含)現折200元1張(單筆消費限用一張，本券不予以累折及轉贈)",
+    "prizes": [
+      "百貨會員／滿額好康優惠"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26111811544309211.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tp1/news/26110709311428",
+    "officialUrl": "https://info.sogo.com.tw/tp1/newslist",
+    "entry_types": [
+      "註冊會員",
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tm-26111918214922",
+    "title": "【SOGO 台北天母館】遠東快樂信用卡4%購物金",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北天母館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/21 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[SOGO 台北天母館] 兌換地點：APP線上兌換或4F全館贈獎處兌換｜活動期間持遠東快樂信用卡當日單卡累積消費滿10,000元(含)以上，即可兌換4% 『SOGO電子抵用券』壹份。｜2、領取銀行贈品需憑台灣地區發行之銀行信用卡及當日同卡號簽帳單、電子發票及銷貨明細，贈品限刷卡消費當日兌換，逾期恕無法兌換，如電子發票、銷貨明細、簽單遺失，恕無法參加本活動。",
+    "prizes": [
+      "兌換或4F全館贈獎處兌換"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26112704584803701.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tm/news/26111918214922",
+    "officialUrl": "https://info.sogo.com.tw/tm/newslist",
+    "entry_types": [
+      "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tm-26111918342047",
+    "title": "【SOGO 台北天母館】樂享耶誕 銀行獻禮",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北天母館",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/14 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[SOGO 台北天母館] 兌換地點：APP線上兌換或至4F全館贈獎處｜活動期間刷指定銀行信用卡，當日單卡達指定門檻，即可兌換「SOGO電子商品券」壹份。｜(每卡/每日限兌換壹份，不得跨門檻兌換，超過金額恕無法累積兌換。)",
+    "prizes": [
+      "兌換或至4F全館贈獎處"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26112407240707401.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tm/news/26111918342047",
+    "officialUrl": "https://info.sogo.com.tw/tm/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-hcbc-26120318091629",
+    "title": "【SOGO 新竹店】全館來店禮",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 新竹店",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/17 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[SOGO 新竹店] 兌換地點：3F贈獎處｜活動方式：活動期間於SOGO百貨新竹店使用APP會員QR CODE(20084開頭卡號)消費集點當日單筆滿500元(含)以上，即可兌換「DiCOV香檬氣泡水」壹瓶。(限量2,000瓶)｜1.活動期間每人/每壹APP帳號/每張發票限兌換壹份，恕不累贈，APP畫面翻拍截圖無效，為維護來店領取顧客之權益，恕不接受代領。",
+    "prizes": [
+      "即可兌換「DiCOV香檬氣泡水」"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26120811032800511.jpg",
+    "activityUrl": "https://info.sogo.com.tw/hcbc/news/26120318091629",
+    "officialUrl": "https://info.sogo.com.tw/hcbc/newslist",
+    "entry_types": [
+      "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-4802ae17",
+    "title": "【新光三越 桃園站前店】會員獨享 點數盛典",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 桃園站前店",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/14 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[新光三越 桃園站前店] 安排一場藝文展覽，享受不同的視覺體驗，或是兌換美味小點心犒賞自己，現在就扣點兌換！",
+    "prizes": [
+      "新光三越 品牌優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1215/ddfaa54a-d49a-4bef-a559-2f39e2385417.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/171/20261215002",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-db14684e",
+    "title": "【新光三越 台北站前店、新光三越 SKM Park】2026跨年慶｜跨年歡慶卡友禮🎁",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台北站前店、新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/15 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[新光三越 台北站前店、新光三越 SKM Park] 2026跨年慶｜跨年歡慶卡友禮🎁",
+    "prizes": [
+      "新光三越 點數優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1216/8afcf612-bd05-46e0-a182-4d36face1e8b.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/111/20261112000-2",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-730b5ed7",
+    "title": "【新光三越 台北站前店、新光三越 SKM Park】2026跨年慶｜迎新歡慶 跨年慶點",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台北站前店、新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/15 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[新光三越 台北站前店、新光三越 SKM Park] 2026跨年慶｜迎新歡慶 跨年慶點",
+    "prizes": [
+      "新光三越 點數優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1215/d83e0711-bc5a-4f5c-876a-33881916c680.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/111/202612150002",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-29d917b7",
+    "title": "【新光三越 台北南西店、新光三越 SKM Park】(2026跨年慶)南西獨家｜會員獨享卡友禮",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台北南西店、新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/18 ~ 2027/01/03",
+    "deadline": "2027/01/03",
+    "qualification": "[新光三越 台北南西店、新光三越 SKM Park] (2026跨年慶)南西獨家｜會員獨享卡友禮",
+    "prizes": [
+      "新光三越 贈獎優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1215/ede274ad-940a-4293-a30e-34ecfb9ba4eb.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/101/2026121503",
+    "officialUrl": "https://www.skm.com.tw/eventz",
     "entry_types": [
       "免消費"
     ],
@@ -4518,6 +5183,31 @@
     "is_expired": false
   },
   {
+    "id": "dept-skm-bcc94c79",
+    "title": "【新光三越 台北站前店、新光三越 SKM Park】【得獎公告】2026週年慶｜集章抽萬點skm points!",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台北站前店、新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康",
+      "大獎抽獎"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/25 ~ 2027/01/09",
+    "deadline": "2027/01/09",
+    "qualification": "[新光三越 台北站前店、新光三越 SKM Park] 【得獎公告】2026週年慶｜集章抽萬點skm points!",
+    "prizes": [
+      "抽萬點skm points"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1228/1bc1297d-2582-415c-808f-0f2f16bdaf04.png.webp",
+    "activityUrl": "https://www.skm.com.tw/page/111/202612180001",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "dept-rss-9aafe91d",
     "title": "【誠品生活】2026 書店浪漫紀行～海外篇～｜大阪正和堂書店特製書衣組贈送活動",
     "brand": "誠品生活",
@@ -4842,6 +5532,54 @@
     "is_expired": false
   },
   {
+    "id": "dept-sogo-tp2-26113017541186",
+    "title": "【SOGO 台北復興館】WINTER SALE 銀行獻禮",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北復興館",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/28 ~ 2027/01/18",
+    "deadline": "2027/01/18",
+    "qualification": "[SOGO 台北復興館] 兌換地點：APP兌換 或 忠孝館12F／復興館9F贈獎處｜活動期間持指定銀行信用卡，當日當館單卡刷卡消費達指定門檻，即可兌換「SOGO電子商品券」壹份。｜※每卡／每日／每館限兌換壹份，不得跨門檻／跨館兌換，超過金額恕無法累積兌換。",
+    "prizes": [
+      "兌換 或 忠孝館12F／復興館9F贈獎處"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26120903011949211.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tp2/news/26113017541186",
+    "officialUrl": "https://info.sogo.com.tw/tp2/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-zl-26122117004516",
+    "title": "【SOGO 中壢店】WINTER SALE 銀行獻禮",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 中壢店",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/28 ~ 2027/01/18",
+    "deadline": "2027/01/18",
+    "qualification": "[SOGO 中壢店] 活動地點：APP線上兌換｜活動期間持指定銀行信用卡，當日當店單卡刷卡消費達指定門檻，即可兌換「SOGO電子商品券」壹份。｜※ 每卡／每日／每店限兌換壹份，不得跨門檻／跨店兌換，超過金額恕無法累積兌換。※ 各銀行電子商品券數量有限，兌完為止。",
+    "prizes": [
+      "即可兌換「SOGO電子商品券」"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26122105254050501.jpg",
+    "activityUrl": "https://info.sogo.com.tw/zl/news/26122117004516",
+    "officialUrl": "https://info.sogo.com.tw/zl/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "22487",
     "title": "爭鮮抽獎歡慶爭鮮官方LINE上線抽iPhone Duo",
     "brand": "爭鮮",
@@ -4931,6 +5669,31 @@
     "entry_types": [
       "小遊戲",
       "消費登錄"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-630c755d",
+    "title": "【新光三越 台北信義新天地、新光三越 SKM Park】美麗台信義獨家全新登場 A11！",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台北信義新天地、新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康",
+      "大獎抽獎"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/23 ~ 2027/01/31",
+    "deadline": "2027/01/31",
+    "qualification": "[新光三越 台北信義新天地、新光三越 SKM Park] beauty STAGE 美麗台信義獨家全新登場 A11！匯聚國際專櫃彩妝、日韓人氣保養及話題美妝品牌，打造自由探索、自在試妝的質感美妝空間。開幕更推出限定優惠、獨家好禮及 FEniX 一日店長活動，邀你走進新光三越 A11 B1F，發掘專屬自己的美麗靈感，綻放自信光彩！",
+    "prizes": [
+      "新光三越 品牌優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1227/4b5b9b03-c04b-4f6c-81bc-7da8975eec04.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/121/20261230beautySTAGE",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
     ],
     "is_expired": false
   },
@@ -5518,6 +6281,131 @@
     "is_expired": false
   },
   {
+    "id": "dept-sogo-tp1-26121410492073",
+    "title": "【SOGO 台北忠孝館】中國信託SOGO聯名卡餐飲加碼",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北忠孝館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2027/01/01 ~ 2027/03/31",
+    "deadline": "2027/03/31",
+    "qualification": "[SOGO 台北忠孝館] 活動方式：當日當館刷聯名卡單卡於指定餐廳/美食街(不含銘店/超市)累積滿600元贈SOGO 45元電子抵用券。｜(每卡/每日/每館限兌換壹份，恕不累贈，全台限量10,000份，數量有限贈完為止)。｜兌換方式：APP兌換或忠孝館12F/復興館9F贈獎處",
+    "prizes": [
+      "兌換壹份，恕不累贈，全台限量10,000份，數量有限贈完為止"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26121410494513801.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tp1/news/26121410492073",
+    "officialUrl": "https://info.sogo.com.tw/tp1/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-tp2-26121411402791",
+    "title": "【SOGO 台北復興館】中國信託SOGO聯名卡餐飲加碼",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 台北復興館",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2027/01/01 ~ 2027/03/31",
+    "deadline": "2027/03/31",
+    "qualification": "[SOGO 台北復興館] 活動方式：當日當館刷聯名卡單卡於指定餐廳/美食街(不含銘店/超市)累積滿600元贈SOGO 45元電子抵用券。｜(每卡/每日/每館限兌換壹份，恕不累贈，全台限量10,000份，數量有限贈完為止)。｜兌換方式：APP兌換或忠孝館12F/復興館9F贈獎處",
+    "prizes": [
+      "兌換壹份，恕不累贈，全台限量10,000份，數量有限贈完為止"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26121411405495401.jpg",
+    "activityUrl": "https://info.sogo.com.tw/tp2/news/26121411402791",
+    "officialUrl": "https://info.sogo.com.tw/tp2/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-zl-26121711002580",
+    "title": "【SOGO 中壢店】中信SOGO聯名卡餐飲加碼",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 中壢店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2027/01/01 ~ 2027/03/31",
+    "deadline": "2027/03/31",
+    "qualification": "[SOGO 中壢店] 兌換方式：APP兌換｜活動方式：當日於中壢店刷聯名卡單卡於指定餐廳/美食街(不含銘店/超市)累積滿600元贈SOGO 45元電子抵用券｜(每卡/每日/每店限兌換壹份，恕不累贈，每月全台限量10,000份，數量有限贈完為止)。",
+    "prizes": [
+      "兌換壹份，恕不累贈，每月全台限量10,000份，數量有限贈完"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26121711020865901.jpg",
+    "activityUrl": "https://info.sogo.com.tw/zl/news/26121711002580",
+    "officialUrl": "https://info.sogo.com.tw/zl/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-hcbc-26121412192999",
+    "title": "【SOGO 新竹店】中國信託SOGO聯名卡餐飲加碼",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 新竹店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2027/01/01 ~ 2027/03/31",
+    "deadline": "2027/03/31",
+    "qualification": "[SOGO 新竹店] 活動方式：當日當店刷聯名卡單卡於指定餐廳/輕食累積滿600元贈SOGO45元電子抵用券。｜(每卡/每日/每店限兌換壹份，恕不累贈，全台限量10,000份，數量有限贈完為止)。｜兌換方式：APP線上兌換",
+    "prizes": [
+      "兌換壹份，恕不累贈，全台限量10,000份，數量有限贈完為止"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26121412183948801.jpg",
+    "activityUrl": "https://info.sogo.com.tw/hcbc/news/26121412192999",
+    "officialUrl": "https://info.sogo.com.tw/hcbc/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-sogo-ks-26121412005781",
+    "title": "【SOGO 高雄店】中國信託SOGO聯名卡餐飲加碼",
+    "brand": "遠東 SOGO",
+    "dept_branch": "SOGO 高雄店",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2027/01/01 ~ 2027/03/31",
+    "deadline": "2027/03/31",
+    "qualification": "[SOGO 高雄店] 兌換方式：APP兌換｜活動方式：當日刷中國信託SOGO聯名卡單卡於指定餐廳/美食街(不含銘店/超商)累積滿600元贈SOGO 45元電子抵用券｜(每卡/每日限兌換壹份，恕不累贈，每月全台限量10,000份，數量有限贈完為止)。",
+    "prizes": [
+      "兌換壹份，恕不累贈，每月全台限量10,000份，數量有限贈完"
+    ],
+    "imageUrl": "https://photo.sogo.com.tw/Content/Upload/images/_upload_2026/26121412020390111.jpg",
+    "activityUrl": "https://info.sogo.com.tw/ks/news/26121412005781",
+    "officialUrl": "https://info.sogo.com.tw/ks/newslist",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "ext-106",
     "title": "金車伯朗咖啡40週年慶・登錄發票抽歐洲奢華雙人遊與精品家電",
     "brand": "金車伯朗",
@@ -5608,6 +6496,54 @@
     "is_expired": false
   },
   {
+    "id": "dept-skm-ea4fc0f9",
+    "title": "【新光三越 全台】美食碼上點",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 全台",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/12/21 ~ 2027/04/30",
+    "deadline": "2027/04/30",
+    "qualification": "[新光三越 全台] 美食碼上點全新推出！桌邊掃碼，立即點餐，超快速、超方便、超省時",
+    "prizes": [
+      "新光三越 卡友優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1217/4ab1fbae-2d01-4de4-968c-038fffe0846c.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/wh261217plus01",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-b0c0fc7a",
+    "title": "【新光三越 台北信義新天地、新光三越 SKM Park】GIMME MORE！探索健康料理的無限可能",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 台北信義新天地、新光三越 SKM Park",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/11/28 ~ 2027/05/28",
+    "deadline": "2027/05/28",
+    "qualification": "[新光三越 台北信義新天地、新光三越 SKM Park] GIMME由雄獅集團旗下餐飲事業欣食旅打造，延續 gonna 共樂遊的飲食理念，秉持「Eat Healthy, Stay Happy」的精神，將健康食材與創意料理融入日常。",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1121/6855866b-2eb3-47f7-bd7a-486887ae5243.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/122/GIMME",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
     "id": "22452",
     "title": "交通部觀光署觀光亮點獎抽五星級住宿、萬元旅遊金",
     "brand": "交通部",
@@ -5624,6 +6560,55 @@
     "imageUrl": "https://onelife.tw/img/a/22452b.jpg",
     "activityUrl": "https://100spotlights.taiwan.net.tw/",
     "officialUrl": "https://www.motc.gov.tw/",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-6ec4db28",
+    "title": "【新光三越 全台】聯名卡專屬優惠",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 全台",
+    "tags": [
+      "買一送一",
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2024/01/01 ~ 2027/12/31",
+    "deadline": "2027/12/31",
+    "qualification": "[新光三越 全台] 持新光三越聯名卡於全台新光三越百貨公司消費，一般商品平時可享 9 折或 95 折優惠(公賣品、特價品、及部分商品及專櫃除外)，特賣期間部份商品可再享 95 折(不得與貴賓卡優惠合併使用)。",
+    "prizes": [
+      "折或 95 折優惠(公賣品、特價品、及部分商品及專櫃除外)"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/0716/1ec5cb55-99b1-4967-bd31-aa22eabd1942.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/MxBDAAAAxA",
+    "officialUrl": "https://www.skm.com.tw/eventz",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-skm-dedf2bef",
+    "title": "【新光三越 全台】食堂 Please：Sam 在上菜！",
+    "brand": "新光三越",
+    "dept_branch": "新光三越 全台",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "restaurant",
+    "time": "2026/05/14 ~ 2027/12/31",
+    "deadline": "2027/12/31",
+    "qualification": "[新光三越 全台] 黑白大廚 Sam Kim 首次來台開桌！",
+    "prizes": [
+      "新光三越 美食優惠"
+    ],
+    "imageUrl": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1223/5638be04-99a6-4c2d-968d-e72c23999bc1.jpg.webp",
+    "activityUrl": "https://www.skm.com.tw/page/MxBFABAHxA",
+    "officialUrl": "https://www.skm.com.tw/eventz",
     "entry_types": [
       "免消費"
     ],

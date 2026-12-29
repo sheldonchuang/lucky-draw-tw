@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-29T08:37:01+08:00",
+  "updated_at": "2026-12-29T13:18:08+08:00",
   "issues": [
     {
       "issue_no": 6,
       "date": "2026-12-29",
       "weekday": "二",
-      "generated_at": "2026-12-29T08:37:01+08:00",
+      "generated_at": "2026-12-29T13:18:08+08:00",
       "sections": {
         "featured": [
           {
@@ -44,8 +44,8 @@
             "detail_url": "./event/22523.html"
           },
           {
-            "id": "dept-rss-24321a25",
-            "title": "【遠東 SOGO】SOGO 大巨蛋感謝慶！會員享 3200 元電子折價券、美食買一送一、三麗鷗消費禮一次看",
+            "id": "dept-sogo-tp1-26110909550756",
+            "title": "【SOGO 台北忠孝館】2026年12月國泰世華CUBE信用卡加碼活動",
             "brand": "遠東 SOGO",
             "deadline": "2026/12/31",
             "remaining_days": 2,
@@ -55,15 +55,15 @@
               "熱門好康"
             ],
             "prizes": [
-              "送一、三麗鷗消費禮一次看"
+              "百貨會員／滿額好康優惠"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8wbXg3N2ZORnlpaDVSQ01Oa1g1cEhEa3Q3bDZjMC1ZcDZONVN0bDVrYWRrR2pPWUpsOTNoV0RNU21tdG90cUp3SjNCbVk0RFp1MHBJTVZYVUdzZnM?oc=5",
-            "detail_url": "./event/dept-rss-24321a25.html"
+            "url": "https://info.sogo.com.tw/tp1/news/26110909550756",
+            "detail_url": "./event/dept-sogo-tp1-26110909550756.html"
           },
           {
-            "id": "dept-rss-b851ea97",
-            "title": "【遠東 SOGO】TWG Tea 茶香馬卡龍買一送一倒數中！平均每顆不到 43 元！忠孝 SOGO 等 4 間門市一次看",
+            "id": "dept-sogo-tp2-26110909580203",
+            "title": "【SOGO 台北復興館】2026年12月國泰世華CUBE信用卡加碼活動",
             "brand": "遠東 SOGO",
             "deadline": "2026/12/31",
             "remaining_days": 2,
@@ -73,47 +73,47 @@
               "熱門好康"
             ],
             "prizes": [
-              "送一倒數中！平均每顆不到 43 元！忠孝 SOGO 等 4"
+              "百貨會員／滿額好康優惠"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5HdnlESlp1VnVxam92Zll4TGlmS2pvNGQ0b3hTSExXanVpdXdhVm5VUkk1NF94eURYdi02b2h5WFpsZHJmQXUtR1E2RThvREZaczRhWk1QajdocFk?oc=5",
-            "detail_url": "./event/dept-rss-b851ea97.html"
+            "url": "https://info.sogo.com.tw/tp2/news/26110909580203",
+            "detail_url": "./event/dept-sogo-tp2-26110909580203.html"
           },
           {
-            "id": "ext-tax-104",
-            "title": "財政部北區國稅局・e化納稅雲端發票換好禮・線上指定張數兌換超商商品卡",
-            "brand": "財政部國稅局",
+            "id": "dept-sogo-tm-26110315292307",
+            "title": "【SOGO 台北天母館】2026年12月國泰世華CUBE信用卡加碼活動",
+            "brand": "遠東 SOGO",
             "deadline": "2026/12/31",
             "remaining_days": 2,
             "tags": [
-              "發票換禮券",
-              "超商專區"
+              "買一送一",
+              "百貨公告",
+              "熱門好康"
             ],
             "prizes": [
-              "7-11 統一超商 100 元商品卡",
-              "全家 100 元禮物卡"
+              "百貨會員／滿額好康優惠"
             ],
             "coupon_codes": [],
-            "url": "https://www.ntbna.gov.tw/",
-            "detail_url": "./event/ext-tax-104.html"
+            "url": "https://info.sogo.com.tw/tm/news/26110315292307",
+            "detail_url": "./event/dept-sogo-tm-26110315292307.html"
           },
           {
-            "id": "ext-tax-105",
-            "title": "高雄市稅捐稽徵處・愛心雲端發票兌換超商商品卡與家樂福提貨券",
-            "brand": "高雄市稅捐處",
+            "id": "dept-sogo-zl-26110910053470",
+            "title": "【SOGO 中壢店】2026年12月國泰世華CUBE信用卡加碼活動",
+            "brand": "遠東 SOGO",
             "deadline": "2026/12/31",
             "remaining_days": 2,
             "tags": [
-              "發票換禮券",
-              "超商專區"
+              "買一送一",
+              "百貨公告",
+              "熱門好康"
             ],
             "prizes": [
-              "7-11/全家百元商品卡",
-              "家樂福百元提貨券"
+              "百貨會員／滿額好康優惠"
             ],
             "coupon_codes": [],
-            "url": "https://www.kctax.gov.tw/",
-            "detail_url": "./event/ext-tax-105.html"
+            "url": "https://info.sogo.com.tw/zl/news/26110910053470",
+            "detail_url": "./event/dept-sogo-zl-26110910053470.html"
           }
         ],
         "coupons": [
@@ -201,11 +201,32 @@
             ],
             "url": "https://www.foodpanda.com.tw/",
             "detail_url": "./event/delivery-foodpanda-pro-dec2026.html"
+          },
+          {
+            "id": "news-1c47331b",
+            "title": "【即時情報】【肯德基免費點心】foodpanda 自取輸入「肯德基請你吃」：蛋撻＋小薯＋小杯綠茶，12/30 23:59 前領取攻略",
+            "brand": "肯德基",
+            "deadline": "2027/01/01",
+            "remaining_days": 3,
+            "tags": [
+              "熱門好康"
+            ],
+            "prizes": [
+              "每日即時優惠情報"
+            ],
+            "coupon_codes": [
+              {
+                "code": "肯德基請你吃",
+                "desc": "【即時情報】【肯德基免費點心】foodpanda 自取輸入「肯德基請你吃」：蛋撻＋小薯＋小杯綠茶，12/30 23:59"
+              }
+            ],
+            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpaUV5MmJ3eFpieUZVcGptbHBCcUx1NVhKbE9NSkhnUnJkeXE5Mm15b2NSS0xzTXl0aUdOREthQzJaTTNDamcwUm9YVG5DRHRjeTNYbmF3VVNyWGFFekHSAWNBVV95cUxQTGsxU3ZtNDJuT0xyV1FMb1Uyd3N6MTFZNmNxWXhYRTB5NXVJM1FTTmxXblJ0YjBuNmoxNHNfR3IxbUNwNjdVeGkxLXZlZUpsS3hsLVNLejhlQkwweFJiNDBPam8?oc=5",
+            "detail_url": "./event/news-1c47331b.html"
           }
         ],
         "flash": [
           {
-            "id": "epic-live-4806",
+            "id": "epic-live-477",
             "title": "Epic Games 本週限時免費正版遊戲・《Alien: Isolation》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2026/12/29",
@@ -221,7 +242,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-4806.html"
+            "detail_url": "./event/epic-live-477.html"
           },
           {
             "id": "dept-rss-4205913e",
