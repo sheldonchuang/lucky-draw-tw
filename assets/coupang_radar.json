@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T20:38:13+08:00",
-  "date": "2026-12-29 20:38",
+  "updated_at": "2026-12-30T05:15:22+08:00",
+  "date": "2026-12-30 05:15",
   "count": 3,
   "shortcuts": [
     {
@@ -31,6 +31,14 @@
       "source": "PTT 省錢板",
       "category": "標錯價/Bug價",
       "price_badge": "4280元",
+      "published_at": "2026-12-30"
+    },
+    {
+      "title": "Naver祭物流費降16.9%優惠，與Coupang賣家爭奪戰白熱化",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1FaEdOZUZHdkdnN0RFMURaR3JueUI0YWdQNWlabXA3dm9YSFJDaS1CQXJVc2lSa2lZc0lDeVk1U3JGeG13OGhvTnlFRmZlbUc0S05DZjM0cFBNM0NPdzlHV3lvSHJsLU1hYVZNWkVWYzNEXzl0NmtNRGNn?oc=5",
+      "source": "即時省錢情報",
+      "category": "綜合低價",
+      "price_badge": "即時低價",
       "published_at": "2026-12-29"
     },
     {
@@ -39,14 +47,6 @@
       "source": "即時省錢情報",
       "category": "標錯價/Bug價",
       "price_badge": "1元",
-      "published_at": "2026-12-28"
-    },
-    {
-      "title": "酷澎箱購提神飲料推薦：UCC黑咖啡、拿鐵、蠻牛優惠省錢攻略",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1sU3FnUVFQdEJScUhOaWN5UGNERlBrNkp3UEphV2RNVnFHdHVJUDdGajQySVpROWMyQW5KM3B2Uy1QTEVRZ1BLNFJOblNzeXQxUTg3SFZFNTh6RENyMmfSAWNBVV95cUxOZS0yQUhFWFJkUk5IQmxxV0xCQm1FV3lhTnBiYkJqYzBVNDFQckdYSjlOZXFKZ0RPb2FyY0VvTFJKQjhPRkZCenZVMDZEUFgtVUxMU2trc0pFNkVsSm1ON2dVWlU?oc=5",
-      "source": "即時省錢情報",
-      "category": "食品飲料",
-      "price_badge": "即時低價",
       "published_at": "2026-12-28"
     }
   ]
