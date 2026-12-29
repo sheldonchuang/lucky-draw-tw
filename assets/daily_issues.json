@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-29T08:13:51+08:00",
+  "updated_at": "2026-12-29T08:37:01+08:00",
   "issues": [
     {
       "issue_no": 6,
       "date": "2026-12-29",
       "weekday": "二",
-      "generated_at": "2026-12-29T08:13:51+08:00",
+      "generated_at": "2026-12-29T08:37:01+08:00",
       "sections": {
         "featured": [
           {
@@ -205,7 +205,7 @@
         ],
         "flash": [
           {
-            "id": "epic-live-390",
+            "id": "epic-live-4806",
             "title": "Epic Games 本週限時免費正版遊戲・《Alien: Isolation》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2026/12/29",
@@ -221,7 +221,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-390.html"
+            "detail_url": "./event/epic-live-4806.html"
           },
           {
             "id": "dept-rss-4205913e",
