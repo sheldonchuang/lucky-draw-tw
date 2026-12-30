@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-30T08:12:09+08:00",
+  "updated_at": "2026-12-30T12:09:49+08:00",
   "issues": [
     {
       "issue_no": 7,
       "date": "2026-12-30",
       "weekday": "三",
-      "generated_at": "2026-12-30T08:12:09+08:00",
+      "generated_at": "2026-12-30T12:09:49+08:00",
       "sections": {
         "featured": [
           {
-            "id": "dept-sogo-tm-26110315292307",
-            "title": "【SOGO 台北天母館】2026年12月國泰世華CUBE信用卡加碼活動",
+            "id": "dept-rss-b851ea97",
+            "title": "【遠東 SOGO】TWG Tea 茶香馬卡龍買一送一倒數中！平均每顆不到 43 元！忠孝 SOGO 等 4 間門市一次看",
             "brand": "遠東 SOGO",
             "deadline": "2026/12/31",
             "remaining_days": 1,
@@ -20,101 +20,101 @@
               "熱門好康"
             ],
             "prizes": [
-              "百貨會員／滿額好康優惠"
+              "送一倒數中！平均每顆不到 43 元！忠孝 SOGO 等 4"
             ],
             "coupon_codes": [],
-            "url": "https://info.sogo.com.tw/tm/news/26110315292307",
-            "detail_url": "./event/dept-sogo-tm-26110315292307.html"
+            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5HdnlESlp1VnVxam92Zll4TGlmS2pvNGQ0b3hTSExXanVpdXdhVm5VUkk1NF94eURYdi02b2h5WFpsZHJmQXUtR1E2RThvREZaczRhWk1QajdocFk?oc=5",
+            "detail_url": "./event/dept-rss-b851ea97.html"
           },
           {
-            "id": "dept-sogo-zl-26110910053470",
-            "title": "【SOGO 中壢店】2026年12月國泰世華CUBE信用卡加碼活動",
-            "brand": "遠東 SOGO",
+            "id": "ext-tax-104",
+            "title": "財政部北區國稅局・e化納稅雲端發票換好禮・線上指定張數兌換超商商品卡",
+            "brand": "財政部國稅局",
             "deadline": "2026/12/31",
             "remaining_days": 1,
             "tags": [
-              "買一送一",
-              "百貨公告",
-              "熱門好康"
+              "發票換禮券",
+              "超商專區"
             ],
             "prizes": [
-              "百貨會員／滿額好康優惠"
+              "7-11 統一超商 100 元商品卡",
+              "全家 100 元禮物卡"
             ],
             "coupon_codes": [],
-            "url": "https://info.sogo.com.tw/zl/news/26110910053470",
-            "detail_url": "./event/dept-sogo-zl-26110910053470.html"
+            "url": "https://www.ntbna.gov.tw/",
+            "detail_url": "./event/ext-tax-104.html"
           },
           {
-            "id": "dept-sogo-hcbc-26110910090503",
-            "title": "【SOGO 新竹店】2026年12月國泰世華CUBE信用卡加碼活動",
-            "brand": "遠東 SOGO",
+            "id": "ext-tax-105",
+            "title": "高雄市稅捐稽徵處・愛心雲端發票兌換超商商品卡與家樂福提貨券",
+            "brand": "高雄市稅捐處",
             "deadline": "2026/12/31",
             "remaining_days": 1,
             "tags": [
-              "買一送一",
-              "百貨公告",
-              "熱門好康"
+              "發票換禮券",
+              "超商專區"
             ],
             "prizes": [
-              "百貨會員／滿額好康優惠"
+              "7-11/全家百元商品卡",
+              "家樂福百元提貨券"
             ],
             "coupon_codes": [],
-            "url": "https://info.sogo.com.tw/hcbc/news/26110910090503",
-            "detail_url": "./event/dept-sogo-hcbc-26110910090503.html"
+            "url": "https://www.kctax.gov.tw/",
+            "detail_url": "./event/ext-tax-105.html"
           },
           {
-            "id": "dept-sogo-ks-26110910114012",
-            "title": "【SOGO 高雄店】2026年12月國泰世華CUBE信用卡加碼活動",
-            "brand": "遠東 SOGO",
+            "id": "ext-bogo-coffee-01",
+            "title": "伯朗咖啡館 Mr. Brown・每週一卡友日「全品項飲品買一送一」・香醇義式咖啡現省一杯",
+            "brand": "伯朗咖啡館",
             "deadline": "2026/12/31",
             "remaining_days": 1,
             "tags": [
               "買一送一",
-              "百貨公告",
               "熱門好康"
             ],
             "prizes": [
-              "百貨會員／滿額好康優惠"
+              "全品項飲品買一送一優惠",
+              "伯朗 Lounge 卡消費點數雙倍送"
             ],
             "coupon_codes": [],
-            "url": "https://info.sogo.com.tw/ks/news/26110910114012",
-            "detail_url": "./event/dept-sogo-ks-26110910114012.html"
+            "url": "https://www.mrbrown.com.tw/",
+            "detail_url": "./event/ext-bogo-coffee-01.html"
           },
           {
-            "id": "dept-sogo-home-26112012100409",
-            "title": "【遠東 SOGO 全台】2026線上愛心捐點活動-點點傳愛・童享未來",
-            "brand": "遠東 SOGO",
+            "id": "ext-bogo-coffee-02",
+            "title": "路易莎咖啡 Louisa Coffee・黑卡會員專屬月度優惠・指定精品手沖 / 拿鐵享 85 折優惠券與 11 點前早餐超值折抵",
+            "brand": "路易莎咖啡",
             "deadline": "2026/12/31",
             "remaining_days": 1,
             "tags": [
               "買一送一",
-              "百貨公告",
               "熱門好康"
             ],
             "prizes": [
-              "兌換的HappyGo點數金額進行捐贈)"
+              "指定精品手沖咖啡 85 折神券",
+              "11點前活力早餐組合折價券"
             ],
             "coupon_codes": [],
-            "url": "https://info.sogo.com.tw/home/news/26112012100409",
-            "detail_url": "./event/dept-sogo-home-26112012100409.html"
+            "url": "https://www.louisacoffee.co/",
+            "detail_url": "./event/ext-bogo-coffee-02.html"
           },
           {
-            "id": "dept-sogo-home-26091815134472",
-            "title": "【遠東 SOGO 全台】Happy GO Pay 單筆滿額5倍贈",
-            "brand": "遠東 SOGO",
+            "id": "ext-bogo-tea-01",
+            "title": "知名手搖飲聯合買一送一（CoCo都可 / 迷客夏 / 珍煮丹 / 麻古茶坊）・週三好友日與線上點餐領券特惠",
+            "brand": "手搖飲聯合",
             "deadline": "2026/12/31",
             "remaining_days": 1,
             "tags": [
               "買一送一",
-              "百貨公告",
               "熱門好康"
             ],
             "prizes": [
-              "百貨會員／滿額好康優惠"
+              "CoCo 週三好友日買一送一 / 領券折價",
+              "迷客夏／珍煮丹線上訂餐折價券"
             ],
             "coupon_codes": [],
-            "url": "https://info.sogo.com.tw/home/news/26091815134472",
-            "detail_url": "./event/dept-sogo-home-26091815134472.html"
+            "url": "https://order.nidin.shop/",
+            "detail_url": "./event/ext-bogo-tea-01.html"
           }
         ],
         "coupons": [
@@ -257,9 +257,9 @@
             "detail_url": "./event/22459.html"
           },
           {
-            "id": "dept-sogo-tp1-26110909550756",
-            "title": "【SOGO 台北忠孝館】2026年12月國泰世華CUBE信用卡加碼活動",
-            "brand": "遠東 SOGO",
+            "id": "dept-qsquare-be61d344",
+            "title": "【京站時尚廣場】點數變現金 跨年超開心 /",
+            "brand": "京站",
             "deadline": "2026/12/31",
             "remaining_days": 1,
             "tags": [
@@ -268,29 +268,29 @@
               "熱門好康"
             ],
             "prizes": [
-              "百貨會員／滿額好康優惠"
+              "滿2000元享Q點1點折抵1元"
             ],
             "coupon_codes": [],
-            "url": "https://info.sogo.com.tw/tp1/news/26110909550756",
-            "detail_url": "./event/dept-sogo-tp1-26110909550756.html"
+            "url": "https://www.qsquare.com.tw/event-detail.php?lv01_type=ALL&lv01_id=P26122300010a1a",
+            "detail_url": "./event/dept-qsquare-be61d344.html"
           },
           {
-            "id": "dept-sogo-tp2-26110909580203",
-            "title": "【SOGO 台北復興館】2026年12月國泰世華CUBE信用卡加碼活動",
-            "brand": "遠東 SOGO",
+            "id": "dept-rss-0dd8628c",
+            "title": "【誠品生活】林予晞挑書給轉換跑道的你！聊職場角色抽離與攝影集愛書｜迷誠品YouTube",
+            "brand": "誠品生活",
             "deadline": "2026/12/31",
             "remaining_days": 1,
             "tags": [
-              "買一送一",
               "百貨公告",
-              "熱門好康"
+              "熱門好康",
+              "大獎抽獎"
             ],
             "prizes": [
-              "百貨會員／滿額好康優惠"
+              "換跑道的你！聊職場角色抽離與攝影集愛書"
             ],
             "coupon_codes": [],
-            "url": "https://info.sogo.com.tw/tp2/news/26110909580203",
-            "detail_url": "./event/dept-sogo-tp2-26110909580203.html"
+            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fZmpKRWd1eEM3QUdBN0s0YnpZUTBmbkdiODF1T1hFVlFtUWY5UTVibUN5RU55ei10ZnFEcXRXX01BQ3M4anZQcjEwU2xTWWN0UXRSclBVREdtR2toZ1E?oc=5",
+            "detail_url": "./event/dept-rss-0dd8628c.html"
           }
         ],
         "free_draws": [
