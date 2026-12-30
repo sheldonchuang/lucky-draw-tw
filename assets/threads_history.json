@@ -1,8 +1,5 @@
 {
   "recent_ids": [
-    "22369",
-    "news-be2a57a2",
-    "news-621a2324",
     "news-1157217c",
     "news-0862aeb2",
     "news-f2eabc42",
@@ -59,10 +56,13 @@
     "ext-grp-eatogether",
     "ext-game-android-02",
     "ext-game-android-01",
-    "ext-game-gog-01"
+    "ext-game-gog-01",
+    "ext-bogo-fast-01",
+    "ext-bogo-fast-pizzahut",
+    "ext-bogo-fast-02"
   ],
-  "post_count": 12,
-  "daily_idx": 6,
+  "post_count": 13,
+  "daily_idx": 7,
   "runs": [
     {
       "at": "2026-12-04 10:04",
@@ -147,6 +147,13 @@
       "pillar": "daily",
       "threads": [
         "每週二三輪流範本｜範本六：PC／雙平台手遊限免喜加一"
+      ]
+    },
+    {
+      "at": "2026-12-30 11:31",
+      "pillar": "daily",
+      "threads": [
+        "每週二三輪流範本｜範本七：點餐前必看！速食隱藏優惠碼"
       ]
     }
   ]
