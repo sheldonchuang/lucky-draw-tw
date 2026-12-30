@@ -1,11 +1,7 @@
 {
-  "daily_idx": 4,
-  "post_count": 10,
+  "daily_idx": 5,
+  "post_count": 11,
   "recent_ids": [
-    "news-882134af",
-    "news-b22374e0",
-    "ext-supermarket-pxmart",
-    "news-be2a57a2",
     "news-1157217c",
     "news-eb90dd3e",
     "news-f900499c",
@@ -61,7 +57,11 @@
     "ext-grp-wowprime",
     "ext-theme-west-01",
     "ext-sushi-02",
-    "22477"
+    "22477",
+    "ext-tax-104",
+    "ext-tax-102",
+    "ext-fc-teppan-01",
+    "dept-sogo-ks-26113017293658"
   ],
   "runs": [
     {
@@ -143,6 +143,14 @@
       "tpl": 4,
       "post_ids": [
         "1525736747285954_122113314633570853"
+      ]
+    },
+    {
+      "at": "2026-12-30 11:31",
+      "pillar": "daily",
+      "tpl": 5,
+      "post_ids": [
+        "1525736747285954_122113569105570853"
       ]
     }
   ]
