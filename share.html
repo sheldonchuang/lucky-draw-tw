@@ -4497,10 +4497,10 @@ ${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部�
       {
         id: 'ig_token',
         name: 'IG_ACCESS_TOKEN',
-        usage: 'Instagram 輪播自動發文',
-        typeLabel: 'Meta 60 天長效（2026-12-21 延長）',
-        expiresAt: '2027-02-19',
-        renewDays: 60,
+        usage: 'Instagram 輪播自動發文（@luckygotw）',
+        typeLabel: 'Meta 權杖（2026-12-30 延伸，驗證 Never）',
+        expiresAt: null,
+        renewDays: 0,
         renewUrl: 'https://developers.facebook.com/tools/debug/accesstoken/',
         renewHint: 'Access Token Tool',
         targetUrl: 'https://github.com/sheldonchuang/lucky-draw-tw/settings/secrets/actions',
@@ -4569,7 +4569,7 @@ ${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部�
         if (hasOverride && meta.expiresAt && expiresAt && expiresAt < meta.expiresAt) {
           expiresAt = meta.expiresAt;
         }
-        if (hasOverride && meta.expiresAt === null && expiresAt && expiresAt <= '2027-01-01') {
+        if (hasOverride && meta.expiresAt === null && expiresAt && expiresAt <= '2027-02-19') {
           expiresAt = null;
         }
         const expDate = expiresAt ? parseLocalDateOnly(expiresAt) : null;
