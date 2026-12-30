@@ -1,6 +1,423 @@
 {
-  "updated_at": "2026-12-30T12:09:49+08:00",
+  "updated_at": "2026-12-31T00:13:41+08:00",
   "issues": [
+    {
+      "issue_no": 8,
+      "date": "2026-12-31",
+      "weekday": "四",
+      "generated_at": "2026-12-31T00:13:41+08:00",
+      "sections": {
+        "featured": [
+          {
+            "id": "ext-bogo-coffee-02",
+            "title": "路易莎咖啡 Louisa Coffee・黑卡會員專屬月度優惠・指定精品手沖 / 拿鐵享 85 折優惠券與 11 點前早餐超值折抵",
+            "brand": "路易莎咖啡",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "指定精品手沖咖啡 85 折神券",
+              "11點前活力早餐組合折價券"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.louisacoffee.co/",
+            "detail_url": "./event/ext-bogo-coffee-02.html"
+          },
+          {
+            "id": "ext-bogo-tea-01",
+            "title": "知名手搖飲聯合買一送一（CoCo都可 / 迷客夏 / 珍煮丹 / 麻古茶坊）・週三好友日與線上點餐領券特惠",
+            "brand": "手搖飲聯合",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "CoCo 週三好友日買一送一 / 領券折價",
+              "迷客夏／珍煮丹線上訂餐折價券"
+            ],
+            "coupon_codes": [],
+            "url": "https://order.nidin.shop/",
+            "detail_url": "./event/ext-bogo-tea-01.html"
+          },
+          {
+            "id": "ext-bogo-tea-milksha",
+            "title": "迷客夏 Milksha・迷點線上訂餐會員禮＆週三週五指定飲品優惠・點數折現金",
+            "brand": "迷客夏",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "迷點會員入會專屬折價券",
+              "指定飲品第二杯半價 / 滿額現折"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.milksha.com/",
+            "detail_url": "./event/ext-bogo-tea-milksha.html"
+          },
+          {
+            "id": "ext-bogo-tea-macu",
+            "title": "麻古茶坊 / 珍煮丹 / 可不可熟成紅茶・LINE 會員領券買一送一＆你訂線上點餐折扣",
+            "brand": "麻古/珍煮丹/可不可",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "指定人氣手搖飲買一送一券",
+              "你訂線上點餐滿額現折券"
+            ],
+            "coupon_codes": [],
+            "url": "https://order.nidin.shop/",
+            "detail_url": "./event/ext-bogo-tea-macu.html"
+          },
+          {
+            "id": "ext-sushi-01",
+            "title": "爭鮮迴轉壽司 / 爭鮮gogo / 定食8・APP 會員每週優惠券＆當月壽星贈禮・集點換免費壽司",
+            "brand": "爭鮮",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "買一送一",
+              "壽星好康",
+              "熱門好康"
+            ],
+            "prizes": [
+              "APP 每週限定加1元多1件 / 折價券",
+              "當月壽星專屬免費贈品 / 折扣券"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.sushiexpress.com.tw/",
+            "detail_url": "./event/ext-sushi-01.html"
+          },
+          {
+            "id": "ext-hotpot-01",
+            "title": "王品集團火鍋（石二鍋 / 聚日式鍋物 / 青花驕 / 和牛涮）・王品瘋美食 APP 領贈菜券與壽星 5 折",
+            "brand": "王品集團火鍋",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "買一送一",
+              "壽星好康",
+              "熱門好康"
+            ],
+            "prizes": [
+              "聚日式鍋物當月壽星指定套餐 5 折",
+              "石二鍋/青花驕/和牛涮免費贈肉盤券"
+            ],
+            "coupon_codes": [],
+            "url": "https://wowprime.com/",
+            "detail_url": "./event/ext-hotpot-01.html"
+          }
+        ],
+        "coupons": [
+          {
+            "id": "ext-bogo-103",
+            "title": "肯德基 KFC 隱藏優惠代碼專區・神券【40565 / 40451 / 40531】咔啦脆雞+原味蛋撻現省120元",
+            "brand": "肯德基",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "咔啦脆雞+蛋撻超殺神券特惠",
+              "點心盒買一送一優惠碼"
+            ],
+            "coupon_codes": [
+              {
+                "code": "40565",
+                "desc": "咔啦脆雞×2 + 原味蛋撻×2 + 無糖綠茶 $149"
+              },
+              {
+                "code": "40451",
+                "desc": "個人重量級獨享餐 半價特惠組"
+              },
+              {
+                "code": "40531",
+                "desc": "咔啦雞腿堡 + 原味蛋撻 + 小薯 + 飲品超值組"
+              }
+            ],
+            "url": "https://www.kfcclub.com.tw/Coupon",
+            "detail_url": "./event/ext-bogo-103.html"
+          },
+          {
+            "id": "ext-bogo-fast-pizzahut",
+            "title": "必勝客 Pizza Hut 隱藏優惠代碼・神券【24405 / 24416 / 14338】外帶買大送大＆個人比薩超值組",
+            "brand": "必勝客",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "外帶比薩買大送大優惠",
+              "個人比薩+副食超值神券"
+            ],
+            "coupon_codes": [
+              {
+                "code": "24405",
+                "desc": "外帶 1 個小比薩 + 副食/飲品 超值特惠"
+              },
+              {
+                "code": "24416",
+                "desc": "個人獨享比薩 + BBQ烤雞/薯金幣 組合優惠"
+              },
+              {
+                "code": "14338",
+                "desc": "外帶買大送大 + 1.25L 大可樂超值聚餐組"
+              }
+            ],
+            "url": "https://www.pizzahut.com.tw/promotions/",
+            "detail_url": "./event/ext-bogo-fast-pizzahut.html"
+          },
+          {
+            "id": "delivery-foodpanda-pro-dec2026",
+            "title": "foodpanda PRO 12月連續三波免費領・輸入優惠碼享拉亞漢堡／NU PASTA／吉野家免費吃",
+            "brand": "foodpanda",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "拉亞漢堡：拉亞請你吃 (12/3-12/16)",
+              "NU PASTA：義起請你吃 (12/8-12/22)"
+            ],
+            "coupon_codes": [
+              {
+                "code": "吉野家請你吃",
+                "desc": "foodpanda PRO 免費領｜吉野家（12/16～12/31）"
+              }
+            ],
+            "url": "https://www.foodpanda.com.tw/",
+            "detail_url": "./event/delivery-foodpanda-pro-dec2026.html"
+          },
+          {
+            "id": "news-1c47331b",
+            "title": "【即時情報】【肯德基免費點心】foodpanda 自取輸入「肯德基請你吃」：蛋撻＋小薯＋小杯綠茶，12/30 23:59 前領取攻略",
+            "brand": "肯德基",
+            "deadline": "2027/01/02",
+            "remaining_days": 2,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "每日即時優惠情報"
+            ],
+            "coupon_codes": [
+              {
+                "code": "肯德基請你吃",
+                "desc": "【即時情報】【肯德基免費點心】foodpanda 自取輸入「肯德基請你吃」：蛋撻＋小薯＋小杯綠茶，12/30 23:59"
+              }
+            ],
+            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpaUV5MmJ3eFpieUZVcGptbHBCcUx1NVhKbE9NSkhnUnJkeXE5Mm15b2NSS0xzTXl0aUdOREthQzJaTTNDamcwUm9YVG5DRHRjeTNYbmF3VVNyWGFFekHSAWNBVV95cUxQTGsxU3ZtNDJuT0xyV1FMb1Uyd3N6MTFZNmNxWXhYRTB5NXVJM1FTTmxXblJ0YjBuNmoxNHNfR3IxbUNwNjdVeGkxLXZlZUpsS3hsLVNLejhlQkwweFJiNDBPam8?oc=5",
+            "detail_url": "./event/news-1c47331b.html"
+          }
+        ],
+        "flash": [
+          {
+            "id": "dept-rss-0dd8628c",
+            "title": "【誠品生活】林予晞挑書給轉換跑道的你！聊職場角色抽離與攝影集愛書｜迷誠品YouTube",
+            "brand": "誠品生活",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "百貨公告",
+              "熱門好康",
+              "大獎抽獎"
+            ],
+            "prizes": [
+              "換跑道的你！聊職場角色抽離與攝影集愛書"
+            ],
+            "coupon_codes": [],
+            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fZmpKRWd1eEM3QUdBN0s0YnpZUTBmbkdiODF1T1hFVlFtUWY5UTVibUN5RU55ei10ZnFEcXRXX01BQ3M4anZQcjEwU2xTWWN0UXRSclBVREdtR2toZ1E?oc=5",
+            "detail_url": "./event/dept-rss-0dd8628c.html"
+          },
+          {
+            "id": "dept-rss-b851ea97",
+            "title": "【遠東 SOGO】TWG Tea 茶香馬卡龍買一送一倒數中！平均每顆不到 43 元！忠孝 SOGO 等 4 間門市一次看",
+            "brand": "遠東 SOGO",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "買一送一",
+              "百貨公告",
+              "熱門好康"
+            ],
+            "prizes": [
+              "送一倒數中！平均每顆不到 43 元！忠孝 SOGO 等 4"
+            ],
+            "coupon_codes": [],
+            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5HdnlESlp1VnVxam92Zll4TGlmS2pvNGQ0b3hTSExXanVpdXdhVm5VUkk1NF94eURYdi02b2h5WFpsZHJmQXUtR1E2RThvREZaczRhWk1QajdocFk?oc=5",
+            "detail_url": "./event/dept-rss-b851ea97.html"
+          },
+          {
+            "id": "ext-tax-104",
+            "title": "財政部北區國稅局・e化納稅雲端發票換好禮・線上指定張數兌換超商商品卡",
+            "brand": "財政部國稅局",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "發票換禮券",
+              "超商專區"
+            ],
+            "prizes": [
+              "7-11 統一超商 100 元商品卡",
+              "全家 100 元禮物卡"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.ntbna.gov.tw/",
+            "detail_url": "./event/ext-tax-104.html"
+          },
+          {
+            "id": "ext-tax-105",
+            "title": "高雄市稅捐稽徵處・愛心雲端發票兌換超商商品卡與家樂福提貨券",
+            "brand": "高雄市稅捐處",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "發票換禮券",
+              "超商專區"
+            ],
+            "prizes": [
+              "7-11/全家百元商品卡",
+              "家樂福百元提貨券"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.kctax.gov.tw/",
+            "detail_url": "./event/ext-tax-105.html"
+          },
+          {
+            "id": "ext-bogo-coffee-01",
+            "title": "伯朗咖啡館 Mr. Brown・每週一卡友日「全品項飲品買一送一」・香醇義式咖啡現省一杯",
+            "brand": "伯朗咖啡館",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "全品項飲品買一送一優惠",
+              "伯朗 Lounge 卡消費點數雙倍送"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.mrbrown.com.tw/",
+            "detail_url": "./event/ext-bogo-coffee-01.html"
+          }
+        ],
+        "free_draws": [
+          {
+            "id": "ext-sushi-02",
+            "title": "壽司郎 Sushiro・台灣壽司郎 APP 集點換免費甜點／折價券・每月限定祭典特惠",
+            "brand": "壽司郎",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "免消費即抽",
+              "熱門好康"
+            ],
+            "prizes": [
+              "APP 集點免費兌換甜點 / 折價券",
+              "每月限定祭典人氣壽司優惠"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.sushiro.com.tw/",
+            "detail_url": "./event/ext-sushi-02.html"
+          },
+          {
+            "id": "ext-hotpot-02",
+            "title": "築間幸福鍋物・加入官方 LINE 會員免費領「肉品／海鮮 7 選 1」電子優惠券",
+            "brand": "築間幸福鍋物",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "免消費即抽",
+              "壽星好康",
+              "熱門好康"
+            ],
+            "prizes": [
+              "免費肉品/海鮮 7 選 1 兌換券",
+              "會員點數免費兌換整份鍋物套餐"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.jhujian.com.tw/",
+            "detail_url": "./event/ext-hotpot-02.html"
+          },
+          {
+            "id": "ext-hotpot-03",
+            "title": "肉多多火鍋 / 狂一鍋・樂多多 APP 入會禮免費送「梅花豬／無骨鮮雞腿」・壽星送生日肉蛋糕",
+            "brand": "肉多多/狂一鍋",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "免消費即抽",
+              "壽星好康",
+              "熱門好康"
+            ],
+            "prizes": [
+              "APP 入會免費送活力梅花豬 / 鮮雞腿",
+              "當月壽星免費贈生日肉蛋糕"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.twrododo.com/",
+            "detail_url": "./event/ext-hotpot-03.html"
+          },
+          {
+            "id": "ext-bbq-02",
+            "title": "燒肉Like / 原燒 Oh my!原燒・會員入會免費贈肉盤＆單人燒肉加菜券・王品瘋美食壽星禮",
+            "brand": "燒肉Like/原燒",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "免消費即抽",
+              "壽星好康",
+              "熱門好康"
+            ],
+            "prizes": [
+              "燒肉Like LINE 入會免費送肉盤",
+              "原燒當月壽星套餐優惠 / 贈菜券"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.facebook.com/YAKINIKULIKETW/",
+            "detail_url": "./event/ext-bbq-02.html"
+          },
+          {
+            "id": "ext-ramen-01",
+            "title": "一風堂 / 花月嵐 / 屯京拉麵 / 麵屋武藏・會員免費領「叉燒／溏心蛋／免費加麵」優惠券",
+            "brand": "連鎖拉麵聯盟",
+            "deadline": "2026/12/31",
+            "remaining_days": 0,
+            "tags": [
+              "免消費即抽",
+              "壽星好康",
+              "熱門好康"
+            ],
+            "prizes": [
+              "免費贈招牌叉燒 / 溏心蛋 / 煎餃券",
+              "指定拉麵免費加麵（替玉）"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.ippudo.com.tw/",
+            "detail_url": "./event/ext-ramen-01.html"
+          }
+        ]
+      }
+    },
     {
       "issue_no": 7,
       "date": "2026-12-30",
