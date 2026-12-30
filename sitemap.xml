@@ -955,12 +955,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/dept-rss-dbfd5728.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://luckygo-b74.pages.dev/event/news-718d3df3.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
@@ -979,7 +973,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-3056d3b1.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-0072994e.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1075,19 +1069,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-6623c6a1.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-01f50a5f.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://luckygo-b74.pages.dev/event/news-08581b34.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-b0bd9e09.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1195,13 +1183,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/epic-up-3135.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/epic-up-7925.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://luckygo-b74.pages.dev/event/live-kura-639.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luckygo-b74.pages.dev/event/dept-rss-dbfd5728.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>

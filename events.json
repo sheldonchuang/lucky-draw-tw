@@ -3518,32 +3518,8 @@
     "is_expired": false
   },
   {
-    "id": "dept-rss-dbfd5728",
-    "title": "【誠品生活】會員專區",
-    "brand": "誠品生活",
-    "dept_branch": "誠品生活",
-    "tags": [
-      "百貨公告",
-      "熱門好康"
-    ],
-    "promo_group": "retail",
-    "time": "2026/12/18 ~ 2027/01/01",
-    "deadline": "2027/01/01",
-    "qualification": "[誠品生活] 會員專區（發布日 2026/12/18，點擊連結查看完整憑券／會員／門市適用細則）",
-    "prizes": [
-      "百貨會員／消費滿額禮"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPTW04NFhVS3JzR09EcTVqVWdZdnlKTDVoWTFGVzFqWjhPX1E2NkcteUUyZ3dodFNWeThUbjE1WnlDOENrQU5BZ20wU0t0RzBMVjlLem9PWk1ROHFoa3hwR0VKbTBFRXViY2tfZ1VwQ09hZktic0duYWN6MmpzLWFUTjd2MGpITXRYblVscmIzVHZmelVjX2RvaHB3?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPTW04NFhVS3JzR09EcTVqVWdZdnlKTDVoWTFGVzFqWjhPX1E2NkcteUUyZ3dodFNWeThUbjE1WnlDOENrQU5BZ20wU0t0RzBMVjlLem9PWk1ROHFoa3hwR0VKbTBFRXViY2tfZ1VwQ09hZktic0duYWN6MmpzLWFUTjd2MGpITXRYblVscmIzVHZmelVjX2RvaHB3?oc=5",
-    "entry_types": [
-      "免消費"
-    ],
-    "is_expired": false
-  },
-  {
     "id": "news-718d3df3",
-    "title": "【即時情報】foodpanda 跨年暫停台北高雄外送 pandapro 1月優惠開跑",
+    "title": "【即時情報】foodpanda 跨年暫停台北高雄外送pandapro 1月優惠開跑- 消費新聞",
     "brand": "foodpanda",
     "tags": [
       "買一送一",
@@ -3620,22 +3596,22 @@
     "is_expired": false
   },
   {
-    "id": "news-3056d3b1",
-    "title": "【即時情報】跨年手搖飲優惠來了！3大品牌買1送1 珍奶39元、果茶29元爽喝 | 太報",
-    "brand": "咖啡手搖甜點冰品",
+    "id": "news-0072994e",
+    "title": "【即時情報】跨年買一送一！星巴克、超商咖啡買30送30，還有寄杯組合優惠",
+    "brand": "星巴克",
     "tags": [
       "買一送一",
       "熱門好康"
     ],
-    "time": "即時追蹤 (12/30 發布，追蹤至 2027/01/02)",
+    "time": "即時追蹤 (12/28 發布，追蹤至 2027/01/02)",
     "deadline": "2027/01/02",
-    "qualification": "每日即時情報追蹤（2026/12/30 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
+    "qualification": "每日即時情報追蹤（2026/12/28 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
     "prizes": [
       "每日即時優惠情報"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE54ZHJpXzJSZ0YwaF9KbGNQRTBaNXF3WHVmMEFjRWhfSWhHLV9CUWNhRjl3cmsyRk1rODk3MzB5eHlDZGJtaGFJeUFtNlNIbWRlcE5MMWtR?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE54ZHJpXzJSZ0YwaF9KbGNQRTBaNXF3WHVmMEFjRWhfSWhHLV9CUWNhRjl3cmsyRk1rODk3MzB5eHlDZGJtaGFJeUFtNlNIbWRlcE5MMWtR?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1mTEQtb3ZRWnd3Q1dJMGp1NW51T2VmSlpIWXBMRmU4QzJGbFJzTE0xd1YyRm1KX3RubTh5eXpBR1U1bHE0UWszMw?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1mTEQtb3ZRWnd3Q1dJMGp1NW51T2VmSlpIWXBMRmU4QzJGbFJzTE0xd1YyRm1KX3RubTh5eXpBR1U1bHE0UWszMw?oc=5",
     "promo_group": "drinks",
     "entry_types": [
       "追蹤帳號",
@@ -3834,7 +3810,7 @@
   },
   {
     "id": "news-2fd288ed",
-    "title": "【即時情報】考證照有獎金、品牌用餐優惠！瓦城泰統打造多元餐飲人才福利",
+    "title": "【即時情報】考證照有獎金、品牌用餐優惠！瓦城泰統打造多元餐飲人才福利- 生活新聞",
     "brand": "瓦城",
     "tags": [
       "熱門好康"
@@ -3999,8 +3975,8 @@
     "is_expired": false
   },
   {
-    "id": "news-6623c6a1",
-    "title": "【即時情報】元旦超商買一送一！全家泡麵、雪糕5折 7-11哈根達斯149元→75元 | 生活消費 | 生活",
+    "id": "news-01f50a5f",
+    "title": "【即時情報】12/31跨年咖啡買一送一！7-11對中姓名免費喝 全家拿鐵單杯39元 | 生活消費 | 生活",
     "brand": "7-11",
     "tags": [
       "買一送一",
@@ -4009,13 +3985,13 @@
     ],
     "time": "即時追蹤 (12/30 發布，追蹤至 2027/01/02)",
     "deadline": "2027/01/02",
-    "qualification": "每日即時情報追蹤（2026/12/30 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 3 篇同檔期媒體報導，避免重複洗版）",
+    "qualification": "每日即時情報追蹤（2026/12/30 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。（已智慧整併 4 篇同檔期媒體報導，避免重複洗版）",
     "prizes": [
       "每日即時優惠情報"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5PSGZZZFkwamh6bHZtVkt5Uy1rOUNsUERXVjVaX05DVlNWelZETFo2MHBzSzJzSmJTYzhfd2RWVktsR1BiSUR3VHlvMXc?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5PSGZZZFkwamh6bHZtVkt5Uy1rOUNsUERXVjVaX05DVlNWelZETFo2MHBzSzJzSmJTYzhfd2RWVktsR1BiSUR3VHlvMXc?oc=5",
+    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1yY19ackFNVDFLVzc5bTl4U0NTb29YNDdlblFwdWhsRVVlcUZhakpMaTlueGQxV0RyU0pvTURvS0xRTzZyN1NUYmNzbXo?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1yY19ackFNVDFLVzc5bTl4U0NTb29YNDdlblFwdWhsRVVlcUZhakpMaTlueGQxV0RyU0pvTURvS0xRTzZyN1NUYmNzbXo?oc=5",
     "promo_group": "supermarket",
     "entry_types": [
       "追蹤帳號",
@@ -4043,30 +4019,6 @@
     "promo_group": "supermarket",
     "entry_types": [
       "追蹤帳號"
-    ],
-    "is_expired": false
-  },
-  {
-    "id": "news-b0bd9e09",
-    "title": "【即時情報】跨年全家咖啡10元「只有5天」！仙女奶茶10元 7-11濃美式買2送2 | 生活消費 | 生活",
-    "brand": "7-11",
-    "tags": [
-      "每週特價",
-      "熱門好康"
-    ],
-    "time": "即時追蹤 (12/30 發布，追蹤至 2027/01/02)",
-    "deadline": "2027/01/02",
-    "qualification": "每日即時情報追蹤（2026/12/30 最新報導）：點擊前往查看完整優惠代碼、活動期間與適用門市。",
-    "prizes": [
-      "每日即時優惠情報"
-    ],
-    "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80",
-    "activityUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBhXzdkRUxqdm42MkZ5V3RKN0dPeDJrVmlHUk1yNTVQZzdmbnRmRUZ5Y0JYMEM3eE1ZMjcwN1JqeUFvcWZHdnAxV282Mk0?oc=5",
-    "officialUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBhXzdkRUxqdm42MkZ5V3RKN0dPeDJrVmlHUk1yNTVQZzdmbnRmRUZ5Y0JYMEM3eE1ZMjcwN1JqeUFvcWZHdnAxV282Mk0?oc=5",
-    "promo_group": "supermarket",
-    "entry_types": [
-      "追蹤帳號",
-      "免消費"
     ],
     "is_expired": false
   },
@@ -4469,7 +4421,7 @@
     "is_expired": false
   },
   {
-    "id": "epic-up-3135",
+    "id": "epic-up-7925",
     "title": "Epic Games 下週預告限時免費大作・《Mystery Game 16 - Holiday Sale 2026》即將登場 0元領取",
     "brand": "Epic Games",
     "tags": [
@@ -4508,6 +4460,30 @@
     "imageUrl": "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&q=80",
     "activityUrl": "https://www.kurasushi.tw/activities/639",
     "officialUrl": "https://www.kurasushi.tw/activities",
+    "entry_types": [
+      "免消費"
+    ],
+    "is_expired": false
+  },
+  {
+    "id": "dept-rss-dbfd5728",
+    "title": "【誠品生活】會員專區",
+    "brand": "誠品生活",
+    "dept_branch": "誠品生活",
+    "tags": [
+      "百貨公告",
+      "熱門好康"
+    ],
+    "promo_group": "retail",
+    "time": "2026/12/24 ~ 2027/01/07",
+    "deadline": "2027/01/07",
+    "qualification": "[誠品生活] 會員專區（發布日 2026/12/24，點擊連結查看完整憑券／會員／門市適用細則）",
+    "prizes": [
+      "百貨會員／消費滿額禮"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
+    "activityUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZ19ETHRrWHhCaGJETWZ4VWNPNVVFN3Q4TzVZRzFKbURxVHlkREpCX0hzUkZzSGxrMUFZQm01a0tDR2Qxb2F3dkZDNGluTTl0SHR5WlQ5eVlSdmFmemVSbE5TSm1IWDZfRmRXZkNBRnRkUElLbXllOVFfMzNsRVc0MkxVQUExTHB2Z0NDaFk3T3JPaV9pRDhvblpn?oc=5",
+    "officialUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZ19ETHRrWHhCaGJETWZ4VWNPNVVFN3Q4TzVZRzFKbURxVHlkREpCX0hzUkZzSGxrMUFZQm01a0tDR2Qxb2F3dkZDNGluTTl0SHR5WlQ5eVlSdmFmemVSbE5TSm1IWDZfRmRXZkNBRnRkUElLbXllOVFfMzNsRVc0MkxVQUExTHB2Z0NDaFk3T3JPaV9pRDhvblpn?oc=5",
     "entry_types": [
       "免消費"
     ],
@@ -4802,7 +4778,7 @@
   },
   {
     "id": "dept-rss-89f90a64",
-    "title": "【誠品南西】HTC VIVEE麻吉快閃店進駐誠品南西！HTC祭出1元加購與限量毛毛新衣優惠",
+    "title": "【誠品南西】HTC「VIVEE麻吉快閃店」進駐誠品南西，三款限量毛毛新衣接力登場、開幕日1元加購VIVEE Suit",
     "brand": "誠品生活",
     "dept_branch": "誠品南西",
     "tags": [
@@ -4812,9 +4788,9 @@
     "promo_group": "retail",
     "time": "2026/12/30 ~ 2027/01/13",
     "deadline": "2027/01/13",
-    "qualification": "[誠品南西] HTC VIVEE麻吉快閃店進駐誠品南西！HTC祭出1元加購與限量毛毛新衣優惠（發布日 2026/12/30，點擊連結查看完整憑券／會員／門市適用細則）",
+    "qualification": "[誠品南西] HTC「VIVEE麻吉快閃店」進駐誠品南西，三款限量毛毛新衣接力登場、開幕日1元加購VIVEE Suit（發布日 2026/12/30，點擊連結查看完整憑券／會員／門市適用細則）",
     "prizes": [
-      "加購與限量毛毛新衣優惠"
+      "加購VIVEE Suit"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80",
     "activityUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8wMVpOdl9NdHJLZHl5QmxPR19sSDhMckcwVmw3WHlsZmFsdDd4WjM1Z0hFYU43Z3hlS2VKSFQxSmZ1SVVpZS1kcTBjVjY3bDh4ZjBEay0xMDA1d1JUZUp2SXFUV1RqSExp?oc=5",
