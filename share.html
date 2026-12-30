@@ -1731,6 +1731,19 @@
           <button class="btn btn-threads" onclick="postToThreads('text-11')"><i class="fa-brands fa-threads"></i> 直通 Threads 發文 ↗</button>
         </div>
       </div>
+
+      <!-- 範本 12：💳 刷哪張卡最划算（台灣信用卡回饋計算機） -->
+      <div class="post-card" style="border-color:#C5DAE9; background:#F7FBFF;">
+        <div class="card-top" style="border-bottom-color:#DCEAF6;">
+          <span class="template-tag" style="color:#154360;"><i class="fa-solid fa-credit-card"></i> 範本十二：💳 這筆刷哪張卡最划算（3 秒試算信用卡回饋）</span>
+          <span class="template-desc">導流至 credit-card-calc.html（超商／外送／網購／日韓／餐廳 3 秒比較實拿回饋金額）</span>
+        </div>
+        <textarea id="text-12" class="textarea-box" style="min-height: 220px;"></textarea>
+        <div class="actions-bar">
+          <button class="btn btn-copy" onclick="copyText('text-12')"><i class="fa-regular fa-copy"></i> 複製內文</button>
+          <button class="btn btn-threads" onclick="postToThreads('text-12')"><i class="fa-brands fa-threads"></i> 直通 Threads 發文 ↗</button>
+        </div>
+      </div>
     </div>
 
     <!-- ==================== 4. FB 社團一鍵發文推廣專區 ==================== -->
@@ -1928,6 +1941,20 @@
           <button class="btn btn-copy" onclick="copyText('fb-text-10')"><i class="fa-regular fa-copy"></i> 複製百貨精華文案</button>
           <button class="btn btn-fb" onclick="postToFb('fb-text-10')"><i class="fa-brands fa-facebook"></i> 複製並開 FB 社團 ↗</button>
           <button class="btn btn-primary" style="background:#006AA6; color:#fff;" onclick="postToDcard('fb-text-10')"><i class="fa-solid fa-paper-plane"></i> 複製並開 Dcard 省錢板 ↗</button>
+        </div>
+      </div>
+
+      <!-- 文案 11：💳 這筆刷哪張卡最划算（台灣信用卡回饋計算機） -->
+      <div class="post-card" style="border-color:#C5DAE9; background:#F7FBFF;">
+        <div class="card-top" style="border-bottom-color:#DCEAF6;">
+          <span class="template-tag" style="color:#154360;"><i class="fa-solid fa-credit-card"></i> FB／Dcard 文案 11：💳 這筆刷哪張卡最划算（免費免登入信用卡試算工具）</span>
+          <span class="template-desc">導流至 credit-card-calc.html，適合信用卡板、小資省錢社團、日韓旅遊社團推廣</span>
+        </div>
+        <textarea id="fb-text-11" class="textarea-box" style="min-height: 240px;"></textarea>
+        <div class="actions-bar" style="flex-wrap:wrap;">
+          <button class="btn btn-copy" onclick="copyText('fb-text-11')"><i class="fa-regular fa-copy"></i> 複製信用卡試算文案</button>
+          <button class="btn btn-fb" onclick="postToFb('fb-text-11')"><i class="fa-brands fa-facebook"></i> 複製並開 FB 社團 ↗</button>
+          <button class="btn btn-primary" style="background:#006AA6; color:#fff;" onclick="postToDcard('fb-text-11')"><i class="fa-solid fa-paper-plane"></i> 複製並開 Dcard 省錢板 ↗</button>
         </div>
       </div>
     </div>
@@ -3229,6 +3256,17 @@
         el11.value = `逛百貨先看這篇！今天幫大家自動整理 SOGO、新光三越、誠品、京站最新會員禮＆滿額優惠 🛍️\n\n${deptLines || '最新百貨公告每日自動同步更新中！'}\n\n📍 直接查離你最近的百貨據點與全部好康：\n👉 https://luckygo-b74.pages.dev/nearby-deals`;
       }
 
+      // 範本 12：💳 這筆刷哪張卡最划算（台灣信用卡回饋計算機）
+      const hook12 = pickRandomHook([
+        '每次結帳前都在猶豫「這筆到底該刷哪張卡才不虧」嗎？💳',
+        '別再憑感覺盲刷了！我做了一個 3 秒算完「這筆刷哪張卡最賺」的免費工具 👇',
+        '去超商、叫外送、買網購或飛日韓前，先花 3 秒算一下哪張信用卡實拿最多 ✨'
+      ], 12);
+      const el12 = document.getElementById('text-12');
+      if (el12) {
+        el12.value = `${hook12}\n\n不用登入、不用綁卡號，只要選「消費通路」＋輸入「金額」：\n✅ 通路：超商／外送／網購／餐廳／日韓旅遊／一般消費\n✅ 即時比對：國泰 CUBE、台新玫瑰太陽、玉山 Unicard、永豐 DAWAY、富邦 J 卡、聯邦吉鶴、U Bear\n✅ 連「每月回饋上限」都幫你算好，直接排好實拿金額第一名！\n\n結帳前 3 秒查一下 👉 https://luckygo-b74.pages.dev/credit-card-calc.html?utm_source=threads`;
+      }
+
       if (typeof renderThreadsRitualColumns === 'function') {
         renderThreadsRitualColumns();
       }
@@ -3762,6 +3800,31 @@ ${bdayUrl}`;
 （怕違反社團版規不敢直接貼網址，想看這個免費壽星地圖工具的朋友請留言「+1」或「生日快樂」，我回覆給你 🙏）`;
 
       if (typeof renderDeptSharePost === 'function') renderDeptSharePost('all');
+
+      // FB / Dcard 文案 11：💳 這筆刷哪張卡最划算（台灣信用卡回饋計算機）
+      const fbHook11 = isRandom ? [
+        '【免費工具分享】結帳前 3 秒算完「這筆刷哪張卡最划算」！不用登入、不用輸卡號 💳',
+        '【小資省錢必存】做了一個「台灣信用卡刷卡回饋計算機」，再也不用算錯回饋上限了 👇'
+      ][Math.floor(Math.random() * 2)] : '【免費工具分享】結帳前 3 秒算完「這筆刷哪張卡最划算」！不用登入、不用輸卡號 💳';
+      const fb11 = document.getElementById('fb-text-11');
+      if (fb11) {
+        fb11.value =
+`${fbHook11}
+
+以前每次在超商、外送、網購或準備去日韓旅遊結帳前，都要一直想這張卡要切哪個權益、有沒有爆掉每月回饋上限 🤯
+所以我把台灣主流 7 張熱門卡直接做成一個免費線上試算機：
+
+📌 怎麼用（3 秒搞定）：
+1️⃣ 選消費通路（超商／外送／網購／餐廳／日韓旅遊／一般消費）
+2️⃣ 輸入消費金額（或直接點 $300 / $1,000 / $3,000 / $10,000）
+3️⃣ 立刻幫你從高到低排出「實拿回饋金額」排行榜！
+
+💳 目前內建試算卡別：
+國泰世華 CUBE、台新玫瑰/太陽（切換刷）、玉山 Unicard、永豐 DAWAY（LINE Pay）、台北富邦 J 卡、聯邦吉鶴卡、玉山 U Bear 卡（同步計入各卡回饋上限提醒）。
+
+👉 免註冊直接用：https://luckygo-b74.pages.dev/credit-card-calc.html?utm_source=fb
+🏠 更多抽獎與買一送一總覽：https://luckygo-b74.pages.dev/`;
+      }
     }
 
     window.renderDeptSharePost = function(deptFilter, btnEl) {
