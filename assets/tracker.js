@@ -73,7 +73,25 @@
   // 過濾自動化瀏覽器與爬蟲，避免機器掃描污染真實人類訪客數據
   function isAutomatedVisitor(uaStr) {
     if (navigator.webdriver === true) return true;
-    return /bot\b|crawler|spider|slurp|headlesschrome|phantomjs|selenium|webdriver|puppeteer|playwright|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|bytespider|gptbot|claudebot|ccbot|semrush|ahrefs|mj12bot|dotbot|curl\/|wget\/|python-requests|scrapy/i.test(uaStr || '');
+    const ua = uaStr || '';
+    if (/bot\b|crawler|spider|slurp|headlesschrome|headless|phantomjs|selenium|webdriver|puppeteer|playwright|lighthouse|pagespeed|chrome-lighthouse|gtmetrix|pingdom|uptimerobot|bytespider|gptbot|oai-searchbot|claudebot|anthropic-ai|perplexitybot|ccbot|semrush|ahrefs|mj12bot|dotbot|amazonbot|applebot|petalbot|facebookexternalhit|facebot|twitterbot|linkedinbot|googleother|google-inspectiontool|bingpreview|curl\/|wget\/|python-requests|scrapy/i.test(ua)) {
+      return true;
+    }
+    try {
+      // 常見自動化框架殘留全域變數
+      if (window.__playwright || window.__pw_manual || window.__PW_inspect || window.callPhantom || window._phantom || window._selenium || window.__nightmare || document.$cdc_asdjflasutopfhvcZLmcfl_) {
+        return true;
+      }
+      // 無頭瀏覽器常見指紋特徵（視窗外框為 0 或缺乏語言設定）
+      if (window.outerWidth === 0 || window.outerHeight === 0) return true;
+      if (Array.isArray(navigator.languages) && navigator.languages.length === 0) return true;
+      // 桌機環境若完全沒有外掛列表，高機率為無頭渲染
+      const isDesktopUa = !/Mobi|Android|iPhone|iPad|iPod/i.test(ua);
+      if (isDesktopUa && navigator.plugins && navigator.plugins.length === 0 && /Chrome\//i.test(ua)) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
   }
 
   // 管理後台 (/share) 本身不計入訪客流量
@@ -114,54 +132,80 @@
     const rawSearch = (window.location.search || '').replace(/([?&])ig_shot=1(&|$)/, '$1').replace(/[?&]$/, '');
     const pagePath = ((window.location.pathname || '/') + (rawSearch.length <= 48 ? rawSearch : '')).slice(0, 120) || '/';
 
-    // UV 去重（跨全站所有頁面，以台灣日期為準）
-    let prevUvDay = '';
-    try {
-      prevUvDay = localStorage.getItem('luckygo_sb_uv_day') || localStorage.getItem('luckygo_cloud_uv_day') || '';
-    } catch (e) {}
-    const isUv = prevUvDay !== todayKey;
-    if (isUv) {
+    let hasSent = false;
+    function sendVisitRecord() {
+      if (hasSent) return;
+      hasSent = true;
+
+      // UV 去重（跨全站所有頁面，以台灣日期為準）
+      let prevUvDay = '';
       try {
-        localStorage.setItem('luckygo_sb_uv_day', todayKey);
-        localStorage.setItem('luckygo_cloud_uv_day', todayKey);
+        prevUvDay = localStorage.getItem('luckygo_sb_uv_day') || localStorage.getItem('luckygo_cloud_uv_day') || '';
       } catch (e) {}
-    }
-
-    // 同步維護本機歷史紀錄（離線／瞬間快取備援）
-    try {
-      const history = JSON.parse(localStorage.getItem('luckygo_traffic_history') || '{}');
-      if (!history[todayKey]) {
-        history[todayKey] = { pv: 0, uv: 0, threads: 0, direct: 0, other: 0, visitors: [] };
+      const isUv = prevUvDay !== todayKey;
+      if (isUv) {
+        try {
+          localStorage.setItem('luckygo_sb_uv_day', todayKey);
+          localStorage.setItem('luckygo_cloud_uv_day', todayKey);
+        } catch (e) {}
       }
-      history[todayKey].pv = (history[todayKey].pv || 0) + 1;
-      if (isUv) history[todayKey].uv = (history[todayKey].uv || 0) + 1;
-      if (isThreads) history[todayKey].threads = (history[todayKey].threads || 0) + 1;
-      else history[todayKey].direct = (history[todayKey].direct || 0) + 1;
-      localStorage.setItem('luckygo_traffic_history', JSON.stringify(history));
-    } catch (e) {}
 
-    // 寫入 Supabase 單次原子 RPC
-    postSupabaseRpc('record_site_visit', {
-      p_stat_date: todayKey,
-      p_is_uv: isUv,
-      p_is_threads: isThreads,
-      p_device: deviceType,
-      p_os: osType,
-      p_page_path: pagePath,
-      p_source: sourceType
-    })
-      .then((res) => {
-        if (!res.ok) {
-          // 若 Supabase SQL 尚未部署（404），暫時降級寫入 Abacus 避免漏記
+      // 同步維護本機歷史紀錄（離線／瞬間快取備援）
+      try {
+        const history = JSON.parse(localStorage.getItem('luckygo_traffic_history') || '{}');
+        if (!history[todayKey]) {
+          history[todayKey] = { pv: 0, uv: 0, threads: 0, direct: 0, other: 0, visitors: [] };
+        }
+        history[todayKey].pv = (history[todayKey].pv || 0) + 1;
+        if (isUv) history[todayKey].uv = (history[todayKey].uv || 0) + 1;
+        if (isThreads) history[todayKey].threads = (history[todayKey].threads || 0) + 1;
+        else history[todayKey].direct = (history[todayKey].direct || 0) + 1;
+        localStorage.setItem('luckygo_traffic_history', JSON.stringify(history));
+      } catch (e) {}
+
+      // 寫入 Supabase 單次原子 RPC
+      postSupabaseRpc('record_site_visit', {
+        p_stat_date: todayKey,
+        p_is_uv: isUv,
+        p_is_threads: isThreads,
+        p_device: deviceType,
+        p_os: osType,
+        p_page_path: pagePath,
+        p_source: sourceType
+      })
+        .then((res) => {
+          if (!res.ok) {
+            // 若 Supabase SQL 尚未部署（404），暫時降級寫入 Abacus 避免漏記
+            fallbackAbacusHit(`pv-${todayKey}`);
+            if (isUv) fallbackAbacusHit(`uv-${todayKey}`);
+            if (isThreads) fallbackAbacusHit(`threads-${todayKey}`);
+          }
+        })
+        .catch(() => {
           fallbackAbacusHit(`pv-${todayKey}`);
           if (isUv) fallbackAbacusHit(`uv-${todayKey}`);
           if (isThreads) fallbackAbacusHit(`threads-${todayKey}`);
-        }
-      })
-      .catch(() => {
-        fallbackAbacusHit(`pv-${todayKey}`);
-        if (isUv) fallbackAbacusHit(`uv-${todayKey}`);
-        if (isThreads) fallbackAbacusHit(`threads-${todayKey}`);
+        });
+    }
+
+    // 針對 SSG 靜態單頁 (/event/*) 且無外部來源與無 utm 參數的直接造訪：
+    // 延後至出現首次真人互動（滑動、點擊、觸控或按鍵）才計入，排除定時掃描 sitemap 的偽裝爬蟲
+    const isEventPage = path.includes('/event/');
+    const hasUtm = search.includes('utm_');
+    const isDirectDesktopEvent = isEventPage && sourceType === 'direct' && !hasUtm;
+    if (isDirectDesktopEvent) {
+      const interactEvents = ['pointermove', 'touchstart', 'scroll', 'keydown', 'click'];
+      const onInteract = () => {
+        interactEvents.forEach((evName) => {
+          window.removeEventListener(evName, onInteract);
+        });
+        sendVisitRecord();
+      };
+      interactEvents.forEach((evName) => {
+        window.addEventListener(evName, onInteract, { once: true, passive: true });
       });
+    } else {
+      sendVisitRecord();
+    }
   } catch (e) {}
 })();
