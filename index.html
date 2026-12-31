@@ -1881,15 +1881,112 @@
       background: #EAF2ED;
       transform: translateY(-1px);
     }
+    .goal-tabs-box {
+      max-width: 960px;
+      margin: 1.15rem auto 0.5rem;
+      background: #FFFDF8;
+      border: 1.5px solid #2F3530;
+      border-radius: 18px;
+      padding: 0.9rem 1rem 1rem;
+      box-shadow: 0 3px 0 #2F3530;
+      text-align: left;
+    }
+    .goal-tab-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+    .goal-tab-btn {
+      border: 1.5px solid #D9D3C7;
+      background: #FFFFFF;
+      color: #424B45;
+      border-radius: 12px;
+      padding: 0.52rem 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .goal-tab-btn:hover {
+      border-color: #2F3530;
+      background: #FFFBF2;
+    }
+    .goal-tab-btn.active {
+      background: #2D4B3E;
+      color: #FFFFFF;
+      border-color: #2F3530;
+      box-shadow: 0 2px 0 #2F3530;
+    }
+    .goal-panel {
+      display: none;
+    }
+    .goal-panel.active {
+      display: block;
+    }
+    .goal-card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .goal-card {
+      text-decoration: none;
+      background: #FFFFFF;
+      border: 1.5px solid #E5E0D5;
+      border-radius: 13px;
+      padding: 0.78rem 0.85rem;
+      color: #222B26;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .goal-card:hover {
+      transform: translateY(-2px);
+      border-color: #2D4B3E;
+      background: #F4F9F6;
+    }
+    .goal-card-icon {
+      font-size: 1.25rem;
+      line-height: 1.2;
+      margin-bottom: 0.1rem;
+    }
+    .goal-card-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1F362C;
+    }
+    .goal-card-sub {
+      font-size: 0.73rem;
+      color: #6B756D;
+      line-height: 1.35;
+    }
+    :root.dark .goal-tabs-box { background: var(--surface) !important; border-color: var(--border) !important; box-shadow: none !important; }
+    :root.dark .goal-tab-btn { background: var(--surface-subtle) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    :root.dark .goal-tab-btn.active { background: var(--primary) !important; color: #141716 !important; border-color: var(--primary) !important; }
+    :root.dark .goal-card { background: var(--surface-subtle) !important; border-color: var(--border) !important; color: var(--text) !important; }
+    :root.dark .goal-card-title { color: var(--text) !important; }
     @media (max-width: 760px) {
       .hero-mascot-wrap { flex-direction: column-reverse; text-align: center; gap: 0.6rem; }
       .cute-pill-row { justify-content: center; }
       .hero-shiba-box { width: 112px; }
       .hero-shiba-box img { width: 108px; }
-      .intent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
-      .travel-trio-bar { flex-direction: column; align-items: stretch; gap: 0.45rem; }
-      .travel-trio-links { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
-      .travel-trio-btn { font-size: 0.75rem; padding: 0.42rem 0.25rem; }
+      .goal-tabs-box { padding: 0.75rem 0.7rem 0.85rem; }
+      .goal-tab-row {
+        display: flex;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 0.4rem;
+        padding-bottom: 2px;
+      }
+      .goal-tab-row::-webkit-scrollbar { display: none; }
+      .goal-tab-btn { flex-shrink: 0; padding: 0.45rem 0.78rem; font-size: 0.8rem; }
+      .goal-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+      .goal-card { padding: 0.68rem 0.72rem; }
     }
 
     /* 搜尋欄：溫和簡約紙質質感 */
@@ -4943,117 +5040,7 @@
         </div>
       </div>
 
-      <!-- 橫向圓形圖示捷徑列（類似蝦皮／超商 App，取代原本 8 張大書籤卡） -->
-      <nav class="icon-shortcut-strip" aria-label="好康專區捷徑">
-        <a href="./nearby-deals.html" class="icon-shortcut-item sc-nearby" title="依地址或點擊地圖找附近買一送一／餐飲／樂園影城好康">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-location-dot"></i>
-            <span class="icon-shortcut-badge is-new">NEW</span>
-          </div>
-          <span class="icon-shortcut-label">附近找好康</span>
-        </a>
-        <a href="./community.html" class="icon-shortcut-item sc-community" title="LuckyGo 社群贈券牆">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-hand-holding-heart"></i>
-          </div>
-          <span class="icon-shortcut-label">社群贈券</span>
-        </a>
-        <a href="./bogo-monthly.html" class="icon-shortcut-item sc-bogo" title="當月買一送一總整理">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-tags"></i>
-            <span class="icon-shortcut-badge is-hot">HOT</span>
-          </div>
-          <span class="icon-shortcut-label">買一送一</span>
-        </a>
-        <a href="./daily-deals.html" class="icon-shortcut-item sc-bogo" title="今日必搶日報（刊期制懶人包）">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-newspaper"></i>
-            <span class="icon-shortcut-badge is-hot">NEW</span>
-          </div>
-          <span class="icon-shortcut-label">今日必搶日報</span>
-        </a>
-        <a href="./coupang-radar.html" class="icon-shortcut-item sc-coupons" title="酷澎標錯價與破盤低價雷達">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-bolt"></i>
-          </div>
-          <span class="icon-shortcut-label">酷澎低價雷達</span>
-        </a>
-        <a href="./referral-board.html" class="icon-shortcut-item sc-birthday" title="台灣網友推薦碼互助板">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-handshake"></i>
-          </div>
-          <span class="icon-shortcut-label">推薦碼互助</span>
-        </a>
-        <a href="./credit-card-calc.html" class="icon-shortcut-item sc-payment" title="台灣信用卡刷卡回饋試算">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-calculator"></i>
-          </div>
-          <span class="icon-shortcut-label">刷卡回饋算</span>
-        </a>
-        <a href="./tools.html" class="icon-shortcut-item sc-payment" title="柴犬店長的免費省錢工具箱（10 合 1）">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-toolbox"></i>
-            <span class="icon-shortcut-badge is-hot">NEW</span>
-          </div>
-          <span class="icon-shortcut-label">省錢工具箱</span>
-        </a>
-        <a href="./trip-planner.html" class="icon-shortcut-item sc-calendar" title="日韓自由行行程規劃器">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-map-location-dot"></i>
-            <span class="icon-shortcut-badge is-new">NEW</span>
-          </div>
-          <span class="icon-shortcut-label">出國排行程</span>
-        </a>
-        <a href="./packing-list.html" class="icon-shortcut-item sc-calendar" title="出國行李檢查清單（自動存檔）">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-suitcase-rolling"></i>
-          </div>
-          <span class="icon-shortcut-label">出國清單</span>
-        </a>
-        <a href="./travel-pass-calc.html" class="icon-shortcut-item sc-calendar" title="日韓旅行 Pass 回本計算器">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-plane-departure"></i>
-          </div>
-          <span class="icon-shortcut-label">Pass回本算</span>
-        </a>
-        <a href="./birthday-monthly.html" class="icon-shortcut-item sc-birthday" title="當月壽星優惠懶人包">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-cake-candles"></i>
-          </div>
-          <span class="icon-shortcut-label">壽星優惠</span>
-        </a>
-        <a href="./coupons.html" class="icon-shortcut-item sc-coupons" title="台灣電商折扣碼／神券">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-ticket"></i>
-          </div>
-          <span class="icon-shortcut-label">折扣神券</span>
-        </a>
-        <a href="./calendar.html" class="icon-shortcut-item sc-calendar" title="活動行事曆">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-calendar-days"></i>
-          </div>
-          <span class="icon-shortcut-label">活動行事曆</span>
-        </a>
-        <a href="./payment-deals.html" class="icon-shortcut-item sc-payment" title="行動支付回饋專區">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-credit-card"></i>
-          </div>
-          <span class="icon-shortcut-label">行動支付</span>
-        </a>
-        <a href="./brand.html" class="icon-shortcut-item sc-brand" title="品牌活動專區（192 個品牌）">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-store"></i>
-            <span class="icon-shortcut-badge is-new">NEW</span>
-          </div>
-          <span class="icon-shortcut-label">品牌專區</span>
-        </a>
-        <a href="./about.html" class="icon-shortcut-item sc-about" title="關於 LuckyGo">
-          <div class="icon-shortcut-circle">
-            <i class="fa-solid fa-circle-info"></i>
-          </div>
-          <span class="icon-shortcut-label">關於本站</span>
-        </a>
-      </nav>
+      <!-- 原本 17 顆橫向圓形圖示捷徑列已整併進下方「5 大目的分頁導覽」，保留充裕留白 -->
     </div>
   </section>
 
@@ -5079,40 +5066,137 @@
       </div>
     </div>
 
-    <div class="intent-launcher">
-      <div class="intent-label">🐾 我現在想…</div>
-      <div class="intent-grid">
-        <a href="./daily-deals.html" class="intent-card">
-          <div class="intent-card-sub">每日日報</div>
-          <div class="intent-card-title">📰 3分鐘刷今日必搶</div>
-        </a>
-        <a href="./coupang-radar.html" class="intent-card">
-          <div class="intent-card-sub">網購撿便宜</div>
-          <div class="intent-card-title">🏷️ 掃酷澎標錯價雷達</div>
-        </a>
-        <a href="./coupons.html" class="intent-card">
-          <div class="intent-card-sub">點餐／外送</div>
-          <div class="intent-card-title">🎟️ 領外送／速食神券</div>
-        </a>
-        <a href="./referral-board.html" class="intent-card">
-          <div class="intent-card-sub">新戶互助</div>
-          <div class="intent-card-title">🤝 貼／用網友推薦碼</div>
-        </a>
-        <a href="./credit-card-calc.html" class="intent-card">
-          <div class="intent-card-sub">刷卡前</div>
-          <div class="intent-card-title">💳 這筆刷哪張卡最賺</div>
-        </a>
-        <a href="./articles.html" class="intent-card">
-          <div class="intent-card-sub">省錢秘笈</div>
-          <div class="intent-card-title">📚 柴犬店長攻略館</div>
-        </a>
+    <div class="goal-tabs-box" aria-label="依目的快速瀏覽">
+      <div class="goal-tab-row" role="tablist">
+        <button type="button" class="goal-tab-btn active" role="tab" aria-selected="true" onclick="switchGoalTab('today', this)">🔥 今日好康</button>
+        <button type="button" class="goal-tab-btn" role="tab" aria-selected="false" onclick="switchGoalTab('shopping', this)">🛒 省錢採買</button>
+        <button type="button" class="goal-tab-btn" role="tab" aria-selected="false" onclick="switchGoalTab('cards', this)">💳 刷卡支付</button>
+        <button type="button" class="goal-tab-btn" role="tab" aria-selected="false" onclick="switchGoalTab('travel', this)">✈️ 出國旅遊</button>
+        <button type="button" class="goal-tab-btn" role="tab" aria-selected="false" onclick="switchGoalTab('guides', this)">📚 攻略工具</button>
       </div>
-      <div class="travel-trio-bar">
-        <span class="travel-trio-label">✈️ 出國前準備三件組</span>
-        <div class="travel-trio-links">
-          <a href="./trip-planner.html" class="travel-trio-btn">🗺️ 出國排行程</a>
-          <a href="./packing-list.html" class="travel-trio-btn">🧳 出國清單</a>
-          <a href="./travel-pass-calc.html" class="travel-trio-btn">🚄 Pass回本算</a>
+
+      <div class="goal-panel active" id="goal-panel-today">
+        <div class="goal-card-grid">
+          <a href="./daily-deals.html" class="goal-card">
+            <span class="goal-card-icon">📰</span>
+            <span class="goal-card-title">今日必搶日報</span>
+            <span class="goal-card-sub">3 分鐘刷完每日重點</span>
+          </a>
+          <a href="./bogo-monthly.html" class="goal-card">
+            <span class="goal-card-icon">☕</span>
+            <span class="goal-card-title">買一送一</span>
+            <span class="goal-card-sub">咖啡手搖超商寄杯</span>
+          </a>
+          <a href="./birthday-monthly.html" class="goal-card">
+            <span class="goal-card-icon">🎂</span>
+            <span class="goal-card-title">壽星優惠</span>
+            <span class="goal-card-sub">當月免費吃喝懶人包</span>
+          </a>
+          <a href="./nearby-deals.html" class="goal-card">
+            <span class="goal-card-icon">📍</span>
+            <span class="goal-card-title">附近找好康</span>
+            <span class="goal-card-sub">依地點查門市與優惠</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="goal-panel" id="goal-panel-shopping">
+        <div class="goal-card-grid">
+          <a href="./coupang-radar.html" class="goal-card">
+            <span class="goal-card-icon">🏷️</span>
+            <span class="goal-card-title">酷澎低價雷達</span>
+            <span class="goal-card-sub">每 2 小時掃標錯價</span>
+          </a>
+          <a href="./coupons.html" class="goal-card">
+            <span class="goal-card-icon">🎟️</span>
+            <span class="goal-card-title">外送／速食神券</span>
+            <span class="goal-card-sub">foodpanda・UE・優惠碼</span>
+          </a>
+          <a href="./referral-board.html" class="goal-card">
+            <span class="goal-card-icon">🤝</span>
+            <span class="goal-card-title">推薦碼互助板</span>
+            <span class="goal-card-sub">免費貼／用新戶邀請碼</span>
+          </a>
+          <a href="./brand.html" class="goal-card">
+            <span class="goal-card-icon">🏪</span>
+            <span class="goal-card-title">品牌活動專區</span>
+            <span class="goal-card-sub">依品牌快速查全部好康</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="goal-panel" id="goal-panel-cards">
+        <div class="goal-card-grid">
+          <a href="./credit-card-calc.html" class="goal-card">
+            <span class="goal-card-icon">💳</span>
+            <span class="goal-card-title">信用卡回饋試算</span>
+            <span class="goal-card-sub">3 秒算哪張卡最賺</span>
+          </a>
+          <a href="./payment-deals.html" class="goal-card">
+            <span class="goal-card-icon">📱</span>
+            <span class="goal-card-title">行動支付專區</span>
+            <span class="goal-card-sub">LINE Pay・街口・全支付</span>
+          </a>
+          <a href="./calendar.html" class="goal-card">
+            <span class="goal-card-icon">📅</span>
+            <span class="goal-card-title">活動行事曆</span>
+            <span class="goal-card-sub">不錯過任何截止與開搶</span>
+          </a>
+          <a href="./community.html" class="goal-card">
+            <span class="goal-card-icon">🎁</span>
+            <span class="goal-card-title">社群贈券牆</span>
+            <span class="goal-card-sub">網友分享免費票券</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="goal-panel" id="goal-panel-travel">
+        <div class="goal-card-grid">
+          <a href="./trip-planner.html" class="goal-card">
+            <span class="goal-card-icon">🗺️</span>
+            <span class="goal-card-title">出國排行程</span>
+            <span class="goal-card-sub">東京・大阪・首爾・釜山</span>
+          </a>
+          <a href="./packing-list.html" class="goal-card">
+            <span class="goal-card-icon">🧳</span>
+            <span class="goal-card-title">出國行李清單</span>
+            <span class="goal-card-sub">可勾選自動存檔</span>
+          </a>
+          <a href="./travel-pass-calc.html" class="goal-card">
+            <span class="goal-card-icon">🚄</span>
+            <span class="goal-card-title">Pass 回本計算</span>
+            <span class="goal-card-sub">日韓周遊券划算嗎</span>
+          </a>
+          <a href="./articles.html" class="goal-card">
+            <span class="goal-card-icon">✈️</span>
+            <span class="goal-card-title">日韓入境懶人包</span>
+            <span class="goal-card-sub">VJW・Suica・T-money</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="goal-panel" id="goal-panel-guides">
+        <div class="goal-card-grid">
+          <a href="./tools.html" class="goal-card">
+            <span class="goal-card-icon">🧰</span>
+            <span class="goal-card-title">省錢工具箱總覽</span>
+            <span class="goal-card-sub">10 個免費工具一頁看</span>
+          </a>
+          <a href="./articles.html" class="goal-card">
+            <span class="goal-card-icon">📚</span>
+            <span class="goal-card-title">柴犬店長攻略館</span>
+            <span class="goal-card-sub">旅遊・刷卡・日常省錢</span>
+          </a>
+          <a href="./guide.html" class="goal-card">
+            <span class="goal-card-icon">📖</span>
+            <span class="goal-card-title">抽獎新手指南</span>
+            <span class="goal-card-sub">提高中獎率實用技巧</span>
+          </a>
+          <a href="./about.html" class="goal-card">
+            <span class="goal-card-icon">🐕</span>
+            <span class="goal-card-title">關於柴犬店長</span>
+            <span class="goal-card-sub">站長理念・社群・聯絡</span>
+          </a>
         </div>
       </div>
     </div>
@@ -5968,6 +6052,17 @@
       filterByEntryType('ALL');
       const grid = document.getElementById('eventsGrid');
       if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function switchGoalTab(key, btn) {
+      document.querySelectorAll('.goal-tab-btn').forEach(b => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      document.querySelectorAll('.goal-panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'goal-panel-' + key);
+      });
     }
     const PAGE_SIZE = 9; // 每頁固定 9 檔抽獎活動 (3x3 完美矩陣排版)
     let currentPage = 1;
