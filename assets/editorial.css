@@ -53,3 +53,87 @@ body::before {
   color: var(--ed-terra);
   text-transform: uppercase;
 }
+
+/* 色鉛筆手繪插圖：multiply 混色自然融入紙底，零邊框、零陰影、不顯雜亂 */
+.ed-illust {
+  display: block;
+  mix-blend-mode: multiply;
+  filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: transform 0.7s var(--ed-ease);
+}
+
+.ed-illust-hero {
+  width: 210px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.ed-vignette-strip {
+  max-width: 960px;
+  margin: 4rem auto 1.5rem;
+  padding: 2.5rem 1rem 0;
+  border-top: 1px solid var(--ed-border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.ed-vignette-item {
+  text-decoration: none;
+  color: var(--ed-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.ed-vignette-item img {
+  width: 100%;
+  max-width: 190px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.ed-vignette-item:hover img {
+  transform: scale(1.03);
+}
+
+.ed-vignette-kicker {
+  font-family: var(--ed-serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--ed-terra);
+}
+
+.ed-vignette-title {
+  font-family: var(--ed-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ed-ink);
+  letter-spacing: 0.06em;
+}
+
+.ed-vignette-sub {
+  font-size: 0.76rem;
+  color: var(--ed-muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .ed-illust-hero {
+    width: 150px;
+  }
+  .ed-vignette-strip {
+    margin: 2.5rem auto 1rem;
+    padding: 1.75rem 0.75rem 0;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .ed-vignette-item img {
+    max-width: 165px;
+  }
+}
