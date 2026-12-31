@@ -1,16 +1,16 @@
 {
-  "updated_at": "2027-01-01T00:13:38+08:00",
+  "updated_at": "2027-01-01T05:53:46+08:00",
   "issues": [
     {
       "issue_no": 9,
       "date": "2027-01-01",
       "weekday": "五",
-      "generated_at": "2027-01-01T00:13:38+08:00",
+      "generated_at": "2027-01-01T05:53:46+08:00",
       "sections": {
         "featured": [
           {
-            "id": "news-c96c2dc2",
-            "title": "【即時情報】星巴克1／4推「大杯買一送一」 3款特定飲品好友分享30天內都能換",
+            "id": "news-36a2e39a",
+            "title": "【即時情報】元旦星巴克雙杯優惠！新年買一送一 85度C、路易莎咖啡第2杯半價 | 美食旅遊 | 生活",
             "brand": "星巴克",
             "deadline": "2027/01/03",
             "remaining_days": 2,
@@ -23,8 +23,8 @@
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5XRTJ0WnZqWEdZUk11RjVRNDVqR0V3bjhkdGY1akd5eVdGRmdaOGRiY1Q4VlZWY0xsMExrczBkWU4xZ0lHQjFLZE8wZFNPMFJ2SUE?oc=5",
-            "detail_url": "./event/news-c96c2dc2.html"
+            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1WVjA5STlKVDd5bVdncUJIdDlLcXdpYjVieVFaaUtRcGJXVGRLQ1hva0pjNEZITlgyNEJ1TkRmMEoxYm5YWFFPZ3dKM1A?oc=5",
+            "detail_url": "./event/news-36a2e39a.html"
           },
           {
             "id": "news-6cfcdd95",
@@ -43,8 +43,8 @@
             "detail_url": "./event/news-6cfcdd95.html"
           },
           {
-            "id": "news-9b76372d",
-            "title": "【即時情報】買1送1喝到元旦！6款人氣手搖飲祭優惠 CoCo都可39元珍奶到今晚",
+            "id": "news-ff48af16",
+            "title": "【即時情報】CoCo都可2027年1月優惠來了！莓好雙果茶買一送一，粉角奶茶39元一路喝到月底",
             "brand": "CoCo",
             "deadline": "2027/01/03",
             "remaining_days": 2,
@@ -56,12 +56,12 @@
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMi9gJBVV95cUxNY19HXzhpX0RyalZfamR5MUhKT2pva0lBVVI0QlFrRUk2ek1zT3dmbnBFZkdJZ1lteHY1X2RGMEpPb3RtYVoxQ1BHZ0Z4LTFaYXhROFp5aDNkQnBrRUl2YkxIMWpqZkdtMkpXOVA2ZlBKSktmSkxuVE55cnkyQm84Z3FtOGdyU0NzZS1SZHJOb1VIMW41WVpsb251MjRIbThXUzJjVF84M19YOFdGc18wLUlheTZzX0I0eFAxZW11N21uUS1tZV9lcjdwVUNEM1ptMlVoZEZTZTBBTldEaElfUmVPa0xLRFJCcmhuakNNVldCdXEyMmRJRXpza1RqRV9vZUIyQ0RsekVWT192ZUgwSFdyVVRpMHlwUEpHc1N2V0hIQTFkVFZWNEZERjY5MHJCTFFIenBmdGVkOXRWUmhLd050d3JlWEkyZWtFdk5tdklidGNwcGlsWDA4d1ljTGhGX2V2NVRyVG5UWFQzZHhEa1RhNXVVQQ?oc=5",
-            "detail_url": "./event/news-9b76372d.html"
+            "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1qNWNjanlCM2Y2R3BKQVFOUDJ3TmZfX0ZXajFLRm84OGQydjBBLUxuZWRsZzd1bzJZTGxxc3I3dnFSRkZJd1FhQlFjUXA2SXNGWUpjUFN4LUx0TXUzOWZ3VlVB?oc=5",
+            "detail_url": "./event/news-ff48af16.html"
           },
           {
-            "id": "news-5609b164",
-            "title": "【即時情報】跨年速食優惠》麥當勞買一送一、肯德基蛋撻整盒送 披薩買大送大",
+            "id": "news-9401957b",
+            "title": "【即時情報】元旦速食優惠懶人包！麥當勞買一送一、肯德基蛋撻免費送 7大品牌優惠一次看",
             "brand": "肯德基",
             "deadline": "2027/01/03",
             "remaining_days": 2,
@@ -73,8 +73,25 @@
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE81SDJhVk1mNXNXZkVPQVlWVHBVUU41VVo1aWJ4WmdPNzJDSXlyR3NBYWxBdGkyZUNndkxQQ2ItdWszdnpYOE8yeWpXV0ZsZw?oc=5",
-            "detail_url": "./event/news-5609b164.html"
+            "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9VR29NdUxkX2RuTUVFSmFHTUtwQlFDVGh5YlIxSWhMeU1lWl9uaW5TMm1VMUI2SkVLbDVuaThsMWE5VlhhSnBoWlltRmpxdw?oc=5",
+            "detail_url": "./event/news-9401957b.html"
+          },
+          {
+            "id": "news-afb16dc1",
+            "title": "【即時情報】麥當勞優惠2026》12月優惠券下載、優惠代碼、買一送一、歡樂送懶人包",
+            "brand": "麥當勞",
+            "deadline": "2027/01/03",
+            "remaining_days": 2,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "每日即時優惠情報"
+            ],
+            "coupon_codes": [],
+            "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5NZU1pOUxXeHg1ZEEzRVFlU1hKRVZoSFhzYWlnU1hVLXRaMUtzZGRsUEZxUmpvbS0wd3J2bDB1a2h4VDZ1cWMtUTBFM0RjQQ?oc=5",
+            "detail_url": "./event/news-afb16dc1.html"
           },
           {
             "id": "news-730b82fe",
@@ -92,23 +109,6 @@
             "coupon_codes": [],
             "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5PZzBrUTY1cW9DVFhBYk5BZkRGMzhBOENweHlwbHhKd0RlUlNfQmppMVRsa0x2RGtjU1JMakdmQ0tSR3diN1I4bDAwWGM?oc=5",
             "detail_url": "./event/news-730b82fe.html"
-          },
-          {
-            "id": "news-874e0502",
-            "title": "【即時情報】【2027 跨年元旦速食優惠】漢堡王優惠券、達美樂優惠碼等10 家特價總整理炸雞買6 送 6、披薩套餐369 元起",
-            "brand": "漢堡王",
-            "deadline": "2027/01/03",
-            "remaining_days": 2,
-            "tags": [
-              "買一送一",
-              "熱門好康"
-            ],
-            "prizes": [
-              "每日即時優惠情報"
-            ],
-            "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE43V2tDbUc0bjhJaGpkemlQcXF1N3dZb1hGc1NPdHBUelluOEI5aGRTeGlETGRybFlfVzJrMnFZVU9FTmhzeDZhbUNIZ2ZqdmtOUVlMZWpNR0Rqbkk?oc=5",
-            "detail_url": "./event/news-874e0502.html"
           }
         ],
         "coupons": [],
@@ -262,7 +262,7 @@
             "detail_url": "./event/ext-game-android-01.html"
           },
           {
-            "id": "epic-live-1945",
+            "id": "epic-live-6929",
             "title": "Epic Games 本週限時免費正版遊戲・《PAYDAY 3》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2027/01/07",
@@ -278,7 +278,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-1945.html"
+            "detail_url": "./event/epic-live-6929.html"
           },
           {
             "id": "ext-game-gog-01",
