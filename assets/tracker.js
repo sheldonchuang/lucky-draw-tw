@@ -74,7 +74,7 @@
   function isAutomatedVisitor(uaStr) {
     if (navigator.webdriver === true) return true;
     const ua = uaStr || '';
-    if (/bot\b|crawler|spider|slurp|headlesschrome|headless|phantomjs|selenium|webdriver|puppeteer|playwright|lighthouse|pagespeed|chrome-lighthouse|gtmetrix|pingdom|uptimerobot|bytespider|gptbot|oai-searchbot|claudebot|anthropic-ai|perplexitybot|ccbot|semrush|ahrefs|mj12bot|dotbot|amazonbot|applebot|petalbot|facebookexternalhit|facebot|twitterbot|linkedinbot|googleother|google-inspectiontool|bingpreview|curl\/|wget\/|python-requests|scrapy/i.test(ua)) {
+    if (/bot\b|crawler|spider|slurp|headlesschrome|headless|phantomjs|selenium|webdriver|puppeteer|playwright|lighthouse|pagespeed|chrome-lighthouse|gtmetrix|pingdom|uptimerobot|bytespider|gptbot|oai-searchbot|chatgpt-user|claudebot|anthropic-ai|perplexitybot|ccbot|semrush|ahrefs|mj12bot|dotbot|amazonbot|applebot|petalbot|dataforseobot|barkrowler|blexbot|rogerbot|serpstatbot|zoominfobot|meta-externalagent|facebookexternalhit|facebot|twitterbot|linkedinbot|discordbot|telegrambot|slackbot|line-poker|googleother|google-inspectiontool|bingpreview|curl\/|wget\/|python-requests|scrapy|go-http-client|java\/|okhttp/i.test(ua)) {
       return true;
     }
     try {
@@ -85,7 +85,7 @@
       // 無頭瀏覽器常見指紋特徵（視窗外框為 0 或缺乏語言設定）
       if (window.outerWidth === 0 || window.outerHeight === 0) return true;
       if (Array.isArray(navigator.languages) && navigator.languages.length === 0) return true;
-      // 桌機環境若完全沒有外掛列表，高機率為無頭渲染
+      // 桌機 Chrome 若完全沒有外掛列表，高機率為無頭渲染
       const isDesktopUa = !/Mobi|Android|iPhone|iPad|iPod/i.test(ua);
       if (isDesktopUa && navigator.plugins && navigator.plugins.length === 0 && /Chrome\//i.test(ua)) {
         return true;
@@ -94,31 +94,19 @@
     return false;
   }
 
-  // 管理後台 (/share) 本身不計入訪客流量
+  // 管理後台 (/share) 本身與 IG 自動截圖參數不計入訪客流量
   const path = (window.location.pathname || '').toLowerCase();
   if (path.endsWith('/share') || path.endsWith('/share.html')) return;
+  if (/[?&]ig_shot=1(&|$)/i.test(window.location.search || '')) return;
 
   // 避免同一頁單次生命週期重複執行
   if (window.__luckygoVisitTracked) return;
   window.__luckygoVisitTracked = true;
 
   try {
-    const todayKey = getTaiwanDateKey();
-
-    // 裝置與作業系統偵測
     const ua = navigator.userAgent || '';
     if (isAutomatedVisitor(ua)) return;
-    const isTablet = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua));
-    const isMobile = !isTablet && (/Mobi|Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) || window.innerWidth <= 768);
-    const deviceType = isTablet ? 'tablet' : (isMobile ? 'mobile' : 'desktop');
 
-    let osType = 'other';
-    if (/iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua))) osType = 'ios';
-    else if (/Android/i.test(ua)) osType = 'android';
-    else if (/Windows/i.test(ua)) osType = 'windows';
-    else if (/Mac OS X|Macintosh/i.test(ua)) osType = 'macos';
-
-    // 來源與頁面路徑判定
     const ref = (document.referrer || '').toLowerCase();
     const search = (window.location.search || '').toLowerCase();
     const isThreads = ref.includes('threads') || search.includes('utm_source=threads');
@@ -132,12 +120,34 @@
     const rawSearch = (window.location.search || '').replace(/([?&])ig_shot=1(&|$)/, '$1').replace(/[?&]$/, '');
     const pagePath = ((window.location.pathname || '/') + (rawSearch.length <= 48 ? rawSearch : '')).slice(0, 120) || '/';
 
+    const isTablet = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua));
+    const isMobile = !isTablet && (/Mobi|Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) || window.innerWidth <= 768);
+    const deviceType = isTablet ? 'tablet' : (isMobile ? 'mobile' : 'desktop');
+
+    let osType = 'other';
+    if (/iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua))) osType = 'ios';
+    else if (/Android/i.test(ua)) osType = 'android';
+    else if (/Windows/i.test(ua)) osType = 'windows';
+    else if (/Mac OS X|Macintosh/i.test(ua)) osType = 'macos';
+
+    const humanEvents = ['pointerdown', 'pointermove', 'touchstart', 'click', 'scroll', 'keydown'];
+    let dwellTimer = null;
     let hasSent = false;
-    function sendVisitRecord() {
+
+    function cleanupListeners() {
+      humanEvents.forEach((evName) => window.removeEventListener(evName, sendVisitOnce));
+      if (dwellTimer) {
+        clearTimeout(dwellTimer);
+        dwellTimer = null;
+      }
+    }
+
+    function sendVisitOnce() {
       if (hasSent) return;
       hasSent = true;
+      cleanupListeners();
 
-      // UV 去重（跨全站所有頁面，以台灣日期為準）
+      const todayKey = getTaiwanDateKey();
       let prevUvDay = '';
       try {
         prevUvDay = localStorage.getItem('luckygo_sb_uv_day') || localStorage.getItem('luckygo_cloud_uv_day') || '';
@@ -150,7 +160,6 @@
         } catch (e) {}
       }
 
-      // 同步維護本機歷史紀錄（離線／瞬間快取備援）
       try {
         const history = JSON.parse(localStorage.getItem('luckygo_traffic_history') || '{}');
         if (!history[todayKey]) {
@@ -163,7 +172,6 @@
         localStorage.setItem('luckygo_traffic_history', JSON.stringify(history));
       } catch (e) {}
 
-      // 寫入 Supabase 單次原子 RPC
       postSupabaseRpc('record_site_visit', {
         p_stat_date: todayKey,
         p_is_uv: isUv,
@@ -175,7 +183,6 @@
       })
         .then((res) => {
           if (!res.ok) {
-            // 若 Supabase SQL 尚未部署（404），暫時降級寫入 Abacus 避免漏記
             fallbackAbacusHit(`pv-${todayKey}`);
             if (isUv) fallbackAbacusHit(`uv-${todayKey}`);
             if (isThreads) fallbackAbacusHit(`threads-${todayKey}`);
@@ -188,24 +195,21 @@
         });
     }
 
-    // 針對 SSG 靜態單頁 (/event/*) 且無外部來源與無 utm 參數的直接造訪：
-    // 延後至出現首次真人互動（滑動、點擊、觸控或按鍵）才計入，排除定時掃描 sitemap 的偽裝爬蟲
-    const isEventPage = path.includes('/event/');
-    const hasUtm = search.includes('utm_');
-    const isDirectDesktopEvent = isEventPage && sourceType === 'direct' && !hasUtm;
-    if (isDirectDesktopEvent) {
-      const interactEvents = ['pointermove', 'touchstart', 'scroll', 'keydown', 'click'];
-      const onInteract = () => {
-        interactEvents.forEach((evName) => {
-          window.removeEventListener(evName, onInteract);
-        });
-        sendVisitRecord();
-      };
-      interactEvents.forEach((evName) => {
-        window.addEventListener(evName, onInteract, { once: true, passive: true });
-      });
-    } else {
-      sendVisitRecord();
+    // 針對直接造訪單一活動/品牌頁的桌機流量，嚴格要求有真人互動（移動/捲動/點擊/觸控/按鍵）才計入；
+    // 一般頁面則在出現真人互動或前景停留滿 3.5 秒後計入，有效阻擋偽裝 Chrome 的爬蟲灌水
+    const isDirectBotTarget =
+      deviceType === 'desktop' &&
+      sourceType === 'direct' &&
+      !search.includes('utm_') &&
+      (path.includes('/event/') || /[?&](event|b)=/.test(search));
+
+    humanEvents.forEach((evName) => window.addEventListener(evName, sendVisitOnce, { passive: true, once: true }));
+    if (!isDirectBotTarget) {
+      dwellTimer = setTimeout(() => {
+        if (document.visibilityState === 'visible') {
+          sendVisitOnce();
+        }
+      }, 3500);
     }
   } catch (e) {}
 })();
