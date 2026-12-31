@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2D4B3E">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <title>日韓自由行行程規劃器（東京／大阪／首爾／釜山）｜LuckyGo</title>
+  <meta name="description" content="免費免登入日韓旅遊排行程工具！支援東京、大阪京都、首爾與釜山景點一鍵加入 Day 1～Day 7、調整順序、自訂餐廳班機、預算試算、Google Maps 直達與複製純文字貼 LINE。">
+  <link rel="canonical" href="https://luckygo-b74.pages.dev/trip-planner.html">
+  <script>
+    window.LUCKYGO_GA4_ID = 'G-2ZKHDTYL1Z';
+    if (window.LUCKYGO_GA4_ID && !window.LUCKYGO_GA4_ID.includes('XXXX')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.LUCKYGO_GA4_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', window.LUCKYGO_GA4_ID);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
+      --accent: #2D4B3E; --accent-light: #EAF2ED; --warm: #B8652B; --border: #E5E0D5;
+      --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; }
+    .topbar {
+      background: rgba(252,249,244,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+      padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .brand-link { text-decoration: none; color: var(--text); font-family: var(--font-serif); font-weight: 900; font-size: 1.05rem; }
+    .nav-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav-pill { text-decoration: none; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
+    .hero {
+      background: linear-gradient(135deg,#FFF7E8 0%,#FCEFD6 100%);
+      border: 2px solid #2F3530; box-shadow: 0 4px 0 #2F3530; border-radius: 18px;
+      padding: 1.5rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .hero-tag { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; background: #2D4B3E; color: #fff; padding: 0.18rem 0.6rem; border-radius: 999px; margin-bottom: 0.45rem; }
+    .hero h1 { font-family: var(--font-serif); font-size: 1.55rem; color: #1F362C; margin-bottom: 0.3rem; }
+    .hero p { font-size: 0.88rem; color: #4D5B53; }
+    .controls { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .city-tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .btn-tab {
+      border: 1.5px solid #2F3530; background: #FFFDF8; color: #222B26; border-radius: 10px;
+      padding: 0.42rem 0.8rem; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-tab.active { background: #2D4B3E; color: #fff; }
+    .summary-bar {
+      background: var(--surface); border: 1.5px solid #2F3530; border-radius: 14px;
+      padding: 0.9rem 1.1rem; margin-bottom: 1.15rem; box-shadow: 0 3px 0 #2F3530;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1rem; align-items: start; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 1.05rem; }
+    .panel h2 { font-family: var(--font-serif); font-size: 1.1rem; color: var(--accent); margin-bottom: 0.7rem; }
+    .spot-list { display: grid; gap: 0.55rem; max-height: 540px; overflow-y: auto; }
+    .spot-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.75rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+    }
+    .spot-meta { font-size: 0.75rem; color: var(--muted); }
+    .btn-sm {
+      border: 1px solid var(--accent); background: var(--accent-light); color: var(--accent);
+      padding: 0.28rem 0.58rem; border-radius: 7px; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none;
+    }
+    .btn-dark { border: 1.5px solid #2F3530; background: #2D4B3E; color: #fff; padding: 0.42rem 0.85rem; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .btn-ghost { border: 1px solid var(--border); background: var(--bg); color: var(--muted); padding: 0.38rem 0.7rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .day-tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .day-btn { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 0.3rem 0.65rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .day-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .plan-item {
+      border: 1.5px solid #DCE5DF; background: #FAFDFB; border-radius: 10px; padding: 0.65rem 0.75rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .add-form { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.85rem; padding-top: 0.8rem; border-top: 1px dashed var(--border); }
+    .add-input { flex: 1; min-width: 140px; padding: 0.42rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.82rem; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1E352B; color: #fff; padding: 0.5rem 1.05rem; border-radius: 999px; font-size: 0.84rem; display: none; z-index: 100; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./index.html" class="brand-link">🗺️ LuckyGo 日韓行程規劃器</a>
+    <nav class="nav-pills">
+      <a href="./index.html" class="nav-pill">首頁</a>
+      <a href="./tools.html" class="nav-pill">工具箱</a>
+      <a href="./travel-pass-calc.html" class="nav-pill">Pass計算</a>
+      <a href="./packing-list.html" class="nav-pill">行李清單</a>
+      <a href="./credit-card-calc.html" class="nav-pill">刷卡回饋</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div style="flex:1;min-width:230px;">
+        <span class="hero-tag">02 / TRIP PLANNER</span>
+        <h1>日韓自由行排行程小幫手</h1>
+        <p>點選左側景點直接排入 Day 1～Day 7，自動計算門票預算並保存在這台裝置，一鍵複製貼到 LINE 群組！</p>
+      </div>
+      <img src="./assets/shiba-mascot.svg" alt="LuckyGo 日本柴犬吉祥物" style="width:116px;height:auto;flex-shrink:0;">
+    </section>
+
+    <div class="controls">
+      <div class="city-tabs" id="cityTabs"></div>
+      <div style="display:flex;align-items:center;gap:0.45rem;font-size:0.82rem;font-weight:600;color:var(--muted);">
+        天數：
+        <select id="dayCountSelect" onchange="changeDayCount(this.value)" style="padding:0.35rem 0.55rem;border-radius:8px;border:1px solid var(--border);font-weight:700;">
+          <option value="3">3 天</option>
+          <option value="4">4 天</option>
+          <option value="5" selected>5 天</option>
+          <option value="6">6 天</option>
+          <option value="7">7 天</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="summary-bar">
+      <div>
+        <div style="font-size:0.76rem;color:var(--muted);font-weight:600;">目前總預估門票／費用（不含機票住宿）</div>
+        <strong id="budgetText" style="font-family:var(--font-serif);font-size:1.25rem;color:var(--warm);">0</strong>
+      </div>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+        <button type="button" class="btn-dark" onclick="copyItinerary()">📋 複製行程貼 LINE</button>
+        <button type="button" class="btn-ghost" onclick="resetCurrentCity()">↺ 清空目前城市</button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2 id="spotPanelTitle">📍 精選官方地標（點擊加入目前日期）</h2>
+        <div id="spotList" class="spot-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>🗓️ 我的行程表（自動存檔）</h2>
+        <div id="dayTabs" class="day-tabs"></div>
+        <div id="planList" style="display:grid;gap:0.55rem;"></div>
+
+        <form class="add-form" onsubmit="addCustomStop(event)">
+          <input id="customName" class="add-input" type="text" placeholder="自訂項目（例：成田抵達、敘敘苑午餐）" maxlength="36" required>
+          <input id="customPrice" class="add-input" style="flex:0 0 110px;" type="number" min="0" placeholder="費用(當地幣)">
+          <input id="customArea" class="add-input" style="flex:0 0 95px;" type="text" placeholder="備註/區域" maxlength="16">
+          <button type="submit" class="btn-sm">＋ 新增</button>
+        </form>
+      </section>
+    </div>
+
+    <p style="margin-top:1.1rem;font-size:0.76rem;color:var(--muted);">
+      ※ 景點票價為官方參考區間，實際開放時間與票價請以各官方網站或 Google Maps 最新公告為準。
+    </p>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="./assets/tracker.js" defer></script>
+  <script>
+    const STORAGE_KEY = 'luckygo_trip_planner_v1';
+    const CITIES = {
+      tokyo: {
+        name: '🇯🇵 東京', currency: 'JPY', sym: '¥', rate: 0.215,
+        spots: [
+          { name: '淺草寺・雷門', area: '台東區', stay: '2h', price: 0 },
+          { name: '東京晴空塔展望台 (350m)', area: '墨田區', stay: '2h', price: 2400 },
+          { name: 'SHIBUYA SKY 展望台', area: '澀谷', stay: '1.5h', price: 2500 },
+          { name: '明治神宮・原宿竹下通', area: '澀谷區', stay: '2.5h', price: 0 },
+          { name: 'teamLab Planets TOKYO', area: '豐洲', stay: '2h', price: 4000 },
+          { name: '築地場外市場早餐', area: '中央區', stay: '1.5h', price: 0 },
+          { name: '上野公園・阿美橫丁', area: '台東區', stay: '2.5h', price: 0 },
+          { name: '東京迪士尼樂園／海洋', area: '舞濱', stay: '全日', price: 9400 },
+          { name: '新宿御苑／歌舞伎町', area: '新宿', stay: '2h', price: 500 },
+          { name: '東京車站一番街・銀座', area: '千代田', stay: '3h', price: 0 }
+        ]
+      },
+      osaka: {
+        name: '🇯🇵 大阪／京都', currency: 'JPY', sym: '¥', rate: 0.215,
+        spots: [
+          { name: '大阪城天守閣', area: '大阪城', stay: '2h', price: 600 },
+          { name: '道頓堀・心齋橋商圈', area: '難波', stay: '3h', price: 0 },
+          { name: '梅田藍天大廈 空中庭園', area: '梅田', stay: '1.5h', price: 2000 },
+          { name: '日本環球影城 (USJ)', area: '此花區', stay: '全日', price: 8900 },
+          { name: '黑門市場美食', area: '日本橋', stay: '1.5h', price: 0 },
+          { name: '清水寺・二年坂三年坂', area: '京都東山', stay: '3h', price: 500 },
+          { name: '伏見稻荷大社（千本鳥居）', area: '京都伏見', stay: '2h', price: 0 },
+          { name: '嵐山渡月橋・竹林小徑', area: '京都嵐山', stay: '3h', price: 0 },
+          { name: '奈良公園看小鹿・東大寺', area: '奈良', stay: '3.5h', price: 800 },
+          { name: '海遊館', area: '大阪港', stay: '2.5h', price: 2700 }
+        ]
+      },
+      seoul: {
+        name: '🇰🇷 首爾', currency: 'KRW', sym: '₩', rate: 0.0235,
+        spots: [
+          { name: '景福宮・北村韓屋村', area: '鐘路區', stay: '3h', price: 3000 },
+          { name: '明洞商圈・換錢所', area: '中區', stay: '2.5h', price: 0 },
+          { name: '弘大商圈逛街', area: '麻浦區', stay: '3h', price: 0 },
+          { name: 'N首爾塔展望台', area: '南山', stay: '2h', price: 21000 },
+          { name: '聖水洞咖啡街', area: '城東區', stay: '3h', price: 0 },
+          { name: '廣藏市場小吃', area: '鐘路區', stay: '1.5h', price: 0 },
+          { name: '汝矣島漢江公園野餐', area: '永登浦', stay: '2h', price: 0 },
+          { name: '首爾樂天世界', area: '蠶室', stay: '全日', price: 62000 },
+          { name: 'COEX 星空圖書館', area: '江南區', stay: '1.5h', price: 0 }
+        ]
+      },
+      busan: {
+        name: '🇰🇷 釜山', currency: 'KRW', sym: '₩', rate: 0.0235,
+        spots: [
+          { name: '海雲台藍線公園（膠囊列車）', area: '海雲台', stay: '2h', price: 35000 },
+          { name: 'BUSAN X the SKY 觀景台', area: '海雲台', stay: '1.5h', price: 27000 },
+          { name: '甘川洞文化村', area: '沙下區', stay: '2.5h', price: 0 },
+          { name: '白淺灘文化村', area: '影島區', stay: '2h', price: 0 },
+          { name: '松島海上纜車（水晶車廂）', area: '西區', stay: '1.5h', price: 22000 },
+          { name: 'ClubD Oasis 汗蒸幕 SPA', area: '海雲台', stay: '3h', price: 30000 },
+          { name: '南浦洞・BIFF 廣場・札嘎其市場', area: '中區', stay: '3h', price: 0 },
+          { name: '西面地下街・咖啡街', area: '釜山鎮', stay: '2.5h', price: 0 }
+        ]
+      }
+    };
+
+    function loadData() {
+      try {
+        const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (d && d.plans) return d;
+      } catch (_) {}
+      return {
+        city: 'tokyo',
+        dayCount: 5,
+        activeDay: 1,
+        plans: { tokyo: {}, osaka: {}, seoul: {}, busan: {} }
+      };
+    }
+
+    let state = loadData();
+    function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
+    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      clearTimeout(window._tpT); window._tpT = setTimeout(() => { t.style.display = 'none'; }, 2000);
+    }
+
+    function getDayItems(day) {
+      if (!state.plans[state.city]) state.plans[state.city] = {};
+      if (!Array.isArray(state.plans[state.city][day])) state.plans[state.city][day] = [];
+      return state.plans[state.city][day];
+    }
+
+    function selectCity(key) {
+      state.city = key;
+      state.activeDay = 1;
+      save();
+      render();
+    }
+
+    function changeDayCount(n) {
+      state.dayCount = Number(n) || 5;
+      if (state.activeDay > state.dayCount) state.activeDay = state.dayCount;
+      save();
+      render();
+    }
+
+    function selectDay(d) {
+      state.activeDay = d;
+      save();
+      render();
+    }
+
+    function addSpot(idx) {
+      const c = CITIES[state.city];
+      const s = c.spots[idx];
+      if (!s) return;
+      getDayItems(state.activeDay).push({ ...s });
+      save();
+      render();
+      showToast(`已加入 Day ${state.activeDay}：${s.name}`);
+    }
+
+    function addCustomStop(e) {
+      e.preventDefault();
+      const name = document.getElementById('customName').value.trim();
+      const price = Math.max(0, Number(document.getElementById('customPrice').value) || 0);
+      const area = document.getElementById('customArea').value.trim() || '自訂';
+      if (!name) return;
+      getDayItems(state.activeDay).push({ name, area, stay: '-', price });
+      document.getElementById('customName').value = '';
+      document.getElementById('customPrice').value = '';
+      document.getElementById('customArea').value = '';
+      save();
+      render();
+    }
+
+    function moveItem(idx, delta) {
+      const arr = getDayItems(state.activeDay);
+      const ni = idx + delta;
+      if (ni < 0 || ni >= arr.length) return;
+      const tmp = arr[idx]; arr[idx] = arr[ni]; arr[ni] = tmp;
+      save();
+      render();
+    }
+
+    function removeItem(idx) {
+      getDayItems(state.activeDay).splice(idx, 1);
+      save();
+      render();
+    }
+
+    function resetCurrentCity() {
+      if (!confirm(`確定清空 ${CITIES[state.city].name} 的所有行程嗎？`)) return;
+      state.plans[state.city] = {};
+      save();
+      render();
+    }
+
+    function copyItinerary() {
+      const c = CITIES[state.city];
+      let lines = [`🗺️ LuckyGo ${c.name} ${state.dayCount}日自由行行程`];
+      let total = 0;
+      for (let d = 1; d <= state.dayCount; d++) {
+        const items = getDayItems(d);
+        if (!items.length) continue;
+        lines.push(`\n【Day ${d}】`);
+        items.forEach((it, i) => {
+          total += Number(it.price || 0);
+          const pTxt = it.price ? ` (${c.sym}${Number(it.price).toLocaleString()})` : '';
+          lines.push(`${i + 1}. ${it.name}${pTxt}`);
+        });
+      }
+      if (total > 0) lines.push(`\n預估門票合計：${c.sym}${total.toLocaleString()}（約 NT$${Math.round(total * c.rate).toLocaleString()}）`);
+      lines.push(`\n用 LuckyGo 免費排行程 👉 https://luckygo-b74.pages.dev/trip-planner.html`);
+      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('已複製純文字行程！可直接貼到 LINE 群組'));
+    }
+
+    function render() {
+      const c = CITIES[state.city];
+      document.getElementById('dayCountSelect').value = String(state.dayCount);
+      document.getElementById('cityTabs').innerHTML = Object.entries(CITIES).map(([k, v]) =>
+        `<button type="button" class="btn-tab ${k === state.city ? 'active' : ''}" onclick="selectCity('${k}')">${v.name}</button>`
+      ).join('');
+
+      document.getElementById('spotPanelTitle').textContent = `📍 ${c.name} 熱門地標（點「＋」加入 Day ${state.activeDay}）`;
+      document.getElementById('spotList').innerHTML = c.spots.map((s, i) => `
+        <div class="spot-card">
+          <div>
+            <div style="font-weight:700;font-size:0.88rem;">${esc(s.name)}</div>
+            <div class="spot-meta">${esc(s.area)} · 建議 ${esc(s.stay)} · ${s.price ? c.sym + s.price.toLocaleString() : '免費'}</div>
+          </div>
+          <button type="button" class="btn-sm" onclick="addSpot(${i})">＋ Day ${state.activeDay}</button>
+        </div>
+      `).join('');
+
+      let dayTabsHtml = '';
+      let grandTotal = 0;
+      for (let d = 1; d <= state.dayCount; d++) {
+        const cnt = getDayItems(d).length;
+        getDayItems(d).forEach(x => { grandTotal += Number(x.price || 0); });
+        dayTabsHtml += `<button type="button" class="day-btn ${d === state.activeDay ? 'active' : ''}" onclick="selectDay(${d})">Day ${d}${cnt ? ` (${cnt})` : ''}</button>`;
+      }
+      document.getElementById('dayTabs').innerHTML = dayTabsHtml;
+
+      const twd = Math.round(grandTotal * c.rate);
+      document.getElementById('budgetText').textContent = `${c.sym}${grandTotal.toLocaleString()}（約 NT$${twd.toLocaleString()}）`;
+
+      const items = getDayItems(state.activeDay);
+      const pl = document.getElementById('planList');
+      if (!items.length) {
+        pl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:1.5rem 0.5rem;font-size:0.86rem;">Day ${state.activeDay} 還是空的～快從左側點選景點或下方新增自訂行程！</div>`;
+      } else {
+        pl.innerHTML = items.map((it, idx) => {
+          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.name.replace(/^[^\s]+\s*/, '') + ' ' + it.name)}`;
+          return `
+            <div class="plan-item">
+              <div style="flex:1;min-width:160px;">
+                <div style="font-weight:700;font-size:0.9rem;">${idx + 1}. ${esc(it.name)}</div>
+                <div class="spot-meta">${esc(it.area)} · ${it.price ? c.sym + Number(it.price).toLocaleString() : '免費 / 未填'}</div>
+              </div>
+              <div style="display:flex;gap:0.3rem;align-items:center;">
+                <a href="${mapUrl}" target="_blank" rel="noopener" class="btn-sm" style="background:#fff;border-color:var(--border);color:var(--text);">🗺️</a>
+                <button type="button" class="btn-ghost" style="padding:0.2rem 0.45rem;" onclick="moveItem(${idx},-1)">↑</button>
+                <button type="button" class="btn-ghost" style="padding:0.2rem 0.45rem;" onclick="moveItem(${idx},1)">↓</button>
+                <button type="button" class="btn-ghost" style="padding:0.2rem 0.45rem;color:#B8422B;" onclick="removeItem(${idx})">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+    render();
+  </script>
+</body>
+</html>
