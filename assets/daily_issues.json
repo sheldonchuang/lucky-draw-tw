@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-31T05:57:25+08:00",
+  "updated_at": "2026-12-31T08:13:03+08:00",
   "issues": [
     {
       "issue_no": 8,
       "date": "2026-12-31",
       "weekday": "四",
-      "generated_at": "2026-12-31T05:57:25+08:00",
+      "generated_at": "2026-12-31T08:13:03+08:00",
       "sections": {
         "featured": [
           {
@@ -204,28 +204,6 @@
             ],
             "url": "https://www.foodpanda.com.tw/",
             "detail_url": "./event/delivery-foodpanda-pro-dec2026.html"
-          },
-          {
-            "id": "news-1c47331b",
-            "title": "【即時情報】【肯德基免費點心】foodpanda 自取輸入「肯德基請你吃」：蛋撻＋小薯＋小杯綠茶，12/30 23:59 前領取攻略",
-            "brand": "肯德基",
-            "deadline": "2027/01/02",
-            "remaining_days": 2,
-            "tags": [
-              "買一送一",
-              "熱門好康"
-            ],
-            "prizes": [
-              "每日即時優惠情報"
-            ],
-            "coupon_codes": [
-              {
-                "code": "肯德基請你吃",
-                "desc": "【即時情報】【肯德基免費點心】foodpanda 自取輸入「肯德基請你吃」：蛋撻＋小薯＋小杯綠茶，12/30 23:59"
-              }
-            ],
-            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpaUV5MmJ3eFpieUZVcGptbHBCcUx1NVhKbE9NSkhnUnJkeXE5Mm15b2NSS0xzTXl0aUdOREthQzJaTTNDamcwUm9YVG5DRHRjeTNYbmF3VVNyWGFFekHSAWNBVV95cUxQTGsxU3ZtNDJuT0xyV1FMb1Uyd3N6MTFZNmNxWXhYRTB5NXVJM1FTTmxXblJ0YjBuNmoxNHNfR3IxbUNwNjdVeGkxLXZlZUpsS3hsLVNLejhlQkwweFJiNDBPam8?oc=5",
-            "detail_url": "./event/news-1c47331b.html"
           }
         ],
         "flash": [
