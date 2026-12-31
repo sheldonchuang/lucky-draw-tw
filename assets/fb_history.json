@@ -1,16 +1,7 @@
 {
   "daily_idx": 5,
-  "post_count": 11,
+  "post_count": 12,
   "recent_ids": [
-    "news-1157217c",
-    "news-eb90dd3e",
-    "news-f900499c",
-    "ext-110",
-    "ext-bday-life-05",
-    "dept-rss-4205913e",
-    "dept-rss-e0e936d9",
-    "ext-bogo-tea-milksha",
-    "ext-bogo-104",
     "22485",
     "ext-bogo-105",
     "ext-bday-dine-10",
@@ -61,7 +52,16 @@
     "ext-tax-104",
     "ext-tax-102",
     "ext-fc-teppan-01",
-    "dept-sogo-ks-26113017293658"
+    "dept-sogo-ks-26113017293658",
+    "news-b9d2703b",
+    "ext-tax-103",
+    "news-83d8cf5e",
+    "ext-supermarket-costco",
+    "ext-supermarket-cvs",
+    "news-08581b34",
+    "ext-bogo-102",
+    "dept-qsquare-efc8a474",
+    "dept-rss-fc444160"
   ],
   "runs": [
     {
@@ -151,6 +151,14 @@
       "tpl": 5,
       "post_ids": [
         "1525736747285954_122113569105570853"
+      ]
+    },
+    {
+      "at": "2026-12-31 20:01",
+      "pillar": "thu",
+      "tpl": 4,
+      "post_ids": [
+        "1525736747285954_122113938783570853"
       ]
     }
   ]
