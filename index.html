@@ -56,7 +56,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Noto+Serif+TC:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/editorial.css">
   <link id="faStylesheet" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';">
   <script>
     window.addEventListener('DOMContentLoaded', function () {
@@ -82,25 +83,25 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #F7F5F0;             /* 溫潤暖米紙色底 */
-      --surface: #FFFFFF;        /* 潔淨純白表面 */
-      --surface-subtle: #F1EFEA;
-      --primary: #2D4B3E;        /* 洗鍊深松林墨綠 */
-      --primary-hover: #1F362C;
-      --primary-light: #EBF1ED;
-      --accent: #B8834F;         /* 溫暖琥珀焦糖奶茶色 */
-      --accent-light: #F9F3EC;
-      --success: #3F6E56;        /* 柔和草本綠 */
-      --danger: #9E4540;         /* 胭脂沉木紅 */
-      --text: #272B28;           /* 溫潤深墨炭色 */
-      --text-muted: #736F68;     /* 暖灰石色 */
-      --border: #E5E0D8;         /* 細緻暖灰邊框 */
-      --border-subtle: #ECE8E0;
-      --card-shadow: 0 2px 8px rgba(45, 40, 30, 0.04), 0 1px 2px rgba(45, 40, 30, 0.02);
-      --card-hover-shadow: 0 10px 22px -2px rgba(45, 40, 30, 0.07), 0 4px 8px -2px rgba(45, 40, 30, 0.03);
-      --radius: 12px;
-      --font-serif: 'Noto Serif TC', serif;
-      --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      --bg: #F5F2EB;             /* 溫潤米白紙張底色 */
+      --surface: #F9F8F6;        /* 柔和紙面色（禁用死白 #FFFFFF） */
+      --surface-subtle: #EFECE4; /* 淺亞麻次表面 */
+      --primary: #4E5B48;        /* 沉靜深鼠尾草綠 */
+      --primary-hover: #3B4636;
+      --primary-light: #EAEEE7;
+      --accent: #A66E53;         /* 低飽和陶土棕 */
+      --accent-light: #F4ECE6;
+      --success: #5F7058;        /* 柔和鼠尾草綠 */
+      --danger: #9B524A;         /* 低飽和赤陶紅 */
+      --text: #2C2B29;           /* 炭灰深墨色 */
+      --text-muted: #7A7670;     /* 暖灰次文字 */
+      --border: #E5E0D8;         /* 極細框線 */
+      --border-subtle: #EAE5DC;
+      --card-shadow: none;
+      --card-hover-shadow: 0 8px 24px -12px rgba(44, 43, 41, 0.1);
+      --radius: 3px;
+      --font-serif: 'Shippori Mincho', 'Noto Serif TC', serif;
+      --font-sans: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
     }
 
     /* 🌙 深色模式 */
@@ -4818,6 +4819,198 @@
   }
 }
 
+  /* ===== 日系文青・雜誌編輯感覆寫（Editorial Web Design） ===== */
+  body {
+    background-color: #F5F2EB;
+    color: #2C2B29;
+    line-height: 1.85;
+    letter-spacing: 0.04em;
+  }
+  header {
+    background: rgba(245, 242, 235, 0.94) !important;
+    border-bottom: 1px solid #E5E0D8 !important;
+    box-shadow: none !important;
+  }
+  .hero {
+    background: #F5F2EB !important;
+    border-bottom: 1px solid #E5E0D8 !important;
+    padding: 4.5rem 1.25rem 3.5rem !important;
+  }
+  .hero-subtitle-top {
+    font-family: var(--font-serif);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: #A66E53;
+    font-weight: 600;
+  }
+  .hero-title {
+    font-family: var(--font-serif) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    line-height: 1.5 !important;
+    color: #2C2B29 !important;
+  }
+  .hero-title span {
+    color: #4E5B48 !important;
+    text-decoration-color: #A66E53 !important;
+    text-decoration-thickness: 1.5px !important;
+    text-underline-offset: 8px !important;
+  }
+  .hero-desc {
+    color: #7A7670 !important;
+    line-height: 1.9 !important;
+    letter-spacing: 0.04em !important;
+  }
+  .cute-pill {
+    background: #F9F8F6 !important;
+    border: 1px solid #D8CFC4 !important;
+    color: #2C2B29 !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    padding: 0.3rem 0.8rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.05em !important;
+    transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .cute-pill:hover {
+    background: #EFECE4 !important;
+    border-color: #7D8C75 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .search-input {
+    background: #F9F8F6 !important;
+    border: 1px solid #D8CFC4 !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    color: #2C2B29 !important;
+    letter-spacing: 0.04em;
+    transition: border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .search-input:focus {
+    border-color: #7D8C75 !important;
+    outline: none;
+  }
+  .goal-tabs-box {
+    background: #F9F8F6 !important;
+    border: 1px solid #E5E0D8 !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    padding: 1.25rem 1.35rem 1.35rem !important;
+    margin: 2rem auto 1.25rem !important;
+  }
+  .goal-tab-btn {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1.5px solid transparent !important;
+    border-radius: 0 !important;
+    color: #7A7670 !important;
+    box-shadow: none !important;
+    font-family: var(--font-serif) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .goal-tab-btn:hover {
+    color: #2C2B29 !important;
+    background: transparent !important;
+    border-bottom-color: #D8CFC4 !important;
+  }
+  .goal-tab-btn.active {
+    background: transparent !important;
+    color: #2C2B29 !important;
+    border-bottom: 1.5px solid #A66E53 !important;
+    box-shadow: none !important;
+  }
+  .goal-card {
+    background: #F5F2EB !important;
+    border: 1px solid #E5E0D8 !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .goal-card:hover {
+    background: #EFECE4 !important;
+    border-color: #7D8C75 !important;
+    transform: translateY(-2px) !important;
+  }
+  .goal-card-title {
+    font-family: var(--font-serif);
+    color: #2C2B29 !important;
+    letter-spacing: 0.05em;
+  }
+  .quick-promo-btn,
+  .entry-filter-bar,
+  .industry-top5-bar,
+  .event-card {
+    background: #F9F8F6 !important;
+    border: 1px solid #E5E0D8 !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    transition: border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .event-card:hover {
+    border-color: #7D8C75 !important;
+    box-shadow: none !important;
+    transform: translateY(-2px) !important;
+  }
+  .event-card img,
+  .card-img {
+    border-radius: 2px !important;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .event-card:hover img,
+  .event-card:hover .card-img {
+    transform: scale(1.03) !important;
+  }
+  .filter-btn,
+  .entry-pill,
+  .industry-pill,
+  .btn-direct,
+  .btn-secondary {
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .filter-btn.active,
+  .industry-pill.active {
+    background: #4E5B48 !important;
+    border-color: #4E5B48 !important;
+    color: #F9F8F6 !important;
+  }
+  .entry-pill.active {
+    background: #A66E53 !important;
+    border-color: #A66E53 !important;
+    color: #F9F8F6 !important;
+  }
+  .hero-shiba-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-shrink: 0;
+  }
+  @media (max-width: 760px) {
+    .hero {
+      padding: 2.2rem 1rem 1.8rem !important;
+    }
+    .goal-tabs-box {
+      padding: 0.9rem 0.75rem 1rem !important;
+      margin: 1.25rem auto 0.75rem !important;
+    }
+    .goal-tab-btn {
+      border: 1px solid #E5E0D8 !important;
+      border-radius: 2px !important;
+      background: #F5F2EB !important;
+    }
+    .goal-tab-btn.active {
+      background: #4E5B48 !important;
+      border-color: #4E5B48 !important;
+      color: #F9F8F6 !important;
+    }
+    .ed-vertical-note {
+      display: none !important;
+    }
+  }
   </style>
 </head>
 <body>
@@ -5103,8 +5296,11 @@
           <input type="text" id="searchInput" class="search-input" placeholder="搜尋好康（如：禮券、買一送一、壽星、foodpanda、酷澎、7-11）...">
         </div>
       </div>
-      <div class="hero-shiba-box" title="LuckyGo 柴犬店長幫你省錢！">
-        <img src="./assets/shiba-mascot.svg" alt="LuckyGo 日本柴犬吉祥物">
+      <div class="hero-shiba-wrap">
+        <div class="hero-shiba-box" title="LuckyGo 柴犬店長幫你省錢！">
+          <img src="./assets/shiba-mascot.svg" alt="LuckyGo 日本柴犬吉祥物">
+        </div>
+        <span class="ed-vertical-note" aria-hidden="true">生活好康・每日選輯</span>
       </div>
     </div>
 

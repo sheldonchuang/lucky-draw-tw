@@ -26,12 +26,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/editorial.css">
   <style>
     :root {
-      --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
-      --accent: #2D4B3E; --accent-light: #EAF2ED; --warm: #B8652B; --border: #E5E0D5;
-      --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
+      --bg: #F5F2EB; --surface: #F9F8F6; --text: #2C2B29; --muted: #7A7670;
+      --accent: #4E5B48; --accent-light: #EAEEE7; --warm: #A66E53; --border: #E5E0D8;
+      --font-serif: 'Shippori Mincho', 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; }
@@ -45,26 +46,26 @@
     .nav-pill { text-decoration: none; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
     .container { max-width: 980px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
     .hero {
-      background: linear-gradient(135deg,#FFF7E8 0%,#FCEFD6 100%); color: #222B26;
-      border: 2px solid #2F3530; box-shadow: 0 4px 0 #2F3530; border-radius: 20px;
-      padding: 1.75rem 1.6rem; margin-bottom: 1.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); box-shadow: none; border-radius: 3px;
+      padding: 2.75rem 2rem; margin-bottom: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
     }
     .hero-tag { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; background: #2D4B3E; color: #fff; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.5rem; }
     .hero h1 { font-family: var(--font-serif); font-size: 1.75rem; color: #1F362C; margin-bottom: 0.35rem; }
     .hero p { font-size: 0.92rem; color: #4D5B53; }
     .pill-row { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.85rem; }
-    .pill { background: #FFFDF8; border: 1.5px solid #2F3530; box-shadow: 0 2px 0 #2F3530; border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.76rem; font-weight: 700; }
-    .section { margin-bottom: 1.85rem; }
+    .pill { background: var(--bg); border: 1px solid #D8CFC4; box-shadow: none; border-radius: 3px; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; }
+    .section { margin-bottom: 3.25rem; }
     .sec-kicker { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; color: var(--warm); text-transform: uppercase; }
     .sec-title { font-family: var(--font-serif); font-size: 1.25rem; color: var(--accent); margin: 0.15rem 0 0.8rem; }
     .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 0.9rem; }
     .tool-card {
-      text-decoration: none; color: var(--text); background: var(--surface); border: 1.5px solid #2F3530;
-      border-radius: 16px; padding: 1.1rem 1.15rem; box-shadow: 0 3px 0 #2F3530;
+      text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 3px; padding: 1.3rem 1.35rem; box-shadow: none;
       display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .tool-card:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #2F3530; background: #FFFBF2; }
+    .tool-card:hover { transform: translateY(-2px); box-shadow: none; border-color: #7D8C75; background: #EFECE4; }
     .tool-icon { font-size: 1.5rem; }
     .tool-name { font-size: 1.02rem; font-weight: 800; color: #1F362C; }
     .tool-desc { font-size: 0.84rem; color: var(--muted); }

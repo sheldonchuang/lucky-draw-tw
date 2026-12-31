@@ -26,12 +26,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/editorial.css">
   <style>
     :root {
-      --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
-      --accent: #2D4B3E; --accent-light: #EAF2ED; --warm: #B8652B; --border: #E5E0D5;
-      --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
+      --bg: #F5F2EB; --surface: #F9F8F6; --text: #2C2B29; --muted: #7A7670;
+      --accent: #4E5B48; --accent-light: #EAEEE7; --warm: #A66E53; --border: #E5E0D8;
+      --font-serif: 'Shippori Mincho', 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.7; }
@@ -45,20 +46,21 @@
     .nav-pill { text-decoration: none; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
     .container { max-width: 980px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
     .hero {
-      background: linear-gradient(135deg,#FFF7E8 0%,#FCEFD6 100%);
-      border: 2px solid #2F3530; box-shadow: 0 4px 0 #2F3530; border-radius: 20px;
-      padding: 1.65rem 1.5rem; margin-bottom: 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border); box-shadow: none; border-radius: 3px;
+      padding: 2.75rem 2rem; margin-bottom: 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;
     }
     .kicker { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; color: var(--warm); text-transform: uppercase; }
     .hero h1 { font-family: var(--font-serif); font-size: 1.65rem; color: #1F362C; margin: 0.25rem 0 0.35rem; }
     .hero p { font-size: 0.9rem; color: #4D5B53; }
     .cat-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
     .cat-btn {
-      border: 1.5px solid #2F3530; background: #FFFDF8; color: #222B26; border-radius: 999px;
-      padding: 0.42rem 0.95rem; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      border: 1px solid #D8CFC4; background: var(--surface); color: var(--text); border-radius: 3px;
+      padding: 0.42rem 0.95rem; font-size: 0.84rem; font-weight: 500; cursor: pointer; letter-spacing: 0.05em;
+      transition: all 0.55s cubic-bezier(0.22,1,0.36,1);
     }
-    .cat-btn.active { background: #2D4B3E; color: #fff; }
-    .guide-section { margin-bottom: 2.1rem; }
+    .cat-btn.active { background: var(--accent); color: #F9F8F6; border-color: var(--accent); }
+    .guide-section { margin-bottom: 3.25rem; }
     .guide-section h2 { font-family: var(--font-serif); font-size: 1.32rem; color: var(--accent); margin: 0.15rem 0 0.8rem; }
     .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.9rem; }
     .guide-card {

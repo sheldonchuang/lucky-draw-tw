@@ -26,12 +26,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/editorial.css">
   <style>
     :root {
-      --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
-      --accent: #2D4B3E; --accent-light: #EAF2ED; --warm: #B8652B; --border: #E5E0D5;
-      --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
+      --bg: #F5F2EB; --surface: #F9F8F6; --text: #2C2B29; --muted: #7A7670;
+      --accent: #4E5B48; --accent-light: #EAEEE7; --warm: #A66E53; --border: #E5E0D8;
+      --font-serif: 'Shippori Mincho', 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.7; }
@@ -45,9 +46,9 @@
     .nav-pill { text-decoration: none; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
     .container { max-width: 880px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
     .hero {
-      background: linear-gradient(135deg,#FFF7E8 0%,#FCEFD6 100%);
-      border: 2px solid #2F3530; box-shadow: 0 4px 0 #2F3530; border-radius: 20px;
-      padding: 2rem 1.65rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border); box-shadow: none; border-radius: 3px;
+      padding: 3rem 2rem; margin-bottom: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
     }
     .kicker { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; color: var(--warm); text-transform: uppercase; margin-bottom: 0.3rem; }
     .hero h1 { font-family: var(--font-serif); font-size: 1.75rem; color: #1F362C; line-height: 1.35; margin-bottom: 0.5rem; }
@@ -59,7 +60,8 @@
       padding: 1.25rem 1.4rem; font-size: 0.94rem; color: #36413B;
     }
     .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
-    .pillar-card { background: var(--surface); border: 1.5px solid #2F3530; border-radius: 14px; padding: 1rem 1.1rem; box-shadow: 0 3px 0 #2F3530; }
+    .pillar-card { background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 1.35rem 1.35rem; box-shadow: none; transition: border-color 0.6s cubic-bezier(0.22,1,0.36,1); }
+    .pillar-card:hover { border-color: #7D8C75; }
     .pillar-card h3 { font-size: 0.98rem; font-weight: 800; color: #1F362C; margin: 0.25rem 0; }
     .pillar-card p { font-size: 0.84rem; color: var(--muted); }
     .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; }
@@ -73,7 +75,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
       background: var(--surface); border: 1.5px dashed #2D4B3E; border-radius: 12px; padding: 0.85rem 1.1rem;
     }
-    .btn-copy { border: 1.5px solid #2F3530; background: #2D4B3E; color: #fff; padding: 0.42rem 0.9rem; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .btn-copy { border: 1px solid var(--accent); background: var(--accent); color: #F9F8F6; padding: 0.45rem 1rem; border-radius: 3px; font-size: 0.82rem; font-weight: 500; cursor: pointer; letter-spacing: 0.05em; }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1E352B; color: #fff; padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.84rem; display: none; }
     footer { text-align: center; padding: 2rem 1rem 2.5rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); }
   </style>
