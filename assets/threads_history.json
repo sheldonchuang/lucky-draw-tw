@@ -1,14 +1,5 @@
 {
   "recent_ids": [
-    "news-1157217c",
-    "news-0862aeb2",
-    "news-f2eabc42",
-    "ext-bday-life-05",
-    "ext-bday-life-03",
-    "dept-rss-dbfd5728",
-    "dept-qsquare-4be88cdf",
-    "ext-bogo-tea-01",
-    "22486",
     "ext-107",
     "ext-bday-dine-11",
     "ext-bogo-fast-02",
@@ -59,9 +50,18 @@
     "ext-game-gog-01",
     "ext-bogo-fast-01",
     "ext-bogo-fast-pizzahut",
-    "ext-bogo-fast-02"
+    "ext-bogo-fast-02",
+    "news-b9d2703b",
+    "ext-tax-103",
+    "news-83d8cf5e",
+    "ext-supermarket-costco",
+    "pay-line-shopping-coffee-9",
+    "news-01f50a5f",
+    "22481",
+    "dept-rss-9aafe91d",
+    "dept-rss-0dd8628c"
   ],
-  "post_count": 13,
+  "post_count": 14,
   "daily_idx": 7,
   "runs": [
     {
@@ -154,6 +154,13 @@
       "pillar": "daily",
       "threads": [
         "每週二三輪流範本｜範本七：點餐前必看！速食隱藏優惠碼"
+      ]
+    },
+    {
+      "at": "2026-12-31 20:01",
+      "pillar": "thu",
+      "threads": [
+        "每週四｜1/1~1/3 週末採買清單"
       ]
     }
   ]
