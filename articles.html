@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2D4B3E">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <title>柴犬店長省錢攻略館｜日韓旅遊・信用卡回饋・日常省錢｜LuckyGo</title>
+  <meta name="description" content="2026 台灣實用省錢攻略！涵蓋日韓入境規定與交通卡（Visit Japan Web / Suica / T-money）、信用卡刷卡比較表（日旅/LINE Pay/超商/無腦刷）與超商咖啡寄杯／全聯／外送省錢秘訣。">
+  <link rel="canonical" href="https://luckygo-b74.pages.dev/articles.html">
+  <script>
+    window.LUCKYGO_GA4_ID = 'G-2ZKHDTYL1Z';
+    if (window.LUCKYGO_GA4_ID && !window.LUCKYGO_GA4_ID.includes('XXXX')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.LUCKYGO_GA4_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', window.LUCKYGO_GA4_ID);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
+      --accent: #2D4B3E; --accent-light: #EAF2ED; --warm: #B8652B; --border: #E5E0D5;
+      --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.7; }
+    .topbar {
+      background: rgba(252,249,244,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+      padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .brand-link { text-decoration: none; color: var(--text); font-family: var(--font-serif); font-weight: 900; font-size: 1.06rem; }
+    .nav-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav-pill { text-decoration: none; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .container { max-width: 980px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
+    .hero {
+      background: linear-gradient(135deg,#FFF7E8 0%,#FCEFD6 100%);
+      border: 2px solid #2F3530; box-shadow: 0 4px 0 #2F3530; border-radius: 20px;
+      padding: 1.65rem 1.5rem; margin-bottom: 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .kicker { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; color: var(--warm); text-transform: uppercase; }
+    .hero h1 { font-family: var(--font-serif); font-size: 1.65rem; color: #1F362C; margin: 0.25rem 0 0.35rem; }
+    .hero p { font-size: 0.9rem; color: #4D5B53; }
+    .cat-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .cat-btn {
+      border: 1.5px solid #2F3530; background: #FFFDF8; color: #222B26; border-radius: 999px;
+      padding: 0.42rem 0.95rem; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .cat-btn.active { background: #2D4B3E; color: #fff; }
+    .guide-section { margin-bottom: 2.1rem; }
+    .guide-section h2 { font-family: var(--font-serif); font-size: 1.32rem; color: var(--accent); margin: 0.15rem 0 0.8rem; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.9rem; }
+    .guide-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .guide-card h3 { font-size: 1rem; font-weight: 800; color: #1F362C; }
+    .guide-card ul { padding-left: 1.15rem; font-size: 0.86rem; color: #3A4640; display: grid; gap: 0.35rem; }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; margin-top: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 0.85rem; }
+    th, td { padding: 0.65rem 0.85rem; border-bottom: 1px solid #EFEAE0; text-align: left; }
+    th { background: #F6F3EC; color: #1F362C; font-weight: 800; }
+    .cta-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.85rem; }
+    .cta-link {
+      text-decoration: none; background: #2D4B3E; color: #fff; padding: 0.45rem 0.9rem;
+      border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+    }
+    .cta-link.alt { background: #FFFDF8; color: #1F362C; border: 1.5px solid #2F3530; }
+    .note { font-size: 0.76rem; color: var(--muted); margin-top: 0.75rem; }
+    footer { text-align: center; padding: 2rem 1rem 2.5rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./index.html" class="brand-link">📚 LuckyGo 省錢攻略館</a>
+    <nav class="nav-pills">
+      <a href="./index.html" class="nav-pill">首頁</a>
+      <a href="./daily-deals.html" class="nav-pill">每日好康</a>
+      <a href="./tools.html" class="nav-pill">省錢工具</a>
+      <a href="./articles.html" class="nav-pill" style="background:#2D4B3E;color:#fff;border-color:#2D4B3E;">攻略館</a>
+      <a href="./about.html" class="nav-pill">關於</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div style="flex:1;min-width:240px;">
+        <div class="kicker">LUCKYGO GUIDES</div>
+        <h1>柴犬店長省錢攻略館</h1>
+        <p>把出國入境、刷卡回饋、日常採買最實用的公開重點一次整理清楚，搭配站內免費工具直接排行程、算回饋！</p>
+      </div>
+      <img src="./assets/shiba-mascot.svg" alt="LuckyGo 日本柴犬吉祥物" style="width:126px;height:auto;flex-shrink:0;">
+    </section>
+
+    <div class="cat-tabs">
+      <button type="button" class="cat-btn active" onclick="filterGuide('all', this)">全部攻略</button>
+      <button type="button" class="cat-btn" onclick="filterGuide('travel', this)">✈️ 出國旅遊</button>
+      <button type="button" class="cat-btn" onclick="filterGuide('card', this)">💳 信用卡回饋</button>
+      <button type="button" class="cat-btn" onclick="filterGuide('daily', this)">🛒 日常省錢</button>
+    </div>
+
+    <!-- 01 / 出國旅遊攻略 -->
+    <section class="guide-section" data-cat="travel">
+      <div class="kicker">01 / TRAVEL GUIDE</div>
+      <h2>日韓旅遊行前懶人包（入境・退稅・交通卡）</h2>
+      <div class="card-grid">
+        <article class="guide-card">
+          <h3>🇯🇵 日本入境＆交通卡重點</h3>
+          <ul>
+            <li><strong>免簽證</strong>：台灣護照赴日短期觀光最多停留 90 天。</li>
+            <li><strong>Visit Japan Web (VJW)</strong>：出發前線上填妥入境與海關申報，產生 QR Code 通關更快；帳號可重複使用。</li>
+            <li><strong>退稅準備</strong>：購物記得隨身攜帶護照查驗免稅資格，離境前預留時間確認機場退稅動線。</li>
+            <li><strong>Suica（西瓜卡）</strong>：支援手機數位版（Apple Wallet / Android），免排隊買卡與找零。</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>🇰🇷 韓國入境＆交通卡重點</h3>
+          <ul>
+            <li><strong>免簽＋免 K-ETA</strong>：台灣旅客短期觀光持續適用免 K-ETA。</li>
+            <li><strong>電子入境卡 (e-Arrival Card)</strong>：建議出發前 72 小時內線上填報。</li>
+            <li><strong>Q-CODE</strong>：台灣直飛且無症狀者原則上免填，僅特定重點檢疫地區或有症狀者需申報。</li>
+            <li><strong>交通卡選擇</strong>：全國通用 <strong>T-money</strong>（支援 Apple Wallet / Mobile T-money）、兼顧換匯刷卡的 <strong>WOWPASS</strong>，或首爾市區高頻搭乘可評估 <strong>氣候同行卡</strong>。</li>
+          </ul>
+        </article>
+      </div>
+      <div class="cta-row">
+        <a href="./trip-planner.html" class="cta-link">🗺️ 自己排日韓行程 →</a>
+        <a href="./travel-pass-calc.html" class="cta-link alt">🚄 算旅行 Pass 回本</a>
+        <a href="./packing-list.html" class="cta-link alt">🧳 出國行李檢查清單</a>
+      </div>
+    </section>
+
+    <!-- 02 / 信用卡回饋攻略 -->
+    <section class="guide-section" data-cat="card">
+      <div class="kicker">02 / CREDIT CARD GUIDE</div>
+      <h2>台灣 4 大熱門消費場景・信用卡挑選對照</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>主力卡片</th>
+              <th>最強消費場景</th>
+              <th>回饋亮點（參考）</th>
+              <th>使用提醒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>國泰世華 CUBE 卡</strong></td><td>超商、旅遊、網購</td><td>2%～3.3% 小樹點</td><td>需在 App 切換對應權益方案</td></tr>
+            <tr><td><strong>台新 Richart 卡</strong></td><td>LINE Pay、超商、網購</td><td>3.3%～3.8%</td><td>需依通路切換權益（如 Pay 著刷）</td></tr>
+            <tr><td><strong>玉山 Unicard</strong></td><td>LINE Pay、百大特店</td><td>最高約 4.5% e point</td><td>留意 UP 選訂閱資格與上限</td></tr>
+            <tr><td><strong>玉山 熊本熊卡 (JCB)</strong></td><td>日本實體、藥妝、PayPay</td><td>最高約 5%～8.5%</td><td>需符合指定日本通路或綁玉山 Wallet</td></tr>
+            <tr><td><strong>台北富邦 J 卡 (JCB)</strong></td><td>日韓實體、Suica 儲值</td><td>3%～10%（含登錄）</td><td>部分加碼需帳戶扣繳或限量登錄</td></tr>
+            <tr><td><strong>聯邦 吉鶴卡 (JCB)</strong></td><td>日本消費、Suica</td><td>日幣實體與加碼活動</td><td>新戶與活動登錄門檻依官網為準</td></tr>
+            <tr><td><strong>滙豐 現金回饋御璽卡</strong></td><td>不想切換權益無腦刷</td><td>國內 1.22% / 國外 2.22%</td><td>現金折抵帳單無上限</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cta-row">
+        <a href="./credit-card-calc.html" class="cta-link">💳 打開信用卡回饋計算機 →</a>
+        <a href="./payment-deals.html" class="cta-link alt">📱 看行動支付優惠</a>
+      </div>
+      <p class="note">※ 回饋比例與上限會隨銀行公告調整，申辦或大額消費前請以各銀行最新官網權益為準。</p>
+    </section>
+
+    <!-- 03 / 日常省錢攻略 -->
+    <section class="guide-section" data-cat="daily">
+      <div class="kicker">03 / DAILY SAVINGS GUIDE</div>
+      <h2>台灣日常採買＆飲食省錢 4 大習慣</h2>
+      <div class="card-grid">
+        <article class="guide-card">
+          <h3>☕ 超商咖啡寄杯</h3>
+          <ul>
+            <li>善用 OPENPOINT／全家隨買跨店取大檔期（如買 7 送 7、買 30 送 30 或週末特惠），單杯均價最省。</li>
+            <li>搭配指定支付或聯名卡累積點數折上折。</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>🛒 全聯＆家樂福採買</h3>
+          <ul>
+            <li><strong>全聯</strong>：每天傍晚用 PX Pay「惜食地圖」查 6～8 折即期品；日用品等買一送一再囤貨。</li>
+            <li><strong>家樂福</strong>：留意熟食區晚間折扣標（最高約 5 折），衛生紙等消耗品優先選自有品牌或箱購。</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>🛵 外送平台省錢法</h3>
+          <ul>
+            <li>近距離多用「<strong>外帶自取</strong>」，免外送費與服務費，往往還有折扣。</li>
+            <li>每週叫餐 ≥ 2 次再評估訂閱 Uber One／pandapro，並養成結帳前先查優惠碼的習慣。</li>
+          </ul>
+        </article>
+      </div>
+      <div class="cta-row">
+        <a href="./daily-deals.html" class="cta-link">📰 看今日必搶日報 →</a>
+        <a href="./bogo-monthly.html" class="cta-link alt">☕ 咖啡手搖買一送一</a>
+        <a href="./coupons.html" class="cta-link alt">🎟️ 外送／速食優惠碼</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 LuckyGo 台灣生活抽獎誌 · 資料整理自公開官方與新聞資訊，僅供參考 · <a href="./about.html" style="color:var(--accent);">關於我們</a></footer>
+  <script src="./assets/tracker.js" defer></script>
+  <script>
+    function filterGuide(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.guide-section').forEach(sec => {
+        sec.style.display = (cat === 'all' || sec.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
