@@ -26,7 +26,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/editorial.css">
   <style>
     :root {
       --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
@@ -81,6 +82,40 @@
       text-decoration: none; background: var(--accent); color: #fff; padding: 0.45rem 0.9rem;
       border-radius: 8px; font-size: 0.82rem; font-weight: 600; white-space: nowrap;
     }
+
+    /* ===== 日系文青・極簡紙感統一覆寫（Editorial Web Design） ===== */
+    body { background: #F5F2EB !important; color: #2C2B29 !important; line-height: 1.85 !important; letter-spacing: 0.04em !important; }
+    .topbar { background: rgba(245, 242, 235, 0.94) !important; border-bottom: 1px solid #E5E0D8 !important; }
+    .brand-link { font-family: 'Shippori Mincho', 'Noto Serif TC', serif !important; color: #2C2B29 !important; font-weight: 600 !important; letter-spacing: 0.06em !important; }
+    .nav-pill { background: #F9F8F6 !important; color: #4E5B48 !important; border: 1px solid #D8CFC4 !important; border-radius: 3px !important; font-weight: 500 !important; transition: all 0.55s cubic-bezier(0.22,1,0.36,1) !important; }
+    .nav-pill:hover { border-color: #7D8C75 !important; background: #EFECE4 !important; }
+    .hero { background: #F9F8F6 !important; color: #2C2B29 !important; border: 1px solid #E5E0D8 !important; box-shadow: none !important; border-radius: 3px !important; padding: 2.6rem 2rem !important; margin-bottom: 2.4rem !important; }
+    .hero h1 { font-family: 'Shippori Mincho', 'Noto Serif TC', serif !important; font-weight: 600 !important; letter-spacing: 0.06em !important; color: #2C2B29 !important; }
+    .hero p { color: #7A7670 !important; }
+    .hero-tag, .hero-badge { background: #4E5B48 !important; color: #F9F8F6 !important; border-radius: 2px !important; letter-spacing: 0.14em !important; }
+    .calc-panel, .result-banner, .progress-card, .summary-bar, .submit-box, .issue-bar, .panel,
+    .deal-card, .radar-item, .ref-card, .card-row, .spot-item, .cat-card, .shortcut-card, .plan-item, .spot-card {
+      background: #F9F8F6 !important; border: 1px solid #E5E0D8 !important; box-shadow: none !important; border-radius: 3px !important;
+      transition: border-color 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1) !important;
+    }
+    .deal-card:hover, .radar-item:hover, .ref-card:hover, .shortcut-card:hover, .cat-card:hover { border-color: #7D8C75 !important; }
+    .card-row.best, .spot-item.checked { border-color: #7D8C75 !important; background: #EAEEE7 !important; }
+    .cat-btn, .ch-btn, .pass-btn, .btn-tab, .day-btn, .issue-nav-btn, .jump-btn, .quick-amt, .btn-ghost {
+      background: #F9F8F6 !important; color: #2C2B29 !important; border: 1px solid #D8CFC4 !important; border-radius: 3px !important; box-shadow: none !important; font-weight: 500 !important;
+      transition: all 0.5s cubic-bezier(0.22,1,0.36,1) !important;
+    }
+    .cat-btn.active, .ch-btn.active, .pass-btn.active, .btn-tab.active, .day-btn.active, .btn-dark, .btn-go, .copy-btn, .btn-primary {
+      background: #4E5B48 !important; color: #F9F8F6 !important; border: 1px solid #4E5B48 !important; border-radius: 3px !important; box-shadow: none !important;
+    }
+    .search-input, .amount-input, .add-input, .form-input {
+      background: #F9F8F6 !important; border: 1px solid #D8CFC4 !important; border-radius: 3px !important; color: #2C2B29 !important;
+    }
+    .brand-tag, .cat-badge, .badge-cat, .rank-tag { background: #EAEEE7 !important; color: #4E5B48 !important; border-radius: 2px !important; }
+    .exp-tag, .badge-price, .reward-money, .spot-price { color: #A66E53 !important; }
+    .badge-price { background: #F4ECE6 !important; }
+    .btn-sm, .btn-detail, .code-btn { border-radius: 3px !important; }
+    .code-box { background: #F5F2EB !important; border: 1px dashed #7D8C75 !important; border-radius: 3px !important; }
+    @media (max-width: 760px) { .hero { padding: 1.7rem 1.15rem !important; margin-bottom: 1.5rem !important; } }
   </style>
 </head>
 <body>
@@ -95,10 +130,10 @@
   </header>
 
   <main class="container">
-    <section class="hero" style="background:linear-gradient(135deg,#FFF7E8 0%,#FCEFD6 100%);color:#222B26;border:2px solid #2F3530;box-shadow:0 4px 0 #2F3530;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+    <section class="hero">
       <div style="flex:1;min-width:240px;">
-        <h1 style="color:#1F362C;">酷澎標錯價＆破盤低價雷達</h1>
-        <p id="radarStatus" style="color:#4D5B53;">每 2 小時自動掃描 PTT 省錢板與即時情報，鎖定酷澎 Coupang 標錯價、衛生紙／飲料箱購與歷史新低。</p>
+        <h1 >酷澎標錯價＆破盤低價雷達</h1>
+        <p id="radarStatus" >每 2 小時自動掃描 PTT 省錢板與即時情報，鎖定酷澎 Coupang 標錯價、衛生紙／飲料箱購與歷史新低。</p>
       </div>
       <img src="./assets/shiba-mascot.svg" alt="LuckyGo 日本柴犬吉祥物" style="width:118px;height:auto;flex-shrink:0;">
     </section>
