@@ -1976,17 +1976,36 @@
       .hero-shiba-box img { width: 108px; }
       .goal-tabs-box { padding: 0.75rem 0.7rem 0.85rem; }
       .goal-tab-row {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0.42rem;
+        margin-bottom: 0.72rem;
+      }
+      .goal-tab-btn {
+        grid-column: span 2;
+        padding: 0.5rem 0.25rem;
+        font-size: 0.78rem;
+        min-height: 40px;
         display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .goal-tab-btn:nth-child(4),
+      .goal-tab-btn:nth-child(5) {
+        grid-column: span 3;
+      }
+      .goal-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+      .goal-card { padding: 0.7rem 0.75rem; min-height: 76px; justify-content: center; }
+      .entry-filter-bar {
+        flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        gap: 0.4rem;
-        padding-bottom: 2px;
+        padding: 0.5rem 0.65rem;
+        gap: 0.38rem;
       }
-      .goal-tab-row::-webkit-scrollbar { display: none; }
-      .goal-tab-btn { flex-shrink: 0; padding: 0.45rem 0.78rem; font-size: 0.8rem; }
-      .goal-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-      .goal-card { padding: 0.68rem 0.72rem; }
+      .entry-filter-bar::-webkit-scrollbar { display: none; }
+      .entry-filter-bar .entry-pill { flex-shrink: 0; white-space: nowrap; }
     }
 
     /* 搜尋欄：溫和簡約紙質質感 */
