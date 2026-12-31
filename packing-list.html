@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2D4B3E">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <title>出國行李清單（可勾選自動存檔・日韓旅遊必備）｜LuckyGo</title>
+  <meta name="description" content="免費免登入出國行李檢查清單！涵蓋證件金融、隨身登機、托運行李、電子3C、日韓藥妝與個人自訂項目，勾選進度自動保存在瀏覽器。">
+  <link rel="canonical" href="https://luckygo-b74.pages.dev/packing-list.html">
+  <script>
+    window.LUCKYGO_GA4_ID = 'G-2ZKHDTYL1Z';
+    if (window.LUCKYGO_GA4_ID && !window.LUCKYGO_GA4_ID.includes('XXXX')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.LUCKYGO_GA4_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', window.LUCKYGO_GA4_ID);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
+      --accent: #2D4B3E; --accent-light: #EAF2ED; --warm: #B8652B; --border: #E5E0D5;
+      --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; }
+    .topbar {
+      background: rgba(252,249,244,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+      padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .brand-link { text-decoration: none; color: var(--text); font-family: var(--font-serif); font-weight: 900; font-size: 1.05rem; }
+    .nav-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav-pill { text-decoration: none; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .container { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
+    .hero {
+      background: linear-gradient(135deg,#FFF7E8 0%,#FCEFD6 100%); color: #222B26;
+      border: 2px solid #2F3530; box-shadow: 0 4px 0 #2F3530; border-radius: 18px;
+      padding: 1.5rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .hero-tag { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; background: #2D4B3E; color: #fff; padding: 0.18rem 0.6rem; border-radius: 999px; margin-bottom: 0.45rem; }
+    .hero h1 { font-family: var(--font-serif); font-size: 1.55rem; color: #1F362C; margin-bottom: 0.3rem; }
+    .hero p { font-size: 0.88rem; color: #4D5B53; }
+    .progress-card {
+      background: var(--surface); border: 1.5px solid #2F3530; border-radius: 14px;
+      padding: 1rem 1.15rem; margin-bottom: 1rem; box-shadow: 0 3px 0 #2F3530;
+    }
+    .progress-bar-bg { height: 12px; background: #ECE7DC; border-radius: 999px; overflow: hidden; margin-top: 0.55rem; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg,#2D4B3E,#5A9B79); width: 0%; transition: width 0.25s ease; }
+    .add-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .add-input { flex: 1; min-width: 180px; padding: 0.52rem 0.8rem; border: 1.5px solid #2F3530; border-radius: 10px; font-size: 0.86rem; background: var(--surface); }
+    .btn-dark { border: 1.5px solid #2F3530; background: #2D4B3E; color: #fff; padding: 0.5rem 0.9rem; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .cat-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 1rem 1.05rem; }
+    .cat-title { font-family: var(--font-serif); font-size: 1.05rem; color: var(--accent); margin-bottom: 0.65rem; display: flex; justify-content: space-between; align-items: center; }
+    .check-list { display: grid; gap: 0.42rem; }
+    .check-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.42rem 0.55rem; border-radius: 8px; cursor: pointer; font-size: 0.86rem;
+    }
+    .check-item:hover { background: #F7F4EE; }
+    .check-item.done { color: #8A948D; text-decoration: line-through; }
+    .check-item input { width: 16px; height: 16px; accent-color: #2D4B3E; flex-shrink: 0; }
+    .del-btn { border: none; background: none; color: #B4A99A; cursor: pointer; font-size: 0.85rem; }
+    .del-btn:hover { color: #B8422B; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./index.html" class="brand-link">🧳 LuckyGo 出國行李清單</a>
+    <nav class="nav-pills">
+      <a href="./index.html" class="nav-pill">🏠 首頁</a>
+      <a href="./tools.html" class="nav-pill">🧰 工具箱</a>
+      <a href="./daily-deals.html" class="nav-pill">📰 日報</a>
+      <a href="./travel-pass-calc.html" class="nav-pill">🚄 Pass計算</a>
+      <a href="./about.html" class="nav-pill">🐕 關於</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div style="flex:1;min-width:230px;">
+        <span class="hero-tag">01 / TRAVEL CHECKLIST</span>
+        <h1>出國行李檢查清單</h1>
+        <p>免登入、勾選進度自動保存在這台手機／電腦。收完行李順手用 <a href="./travel-pass-calc.html" style="color:#1F362C;font-weight:700;">日韓 Pass 回本計算器</a> 省更多！</p>
+      </div>
+      <img src="./assets/shiba-mascot.svg" alt="LuckyGo 日本柴犬吉祥物" style="width:116px;height:auto;flex-shrink:0;">
+    </section>
+
+    <section class="progress-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <strong style="font-size:0.95rem;color:#1F362C;" id="progressText">已完成 0 / 0 項（0%）</strong>
+        <div style="display:flex;gap:0.45rem;">
+          <button type="button" class="btn-ghost" onclick="uncheckAll()">↺ 清空勾選</button>
+          <button type="button" class="btn-ghost" onclick="resetDefaults()">重設預設清單</button>
+        </div>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+    </section>
+
+    <form class="add-row" onsubmit="addCustomItem(event)">
+      <select id="newCat" class="add-input" style="flex:0 0 155px;">
+        <option value="docs">🛂 證件與金融</option>
+        <option value="tech">🔌 3C 與充電</option>
+        <option value="clothes">👕 衣物與鞋帽</option>
+        <option value="care">🧴 個人清潔藥品</option>
+        <option value="jpkr">🇯🇵🇰🇷 日韓實用小物</option>
+      </select>
+      <input id="newText" class="add-input" type="text" placeholder="新增自訂項目（例：隱形眼鏡藥水、摺疊購物袋）" maxlength="40" required>
+      <button type="submit" class="btn-dark">＋ 加入清單</button>
+    </form>
+
+    <div id="catGrid" class="cat-grid"></div>
+  </main>
+
+  <script src="./assets/tracker.js" defer></script>
+  <script>
+    const STORAGE_KEY = 'luckygo_packing_list_v1';
+    const DEFAULT_GROUPS = [
+      {
+        id: 'docs', title: '🛂 證件與金融',
+        items: ['護照（確認效期 ≥ 6 個月）', '電子機票／登機證備份', '飯店訂房確認信', '海外信用卡（免手續費／高回饋）', '外幣現金（日圓／韓元）', '旅遊不便險／旅平險保單', '身分證與台灣駕照＋日文譯本']
+      },
+      {
+        id: 'tech', title: '🔌 3C 與充電',
+        items: ['手機＋充電線', '行動電源（限隨身登機，勿托運）', 'eSIM／實體網卡／退卡針', '多孔充電器／萬國轉接頭', '藍牙耳機', '相機／記憶卡']
+      },
+      {
+        id: 'clothes', title: '👕 衣物與鞋帽',
+        items: ['換洗衣物／內衣褲／襪子', '好走的球鞋（日韓每天萬步）', '防風薄外套／保暖發熱衣', '輕便睡衣', '摺疊晴雨傘', '太陽眼鏡／帽子']
+      },
+      {
+        id: 'care', title: '🧴 個人清潔藥品',
+        items: ['牙刷牙膏／洗面乳', '個人常用藥（止痛／腸胃／感冒／暈車）', 'OK 繃／休足時間貼布', '保濕乳液／護唇膏／防曬乳', '隱形眼鏡＋眼鏡備用', '面紙／濕紙巾／酒精噴霧']
+      },
+      {
+        id: 'jpkr', title: '🇯🇵🇰🇷 日韓實用小物',
+        items: ['零錢包（日韓硬幣超多！）', '摺疊大容量購物袋（免稅爆買）', '行李電子秤（防超重）', '夾鏈袋／壓縮袋', '隨身小水瓶／保溫杯', 'Visit Japan Web / Q-CODE 截圖']
+      }
+    ];
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && Array.isArray(saved.groups)) return saved;
+      } catch (_) {}
+      return {
+        groups: DEFAULT_GROUPS.map(g => ({
+          id: g.id,
+          title: g.title,
+          items: g.items.map((text, idx) => ({ id: `${g.id}-${idx}`, text, done: false, custom: false }))
+        }))
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function toggleItem(gid, iid) {
+      const g = state.groups.find(x => x.id === gid);
+      if (!g) return;
+      const it = g.items.find(x => x.id === iid);
+      if (it) it.done = !it.done;
+      saveState();
+      render();
+    }
+
+    function deleteItem(gid, iid) {
+      const g = state.groups.find(x => x.id === gid);
+      if (!g) return;
+      g.items = g.items.filter(x => x.id !== iid);
+      saveState();
+      render();
+    }
+
+    function addCustomItem(e) {
+      e.preventDefault();
+      const cat = document.getElementById('newCat').value;
+      const input = document.getElementById('newText');
+      const text = input.value.trim();
+      if (!text) return;
+      const g = state.groups.find(x => x.id === cat);
+      if (g) g.items.push({ id: 'c-' + Date.now(), text, done: false, custom: true });
+      input.value = '';
+      saveState();
+      render();
+    }
+
+    function uncheckAll() {
+      state.groups.forEach(g => g.items.forEach(it => { it.done = false; }));
+      saveState();
+      render();
+    }
+
+    function resetDefaults() {
+      if (!confirm('確定要重設成預設行李清單嗎？自訂項目將會移除。')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      render();
+    }
+
+    function render() {
+      let total = 0, done = 0;
+      const html = state.groups.map(g => {
+        const gDone = g.items.filter(x => x.done).length;
+        total += g.items.length;
+        done += gDone;
+        return `
+          <section class="cat-card">
+            <h2 class="cat-title">
+              <span>${esc(g.title)}</span>
+              <span style="font-size:0.76rem;font-weight:700;color:var(--muted);">${gDone}/${g.items.length}</span>
+            </h2>
+            <div class="check-list">
+              ${g.items.map(it => `
+                <div class="check-item ${it.done ? 'done' : ''}">
+                  <label style="display:flex;align-items:center;gap:0.5rem;flex:1;cursor:pointer;">
+                    <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleItem('${g.id}','${it.id}')">
+                    <span>${esc(it.text)}</span>
+                  </label>
+                  ${it.custom ? `<button type="button" class="del-btn" onclick="deleteItem('${g.id}','${it.id}')" title="刪除">✕</button>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+      document.getElementById('catGrid').innerHTML = html;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressText').textContent = `已完成 ${done} / ${total} 項（${pct}%）${pct === 100 && total > 0 ? ' 🎉 出發！' : ''}`;
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+    render();
+  </script>
+</body>
+</html>

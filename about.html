@@ -1,630 +1,170 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>關於 LuckyGo — 台灣生活抽獎誌</title>
-<meta name="description" content="LuckyGo 台灣生活抽獎誌是免費的台灣生活好康情報彙整平台，涵蓋抽獎、買一送一、壽星優惠、行動支付回饋等資訊。了解我們的使命與透明數據。">
-<meta name="keywords" content="LuckyGo,關於我們,台灣抽獎平台,生活好康,免費情報">
-<link rel="canonical" href="https://luckygo-b74.pages.dev/about.html">
-<meta property="og:type" content="website">
-<meta property="og:title" content="關於 LuckyGo — 台灣生活抽獎誌">
-<meta property="og:description" content="免費台灣生活好康情報彙整平台，認識 LuckyGo 的故事與透明數據。">
-<meta property="og:url" content="https://luckygo-b74.pages.dev/about.html">
-<meta property="og:site_name" content="LuckyGo 台灣生活抽獎誌">
-<meta property="og:locale" content="zh_TW">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="關於 LuckyGo — 台灣生活抽獎誌">
-<meta name="twitter:description" content="免費台灣生活好康情報彙整平台，認識 LuckyGo 的故事與透明數據。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-:root {
-  --primary: #2D4B3E;
-  --accent: #B8834F;
-  --text: #272B28;
-  --text-muted: #736F68;
-  --border: #E5E0D8;
-  --surface: #FFFFFF;
-  --surface-subtle: #F1EFEA;
-  --primary-light: #EBF1ED;
-  --accent-light: #F9F3EC;
-  --font-serif: 'Noto Serif TC', serif;
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
-  --bg: #FAF6EE;
-  --radius: 14px;
-  --radius-sm: 10px;
-  --shadow: 0 2px 12px rgba(45,75,62,.07);
-  --shadow-lg: 0 6px 24px rgba(45,75,62,.10);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: var(--font-sans);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-a { color: var(--primary); text-decoration: none; }
-a:hover { color: var(--accent); }
-
-/* Header */
-.site-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: 16px 24px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 1px 4px rgba(0,0,0,.04);
-}
-.header-inner {
-  max-width: 960px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.back-link {
-  font-size: 14px;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: color .2s;
-  white-space: nowrap;
-}
-.back-link:hover { color: var(--accent); }
-.page-title {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--primary);
-  letter-spacing: .5px;
-}
-
-/* Main */
-.main-content {
-  max-width: 760px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 32px 16px 48px;
-  flex: 1;
-}
-
-/* Hero Section */
-.about-hero {
-  text-align: center;
-  margin-bottom: 40px;
-}
-.about-hero .hero-emoji {
-  font-size: 64px;
-  display: block;
-  margin-bottom: 16px;
-}
-.about-hero h1 {
-  font-family: var(--font-serif);
-  font-size: 32px;
-  font-weight: 900;
-  color: var(--primary);
-  margin-bottom: 12px;
-}
-.about-hero .hero-tagline {
-  font-size: 17px;
-  color: var(--text-muted);
-  max-width: 520px;
-  margin: 0 auto;
-  line-height: 1.8;
-}
-
-/* Live Stats Dashboard */
-.stats-dashboard {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 40px;
-}
-.stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px 16px;
-  text-align: center;
-  box-shadow: var(--shadow);
-  transition: transform .2s;
-}
-.stat-card:hover { transform: translateY(-2px); }
-.stat-card .stat-icon {
-  font-size: 28px;
-  margin-bottom: 8px;
-  display: block;
-}
-.stat-card .stat-number {
-  font-family: var(--font-serif);
-  font-size: 32px;
-  font-weight: 900;
-  color: var(--primary);
-  display: block;
-  margin-bottom: 4px;
-}
-.stat-card .stat-label {
-  font-size: 13px;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-/* Sections */
-.about-section {
-  margin-bottom: 36px;
-}
-.about-section h2 {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.about-section h2 i {
-  color: var(--accent);
-  font-size: 20px;
-}
-.about-section p {
-  color: var(--text);
-  line-height: 1.8;
-  margin-bottom: 12px;
-}
-
-/* Feature Grid */
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-bottom: 16px;
-}
-.feature-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: var(--shadow);
-}
-.feature-item .feature-icon {
-  font-size: 24px;
-  margin-bottom: 10px;
-  display: block;
-}
-.feature-item h3 {
-  font-family: var(--font-serif);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--primary);
-  margin-bottom: 6px;
-}
-.feature-item p {
-  font-size: 14px;
-  color: var(--text-muted);
-  margin: 0;
-  line-height: 1.6;
-}
-
-/* Timeline */
-.timeline {
-  position: relative;
-  padding-left: 30px;
-  margin-bottom: 16px;
-}
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 10px;
-  top: 4px;
-  bottom: 4px;
-  width: 2px;
-  background: var(--border);
-}
-.timeline-item {
-  position: relative;
-  margin-bottom: 20px;
-}
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -24px;
-  top: 6px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 2px solid var(--surface);
-  box-shadow: 0 0 0 2px var(--accent);
-}
-.timeline-item .timeline-date {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 2px;
-}
-.timeline-item .timeline-text {
-  font-size: 14px;
-  color: var(--text);
-}
-
-/* Category breakdown */
-.category-breakdown {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-.cat-bar-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.cat-bar-label {
-  width: 100px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text);
-  text-align: right;
-  flex-shrink: 0;
-}
-.cat-bar-track {
-  flex: 1;
-  height: 24px;
-  background: var(--surface-subtle);
-  border-radius: 12px;
-  overflow: hidden;
-  position: relative;
-}
-.cat-bar-fill {
-  height: 100%;
-  border-radius: 12px;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
-  transition: width .6s ease;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-right: 8px;
-  font-size: 11px;
-  color: #fff;
-  font-weight: 600;
-  min-width: 32px;
-}
-
-/* CTA */
-.cta-section {
-  text-align: center;
-  padding: 40px 20px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
-  margin-bottom: 24px;
-}
-.cta-section h2 {
-  font-family: var(--font-serif);
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 12px;
-  justify-content: center;
-}
-.cta-section p {
-  color: var(--text-muted);
-  margin-bottom: 20px;
-}
-.cta-buttons {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border-radius: var(--radius-sm);
-  font-size: 15px;
-  font-weight: 600;
-  font-family: var(--font-sans);
-  transition: all .2s;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  cursor: pointer;
-  color: var(--text);
-  text-decoration: none;
-}
-.cta-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-.cta-btn-primary {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
-}
-.cta-btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-/* Footer */
-.site-footer {
-  text-align: center;
-  padding: 24px 16px;
-  font-size: 13px;
-  color: var(--text-muted);
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  margin-top: auto;
-}
-.site-footer a { color: var(--accent); }
-
-/* Responsive */
-@media (max-width: 768px) {
-  .page-title { font-size: 18px; }
-  .about-hero h1 { font-size: 24px; }
-  .about-hero .hero-emoji { font-size: 48px; }
-  .stats-dashboard { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .stat-card { padding: 16px 10px; }
-  .stat-card .stat-number { font-size: 24px; }
-  .feature-grid { grid-template-columns: 1fr; }
-  .cat-bar-label { width: 70px; font-size: 13px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2D4B3E">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <title>關於 LuckyGo 台灣生活抽獎誌｜柴犬店長的免費省錢筆記</title>
+  <meta name="description" content="認識 LuckyGo 台灣生活抽獎誌：不是要你少花錢享受生活，而是不想為同樣的咖啡、外送與旅行多花冤枉錢。">
+  <link rel="canonical" href="https://luckygo-b74.pages.dev/about.html">
+  <script>
+    window.LUCKYGO_GA4_ID = 'G-2ZKHDTYL1Z';
+    if (window.LUCKYGO_GA4_ID && !window.LUCKYGO_GA4_ID.includes('XXXX')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.LUCKYGO_GA4_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', window.LUCKYGO_GA4_ID);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
+      --accent: #2D4B3E; --accent-light: #EAF2ED; --warm: #B8652B; --border: #E5E0D5;
+      --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.7; }
+    .topbar {
+      background: rgba(252,249,244,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+      padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .brand-link { text-decoration: none; color: var(--text); font-family: var(--font-serif); font-weight: 900; font-size: 1.08rem; }
+    .nav-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav-pill { text-decoration: none; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .container { max-width: 880px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
+    .hero {
+      background: linear-gradient(135deg,#FFF7E8 0%,#FCEFD6 100%);
+      border: 2px solid #2F3530; box-shadow: 0 4px 0 #2F3530; border-radius: 20px;
+      padding: 2rem 1.65rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;
+    }
+    .kicker { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; color: var(--warm); text-transform: uppercase; margin-bottom: 0.3rem; }
+    .hero h1 { font-family: var(--font-serif); font-size: 1.75rem; color: #1F362C; line-height: 1.35; margin-bottom: 0.5rem; }
+    .hero p { font-size: 0.94rem; color: #4A5951; }
+    .block { margin-bottom: 2rem; }
+    .block h2 { font-family: var(--font-serif); font-size: 1.3rem; color: var(--accent); margin-bottom: 0.75rem; }
+    .story-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 1.25rem 1.4rem; font-size: 0.94rem; color: #36413B;
+    }
+    .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
+    .pillar-card { background: var(--surface); border: 1.5px solid #2F3530; border-radius: 14px; padding: 1rem 1.1rem; box-shadow: 0 3px 0 #2F3530; }
+    .pillar-card h3 { font-size: 0.98rem; font-weight: 800; color: #1F362C; margin: 0.25rem 0; }
+    .pillar-card p { font-size: 0.84rem; color: var(--muted); }
+    .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; }
+    .social-card {
+      text-decoration: none; color: var(--text); background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 1rem 1.15rem; display: flex; flex-direction: column; gap: 0.25rem;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .social-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .mail-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+      background: var(--surface); border: 1.5px dashed #2D4B3E; border-radius: 12px; padding: 0.85rem 1.1rem;
+    }
+    .btn-copy { border: 1.5px solid #2F3530; background: #2D4B3E; color: #fff; padding: 0.42rem 0.9rem; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1E352B; color: #fff; padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.84rem; display: none; }
+    footer { text-align: center; padding: 2rem 1rem 2.5rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <a href="./index.html" class="brand-link">🐕 LuckyGo 台灣生活抽獎誌</a>
+    <nav class="nav-pills">
+      <a href="./index.html" class="nav-pill">首頁</a>
+      <a href="./daily-deals.html" class="nav-pill">每日好康</a>
+      <a href="./tools.html" class="nav-pill">省錢工具</a>
+      <a href="./packing-list.html" class="nav-pill">出國清單</a>
+      <a href="./about.html" class="nav-pill" style="background:#2D4B3E;color:#fff;border-color:#2D4B3E;">關於</a>
+    </nav>
+  </header>
 
-<header class="site-header">
-  <div class="header-inner">
-    <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 返回首頁</a>
-    <span class="page-title">📖 關於 LuckyGo</span>
-  </div>
-</header>
-
-<main class="main-content">
-
-  <!-- Hero -->
-  <div class="about-hero">
-    <span class="hero-emoji">🍀</span>
-    <h1>LuckyGo 台灣生活抽獎誌</h1>
-    <p class="hero-tagline">
-      一個免費的台灣生活好康情報彙整平台，自動追蹤全台超商、餐飲、電商、遊戲等品牌的抽獎、買一送一、壽星優惠、行動支付回饋，讓你不再錯過任何省錢好機會。
-    </p>
-  </div>
-
-  <!-- Live Stats -->
-  <div class="stats-dashboard" id="statsDashboard">
-    <div class="stat-card">
-      <span class="stat-icon">📊</span>
-      <span class="stat-number" id="statEvents">—</span>
-      <span class="stat-label">活動總數</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-icon">🏷️</span>
-      <span class="stat-number" id="statBrands">—</span>
-      <span class="stat-label">品牌數</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-icon">🔥</span>
-      <span class="stat-number" id="statActive">—</span>
-      <span class="stat-label">進行中</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-icon">📄</span>
-      <span class="stat-number" id="statPages">14</span>
-      <span class="stat-label">功能頁面</span>
-    </div>
-  </div>
-
-  <!-- Mission -->
-  <div class="about-section">
-    <h2><i class="fa-solid fa-bullseye"></i> 我們的使命</h2>
-    <p>台灣有太多品牌每天在辦好康活動——抽機票、抽 iPhone、買一送一、發票換禮券、壽星生日禮——但散落在各品牌官網和社群，很容易錯過。</p>
-    <p>LuckyGo 的使命就是<strong>把這些好康全部集中在一個地方</strong>，用自動化爬蟲和人工審核，每天幫你更新情報。完全免費、無廣告、無付費牆。</p>
-  </div>
-
-  <!-- Features -->
-  <div class="about-section">
-    <h2><i class="fa-solid fa-wand-magic-sparkles"></i> 平台功能</h2>
-    <div class="feature-grid">
-      <div class="feature-item">
-        <span class="feature-icon">🎰</span>
-        <h3>幸運好康轉盤</h3>
-        <p>隨機推薦活動，每轉一次都有驚喜</p>
+  <main class="container">
+    <section class="hero">
+      <div style="flex:1;min-width:240px;">
+        <div class="kicker">00 / ABOUT LUCKYGO</div>
+        <h1>不是叫你少買，是不想你多花冤枉錢。</h1>
+        <p>我是 LuckyGo 柴犬店長。每天把散落在官網、超商、外送、社群裡的真實優惠與免費工具整理好，讓你打開就能直接用。</p>
       </div>
-      <div class="feature-item">
-        <span class="feature-icon">📅</span>
-        <h3>活動行事曆</h3>
-        <p>月曆視圖一覽截止日期，不再錯過</p>
-      </div>
-      <div class="feature-item">
-        <span class="feature-icon">🏷️</span>
-        <h3>品牌追蹤</h3>
-        <p>追蹤喜愛品牌，新活動第一時間掌握</p>
-      </div>
-      <div class="feature-item">
-        <span class="feature-icon">💳</span>
-        <h3>行動支付回饋</h3>
-        <p>各家行動支付最新回饋活動彙整</p>
-      </div>
-      <div class="feature-item">
-        <span class="feature-icon">🧾</span>
-        <h3>發票換禮券</h3>
-        <p>統一發票登錄兌換活動專區</p>
-      </div>
-      <div class="feature-item">
-        <span class="feature-icon">🎂</span>
-        <h3>壽星好康</h3>
-        <p>每月壽星專屬免費優惠整理</p>
-      </div>
-      <div class="feature-item">
-        <span class="feature-icon">🤖</span>
-        <h3>智慧搜尋助手</h3>
-        <p>輸入關鍵字秒速找到想要的活動</p>
-      </div>
-      <div class="feature-item">
-        <span class="feature-icon">📊</span>
-        <h3>個人戰績卡</h3>
-        <p>遊戲化參與追蹤，解鎖成就等級</p>
-      </div>
-    </div>
-  </div>
+      <img src="./assets/shiba-mascot.svg" alt="LuckyGo 日本柴犬吉祥物" style="width:142px;height:auto;flex-shrink:0;">
+    </section>
 
-  <!-- Category Breakdown -->
-  <div class="about-section">
-    <h2><i class="fa-solid fa-chart-pie"></i> 活動類別分佈</h2>
-    <div class="category-breakdown" id="categoryBreakdown"></div>
-  </div>
-
-  <!-- Tech Stack -->
-  <div class="about-section">
-    <h2><i class="fa-solid fa-microchip"></i> 技術架構</h2>
-    <p>LuckyGo 採用現代化靜態網站架構，確保極速載入與高可用性：</p>
-    <div class="feature-grid" style="margin-top: 12px;">
-      <div class="feature-item">
-        <span class="feature-icon">⚡</span>
-        <h3>Cloudflare Pages</h3>
-        <p>全球 CDN 託管，台灣使用者極速存取</p>
-      </div>
-      <div class="feature-item">
-        <span class="feature-icon">🔄</span>
-        <h3>GitHub Actions</h3>
-        <p>每日自動化爬蟲與情報更新</p>
-      </div>
-      <div class="feature-item">
-        <span class="feature-icon">🗄️</span>
-        <h3>Supabase</h3>
-        <p>會員系統與電子報訂閱後端</p>
-      </div>
-      <div class="feature-item">
-        <span class="feature-icon">🔍</span>
-        <h3>Google Search Console</h3>
-        <p>SEO 最佳化，搜尋引擎友善</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Timeline -->
-  <div class="about-section">
-    <h2><i class="fa-solid fa-timeline"></i> 開發里程碑</h2>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-date">2026 年 11 月</div>
-        <div class="timeline-text">🚀 LuckyGo 正式上線！首波收錄超過 600 檔活動、190+ 品牌</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">Day 1</div>
-        <div class="timeline-text">📊 後台管理儀表板、自動化爬蟲、Google 登入會員系統</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">Day 2</div>
-        <div class="timeline-text">🎰 幸運轉盤、社群專區、買一送一／壽星／行動支付子頁面</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">Day 3</div>
-        <div class="timeline-text">📅 活動行事曆、動態分享圖卡、智慧搜尋助手、暗色模式</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">Day 4</div>
-        <div class="timeline-text">🧾 發票換禮券專區、個人戰績卡、週報電子報系統</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">Day 5</div>
-        <div class="timeline-text">🏷️ 品牌聚合專區、關於頁、病毒式分享回流機制、GSC 提交</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Data Transparency -->
-  <div class="about-section">
-    <h2><i class="fa-solid fa-shield-check"></i> 資料透明聲明</h2>
-    <p>🔒 本站彙整公開活動資訊，不代表各品牌主辦方立場。活動詳情與條件請以品牌官方網站公告為準。</p>
-    <p>📧 本站不會出售或分享使用者個人資料。電子報訂閱完全自願，可隨時取消。</p>
-    <p>🤝 如品牌方希望合作或更正資訊，歡迎透過<a href="contact.html">聯絡我們</a>頁面聯繫。</p>
-  </div>
-
-  <!-- CTA -->
-  <div class="cta-section">
-    <h2>🍀 開始你的好康之旅</h2>
-    <p>立即探索最新活動，或追蹤你最愛的品牌！</p>
-    <div class="cta-buttons">
-      <a href="index.html" class="cta-btn cta-btn-primary"><i class="fa-solid fa-home"></i> 探索活動</a>
-      <a href="brand.html" class="cta-btn"><i class="fa-solid fa-tags"></i> 品牌專區</a>
-      <a href="calendar.html" class="cta-btn"><i class="fa-solid fa-calendar"></i> 行事曆</a>
-      <a href="contact.html" class="cta-btn"><i class="fa-solid fa-envelope"></i> 聯絡我們</a>
-    </div>
-  </div>
-
-</main>
-
-<footer class="site-footer">
-  <p>© 2024-2026 <a href="index.html">LuckyGo 台灣生活抽獎誌</a> — 本站彙整公開活動資訊，不代表主辦方立場</p>
-</footer>
-
-<script src="data.js"></script>
-<script>
-(function() {
-  'use strict';
-
-  const allEvents = window.INITIAL_EVENTS || [];
-
-  // Count stats
-  const brands = new Set();
-  let activeCount = 0;
-  const tagCounts = {};
-
-  allEvents.forEach(ev => {
-    if (ev.brand) brands.add(ev.brand);
-    const expired = isExpired(ev);
-    if (!expired) activeCount++;
-    (ev.tags || []).forEach(t => {
-      tagCounts[t] = (tagCounts[t] || 0) + 1;
-    });
-  });
-
-  function isExpired(ev) {
-    if (ev.is_expired) return true;
-    if (!ev.deadline) return false;
-    const d = new Date(ev.deadline);
-    if (isNaN(d)) return false;
-    const today = new Date();
-    today.setHours(0,0,0,0);
-    return d < today;
-  }
-
-  // Render stats
-  document.getElementById('statEvents').textContent = allEvents.length.toLocaleString();
-  document.getElementById('statBrands').textContent = brands.size.toLocaleString();
-  document.getElementById('statActive').textContent = activeCount.toLocaleString();
-
-  // Category breakdown
-  const topTags = Object.entries(tagCounts)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 8);
-  const maxCount = topTags.length > 0 ? topTags[0][1] : 1;
-  const breakdownEl = document.getElementById('categoryBreakdown');
-  topTags.forEach(([tag, count]) => {
-    const pct = Math.round((count / maxCount) * 100);
-    breakdownEl.innerHTML += `
-      <div class="cat-bar-row">
-        <span class="cat-bar-label">${tag}</span>
-        <div class="cat-bar-track">
-          <div class="cat-bar-fill" style="width:${pct}%">${count}</div>
+    <section class="block">
+      <div class="kicker">01 / WHAT WE DO</div>
+      <h2>我們每天幫你整理這 3 件事</h2>
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <div style="font-size:1.4rem;">🎁</div>
+          <h3>官方真實抽獎與免費好康</h3>
+          <p>嚴選官方活動頁、發票換禮券、免消費即抽與限免遊戲，絕不放詐騙或假連結。</p>
+        </div>
+        <div class="pillar-card">
+          <div style="font-size:1.4rem;">☕</div>
+          <h3>買一送一與外送／速食神券</h3>
+          <p>星巴克、超商咖啡寄杯、foodpanda、Uber Eats 與連鎖餐廳優惠每日更新。</p>
+        </div>
+        <div class="pillar-card">
+          <div style="font-size:1.4rem;">🧰</div>
+          <h3>免費免登入省錢小工具</h3>
+          <p>信用卡回饋計算機、酷澎低價雷達、日韓 Pass 回本計算與出國行李清單。</p>
         </div>
       </div>
-    `;
-  });
+    </section>
 
-})();
-</script>
+    <section class="block">
+      <div class="kicker">02 / FIND US</div>
+      <h2>在哪裡找到柴犬店長？</h2>
+      <div class="social-grid">
+        <a href="https://www.threads.net/@luckygotw" target="_blank" rel="noopener" class="social-card">
+          <strong style="font-size:0.95rem;">🧵 Threads｜@luckygotw</strong>
+          <span style="font-size:0.82rem;color:var(--muted);">每週四、週日、每月 28 號固定懶人包＆限時快報</span>
+        </a>
+        <a href="https://www.instagram.com/luckygotw/" target="_blank" rel="noopener" class="social-card">
+          <strong style="font-size:0.95rem;">📸 Instagram｜@luckygotw</strong>
+          <span style="font-size:0.82rem;color:var(--muted);">精選截圖懶人包，隨手收藏不怕滑掉</span>
+        </a>
+        <a href="https://portaly.cc/luckygo/support" target="_blank" rel="noopener" class="social-card" style="background:#FFFBF2;border-color:#E5D2AA;">
+          <strong style="font-size:0.95rem;color:#7B5808;">☕ 請站長喝杯 60 元咖啡</strong>
+          <span style="font-size:0.82rem;color:#6E5D40;">LuckyGo 所有功能完全免費，集滿幾杯就升級正式網域！</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="kicker">03 / WORK TOGETHER</div>
+      <h2>資訊更正、投稿與合作聯絡</h2>
+      <div class="story-card" style="padding:1rem 1.2rem;">
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.75rem;">如果你發現活動已截止、有好康想分享，或有品牌合作邀約，歡迎來信聯絡：</p>
+        <div class="mail-row">
+          <strong style="font-family:monospace;font-size:0.95rem;color:#1F362C;">luckygotwoneandonly@gmail.com</strong>
+          <button type="button" class="btn-copy" onclick="copyEmail()">📋 複製信箱</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">已複製信箱！</div>
+  <footer>© 2026 LuckyGo 台灣生活抽獎誌 · <a href="./tools.html" style="color:var(--accent);">省錢工具箱</a> · <a href="./privacy.html" style="color:var(--accent);">隱私權政策</a></footer>
   <script src="./assets/tracker.js" defer></script>
+  <script>
+    function copyEmail() {
+      navigator.clipboard.writeText('luckygotwoneandonly@gmail.com').then(() => {
+        const t = document.getElementById('toast');
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>

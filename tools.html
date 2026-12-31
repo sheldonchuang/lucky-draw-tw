@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2D4B3E">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <title>免費省錢工具箱｜信用卡回饋、酷澎雷達、壽星優惠、旅行 Pass｜LuckyGo</title>
+  <meta name="description" content="柴犬店長的免費省錢工具箱！集中收錄今日必搶日報、酷澎標錯價雷達、台灣信用卡回饋試算、日韓旅行 Pass 回本計算、出國行李清單、壽星優惠、折扣碼庫與推薦碼互助板。">
+  <link rel="canonical" href="https://luckygo-b74.pages.dev/tools.html">
+  <script>
+    window.LUCKYGO_GA4_ID = 'G-2ZKHDTYL1Z';
+    if (window.LUCKYGO_GA4_ID && !window.LUCKYGO_GA4_ID.includes('XXXX')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.LUCKYGO_GA4_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', window.LUCKYGO_GA4_ID);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F4; --surface: #FFFFFF; --text: #222B26; --muted: #647068;
+      --accent: #2D4B3E; --accent-light: #EAF2ED; --warm: #B8652B; --border: #E5E0D5;
+      --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; }
+    .topbar {
+      background: rgba(252,249,244,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+      padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .brand-link { text-decoration: none; color: var(--text); font-family: var(--font-serif); font-weight: 900; font-size: 1.08rem; }
+    .nav-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav-pill { text-decoration: none; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .container { max-width: 980px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
+    .hero {
+      background: linear-gradient(135deg,#FFF7E8 0%,#FCEFD6 100%); color: #222B26;
+      border: 2px solid #2F3530; box-shadow: 0 4px 0 #2F3530; border-radius: 20px;
+      padding: 1.75rem 1.6rem; margin-bottom: 1.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;
+    }
+    .hero-tag { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; background: #2D4B3E; color: #fff; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.5rem; }
+    .hero h1 { font-family: var(--font-serif); font-size: 1.75rem; color: #1F362C; margin-bottom: 0.35rem; }
+    .hero p { font-size: 0.92rem; color: #4D5B53; }
+    .pill-row { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.85rem; }
+    .pill { background: #FFFDF8; border: 1.5px solid #2F3530; box-shadow: 0 2px 0 #2F3530; border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.76rem; font-weight: 700; }
+    .section { margin-bottom: 1.85rem; }
+    .sec-kicker { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; color: var(--warm); text-transform: uppercase; }
+    .sec-title { font-family: var(--font-serif); font-size: 1.25rem; color: var(--accent); margin: 0.15rem 0 0.8rem; }
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 0.9rem; }
+    .tool-card {
+      text-decoration: none; color: var(--text); background: var(--surface); border: 1.5px solid #2F3530;
+      border-radius: 16px; padding: 1.1rem 1.15rem; box-shadow: 0 3px 0 #2F3530;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .tool-card:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #2F3530; background: #FFFBF2; }
+    .tool-icon { font-size: 1.5rem; }
+    .tool-name { font-size: 1.02rem; font-weight: 800; color: #1F362C; }
+    .tool-desc { font-size: 0.84rem; color: var(--muted); }
+    .tool-cta { font-size: 0.8rem; font-weight: 700; color: var(--warm); margin-top: 0.25rem; }
+    footer { text-align: center; padding: 2rem 1rem 2.5rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./index.html" class="brand-link">🐕 LuckyGo 台灣生活抽獎誌</a>
+    <nav class="nav-pills">
+      <a href="./index.html" class="nav-pill">首頁</a>
+      <a href="./daily-deals.html" class="nav-pill">每日好康</a>
+      <a href="./tools.html" class="nav-pill" style="background:#2D4B3E;color:#fff;border-color:#2D4B3E;">省錢工具</a>
+      <a href="./packing-list.html" class="nav-pill">出國清單</a>
+      <a href="./about.html" class="nav-pill">關於</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div style="flex:1;min-width:240px;">
+        <span class="hero-tag">LUCKYGO TOOLS</span>
+        <h1>柴犬店長的免費省錢工具箱</h1>
+        <p>刷卡、點餐、網購、出國前，先花 30 秒查一下！全部免費、免登入、自動更新。</p>
+        <div class="pill-row">
+          <span class="pill">🧰 9 個免費工具</span>
+          <span class="pill">✨ 免登入直接用</span>
+          <span class="pill">🔄 每日自動更新</span>
+        </div>
+      </div>
+      <img src="./assets/shiba-mascot.svg" alt="LuckyGo 日本柴犬吉祥物" style="width:136px;height:auto;flex-shrink:0;">
+    </section>
+
+    <section class="section">
+      <div class="sec-kicker">01 / Daily Deals</div>
+      <h2 class="sec-title">日常福利與優惠不要浪費</h2>
+      <div class="tool-grid">
+        <a href="./daily-deals.html" class="tool-card">
+          <div><div class="tool-icon">📰</div><div class="tool-name">今日必搶日報</div><p class="tool-desc">每天刊期制精選懶人包，3 分鐘刷完最值得領的優惠與免費抽獎。</p></div>
+          <div class="tool-cta">打開日報 →</div>
+        </a>
+        <a href="./birthday-monthly.html" class="tool-card">
+          <div><div class="tool-icon">🎂</div><div class="tool-name">當月壽星優惠懶人包</div><p class="tool-desc">網羅連鎖餐廳、火鍋、咖啡、樂園與百貨當月壽星免費與買一送一。</p></div>
+          <div class="tool-cta">查本月壽星 →</div>
+        </a>
+        <a href="./bogo-monthly.html" class="tool-card">
+          <div><div class="tool-icon">☕</div><div class="tool-name">買一送一總整理</div><p class="tool-desc">星巴克、路易莎、超商咖啡寄杯與手搖飲最新買一送一彙整。</p></div>
+          <div class="tool-cta">看買一送一 →</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-kicker">02 / Shopping &amp; Codes</div>
+      <h2 class="sec-title">網購撿便宜與折扣代碼</h2>
+      <div class="tool-grid">
+        <a href="./coupang-radar.html" class="tool-card">
+          <div><div class="tool-icon">🏷️</div><div class="tool-name">酷澎標錯價雷達</div><p class="tool-desc">每 2 小時自動掃描 PTT 省錢板與即時情報，鎖定酷澎與箱購低價。</p></div>
+          <div class="tool-cta">開啟雷達 →</div>
+        </a>
+        <a href="./coupons.html" class="tool-card">
+          <div><div class="tool-icon">🎟️</div><div class="tool-name">外送／速食／電商優惠碼</div><p class="tool-desc">foodpanda、Uber Eats、肯德基、必勝客與超商隱藏代碼一鍵複製。</p></div>
+          <div class="tool-cta">去領優惠碼 →</div>
+        </a>
+        <a href="./referral-board.html" class="tool-card">
+          <div><div class="tool-icon">🤝</div><div class="tool-name">推薦碼互助板</div><p class="tool-desc">網友免費張貼與輪流使用外送、網購、數位銀行新戶邀請碼。</p></div>
+          <div class="tool-cta">進入互助板 →</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-kicker">03 / Cards &amp; Travel</div>
+      <h2 class="sec-title">刷卡計算與出國準備</h2>
+      <div class="tool-grid">
+        <a href="./credit-card-calc.html" class="tool-card">
+          <div><div class="tool-icon">💳</div><div class="tool-name">信用卡回饋計算機</div><p class="tool-desc">選消費通路＋金額，3 秒比較國泰 CUBE、太陽玫瑰、Unicard、DAWAY 回饋排行。</p></div>
+          <div class="tool-cta">立即試算 →</div>
+        </a>
+        <a href="./travel-pass-calc.html" class="tool-card">
+          <div><div class="tool-icon">🚄</div><div class="tool-name">日韓旅行 Pass 回本計算</div><p class="tool-desc">勾選大阪周遊卡、JR 東京廣域、釜山／首爾通票景點，立刻算出有沒有回本。</p></div>
+          <div class="tool-cta">計算回本 →</div>
+        </a>
+        <a href="./packing-list.html" class="tool-card">
+          <div><div class="tool-icon">🧳</div><div class="tool-name">出國行李檢查清單</div><p class="tool-desc">可勾選、可新增自訂項目，進度自動儲存在瀏覽器，出門不漏帶。</p></div>
+          <div class="tool-cta">開始打包 →</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 LuckyGo 台灣生活抽獎誌 · 全部免費、免登入、每日更新 · <a href="./about.html" style="color:var(--accent);">關於柴犬店長</a></footer>
+  <script src="./assets/tracker.js" defer></script>
+</body>
+</html>
