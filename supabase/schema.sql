@@ -846,3 +846,43 @@ end;
 $$;
 
 grant execute on function public.increment_referral_use(bigint) to anon, authenticated;
+
+-- ============================================================================
+-- 17. 使用者實測回報「我用過了」（免先登入填寫、成功率／平均省下／避雷備註）
+-- ============================================================================
+create table if not exists public.deal_reports (
+  id bigserial primary key,
+  event_id text not null,
+  event_title text not null default '',
+  used_date date not null default current_date,
+  result text not null check (result in ('success', 'failed')),
+  saved_amount integer check (saved_amount is null or (saved_amount >= 0 and saved_amount <= 500000)),
+  spent_amount integer check (spent_amount is null or (spent_amount >= 0 and spent_amount <= 500000)),
+  branch text not null default '',
+  rating smallint check (rating is null or (rating between 1 and 5)),
+  note text not null default '',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_deal_reports_event_id
+  on public.deal_reports(event_id, created_at desc);
+
+alter table public.deal_reports enable row level security;
+
+drop policy if exists "允許公開讀取實測回報" on public.deal_reports;
+create policy "允許公開讀取實測回報"
+  on public.deal_reports for select
+  using (true);
+
+drop policy if exists "允許公開新增實測回報" on public.deal_reports;
+create policy "允許公開新增實測回報"
+  on public.deal_reports for insert
+  with check (
+    char_length(event_id) between 1 and 100
+    and result in ('success', 'failed')
+    and char_length(branch) <= 60
+    and char_length(note) <= 240
+  );
+
+grant select, insert on public.deal_reports to anon, authenticated;
+grant usage, select on sequence public.deal_reports_id_seq to anon, authenticated;

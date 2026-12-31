@@ -6613,12 +6613,14 @@
                 <i class="fa-solid ${directBtnIcon}"></i> ${directBtnText}
               </a>
             </div>
+            <div data-dr-event-id="${item.id}" data-dr-event-title="${String(item.title || '').replace(/"/g, '&quot;')}"></div>
           </div>
         `;
         grid.appendChild(card);
       });
 
       renderPagination(filtered.length, totalPages);
+      if (window.hydrateDealReports) window.hydrateDealReports(grid);
     }
 
     // 切換分頁並平滑捲動回列表頂端
@@ -10722,5 +10724,6 @@
     });
   </script>
   <script src="./assets/tracker.js" defer></script>
+  <script src="./assets/deal-reports.js" defer></script>
 </body>
 </html>
