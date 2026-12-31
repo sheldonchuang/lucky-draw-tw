@@ -1205,7 +1205,13 @@
           </div>
         </div>
         <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.85rem; line-height: 1.55;">
-          剩餘 <strong>≤ 3 天</strong> 會於上方自動跳出紅色警示條；若你在 GitHub／Meta 換發新 Token，可按右側「已續期」或直接點擊到期日修改（紀錄會保存在本瀏覽器 <code>localStorage</code>）。
+          下方第一區為 <strong>真實自動發文紀錄</strong>（即時讀取 <code>assets/*_history.json</code>，顯示實際發佈時間、累計篇數與真實貼文 ID）；第二區為 <strong>手動備註之 Token 預估到期日</strong>（非 Meta API 即時回傳，剩餘 ≤ 3 天會跳紅字提醒）。
+        </div>
+        <div id="liveAutoPostStatus" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:0.75rem; margin-bottom:1.1rem;">
+          <div style="font-size:0.8rem;color:var(--text-muted);">讀取真實發文紀錄中...</div>
+        </div>
+        <div style="font-size:0.82rem; font-weight:700; color:var(--text); margin-bottom:0.5rem;">
+          🗓️ Token 預估到期日備註表（本地手動維護）
         </div>
         <div style="overflow-x: auto;">
           <table class="traffic-table" style="min-width: 720px;">
@@ -4498,9 +4504,9 @@ ${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部�
         id: 'ig_token',
         name: 'IG_ACCESS_TOKEN',
         usage: 'Instagram 輪播自動發文（@luckygotw）',
-        typeLabel: 'Meta 權杖（2026-12-30 延伸：Token 永不｜資料存取約 2027-03-30）',
-        expiresAt: null,
-        renewDays: 0,
+        typeLabel: 'Meta 權杖（2026-12-30 延伸：Token 永不過期，但資料存取約 90 天需重驗 → 預估 2027-03-30）',
+        expiresAt: '2027-03-30',
+        renewDays: 90,
         renewUrl: 'https://developers.facebook.com/tools/debug/accesstoken/',
         renewHint: 'Access Token Tool',
         targetUrl: 'https://github.com/sheldonchuang/lucky-draw-tw/settings/secrets/actions',
@@ -4550,11 +4556,81 @@ ${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部�
       return `${y}-${m}-${d}`;
     }
 
+    let _livePostLoaded = false;
+    async function renderLiveAutoPostStatus() {
+      const box = document.getElementById('liveAutoPostStatus');
+      if (!box || _livePostLoaded) return;
+      _livePostLoaded = true;
+      const platforms = [
+        { key: 'threads', label: 'Threads 自動發文', icon: 'fa-brands fa-threads', color: '#111111', file: './assets/threads_history.json', workflow: 'https://github.com/sheldonchuang/lucky-draw-tw/actions/workflows/threads-ritual.yml' },
+        { key: 'fb', label: 'Facebook 粉專', icon: 'fa-brands fa-facebook', color: '#1877F2', file: './assets/fb_history.json', workflow: 'https://github.com/sheldonchuang/lucky-draw-tw/actions/workflows/fb-ritual.yml' },
+        { key: 'ig', label: 'Instagram (@luckygotw)', icon: 'fa-brands fa-instagram', color: '#9E4570', file: './assets/ig_history.json', workflow: 'https://github.com/sheldonchuang/lucky-draw-tw/actions/workflows/ig-ritual.yml' }
+      ];
+      const nowMs = Date.now();
+      const cards = await Promise.all(platforms.map(async (p) => {
+        try {
+          const res = await fetch(p.file + '?t=' + nowMs, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const runs = Array.isArray(data.runs) ? data.runs : [];
+          const last = runs.length ? runs[runs.length - 1] : null;
+          const total = Number(data.post_count || runs.length || 0);
+          let lastAt = last && last.at ? String(last.at) : '無紀錄';
+          let daysAgoTxt = '';
+          let statusBadge = '<span style="background:#FEECEC;color:#A12622;padding:0.15rem 0.5rem;border-radius:999px;font-size:0.72rem;font-weight:700;">無紀錄</span>';
+          if (last && last.at) {
+            const parsed = new Date(String(last.at).replace(' ', 'T') + '+08:00');
+            if (!isNaN(parsed.getTime())) {
+              const daysAgo = Math.max(0, Math.floor((nowMs - parsed.getTime()) / 86400000));
+              daysAgoTxt = daysAgo === 0 ? '今天' : `${daysAgo} 天前`;
+              if (daysAgo <= 4) {
+                statusBadge = `<span style="background:#E6F4EC;color:#1A5C38;padding:0.15rem 0.5rem;border-radius:999px;font-size:0.72rem;font-weight:700;">🟢 正常（${daysAgoTxt}）</span>`;
+              } else if (daysAgo <= 7) {
+                statusBadge = `<span style="background:#FFF6E0;color:#8A5A00;padding:0.15rem 0.5rem;border-radius:999px;font-size:0.72rem;font-weight:700;">🟡 稍久（${daysAgoTxt}）</span>`;
+              } else {
+                statusBadge = `<span style="background:#FEECEC;color:#A12622;padding:0.15rem 0.5rem;border-radius:999px;font-size:0.72rem;font-weight:700;">🔴 異常（${daysAgoTxt}）</span>`;
+              }
+            }
+          }
+          const detailLine = last
+            ? (Array.isArray(last.threads) && last.threads.length
+                ? escapeHtml(last.threads[0])
+                : (last.id ? `IG ID: ${escapeHtml(last.id)}` : (Array.isArray(last.post_ids) && last.post_ids.length ? `FB ID: ${escapeHtml(String(last.post_ids[0]).slice(-12))}` : `欄目：${escapeHtml(last.pillar || '-')}`)))
+            : '尚無發佈紀錄';
+          return `
+            <div style="border:1px solid var(--border);border-radius:12px;padding:0.8rem 0.9rem;background:#FFFFFF;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.4rem;">
+                <span style="font-weight:700;font-size:0.88rem;color:${p.color};"><i class="${p.icon}"></i> ${p.label}</span>
+                ${statusBadge}
+              </div>
+              <div style="font-size:0.78rem;color:var(--text);line-height:1.55;">
+                <div><strong>最近發佈：</strong>${escapeHtml(lastAt)}</div>
+                <div><strong>累計篇數：</strong>${total} 篇</div>
+                <div style="color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${detailLine}">${detailLine}</div>
+              </div>
+              <div style="margin-top:0.5rem;">
+                <a href="${p.workflow}" target="_blank" rel="noopener" style="font-size:0.74rem;color:var(--primary);font-weight:600;text-decoration:none;">查看 GitHub Actions 紀錄 ↗</a>
+              </div>
+            </div>
+          `;
+        } catch (err) {
+          return `
+            <div style="border:1px solid #F0C4C2;border-radius:12px;padding:0.8rem 0.9rem;background:#FFF7F7;">
+              <div style="font-weight:700;font-size:0.88rem;color:${p.color};"><i class="${p.icon}"></i> ${p.label}</div>
+              <div style="font-size:0.78rem;color:#A12622;margin-top:0.35rem;">無法讀取真實紀錄（${escapeHtml(err.message || err)}）</div>
+            </div>
+          `;
+        }
+      }));
+      box.innerHTML = cards.join('');
+    }
+
     function renderTokenMonitor() {
       const tbody = document.getElementById('tokenMonitorTableBody');
       const banner = document.getElementById('tokenExpiryAlertBanner');
       const summaryEl = document.getElementById('tokenMonitorSummary');
       if (!tbody) return;
+      if (typeof renderLiveAutoPostStatus === 'function') renderLiveAutoPostStatus();
 
       const overrides = loadTokenMonitorState();
       const today = new Date();

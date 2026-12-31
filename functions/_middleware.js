@@ -10,8 +10,7 @@ const BLOCKED_PATHS = [
   /^\/\.github(\/|$)/i,
   /^\/HANDOVER\.md$/i,
   /^\/README\.md$/i,
-  /^\/crawler\.log$/i,
-  /^\/assets\/(threads|fb|ig)_history\.json$/i
+  /^\/crawler\.log$/i
 ];
 
 const BLOCKED_UA_RE = /GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|anthropic-ai|Bytespider|CCBot|Amazonbot|PetalBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|DataForSeoBot|Barkrowler|Rogerbot|SerpstatBot|ZoominfoBot|meta-externalagent|python-requests|scrapy|curl\/|wget\/|go-http-client/i;
@@ -41,8 +40,8 @@ export async function onRequest(context) {
     });
   }
 
-  // 3. 保護 data.js 與 threads_patrol.json：禁止直接以瀏覽器網址列開啟或從外部網域盜連
-  if (/^\/(data\.js|assets\/threads_patrol\.json)$/i.test(pathname)) {
+  // 3. 保護 data.js、threads_patrol.json 與 *_history.json：禁止直接以瀏覽器網址列開啟或從外部網域盜連
+  if (/^\/(data\.js|assets\/threads_patrol\.json|assets\/(threads|fb|ig)_history\.json)$/i.test(pathname)) {
     const fetchDest = (request.headers.get('sec-fetch-dest') || '').toLowerCase();
     const fetchSite = (request.headers.get('sec-fetch-site') || '').toLowerCase();
     const referer = (request.headers.get('referer') || '').toLowerCase();
