@@ -1,0 +1,25 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/events.json
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/data.js
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/scripts/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/supabase/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/HANDOVER.md
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/share
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/share.html
+  X-Robots-Tag: noindex, nofollow, noarchive

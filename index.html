@@ -8166,7 +8166,7 @@
       if (window.gtag) gtag('event', 'share_event_copy', { event_id: ev.id, brand: ev.brand });
     }
 
-    // 載入資料 (優先使用 data.js 內建資料，若無則 fetch events.json)
+    // 載入資料（由 data.js 內建提供，不再對外暴露原始 events.json）
     if (allEvents.length > 0) {
       updateCounts();
       renderEvents();
@@ -8174,21 +8174,6 @@
       initDailyLuckyWidget();
       updateJoinedUI();
       if (typeof renderPackFloatingBar === 'function') renderPackFloatingBar();
-    } else {
-      fetch('./events.json')
-        .then(r => r.json())
-        .then(data => {
-          allEvents = data;
-          updateCounts();
-          renderEvents();
-          initBrandTracking();
-          initDailyLuckyWidget();
-          updateJoinedUI();
-          if (typeof renderPackFloatingBar === 'function') renderPackFloatingBar();
-        })
-        .catch(err => {
-          console.error('載入 events.json 失敗:', err);
-        });
     }
 
     // ==================== 並排快捷專區彈窗邏輯（點餐前必看 & 咖啡手搖卷） ====================
