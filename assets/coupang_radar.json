@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T15:00:20+08:00",
-  "date": "2027-01-01 15:00",
+  "updated_at": "2027-01-02T00:44:26+08:00",
+  "date": "2027-01-02 00:44",
   "count": 5,
   "shortcuts": [
     {
@@ -31,15 +31,7 @@
       "source": "PTT 省錢板",
       "category": "綜合低價",
       "price_badge": "即時低價",
-      "published_at": "2027-01-01"
-    },
-    {
-      "title": "PChome賓果連線抽P幣 酷澎WOW會員送機票",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOaFM0RlFrRXRnLVFxSFpRMWFZQlgwVll3cnpyNk11Y2ROcHgwTWI0WEJib2RJbGxGbjJyaDFjWElQSUNKLTQ1Z1J5NGhZVXJ6ekVUSVJkb0habFlmX29tZDhPZGptbDAwTWRsVUgtVUVXQTI5bnMzOGpaUUZjQnlEWE9vQ1NyazZP?oc=5",
-      "source": "即時省錢情報",
-      "category": "綜合低價",
-      "price_badge": "即時低價",
-      "published_at": "2027-01-01"
+      "published_at": "2027-01-02"
     },
     {
       "title": "Naver祭物流費降16.9%優惠，與Coupang賣家爭奪戰白熱化",
@@ -48,6 +40,14 @@
       "category": "綜合低價",
       "price_badge": "即時低價",
       "published_at": "2026-12-29"
+    },
+    {
+      "title": "PChome賓果連線抽P幣 酷澎WOW會員送機票",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOaFM0RlFrRXRnLVFxSFpRMWFZQlgwVll3cnpyNk11Y2ROcHgwTWI0WEJib2RJbGxGbjJyaDFjWElQSUNKLTQ1Z1J5NGhZVXJ6ekVUSVJkb0habFlmX29tZDhPZGptbDAwTWRsVUgtVUVXQTI5bnMzOGpaUUZjQnlEWE9vQ1NyazZP?oc=5",
+      "source": "即時省錢情報",
+      "category": "綜合低價",
+      "price_badge": "即時低價",
+      "published_at": "2027-01-01"
     },
     {
       "title": "🔥【限時】酷澎怎麼買最便宜？新客1元首購、WOW滿千折200、滙豐與國泰優惠疊法，3款降價實例一次看",
