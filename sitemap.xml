@@ -85,6 +85,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://luckygo-b74.pages.dev/event/dept-rss-6c11fa55.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://luckygo-b74.pages.dev/event/ext-pts-101.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
@@ -151,13 +157,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-6cfcdd95.html</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-ff48af16.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-45bb7397.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -187,13 +187,25 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-5274e80b.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-b54895fa.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-b246698f.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-13a0feb1.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luckygo-b74.pages.dev/event/news-3efdf380.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luckygo-b74.pages.dev/event/news-5274e80b.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -205,13 +217,25 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-dc8eb105.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-d8c1a54c.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://luckygo-b74.pages.dev/event/news-64d9cde9.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luckygo-b74.pages.dev/event/news-409b1762.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luckygo-b74.pages.dev/event/news-2a0b58b7.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -235,7 +259,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-3e4e0130.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-2b1d3c7a.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -259,19 +283,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-f8bf4d4a.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-67b5681f.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-bb3e72ef.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-30a16e96.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-2da785eb.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-08581b34.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -283,7 +307,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/news-4f6e4385.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/news-2da785eb.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -361,7 +385,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luckygo-b74.pages.dev/event/epic-live-2743.html</loc>
+    <loc>https://luckygo-b74.pages.dev/event/epic-live-6628.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -494,6 +518,12 @@
   </url>
   <url>
     <loc>https://luckygo-b74.pages.dev/event/dept-rss-5922cdd2.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luckygo-b74.pages.dev/event/dept-rss-69a9b132.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>

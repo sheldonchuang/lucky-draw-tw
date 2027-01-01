@@ -1,13 +1,31 @@
 {
-  "updated_at": "2027-01-01T08:09:58+08:00",
+  "updated_at": "2027-01-01T12:38:09+08:00",
   "issues": [
     {
       "issue_no": 9,
       "date": "2027-01-01",
       "weekday": "五",
-      "generated_at": "2027-01-01T08:09:58+08:00",
+      "generated_at": "2027-01-01T12:38:09+08:00",
       "sections": {
         "featured": [
+          {
+            "id": "ext-bogo-101",
+            "title": "7-ELEVEN 超值五六日「週末特惠買一送一」・CITY CAFE 特大美式咖啡/現萃茶寄杯優惠",
+            "brand": "7-ELEVEN",
+            "deadline": "2027/01/03",
+            "remaining_days": 2,
+            "tags": [
+              "買一送一",
+              "超商專區"
+            ],
+            "prizes": [
+              "CITY CAFE 特大美式買一送一",
+              "OPENPOINT 咖啡寄杯優惠組"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.7-11.com.tw/",
+            "detail_url": "./event/ext-bogo-101.html"
+          },
           {
             "id": "ext-bogo-102",
             "title": "全家便利商店「康康5週末特惠」・Let's Café 特大拿鐵寄杯/私品茶/霜淇淋任選買一送一",
@@ -79,24 +97,8 @@
             "detail_url": "./event/news-36a2e39a.html"
           },
           {
-            "id": "news-6cfcdd95",
-            "title": "【即時情報】跨年優惠一次看！CoCo都可珍奶39元、超商咖啡29元起，9 家手搖飲與超商優惠懶人包",
-            "brand": "CoCo",
-            "deadline": "2027/01/04",
-            "remaining_days": 3,
-            "tags": [
-              "熱門好康"
-            ],
-            "prizes": [
-              "每日即時優惠情報"
-            ],
-            "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9iLWdJalRkNWJnQmg4aVZKTW1ocmtUU0hNbkJUNV9ZSmt2YW42SVR6cFZNWFg1akM0TEM2cXlZbXlleUdLckVwcVJhRm5qUGFK?oc=5",
-            "detail_url": "./event/news-6cfcdd95.html"
-          },
-          {
-            "id": "news-ff48af16",
-            "title": "【即時情報】CoCo都可2027年1月優惠來了！莓好雙果茶買一送一，粉角奶茶39元一路喝到月底",
+            "id": "news-45bb7397",
+            "title": "【即時情報】【2027 元旦手搖飲優惠懶人包】CoCo、Mr. WISH、可不可等 7 家飲料好康 買一送一、兩杯只要 65 元",
             "brand": "CoCo",
             "deadline": "2027/01/04",
             "remaining_days": 3,
@@ -108,8 +110,8 @@
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1qNWNjanlCM2Y2R3BKQVFOUDJ3TmZfX0ZXajFLRm84OGQydjBBLUxuZWRsZzd1bzJZTGxxc3I3dnFSRkZJd1FhQlFjUXA2SXNGWUpjUFN4LUx0TXUzOWZ3VlVB?oc=5",
-            "detail_url": "./event/news-ff48af16.html"
+            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9vRVpFcHNMc2ZVLWhqT3paMm93dlNwT2kxNmRDX2Rfay05ME1DM24zRHJkWk5xU280ZjFQaVJReTFLQ2NlLW50LTRKUHY4UnRZUThJUTNrNzQyX1E?oc=5",
+            "detail_url": "./event/news-45bb7397.html"
           }
         ],
         "coupons": [
@@ -200,6 +202,25 @@
         ],
         "flash": [
           {
+            "id": "dept-rss-6c11fa55",
+            "title": "【新光三越】新光三越高雄左營店本館11F《東離劍遊紀》10週年紀念英雄集結快閃同步推出多款全新商品與限量滿額贈好禮",
+            "brand": "新光三越",
+            "deadline": "2027/01/02",
+            "remaining_days": 1,
+            "tags": [
+              "買一送一",
+              "百貨公告",
+              "熱門好康",
+              "大獎抽獎"
+            ],
+            "prizes": [
+              "百貨會員／消費滿額禮"
+            ],
+            "coupon_codes": [],
+            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Sa3dWRXdCR3JzWmhxYThnb1R2d0VOMFpFRUE2bWxXc1dGNFBzTGp4WEYwam9jQy1HQVdEVHF3Z3BWRVNtaG9jT2h3RXBGbnB6UDVXenZ6QTJXV28ya3dTdDRXTE5GZHh2?oc=5",
+            "detail_url": "./event/dept-rss-6c11fa55.html"
+          },
+          {
             "id": "ext-pts-101",
             "title": "LINE 官方「LINE POINTS 免費賺點任務」・每日免消費看短片/加好友即領免費點數（1點抵1元）",
             "brand": "LINE 台灣",
@@ -270,24 +291,6 @@
             "coupon_codes": [],
             "url": "https://www.momoshop.com.tw/",
             "detail_url": "./event/ext-pts-104.html"
-          },
-          {
-            "id": "ext-bogo-101",
-            "title": "7-ELEVEN 超值五六日「週末特惠買一送一」・CITY CAFE 特大美式咖啡/現萃茶寄杯優惠",
-            "brand": "7-ELEVEN",
-            "deadline": "2027/01/03",
-            "remaining_days": 2,
-            "tags": [
-              "買一送一",
-              "超商專區"
-            ],
-            "prizes": [
-              "CITY CAFE 特大美式買一送一",
-              "OPENPOINT 咖啡寄杯優惠組"
-            ],
-            "coupon_codes": [],
-            "url": "https://www.7-11.com.tw/",
-            "detail_url": "./event/ext-bogo-101.html"
           }
         ],
         "free_draws": [
@@ -311,7 +314,7 @@
             "detail_url": "./event/ext-game-steam-01.html"
           },
           {
-            "id": "epic-live-2743",
+            "id": "epic-live-6628",
             "title": "Epic Games 本週限時免費正版遊戲・《PAYDAY 3》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2027/01/07",
@@ -327,7 +330,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-2743.html"
+            "detail_url": "./event/epic-live-6628.html"
           },
           {
             "id": "ext-game-101",
