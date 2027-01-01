@@ -1,87 +1,87 @@
 {
-  "date": "2026-12-31",
-  "updated_at": "2026-12-31T21:21:29+08:00",
+  "date": "2027-01-01",
+  "updated_at": "2027-01-01T13:30:59+08:00",
   "schedule": "每日 13:30 (台灣時間)",
   "themes": [
     {
       "key": "drinks",
       "label": "訂飲料",
       "emoji": "🧋",
-      "query": "訂飲料 優惠",
-      "threads_search_url": "https://www.threads.com/search?q=%E8%A8%82%E9%A3%B2%E6%96%99%20%E5%84%AA%E6%83%A0&serp_type=recent",
+      "query": "飲料 優惠",
+      "threads_search_url": "https://www.threads.com/search?q=%E9%A3%B2%E6%96%99%20%E5%84%AA%E6%83%A0&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "ext-bogo-coffee-01",
-        "title": "伯朗咖啡館 Mr. Brown・每週一卡友日「全品項飲品買一送一」・香醇義式咖啡現省一杯",
-        "brand": "伯朗咖啡館",
-        "deadline": "2026/12/31"
+        "id": "ext-bogo-tea-coco",
+        "title": "CoCo 都可・每週三好友日「都可訂」線上領券指定飲品買一送一／第二杯 10 元",
+        "brand": "CoCo都可",
+        "deadline": "2027/01/06"
       },
       "landing_url": "https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol",
-      "reply_text": "最近手搖控可以順手領這波「伯朗咖啡館 Mr. Brown・每週一卡友日「全品項飲品買一送一」・香醇義式咖啡現省…」（活動到 2026/12/31）：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
+      "reply_text": "分享給今天想訂飲料的脆友，這檔「CoCo 都可・每週三好友日「都可訂」線上領券指定飲品買一送一／第二杯 10 元」還蠻划算的：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
     },
     {
       "key": "coffee",
       "label": "咖啡",
       "emoji": "☕",
-      "query": "星巴克 買一送一",
-      "threads_search_url": "https://www.threads.com/search?q=%E6%98%9F%E5%B7%B4%E5%85%8B%20%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80&serp_type=recent",
+      "query": "路易莎 優惠",
+      "threads_search_url": "https://www.threads.com/search?q=%E8%B7%AF%E6%98%93%E8%8E%8E%20%E5%84%AA%E6%83%A0&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "ext-bday-dine-08",
-        "title": "TGI FRIDAYS 星期五美式餐廳・提前訂位免費招待慶生甜點＋LINE 會員滿額贈雙拼",
-        "brand": "TGI FRIDAYS",
-        "deadline": "2026/12/31"
+        "id": "news-08468698",
+        "title": "【即時情報】2027跨年、元旦咖啡優惠懶人包！四大超商寄杯「買30送30」最低22.5元，7-11、全家、萊爾富、星巴克一次看",
+        "brand": "星巴克",
+        "deadline": "2027/01/04"
       },
       "landing_url": "https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol",
-      "reply_text": "今天需要咖啡續命的話，這波「TGI FRIDAYS 星期五美式餐廳・提前訂位免費招待慶生甜點＋LINE 會員滿額…」剛好有活動：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
+      "reply_text": "咖啡族可以順便看這檔「2027跨年、元旦咖啡優惠懶人包！四大超商寄杯「買30送30」最低22.5元，7-1…」，每天幫大家把買一送一集中整理好了：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
     },
     {
       "key": "fastfood",
       "label": "速食優惠",
       "emoji": "🍔",
-      "query": "肯德基 優惠",
-      "threads_search_url": "https://www.threads.com/search?q=%E8%82%AF%E5%BE%B7%E5%9F%BA%20%E5%84%AA%E6%83%A0&serp_type=recent",
+      "query": "麥當勞 優惠碼",
+      "threads_search_url": "https://www.threads.com/search?q=%E9%BA%A5%E7%95%B6%E5%8B%9E%20%E5%84%AA%E6%83%A0%E7%A2%BC&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "ext-bday-dine-10",
-        "title": "必勝客／肯德基 PK雙饗卡 APP・生日前夕自動發放 100 元生日禮金（滿 79 元即可折）",
-        "brand": "必勝客/肯德基",
-        "deadline": "2026/12/31"
+        "id": "news-874e0502",
+        "title": "【即時情報】【2027 跨年元旦速食優惠】漢堡王優惠券、達美樂優惠碼等10 家特價總整理炸雞買6 送 6、披薩套餐369 元起",
+        "brand": "漢堡王",
+        "deadline": "2027/01/04"
       },
       "landing_url": "https://luckygo-b74.pages.dev/coupons.html?utm_source=threads_patrol",
-      "reply_text": "吃速食別直接原價點～今天整理到「必勝客／肯德基 PK雙饗卡 APP・生日前夕自動發放 100 元生日禮金（滿 79 …」，折扣碼都幫放好在這：\n👉 https://luckygo-b74.pages.dev/coupons.html?utm_source=threads_patrol"
+      "reply_text": "點餐前可以先對一下！這波「【2027 跨年元旦速食優惠】漢堡王優惠券、達美樂優惠碼等10 家特價總整理炸雞買6…」優惠還有效（到 2027/01/04）：\n👉 https://luckygo-b74.pages.dev/coupons.html?utm_source=threads_patrol"
     },
     {
       "key": "restaurant",
       "label": "連鎖餐廳優惠",
       "emoji": "🍽️",
-      "query": "餐廳 優惠",
-      "threads_search_url": "https://www.threads.com/search?q=%E9%A4%90%E5%BB%B3%20%E5%84%AA%E6%83%A0&serp_type=recent",
+      "query": "火鍋 買一送一",
+      "threads_search_url": "https://www.threads.com/search?q=%E7%81%AB%E9%8D%8B%20%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "ext-bday-101",
-        "title": "王品集團當月壽星專屬禮遇・下載王品瘋美食 App 領四大品牌同行五折與免費生日主餐甜點",
-        "brand": "王品集團",
-        "deadline": "2026/12/31"
+        "id": "news-83717991",
+        "title": "【即時情報】台北大巨蛋周邊「跨年美食」懶人包！王品7品牌營業時間、優惠一次看，「青花驕」開到凌晨3點",
+        "brand": "王品",
+        "deadline": "2027/01/04"
       },
       "landing_url": "https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol",
-      "reply_text": "分享這檔餐飲優惠「王品集團當月壽星專屬禮遇・下載王品瘋美食 App 領四大品牌同行五折與免費生日主餐甜…」，我把今天全台連鎖餐廳折扣都彙整在這了：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
+      "reply_text": "剛好整理到連鎖餐廳的「台北大巨蛋周邊「跨年美食」懶人包！王品7品牌營業時間、優惠一次看，「青花驕」開到凌晨…」優惠，訂位前可以先看這頁懶人包：\n👉 https://luckygo-b74.pages.dev/bogo-monthly.html?utm_source=threads_patrol"
     },
     {
       "key": "games",
       "label": "遊戲限時免費",
       "emoji": "🎮",
-      "query": "Steam 限免",
-      "threads_search_url": "https://www.threads.com/search?q=Steam%20%E9%99%90%E5%85%8D&serp_type=recent",
+      "query": "遊戲 限時免費",
+      "threads_search_url": "https://www.threads.com/search?q=%E9%81%8A%E6%88%B2%20%E9%99%90%E6%99%82%E5%85%8D%E8%B2%BB&serp_type=recent",
       "discovered_threads": [],
       "picked_event": {
-        "id": "epic-up-1356",
-        "title": "Epic Games 下週預告限時免費大作・《Mystery Game 16 - Holiday Sale 2026》即將登場 0元領取",
-        "brand": "Epic Games",
-        "deadline": "2027/01/07"
+        "id": "ext-game-gog-01",
+        "title": "GOG.com 經典正版 PC 遊戲無 DRM 限時免費大放送・免防拷一鍵入庫終身珍藏",
+        "brand": "GOG.com",
+        "deadline": "2027/01/14"
       },
       "landing_url": "https://luckygo-b74.pages.dev/?tag=%E9%99%90%E5%85%8D%E9%81%8A%E6%88%B2&utm_source=threads_patrol",
-      "reply_text": "還沒領的記得去入庫！這波「Epic Games 下週預告限時免費大作・《Mystery Game 16 - H…」期限只到 2027/01/07：\n👉 https://luckygo-b74.pages.dev/?tag=%E9%99%90%E5%85%8D%E9%81%8A%E6%88%B2&utm_source=threads_patrol"
+      "reply_text": "順手提醒一下，目前「GOG.com 經典正版 PC 遊戲無 DRM 限時免費大放送・免防拷一鍵入庫終身珍…」限時免費領取中，連結整理在這頁：\n👉 https://luckygo-b74.pages.dev/?tag=%E9%99%90%E5%85%8D%E9%81%8A%E6%88%B2&utm_source=threads_patrol"
     }
   ]
 }
