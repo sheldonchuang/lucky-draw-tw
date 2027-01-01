@@ -1,11 +1,11 @@
 {
-  "updated_at": "2027-01-02T00:12:18+08:00",
+  "updated_at": "2027-01-02T06:08:07+08:00",
   "issues": [
     {
       "issue_no": 10,
       "date": "2027-01-02",
       "weekday": "六",
-      "generated_at": "2027-01-02T00:12:18+08:00",
+      "generated_at": "2027-01-02T06:08:07+08:00",
       "sections": {
         "featured": [
           {
@@ -61,8 +61,8 @@
             "detail_url": "./event/news-6c2df780.html"
           },
           {
-            "id": "news-0930f361",
-            "title": "【即時情報】星巴克買一送一「限時1天」！那堤、焦糖瑪奇朵、經典紅茶那堤都有？跨年元旦買飲品再送可麗露、鬆餅",
+            "id": "news-c96c2dc2",
+            "title": "【即時情報】星巴克1／4推「大杯買一送一」 3款特定飲品好友分享30天內都能換",
             "brand": "星巴克",
             "deadline": "2027/01/04",
             "remaining_days": 2,
@@ -75,25 +75,8 @@
               "每日即時優惠情報"
             ],
             "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPRnRBUi1XaklJRGp5V0JPcWNlR044THRRbS11WFlyaXo1czRQRmk4aVE0WndpSmxOTjdBUmF0Z2hFdVJMZGl1SFVBYnludEpmLUl0elZ5TC1NZzliMFlYaFFqamIxckhiazhnUkQ0c1h4bTd1dDFwMGd0djBRMlVRRg?oc=5",
-            "detail_url": "./event/news-0930f361.html"
-          },
-          {
-            "id": "news-45bb7397",
-            "title": "【即時情報】【2027 元旦手搖飲優惠懶人包】CoCo、Mr. WISH、可不可等 7 家飲料好康 買一送一、兩杯只要 65 元",
-            "brand": "CoCo",
-            "deadline": "2027/01/04",
-            "remaining_days": 2,
-            "tags": [
-              "買一送一",
-              "熱門好康"
-            ],
-            "prizes": [
-              "每日即時優惠情報"
-            ],
-            "coupon_codes": [],
-            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9vRVpFcHNMc2ZVLWhqT3paMm93dlNwT2kxNmRDX2Rfay05ME1DM24zRHJkWk5xU280ZjFQaVJReTFLQ2NlLW50LTRKUHY4UnRZUThJUTNrNzQyX1E?oc=5",
-            "detail_url": "./event/news-45bb7397.html"
+            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5XRTJ0WnZqWEdZUk11RjVRNDVqR0V3bjhkdGY1akd5eVdGRmdaOGRiY1Q4VlZWY0xsMExrczBkWU4xZ0lHQjFLZE8wZFNPMFJ2SUE?oc=5",
+            "detail_url": "./event/news-c96c2dc2.html"
           },
           {
             "id": "news-6cfcdd95",
@@ -110,6 +93,23 @@
             "coupon_codes": [],
             "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9iLWdJalRkNWJnQmg4aVZKTW1ocmtUU0hNbkJUNV9ZSmt2YW42SVR6cFZNWFg1akM0TEM2cXlZbXlleUdLckVwcVJhRm5qUGFK?oc=5",
             "detail_url": "./event/news-6cfcdd95.html"
+          },
+          {
+            "id": "news-ff48af16",
+            "title": "【即時情報】CoCo都可2027年1月優惠來了！莓好雙果茶買一送一，粉角奶茶39元一路喝到月底",
+            "brand": "CoCo",
+            "deadline": "2027/01/04",
+            "remaining_days": 2,
+            "tags": [
+              "買一送一",
+              "熱門好康"
+            ],
+            "prizes": [
+              "每日即時優惠情報"
+            ],
+            "coupon_codes": [],
+            "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1qNWNjanlCM2Y2R3BKQVFOUDJ3TmZfX0ZXajFLRm84OGQydjBBLUxuZWRsZzd1bzJZTGxxc3I3dnFSRkZJd1FhQlFjUXA2SXNGWUpjUFN4LUx0TXUzOWZ3VlVB?oc=5",
+            "detail_url": "./event/news-ff48af16.html"
           }
         ],
         "coupons": [
@@ -311,7 +311,7 @@
             "detail_url": "./event/ext-game-steam-01.html"
           },
           {
-            "id": "epic-live-9450",
+            "id": "epic-live-2695",
             "title": "Epic Games 本週限時免費正版遊戲・《PAYDAY 3》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2027/01/07",
@@ -327,7 +327,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-9450.html"
+            "detail_url": "./event/epic-live-2695.html"
           },
           {
             "id": "ext-game-101",
