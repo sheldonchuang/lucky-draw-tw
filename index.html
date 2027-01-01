@@ -6087,9 +6087,14 @@
         <button type="button" class="modal-close-btn" onclick="closeCoffeeModal()" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-content-inner" style="padding:1.35rem 1.4rem 1.4rem;">
-        <p style="font-size:0.95rem; line-height:1.78; color:var(--text); margin:0;">
+        <p style="font-size:0.94rem; line-height:1.82; color:var(--text); margin:0;">
           LuckyGo 所有功能都是免費的（對，最上面那排贊助商其實是朋友看我版面太乾，免費借我放上去撐場面的，一毛錢都沒收 😂）。如果你剛好在這邊省下了一杯飲料錢，或抽中了什麼好東西，歡迎請我喝杯 60元咖啡，集滿幾杯我就去把現在這串亂碼網址換成正式網域！
         </p>
+        <div style="margin-top:0.95rem; padding:0.75rem 0.9rem; background:#F5F2EB; border:1px solid #E5E0D8; border-radius:3px; font-size:0.8rem; line-height:1.7; color:#5C5852;">
+          <div style="font-weight:700; color:#4E5B48; margin-bottom:0.2rem;">📋 站長透明帳單</div>
+          <div>・目前託管：Cloudflare Pages＋Supabase 免費版（無蓋版廣告）</div>
+          <div>・下階段目標：升級 <strong>.com 正式網域</strong>（年費約 NT$350～400，約 <strong>7 杯 $60 咖啡</strong>）</div>
+        </div>
         <div class="coffee-modal-actions">
           <button type="button" class="btn-coffee-later" onclick="closeCoffeeModal()">
             下次再說
@@ -6847,6 +6852,7 @@
       const m = document.getElementById('coffeeSupportModal');
       if (m) m.classList.add('active');
       if (window.gtag) gtag('event', 'open_coffee_modal');
+      if (typeof window.trackLuckyGoClick === 'function') window.trackLuckyGoClick('coffee-modal-open');
     }
 
     function closeCoffeeModal() {
@@ -6856,6 +6862,7 @@
 
     function trackCoffeeSupport() {
       if (window.gtag) gtag('event', 'click_portaly_coffee', { value: 60, currency: 'TWD' });
+      if (typeof window.trackLuckyGoClick === 'function') window.trackLuckyGoClick('coffee-portaly-click');
     }
 
     // 頂部贊助商 3 秒自動平滑輪播機制

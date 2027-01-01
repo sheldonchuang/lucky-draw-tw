@@ -1191,6 +1191,19 @@
         </div>
       </div>
 
+      <!-- ☕ 請喝咖啡轉換漏斗（Supabase 真實點擊統計） -->
+      <div class="hot-panel-card" style="margin-top: 1.5rem;">
+        <div class="hot-panel-header" style="flex-wrap: wrap; gap: 0.5rem;">
+          <div class="hot-panel-title">
+            <i class="fa-solid fa-mug-hot" style="color: #A66E53;"></i> 請喝咖啡贊助漏斗（真實點擊統計）
+          </div>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">來源：Supabase <code>event_click_stats</code></span>
+        </div>
+        <div id="coffeeFunnelPanel" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:0.75rem;">
+          <div style="font-size:0.8rem;color:var(--text-muted);">讀取漏斗數據中...</div>
+        </div>
+      </div>
+
       <!-- 🔑 自動發文 Token 到期日與倒數監控 -->
       <div class="hot-panel-card" style="margin-top: 1.5rem;">
         <div class="hot-panel-header" style="flex-wrap: wrap; gap: 0.5rem;">
@@ -4625,12 +4638,57 @@ ${bodyLines || '目前每日自動抓取更新中，歡迎至網站查看全部�
       box.innerHTML = cards.join('');
     }
 
+    let _coffeeFunnelLoaded = false;
+    async function renderCoffeeFunnel() {
+      const box = document.getElementById('coffeeFunnelPanel');
+      if (!box || _coffeeFunnelLoaded) return;
+      _coffeeFunnelLoaded = true;
+      let openCnt = 0;
+      let clickCnt = 0;
+      let ok = false;
+      if (typeof sbClient !== 'undefined' && sbClient) {
+        try {
+          const { data, error } = await sbClient
+            .from('event_click_stats')
+            .select('stat_key, clicks')
+            .in('stat_key', ['ev-coffee-modal-open', 'ev-coffee-portaly-click']);
+          if (!error && Array.isArray(data)) {
+            ok = true;
+            data.forEach(r => {
+              if (r.stat_key === 'ev-coffee-modal-open') openCnt = Number(r.clicks || 0);
+              if (r.stat_key === 'ev-coffee-portaly-click') clickCnt = Number(r.clicks || 0);
+            });
+          }
+        } catch (_) {}
+      }
+      if (!ok) {
+        box.innerHTML = '<div style="font-size:0.8rem;color:var(--text-muted);">尚未連線 Supabase 或尚無咖啡點擊資料。</div>';
+        return;
+      }
+      const ctr = openCnt > 0 ? ((clickCnt / openCnt) * 100).toFixed(1) + '%' : '0.0%';
+      box.innerHTML = `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;background:#FFFFFF;">
+          <div style="font-size:0.75rem;color:var(--text-muted);">點開「請喝咖啡」彈窗</div>
+          <div style="font-size:1.45rem;font-weight:800;color:#2C2B29;margin-top:0.2rem;">${openCnt.toLocaleString()} <span style="font-size:0.8rem;font-weight:500;">次</span></div>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;background:#FFFFFF;">
+          <div style="font-size:0.75rem;color:var(--text-muted);">實際跳轉 Portaly 贊助</div>
+          <div style="font-size:1.45rem;font-weight:800;color:#A66E53;margin-top:0.2rem;">${clickCnt.toLocaleString()} <span style="font-size:0.8rem;font-weight:500;">次</span></div>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;background:#F4F9F6;">
+          <div style="font-size:0.75rem;color:#4E5B48;">彈窗 → 贊助轉換率</div>
+          <div style="font-size:1.45rem;font-weight:800;color:#4E5B48;margin-top:0.2rem;">${ctr}</div>
+        </div>
+      `;
+    }
+
     function renderTokenMonitor() {
       const tbody = document.getElementById('tokenMonitorTableBody');
       const banner = document.getElementById('tokenExpiryAlertBanner');
       const summaryEl = document.getElementById('tokenMonitorSummary');
       if (!tbody) return;
       if (typeof renderLiveAutoPostStatus === 'function') renderLiveAutoPostStatus();
+      if (typeof renderCoffeeFunnel === 'function') renderCoffeeFunnel();
 
       const overrides = loadTokenMonitorState();
       const today = new Date();
