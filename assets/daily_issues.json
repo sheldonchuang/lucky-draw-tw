@@ -1,37 +1,19 @@
 {
-  "updated_at": "2027-01-02T06:08:07+08:00",
+  "updated_at": "2027-01-02T08:12:23+08:00",
   "issues": [
     {
       "issue_no": 10,
       "date": "2027-01-02",
       "weekday": "六",
-      "generated_at": "2027-01-02T06:08:07+08:00",
+      "generated_at": "2027-01-02T08:12:23+08:00",
       "sections": {
         "featured": [
-          {
-            "id": "ext-bogo-102",
-            "title": "全家便利商店「康康5週末特惠」・Let's Café 特大拿鐵寄杯/私品茶/霜淇淋任選買一送一",
-            "brand": "全家",
-            "deadline": "2027/01/03",
-            "remaining_days": 1,
-            "tags": [
-              "買一送一",
-              "超商專區"
-            ],
-            "prizes": [
-              "Let's Café 特大拿鐵買一送一",
-              "隨買跨店取咖啡寄杯特惠"
-            ],
-            "coupon_codes": [],
-            "url": "https://www.family.com.tw/",
-            "detail_url": "./event/ext-bogo-102.html"
-          },
           {
             "id": "news-d9873416",
             "title": "【即時情報】2027外送優惠碼》2026/12月-2027Foodpanda、Ubereats免運/折扣整理！",
             "brand": "foodpanda",
-            "deadline": "2027/01/04",
-            "remaining_days": 2,
+            "deadline": "2027/01/05",
+            "remaining_days": 3,
             "tags": [
               "買一送一",
               "熱門好康"
@@ -47,8 +29,8 @@
             "id": "news-6c2df780",
             "title": "【即時情報】foodpanda跨年暫停台北高雄管制區外送1月優惠碼懶人包公布",
             "brand": "foodpanda",
-            "deadline": "2027/01/04",
-            "remaining_days": 2,
+            "deadline": "2027/01/05",
+            "remaining_days": 3,
             "tags": [
               "買一送一",
               "熱門好康"
@@ -64,8 +46,8 @@
             "id": "news-c96c2dc2",
             "title": "【即時情報】星巴克1／4推「大杯買一送一」 3款特定飲品好友分享30天內都能換",
             "brand": "星巴克",
-            "deadline": "2027/01/04",
-            "remaining_days": 2,
+            "deadline": "2027/01/05",
+            "remaining_days": 3,
             "tags": [
               "買一送一",
               "熱門好康",
@@ -82,8 +64,8 @@
             "id": "news-6cfcdd95",
             "title": "【即時情報】跨年優惠一次看！CoCo都可珍奶39元、超商咖啡29元起，9 家手搖飲與超商優惠懶人包",
             "brand": "CoCo",
-            "deadline": "2027/01/04",
-            "remaining_days": 2,
+            "deadline": "2027/01/05",
+            "remaining_days": 3,
             "tags": [
               "熱門好康"
             ],
@@ -98,8 +80,8 @@
             "id": "news-ff48af16",
             "title": "【即時情報】CoCo都可2027年1月優惠來了！莓好雙果茶買一送一，粉角奶茶39元一路喝到月底",
             "brand": "CoCo",
-            "deadline": "2027/01/04",
-            "remaining_days": 2,
+            "deadline": "2027/01/05",
+            "remaining_days": 3,
             "tags": [
               "買一送一",
               "熱門好康"
@@ -110,15 +92,13 @@
             "coupon_codes": [],
             "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1qNWNjanlCM2Y2R3BKQVFOUDJ3TmZfX0ZXajFLRm84OGQydjBBLUxuZWRsZzd1bzJZTGxxc3I3dnFSRkZJd1FhQlFjUXA2SXNGWUpjUFN4LUx0TXUzOWZ3VlVB?oc=5",
             "detail_url": "./event/news-ff48af16.html"
-          }
-        ],
-        "coupons": [
+          },
           {
-            "id": "news-1c47331b",
-            "title": "【即時情報】【肯德基免費點心】foodpanda 自取輸入「肯德基請你吃」：蛋撻＋小薯＋小杯綠茶，12/30 23:59 前領取攻略",
+            "id": "news-9401957b",
+            "title": "【即時情報】元旦速食優惠懶人包！麥當勞買一送一、肯德基蛋撻免費送 7大品牌優惠一次看",
             "brand": "肯德基",
-            "deadline": "2027/01/04",
-            "remaining_days": 2,
+            "deadline": "2027/01/05",
+            "remaining_days": 3,
             "tags": [
               "買一送一",
               "熱門好康"
@@ -126,15 +106,12 @@
             "prizes": [
               "每日即時優惠情報"
             ],
-            "coupon_codes": [
-              {
-                "code": "肯德基請你吃",
-                "desc": "【即時情報】【肯德基免費點心】foodpanda 自取輸入「肯德基請你吃」：蛋撻＋小薯＋小杯綠茶，12/30 23:59"
-              }
-            ],
-            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpaUV5MmJ3eFpieUZVcGptbHBCcUx1NVhKbE9NSkhnUnJkeXE5Mm15b2NSS0xzTXl0aUdOREthQzJaTTNDamcwUm9YVG5DRHRjeTNYbmF3VVNyWGFFekHSAWNBVV95cUxQTGsxU3ZtNDJuT0xyV1FMb1Uyd3N6MTFZNmNxWXhYRTB5NXVJM1FTTmxXblJ0YjBuNmoxNHNfR3IxbUNwNjdVeGkxLXZlZUpsS3hsLVNLejhlQkwweFJiNDBPam8?oc=5",
-            "detail_url": "./event/news-1c47331b.html"
-          },
+            "coupon_codes": [],
+            "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9VR29NdUxkX2RuTUVFSmFHTUtwQlFDVGh5YlIxSWhMeU1lWl9uaW5TMm1VMUI2SkVLbDVuaThsMWE5VlhhSnBoWlltRmpxdw?oc=5",
+            "detail_url": "./event/news-9401957b.html"
+          }
+        ],
+        "coupons": [
           {
             "id": "ext-bogo-103",
             "title": "肯德基 KFC 隱藏優惠代碼專區・神券【40565 / 40451 / 40531】咔啦脆雞+原味蛋撻現省120元",
@@ -200,78 +177,6 @@
         ],
         "flash": [
           {
-            "id": "ext-pts-101",
-            "title": "LINE 官方「LINE POINTS 免費賺點任務」・每日免消費看短片/加好友即領免費點數（1點抵1元）",
-            "brand": "LINE 台灣",
-            "deadline": "2027/01/02",
-            "remaining_days": 0,
-            "tags": [
-              "免費領點",
-              "免消費即抽"
-            ],
-            "prizes": [
-              "LINE POINTS 免費點數（1點折1元）",
-              "超商折價條碼"
-            ],
-            "coupon_codes": [],
-            "url": "https://points.line.me/",
-            "detail_url": "./event/ext-pts-101.html"
-          },
-          {
-            "id": "ext-pts-102",
-            "title": "蝦皮購物 Shopee「每日免費簽到領蝦幣」・天天簽到與蝦皮果園免消費天天領折抵金",
-            "brand": "蝦皮購物",
-            "deadline": "2027/01/02",
-            "remaining_days": 0,
-            "tags": [
-              "免費領點",
-              "免消費即抽"
-            ],
-            "prizes": [
-              "全站通用蝦幣現折金",
-              "免運優惠券（不限金額）"
-            ],
-            "coupon_codes": [],
-            "url": "https://shopee.tw/shopee-coins",
-            "detail_url": "./event/ext-pts-102.html"
-          },
-          {
-            "id": "ext-pts-103",
-            "title": "街口支付「每日簽到免費領街口幣」・免消費天天領幣折抵水電瓦斯與超商消費",
-            "brand": "街口支付",
-            "deadline": "2027/01/02",
-            "remaining_days": 0,
-            "tags": [
-              "免費領點",
-              "超商專區"
-            ],
-            "prizes": [
-              "街口幣無門檻現金折抵",
-              "超商專屬消費加碼券"
-            ],
-            "coupon_codes": [],
-            "url": "https://www.jkopay.com/",
-            "detail_url": "./event/ext-pts-103.html"
-          },
-          {
-            "id": "ext-pts-104",
-            "title": "MOMO 購物網「天天簽到免費抽萬點 momo幣」・登入即抽無門檻現金折抵幣",
-            "brand": "MOMO購物網",
-            "deadline": "2027/01/02",
-            "remaining_days": 0,
-            "tags": [
-              "免費領點",
-              "免消費即抽"
-            ],
-            "prizes": [
-              "最高 10,000 momo幣大獎",
-              "每日保證 1~5 momo幣"
-            ],
-            "coupon_codes": [],
-            "url": "https://www.momoshop.com.tw/",
-            "detail_url": "./event/ext-pts-104.html"
-          },
-          {
             "id": "ext-bogo-101",
             "title": "7-ELEVEN 超值五六日「週末特惠買一送一」・CITY CAFE 特大美式咖啡/現萃茶寄杯優惠",
             "brand": "7-ELEVEN",
@@ -288,9 +193,99 @@
             "coupon_codes": [],
             "url": "https://www.7-11.com.tw/",
             "detail_url": "./event/ext-bogo-101.html"
+          },
+          {
+            "id": "ext-bogo-102",
+            "title": "全家便利商店「康康5週末特惠」・Let's Café 特大拿鐵寄杯/私品茶/霜淇淋任選買一送一",
+            "brand": "全家",
+            "deadline": "2027/01/03",
+            "remaining_days": 1,
+            "tags": [
+              "買一送一",
+              "超商專區"
+            ],
+            "prizes": [
+              "Let's Café 特大拿鐵買一送一",
+              "隨買跨店取咖啡寄杯特惠"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.family.com.tw/",
+            "detail_url": "./event/ext-bogo-102.html"
+          },
+          {
+            "id": "ext-pts-101",
+            "title": "LINE 官方「LINE POINTS 免費賺點任務」・每日免消費看短片/加好友即領免費點數（1點抵1元）",
+            "brand": "LINE 台灣",
+            "deadline": "2027/01/03",
+            "remaining_days": 1,
+            "tags": [
+              "免費領點",
+              "免消費即抽"
+            ],
+            "prizes": [
+              "LINE POINTS 免費點數（1點折1元）",
+              "超商折價條碼"
+            ],
+            "coupon_codes": [],
+            "url": "https://points.line.me/",
+            "detail_url": "./event/ext-pts-101.html"
+          },
+          {
+            "id": "ext-pts-102",
+            "title": "蝦皮購物 Shopee「每日免費簽到領蝦幣」・天天簽到與蝦皮果園免消費天天領折抵金",
+            "brand": "蝦皮購物",
+            "deadline": "2027/01/03",
+            "remaining_days": 1,
+            "tags": [
+              "免費領點",
+              "免消費即抽"
+            ],
+            "prizes": [
+              "全站通用蝦幣現折金",
+              "免運優惠券（不限金額）"
+            ],
+            "coupon_codes": [],
+            "url": "https://shopee.tw/shopee-coins",
+            "detail_url": "./event/ext-pts-102.html"
+          },
+          {
+            "id": "ext-pts-103",
+            "title": "街口支付「每日簽到免費領街口幣」・免消費天天領幣折抵水電瓦斯與超商消費",
+            "brand": "街口支付",
+            "deadline": "2027/01/03",
+            "remaining_days": 1,
+            "tags": [
+              "免費領點",
+              "超商專區"
+            ],
+            "prizes": [
+              "街口幣無門檻現金折抵",
+              "超商專屬消費加碼券"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.jkopay.com/",
+            "detail_url": "./event/ext-pts-103.html"
           }
         ],
         "free_draws": [
+          {
+            "id": "ext-pts-104",
+            "title": "MOMO 購物網「天天簽到免費抽萬點 momo幣」・登入即抽無門檻現金折抵幣",
+            "brand": "MOMO購物網",
+            "deadline": "2027/01/03",
+            "remaining_days": 1,
+            "tags": [
+              "免費領點",
+              "免消費即抽"
+            ],
+            "prizes": [
+              "最高 10,000 momo幣大獎",
+              "每日保證 1~5 momo幣"
+            ],
+            "coupon_codes": [],
+            "url": "https://www.momoshop.com.tw/",
+            "detail_url": "./event/ext-pts-104.html"
+          },
           {
             "id": "ext-game-steam-01",
             "title": "Steam 平台限時免費「喜加一」・正版熱門名作 0 元永久領取入庫終身遊玩",
@@ -311,7 +306,7 @@
             "detail_url": "./event/ext-game-steam-01.html"
           },
           {
-            "id": "epic-live-2695",
+            "id": "epic-live-3538",
             "title": "Epic Games 本週限時免費正版遊戲・《PAYDAY 3》0元永久入庫收藏",
             "brand": "Epic Games",
             "deadline": "2027/01/07",
@@ -327,7 +322,7 @@
             ],
             "coupon_codes": [],
             "url": "https://store.epicgames.com/zh-Hant/free-games",
-            "detail_url": "./event/epic-live-2695.html"
+            "detail_url": "./event/epic-live-3538.html"
           },
           {
             "id": "ext-game-101",
@@ -352,8 +347,8 @@
             "id": "ext-game-ios-01",
             "title": "蘋果 iOS App Store・本週特選付費手遊限時免費・原價 60~150 元正版 0 元永久下載",
             "brand": "Apple App Store",
-            "deadline": "2027/01/07",
-            "remaining_days": 5,
+            "deadline": "2027/01/08",
+            "remaining_days": 6,
             "tags": [
               "限免遊戲",
               "免消費即抽",
@@ -366,25 +361,6 @@
             "coupon_codes": [],
             "url": "https://www.apple.com/tw/app-store/",
             "detail_url": "./event/ext-game-ios-01.html"
-          },
-          {
-            "id": "ext-game-android-01",
-            "title": "Google Play 商店・本週特選付費 Android 手遊 0 元限免・原價 70~210 元正版手遊免破解直接入庫",
-            "brand": "Google Play",
-            "deadline": "2027/01/07",
-            "remaining_days": 5,
-            "tags": [
-              "限免遊戲",
-              "免消費即抽",
-              "熱門好康"
-            ],
-            "prizes": [
-              "原價付費 Android 正版手遊 0 元永久入庫",
-              "官方正版免破解安全授權"
-            ],
-            "coupon_codes": [],
-            "url": "https://play.google.com/store/apps/category/GAME",
-            "detail_url": "./event/ext-game-android-01.html"
           }
         ]
       }
